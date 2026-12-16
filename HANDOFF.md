@@ -41,12 +41,15 @@ Tested in a 375×812 phone viewport, with no console errors:
 - Onboarding, Today, Add (search, typed meal, portion sheet with oil adjuster), Eat Out, Progress, Profile
 - Workout logger: add exercises, log sets, auto-fill from previous, rest timer, finish → PR summary, save as routine
 - Exercise detail: chart, history, records, rep maxes. Key lifts with % since cut start.
-- Not tested on a real phone yet: vibration/beep on rest end, and the iOS add-to-home-screen flow.
+- v2.2/2.3: Apple Health import (5 sample workouts, and re-importing adds 0); location check-in with a simulated position; coach stall and deload; plate calculator (225 and 315 lb); typed grams logged on the first tap; unit conversion; Profile edits kept on refresh; rest bar and workout bar stable.
+- Service worker logic simulated in Node: offline, a 3 s slow network, a 404, and a failed install. The built-in test browser can't register service workers.
+- Not tested on a real iPhone yet: the rest-end sound with the silent switch on, the location permission flow, and Health export import on the phone's file picker.
 
 ## Next steps
 1. User installs from the live URL on their phone and reports anything that feels off. Fix it.
-2. Possible additions, **only if the user asks**: plate calculator, bodyweight-relative strength standards, a superset UI, more Indian dishes or chains.
-3. `app.js` is an unused v1 leftover. Delete it (`git rm app.js`).
+2. Possible additions, **only if the user asks**: bodyweight-relative strength standards, a superset UI, more Indian dishes or chains. A native wrapper (Capacitor + sideload) would allow real background geofencing and a direct HealthKit read.
+3. Retry an Antigravity or Codex review (Codex usage resets 2026-12-19).
+4. `app.js` is an unused v1 leftover. Delete it (`git rm app.js`).
 
 ## Notes
 - No personal data in the repo. Everything lives in the phone's localStorage (key `fitplate.v1`, schema v2; v1 data migrates automatically).
