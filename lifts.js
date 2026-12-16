@@ -84,9 +84,10 @@ function coach(eid, excludeId, cut) {
   const goal = reps.map(r => Math.min(hi, r + 1));
   return { kind: 'reps', head: 'Add a rep', text: `${W} lb: last ${repsStr(reps)} → aim for ${repsStr(goal)}. Hit ${hi} on every set and the weight goes up.` };
 }
-function coachHtml(eid, excludeId, cut) {
+function coachHtml(eid, excludeId, cut, short) {
   const c = coach(eid, excludeId, cut); if (!c) return '';
   const [lo, hi] = repRange(eid), e = exById[eid];
+  if (short && c.kind === 'new') return `<div class="coach new mini" data-act="coachInfo" data-id="${eid}"><b>First time</b> · leave 2-3 reps in the tank${e && e.type === 'wr' ? ` · <em>${lo}-${hi} reps</em>` : ''}</div>`;
   return `<div class="coach ${c.kind}" data-act="coachInfo" data-id="${eid}"><b>${c.head}</b><span>${esc(c.text)}</span>${e && e.type === 'wr' ? `<em>${lo}-${hi} reps</em>` : ''}</div>`;
 }
 ACT.coachInfo = el => openModal({
@@ -128,13 +129,15 @@ function renderWorkout() {
     h += `<div class="empty" style="padding-bottom:8px">${ic('lifts')}<br>What are you training today?</div>`;
     if (S.routines.length || lastW) h += `<ion-list inset="true" class="inset">${S.routines.map(r => `<ion-item button data-act="woFill" data-r="${r.id}"><ion-label><div class="it-t">${esc(r.name)}</div><div class="it-s">${r.ex.map(x => esc(exName(x.eid))).join(', ')}</div></ion-label></ion-item>`).join('')}${lastW ? `<ion-item button data-act="woFill" data-w="${lastW.id}"><span slot="start">${ic('repeat')}</span><ion-label><div class="it-t">Repeat last workout</div><div class="it-s">${esc(lastW.name)} · ${relDay(lastW.date)} · ${lastW.ex.map(x => esc(exName(x.eid))).join(', ')}</div></ion-label></ion-item>` : ''}</ion-list>`;
   }
+  let newShown = false; // the full first-time tip shows once per workout; later new exercises get a one-liner
   a.ex.forEach((x, i) => {
     const e = exById[x.eid] || { name: 'Deleted', type: 'wr', equip: '' }, prev = prevSets(x.eid, a.editing, a), pbest = bestBefore(x.eid, a.editing, a);
+    const isNew = !prev.length && e.type === 'wr';
     const cols = e.type === 'cardio' ? ['min', 'mi'] : e.type === 'time' ? ['lb', 'sec'] : e.type === 'bw' ? ['+lb', 'reps'] : ['lb', 'reps'];
     const keys = e.type === 'cardio' ? ['t', 'd'] : e.type === 'time' ? ['w', 't'] : ['w', 'r'];
     let n = 0;
     h += `<div class="exc"><div class="exc-h"><div data-act="exInfo" data-id="${x.eid}"><div class="en">${esc(e.name)}</div><div class="muted xs">${esc(exSub(e))}${x.rest ? ` · rest ${clock(x.rest)}` : ''}</div></div><button data-act="exMenu" data-i="${i}">${ic('more')}</button></div>
-      ${coachHtml(x.eid, a.editing, a)}${x.note ? `<div class="exc-note">${ic('note', 'sm')} ${esc(x.note)}</div>` : ''}
+      ${coachHtml(x.eid, a.editing, a, isNew && newShown)}${(isNew && (newShown = true), '')}${x.note ? `<div class="exc-note">${ic('note', 'sm')} ${esc(x.note)}</div>` : ''}
       <table class="sets"><tr><th>Set</th><th>Previous</th><th>${cols[0]}</th><th>${cols[1]}</th><th>${ic('check', 'sm')}</th></tr>`;
     x.sets.forEach((s, j) => {
       const label = s.kind === 'w' ? 'W' : s.kind === 'd' ? 'D' : s.kind === 'f' ? 'F' : String(++n);
@@ -367,6 +370,30 @@ ACT.rtSave = el => {
   save(); m.dismiss(); refresh(); toast('Routine saved', 'success');
 };
 ACT.newRoutine = () => routineEditor(null);
+/* ready-made splits built from Planet Fitness-style equipment (Smith machine, selectorized machines, dumbbells, cables) */
+const RT_TEMPLATES = {
+  'Push / Pull / Legs': [
+    ['Push', [['Bench Press', 'Smith Machine', 3], ['Incline Bench Press', 'Dumbbell', 3], ['Shoulder Press', 'Machine', 3], ['Lateral Raise', 'Dumbbell', 3], ['Pec Deck', 'Machine', 2], ['Triceps Pushdown (Rope)', 'Cable', 3]]],
+    ['Pull', [['Lat Pulldown', 'Cable', 3], ['Row', 'Machine', 3], ['Single-Arm Row', 'Dumbbell', 3], ['Reverse Pec Deck', 'Machine', 2], ['Bicep Curl', 'Dumbbell', 3], ['Hammer Curl', 'Dumbbell', 2]]],
+    ['Legs', [['Squat', 'Smith Machine', 3], ['Leg Press', 'Machine', 3], ['Romanian Deadlift', 'Dumbbell', 3], ['Seated Leg Curl', 'Machine', 3], ['Leg Extension', 'Machine', 2], ['Seated Calf Raise', 'Machine', 3]]]],
+  'Upper / Lower': [
+    ['Upper', [['Chest Press', 'Machine', 3], ['Lat Pulldown', 'Cable', 3], ['Shoulder Press', 'Dumbbell', 3], ['Row', 'Machine', 3], ['Bicep Curl', 'Dumbbell', 2], ['Triceps Pushdown (Rope)', 'Cable', 2]]],
+    ['Lower', [['Leg Press', 'Machine', 3], ['Romanian Deadlift', 'Smith Machine', 3], ['Lying Leg Curl', 'Machine', 3], ['Bulgarian Split Squat', 'Dumbbell', 2], ['Calf Raise', 'Smith Machine', 3], ['Ab Crunch', 'Machine', 3]]]],
+  'Full body': [
+    ['Full Body', [['Chest Press', 'Machine', 3], ['Lat Pulldown', 'Cable', 3], ['Leg Press', 'Machine', 3], ['Shoulder Press', 'Machine', 2], ['Seated Leg Curl', 'Machine', 2], ['Ab Crunch', 'Machine', 2]]]]
+};
+ACT.rtTemplates = async () => {
+  const pick = await actionSheet('Add a ready-made split (you can edit it after)', [
+    { text: 'Push / Pull / Legs · 3 days a week', data: 'Push / Pull / Legs' }, { text: 'Upper / Lower · 2-4 days a week', data: 'Upper / Lower' }, { text: 'Full body · 2-3 days a week', data: 'Full body' }]);
+  if (!pick) return;
+  let added = 0;
+  RT_TEMPLATES[pick].forEach(([name, list]) => {
+    const ex = list.map(([n, e, sets]) => ({ eid: slug(n + '-' + e), sets })).filter(x => exById[x.eid]);
+    let nm = name, k = 2; while (S.routines.some(r => r.name === nm)) nm = `${name} ${k++}`;
+    S.routines.push({ id: uid(), name: nm, ex }); added++;
+  });
+  save(); haptic(); refresh(); toast(`Added ${added} routine${added > 1 ? 's' : ''}. Tap Start on one at the gym.`, 'success');
+};
 ACT.startRoutine = el => { const r = S.routines.find(x => x.id === el.dataset.id); startWorkout({ name: r.name, routineId: r.id, items: r.ex.map(x => ({ eid: x.eid, sets: x.sets })) }); };
 ACT.rtMenu = async el => {
   const r = S.routines.find(x => x.id === el.dataset.id);
@@ -415,8 +442,9 @@ function liftsPage() {
       let h = a ? `<div class="card tap" data-act="woResume" style="background:#0f2416;border:1px solid #1f5130"><div class="b">${ic('lifts', 'sm')} ${esc(a.name)} in progress</div><div class="muted sm">${a.past ? relDay(a.date) : 'Started ' + clock((Date.now() - a.start) / 1000) + ' ago'} · ${workoutSets({ ...a, ex: a.ex })} sets done</div><ion-button expand="block" style="margin-top:10px">Resume Workout</ion-button></div>`
         : `<div class="hero-btn"><ion-button expand="block" class="big" data-act="startEmpty">${ic('play', 'sm')}&nbsp; Start Empty Workout</ion-button><ion-button expand="block" fill="clear" data-act="startPast">Log a past workout</ion-button></div>`;
       h += `<div class="sec-title">Routines <span class="act" data-act="newRoutine">${ic('add', 'sm')} New</span></div>`;
-      h += S.routines.length ? S.routines.map(r => `<div class="card rt-card"><div class="rt-row"><div class="rt-n" style="flex:1">${esc(r.name)}</div><ion-button fill="clear" size="small" data-act="rtMenu" data-id="${r.id}">${ic('more')}</ion-button></div><div class="rt-e">${r.ex.map(x => `${esc(exName(x.eid))} ×${x.sets}`).join(' · ')}</div><ion-button expand="block" data-act="startRoutine" data-id="${r.id}" ${a ? 'disabled' : ''}>Start</ion-button></div>`).join('')
-        : `<div class="card muted sm">Make a routine for each training day (for example Push, Pull, Legs). Then starting a workout fills in every exercise and shows your previous weights.</div>`;
+      h += S.routines.length ? S.routines.map(r => `<div class="card rt-card"><div class="rt-row"><div class="rt-n" style="flex:1">${esc(r.name)}</div><ion-button fill="clear" size="small" data-act="rtMenu" data-id="${r.id}">${ic('more')}</ion-button></div><div class="rt-e">${r.ex.map(x => `${esc(exFull(x.eid))} ×${x.sets}`).join(' · ')}</div><ion-button expand="block" data-act="startRoutine" data-id="${r.id}" ${a ? 'disabled' : ''}>Start</ion-button></div>`).join('')
+        : `<div class="card"><div class="muted sm">Make a routine for each training day. Starting it fills in every exercise and shows your previous weights.</div><ion-button expand="block" fill="outline" style="margin-top:10px" data-act="rtTemplates">${ic('lifts', 'sm')}&nbsp;Add a ready-made split</ion-button></div>`;
+      if (S.routines.length) h += `<div class="center"><ion-button fill="clear" size="small" data-act="rtTemplates">Add a ready-made split</ion-button></div>`;
       h += `<div class="sec-title">Gym calendar</div>${calendarHtml()}`;
       h += `<div class="sec-title">Last 7 days</div><div class="card"><div class="grid4"><div class="stat"><div class="v">${tw.n}</div><div class="l">workouts</div></div><div class="stat"><div class="v">${tw.sets}</div><div class="l">sets</div></div><div class="stat"><div class="v">${tw.vol >= 10000 ? r1(tw.vol / 1000) + 'k' : fmt(tw.vol)}</div><div class="l">lb volume</div></div><div class="stat"><div class="v">${fmtDur(tw.time)}</div><div class="l">time</div></div></div>
         <div class="muted xs" style="margin-top:8px">Last 7 days vs the 7 before: ${tw.n - lw.n >= 0 ? '+' : ''}${tw.n - lw.n} workouts, ${tw.sets - lw.sets >= 0 ? '+' : ''}${tw.sets - lw.sets} sets</div></div>`;

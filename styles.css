@@ -260,3 +260,6 @@ body.flash::after { content: ''; position: fixed; inset: 0; background: rgba(48,
 .rc-u { flex: 1; min-width: 0; padding: 7px 8px; border-radius: 10px; border: 0; background: var(--fp-card2); color: inherit; font: inherit; font-size: 16px; }
 .rc-s { flex: 1; min-width: 0; font-size: 13px; color: var(--fp-mu); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rc-k { width: 46px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.coach.mini { display: block; padding: 8px 12px; font-size: 13px; }
+.coach.mini em { float: none; display: inline; font-size: 12px; }

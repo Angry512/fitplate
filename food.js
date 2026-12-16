@@ -529,12 +529,13 @@ function progressPage() {
         <div class="grid4" style="margin-top:12px"><div class="stat"><div class="v">${l7avg ? fmt(l7avg) : '—'}</div><div class="l">7-day avg</div></div><div class="stat"><div class="v">${fmt(T.kcal)}</div><div class="l">target</div></div><div class="stat"><div class="v">${pHit}/${l7.length || 7}</div><div class="l">protein hit</div></div><div class="stat"><div class="v">${streak}</div><div class="l">day streak</div></div></div></div>
       ${weeklyHtml(T)}
       <div class="sec-title">Weigh-ins</div>
-      ${w.length ? `<ion-list inset="true" class="inset">${w.slice(-30).reverse().map((x, i, a) => { const prev = a[i + 1]; const d = prev ? x.lb - prev.lb : 0; return `<ion-item-sliding><ion-item><ion-label><div class="it-t">${r1(x.lb)} lb</div><div class="it-s">${fmtDate(x.d)}</div></ion-label><div slot="end" class="sm ${d > 0 ? 'down' : d < 0 ? 'up' : 'muted'}">${prev ? (d > 0 ? '+' : '') + r1(d) : ''}</div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delW" data-d="${x.d}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list>` : ''}
+      ${w.length ? `<ion-list inset="true" class="inset">${w.slice(-(U.wAll ? 120 : 10) - 1).reverse().slice(0, U.wAll ? 120 : 10).map((x, i) => { const prev = w[w.length - 2 - i]; const d = prev ? x.lb - prev.lb : 0; return `<ion-item-sliding><ion-item><ion-label><div class="it-t">${r1(x.lb)} lb</div><div class="it-s">${fmtDate(x.d)}</div></ion-label><div slot="end" class="sm ${d > 0 ? 'down' : d < 0 ? 'up' : 'muted'}">${prev ? (d > 0 ? '+' : '') + r1(d) : ''}</div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delW" data-d="${x.d}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list>${w.length > 10 ? `<div class="center"><ion-button fill="clear" size="small" data-act="wAll">${U.wAll ? 'Show fewer' : `Show all ${w.length}`}</ion-button></div>` : ''}` : ''}
       <div class="muted xs center pad">Weigh in every morning after the bathroom, before eating. The trend line evens out water swings.</div>`;
     }
   });
 }
 ACT.wRange = el => { U.wRange = el.dataset.v; refresh(); };
+ACT.wAll = () => { U.wAll = !U.wAll; refresh(); };
 ACT.delW = el => { const old = S.weights.find(x => x.d === el.dataset.d); S.weights = S.weights.filter(x => x.d !== el.dataset.d); save(); refresh(); if (old) undoToast(`Removed ${r1(old.lb)} lb on ${fmtDate(old.d, { month: 'short', day: 'numeric' })}`, () => { if (!S.weights.some(x => x.d === old.d)) S.weights.push(old); }); };
 ACT.logWeight = async () => {
   const m = await openModal({
