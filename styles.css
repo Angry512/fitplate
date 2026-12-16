@@ -184,3 +184,40 @@ ion-input.r .native-input, ion-input.r input { text-align: right; }
 ion-footer.mfoot { background: #1c1c1e; }
 .wo-modal ion-content { --background: #000; }
 .fp-toast { --start: 12px; --end: 12px; }
+
+/* coach */
+.coach { margin: 2px 0 8px; padding: 9px 11px; border-radius: 10px; background: #0d1f33; border: .5px solid #1a3d63; font-size: 13px; line-height: 1.35; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.coach b { color: #64b0ff; font-size: 13px; } .coach span { flex: 1 1 100%; color: #d1d1d6; } .coach em { font-style: normal; font-size: 11px; color: var(--fp-mu); margin-left: auto; }
+.coach.up { background: #0f2416; border-color: #1f5130; } .coach.up b { color: #30d158; }
+.coach.hold { background: #2a2208; border-color: #5a4a10; } .coach.hold b { color: #ffd60a; }
+.coach.new { background: var(--fp-card2); border-color: var(--fp-line); } .coach.new b { color: #fff; }
+.lh li { margin: 6px 0; line-height: 1.4; }
+/* calendar */
+.cal-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cal-h button { background: none; border: 0; color: var(--ion-color-primary); padding: 6px; } .cal-h button:disabled { opacity: .25; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.cal .dow { text-align: center; font-size: 11px; color: var(--fp-mu); font-weight: 600; }
+.cd { aspect-ratio: 1; border: 0; border-radius: 50%; background: transparent; color: #d1d1d6; font-size: 14px; font-weight: 500; padding: 0; }
+.cd.now { box-shadow: inset 0 0 0 1.5px #8e8e93; } .cd.fut { opacity: .3; }
+.cd.lift { background: #30d158; color: #000; font-weight: 700; } .cd.visit { background: #0a84ff; color: #fff; font-weight: 700; } .cd.cardio { background: #3a1f52; color: #e3c6ff; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.grid2b { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* weekly bars */
+.wkbars { display: flex; gap: 6px; height: 90px; margin-top: 14px; align-items: stretch; }
+.wkb { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wkb .col { position: relative; flex: 1; width: 100%; background: var(--fp-card2); border-radius: 6px; overflow: hidden; }
+.wkb .col i { position: absolute; left: 0; right: 0; bottom: 0; background: #30d158; border-radius: 6px 6px 0 0; } .wkb .col i.hi { background: #ff9f0a; }
+.wkb .col b { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed #ffd60a; opacity: .8; }
+.wkb span { font-size: 10px; color: var(--fp-mu); } .wkb.cur span { color: #fff; font-weight: 700; }
+/* plate calculator */
+.barviz { position: relative; display: flex; align-items: center; justify-content: center; gap: 3px; height: 120px; margin: 8px 0; }
+.barviz i { width: 14px; border-radius: 4px; z-index: 1; } .barviz .shaft { position: absolute; left: 10%; right: 10%; height: 8px; background: #8e8e93; border-radius: 4px; }
+/* sheets: steps list + progress bar reused outside the install screen */
+.sheet-pad .steps { background: var(--fp-card2); border-radius: 14px; padding: 4px 14px; margin: 12px 0; }
+.sheet-pad .steps div { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: .5px solid var(--fp-line); font-size: 15px; } .sheet-pad .steps div:first-child { border-top: 0; }
+.sheet-pad .steps .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ion-color-primary); color: #000; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.sheet-pad .rp { height: 8px; background: var(--fp-card2); border-radius: 4px; overflow: hidden; } .sheet-pad .rp div { height: 100%; background: var(--ion-color-primary); transition: width .2s; }
+
+body.has-wbar .fp-page .pg { padding-bottom: 76px; }
+.barviz { gap: 0; } .barviz .side { display: flex; align-items: center; gap: 2px; z-index: 1; } .barviz .hub { width: 70px; height: 14px; background: #636366; border-radius: 3px; z-index: 1; margin: 0 2px; }
+.barviz i { position: relative; width: 15px; } .barviz i small { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; color: var(--fp-mu); font-style: normal; }

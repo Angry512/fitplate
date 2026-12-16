@@ -46,6 +46,64 @@ function newExEntry(eid, n) { const prev = prevSets(eid); const sets = prev.leng
 function workoutVolume(w) { return w.ex.reduce((a, x) => a + sessStats(x.eid, x.sets, w.date).vol, 0); }
 function workoutSets(w) { return w.ex.reduce((a, x) => a + x.sets.filter(isWork).length, 0); }
 
+/* ---------- progressive overload coach (double progression) ---------- */
+S.exRange = S.exRange || {};
+function repRange(eid) {
+  if (S.exRange[eid]) return S.exRange[eid];
+  const e = exById[eid] || {};
+  if (['Abs', 'Calves', 'Forearms'].includes(e.muscle)) return [10, 15];
+  if (['Barbell', 'Trap Bar', 'Smith Machine'].includes(e.equip) && ['Chest', 'Back', 'Quads', 'Hamstrings', 'Glutes', 'Shoulders', 'Full Body'].includes(e.muscle)) return [5, 8];
+  if (['Biceps', 'Triceps'].includes(e.muscle) || ['Cable', 'Machine'].includes(e.equip)) return [8, 12];
+  return [6, 10];
+}
+function weightStep(eid) {
+  const e = exById[eid] || {};
+  if (['Barbell', 'Trap Bar', 'Smith Machine'].includes(e.equip)) return ['Quads', 'Hamstrings', 'Glutes', 'Full Body'].includes(e.muscle) || e.equip === 'Trap Bar' ? 10 : 5;
+  return 5;
+}
+const repsStr = a => a.join(' · ');
+function coach(eid, excludeId) {
+  const e = exById[eid]; if (!e || e.type === 'cardio') return null;
+  const h = exHistory(eid, excludeId);
+  if (!h.length) return { kind: 'new', head: 'First time', text: 'Pick a weight you could do for 2-3 more reps than you log. Next session FitPlate gives you a target.' };
+  const last = h[h.length - 1], work = last.sets.filter(s => s.done && s.kind !== 'w' && s.kind !== 'd');
+  if (!work.length) return null;
+  const [lo, hi] = repRange(eid);
+  let stalled = false;
+  if (h.length >= 4 && e.type === 'wr') { const b = h.slice(-4).map(x => x.st.best); stalled = Math.max(b[1], b[2], b[3]) <= b[0] + 0.01; }
+  if (e.type === 'time') { const t = Math.max(...work.map(s => +s.t || 0)); return { kind: 'reps', head: 'Beat last time', text: `Hold ${t + 5}s or more (last best ${t}s). Once you can do 60s, add weight or a harder variation.` }; }
+  if (e.type === 'bw') {
+    const reps = work.map(s => +s.r || 0), add = Math.max(...work.map(s => +s.w || 0));
+    if (reps.every(r => r >= 15) && !add) return { kind: 'up', head: 'Make it harder', text: `You hit 15+ on every set. Add weight (a dumbbell or belt) or a harder variation, and aim for ${lo}-${hi} reps.` };
+    return { kind: 'reps', head: 'Add reps', text: `${add ? `+${add} lb: ` : ''}last ${repsStr(reps)} → aim for ${repsStr(reps.map(r => r + 1))}.` };
+  }
+  const W = Math.max(...work.map(s => +s.w || 0)), atW = work.filter(s => +s.w === W), reps = atW.map(s => +s.r || 0), inc = weightStep(eid);
+  if (stalled && !reps.every(r => r >= hi)) return { kind: 'hold', head: 'Stalled 3 sessions', text: `Do one lighter session at about ${Math.round(W * 0.9 / 5) * 5} lb (90%) with clean reps, then go back to ${W} lb. Check sleep and protein too.` };
+  if (reps.every(r => r >= hi)) return { kind: 'up', head: 'Add weight', text: `You hit ${hi}+ reps on every set at ${W} lb, so you've earned a jump: ${W + inc} lb for ${lo}+ reps per set.`, w: W + inc };
+  if (reps.some(r => r < lo)) return { kind: 'hold', head: 'Stay here', text: `Keep ${W} lb and build every set back to ${lo}+ reps (last ${repsStr(reps)}). Same depth and tempo each rep.` };
+  const goal = reps.map(r => Math.min(hi, r + 1));
+  return { kind: 'reps', head: 'Add a rep', text: `${W} lb: last ${repsStr(reps)} → aim for ${repsStr(goal)}. Hit ${hi} on every set and the weight goes up.` };
+}
+function coachHtml(eid, excludeId) {
+  const c = coach(eid, excludeId); if (!c) return '';
+  const [lo, hi] = repRange(eid), e = exById[eid];
+  return `<div class="coach ${c.kind}" data-act="coachInfo" data-id="${eid}"><b>${c.head}</b><span>${esc(c.text)}</span>${e && e.type === 'wr' ? `<em>${lo}-${hi} reps</em>` : ''}</div>`;
+}
+ACT.coachInfo = el => openModal({
+  sheet: true, bp: [0, 0.9, 1], init: 0.9, noHeader: true,
+  render: () => `<div class="sheet-pad"><div class="sh-title">How progressive overload works</div>
+  <p class="sm">Muscles grow and keep their size when you ask a little more of them over time. FitPlate uses <b>double progression</b>, the simplest reliable method:</p>
+  <ol class="sm lh"><li><b>Pick a rep range</b> for each exercise (for example 5-8 for heavy barbell lifts, 8-12 for machines and arms).</li>
+  <li><b>Add reps first.</b> Keep the weight and try to do one more rep on at least one set than last time.</li>
+  <li><b>Add weight when you top the range.</b> Once every working set reaches the top of the range, go up the smallest step (+5 lb, or +10 lb on squats and deadlifts) and start again at the bottom.</li>
+  <li><b>Form counts as progress.</b> A rep only counts if it looks like last time: same depth, full range, controlled lowering (about 2-3 seconds), no bouncing. Cleaner reps at the same weight are progress too.</li>
+  <li><b>Leave 1-3 reps in the tank</b> on most sets. Grinding to failure every set slows recovery, especially on a cut.</li>
+  <li><b>Stalled 3 sessions?</b> Do one lighter session at about 90%, check sleep and protein, then build back up.</li></ol>
+  <p class="sm"><b>On a cut:</b> you eat less, so matching last week's numbers is a win and beating them is a bonus. Losing strength fast is a sign the deficit is too big or protein too low.</p>
+  ${el.dataset.id && exById[el.dataset.id] && exById[el.dataset.id].type === 'wr' ? `<div class="lbl">Rep range for ${esc(exName(el.dataset.id))}</div><div class="chips wrap">${[[3, 5], [5, 8], [6, 10], [8, 12], [10, 15], [12, 20]].map(([a, b]) => { const cur = repRange(el.dataset.id); return `<button class="chip ${cur[0] === a && cur[1] === b ? 'on' : ''}" data-act="setRange" data-id="${el.dataset.id}" data-v="${a}-${b}">${a}-${b}</button>`; }).join('')}</div>` : ''}</div>`
+});
+ACT.setRange = el => { const [a, b] = el.dataset.v.split('-').map(Number); S.exRange[el.dataset.id] = [a, b]; save(); PM(el)._render(); woRerender(); refresh(); };
+
 /* ---------- workout lifecycle ---------- */
 function defaultName() { const h = new Date().getHours(); return h < 11 ? 'Morning Workout' : h < 17 ? 'Afternoon Workout' : 'Evening Workout'; }
 function startWorkout(o = {}) {
@@ -64,14 +122,18 @@ function renderWorkout() {
   const a = S.active; if (!a) return '';
   let h = `<div class="wo-head"><div class="wo-name" data-act="woRename">${esc(a.name)} <span class="muted">${ic('edit', 'sm')}</span></div>
     <div class="wo-meta"><span>${ic('timer', 'sm')} <span class="wo-el">${a.past ? 'past workout' : clock((Date.now() - a.start) / 1000)}</span></span><span data-act="woDate" style="color:var(--ion-color-primary)">${ic('today', 'sm')} ${relDay(a.date)}</span><span>${fmt(workoutVolume({ ...a, ex: a.ex }))} lb</span></div></div>`;
-  if (!a.ex.length) h += `<div class="empty">${ic('lifts')}<br>Add your first exercise to start logging sets.</div>`;
+  if (!a.ex.length) {
+    const lastW = sortedWorkouts().reverse().find(w => w.id !== a.editing);
+    h += `<div class="empty" style="padding-bottom:8px">${ic('lifts')}<br>What are you training today?</div>`;
+    if (S.routines.length || lastW) h += `<ion-list inset="true" class="inset">${S.routines.map(r => `<ion-item button data-act="woFill" data-r="${r.id}"><ion-label><div class="it-t">${esc(r.name)}</div><div class="it-s">${r.ex.map(x => esc(exName(x.eid))).join(', ')}</div></ion-label></ion-item>`).join('')}${lastW ? `<ion-item button data-act="woFill" data-w="${lastW.id}"><span slot="start">${ic('repeat')}</span><ion-label><div class="it-t">Repeat last workout</div><div class="it-s">${esc(lastW.name)} · ${relDay(lastW.date)} · ${lastW.ex.map(x => esc(exName(x.eid))).join(', ')}</div></ion-label></ion-item>` : ''}</ion-list>`;
+  }
   a.ex.forEach((x, i) => {
     const e = exById[x.eid] || { name: 'Deleted', type: 'wr', equip: '' }, prev = prevSets(x.eid, a.editing), pbest = bestBefore(x.eid, a.editing);
     const cols = e.type === 'cardio' ? ['min', 'mi'] : e.type === 'time' ? ['lb', 'sec'] : e.type === 'bw' ? ['+lb', 'reps'] : ['lb', 'reps'];
     const keys = e.type === 'cardio' ? ['t', 'd'] : e.type === 'time' ? ['w', 't'] : ['w', 'r'];
     let n = 0;
     h += `<div class="exc"><div class="exc-h"><div data-act="exInfo" data-id="${x.eid}"><div class="en">${esc(e.name)}</div><div class="muted xs">${esc(exSub(e))}${x.rest ? ` · rest ${clock(x.rest)}` : ''}</div></div><button data-act="exMenu" data-i="${i}">${ic('more')}</button></div>
-      ${x.note ? `<div class="exc-note">${ic('note', 'sm')} ${esc(x.note)}</div>` : ''}
+      ${coachHtml(x.eid, a.editing)}${x.note ? `<div class="exc-note">${ic('note', 'sm')} ${esc(x.note)}</div>` : ''}
       <table class="sets"><tr><th>Set</th><th>Previous</th><th>${cols[0]}</th><th>${cols[1]}</th><th>${ic('check', 'sm')}</th></tr>`;
     x.sets.forEach((s, j) => {
       const label = s.kind === 'w' ? 'W' : s.kind === 'd' ? 'D' : s.kind === 'f' ? 'F' : String(++n);
@@ -122,14 +184,21 @@ setInterval(tickWorkout, 500);
 function updateWorkoutBar() {
   const bar = $('#wbar'); if (!bar) return;
   const a = S.active;
-  if (!a || WM) { bar.hidden = true; return; }
-  bar.hidden = false;
+  if (!a || WM) { bar.hidden = true; document.body.classList.remove('has-wbar'); return; }
+  bar.hidden = false; document.body.classList.add('has-wbar');
   const rest = a.restEnd ? ` · rest ${clock((a.restEnd - Date.now()) / 1000)}` : '';
   bar.innerHTML = `${ic('lifts')}<div class="wn">${esc(a.name)}<div class="muted xs">${a.past ? relDay(a.date) : clock((Date.now() - a.start) / 1000)}${rest}</div></div><ion-button size="small" data-act="woResume">Resume</ion-button>`;
 }
 window.updateWorkoutBar = updateWorkoutBar;
 
 ACT.woResume = () => openWorkout();
+ACT.woFill = el => {
+  const a = S.active, r = el.dataset.r && S.routines.find(x => x.id === el.dataset.r), w = el.dataset.w && S.workouts.find(x => x.id === el.dataset.w);
+  const items = r ? r.ex.map(x => ({ eid: x.eid, sets: x.sets })) : w ? w.ex.map(x => ({ eid: x.eid, sets: x.sets.length })) : [];
+  items.forEach(it => a.ex.push(newExEntry(it.eid, it.sets))); if (r) a.routineId = r.id;
+  if (r && /workout$/i.test(a.name) || r && S.gym && a.name === S.gym.name) a.name = r.name;
+  save(); woRerender();
+};
 ACT.woMin = () => { if (WM) WM.dismiss(); };
 ACT.woRename = async () => { const v = await promptBox('Workout name', { value: S.active.name }); if (v) { S.active.name = v.trim() || S.active.name; save(); woRerender(); } };
 ACT.woDate = async () => {
@@ -166,8 +235,10 @@ ACT.restAdj = el => { const a = S.active; if (!a.restEnd) return; a.restEnd += +
 ACT.restSkip = () => { S.active.restEnd = null; save(); tickWorkout(); };
 ACT.exMenu = async el => {
   const a = S.active, i = +el.dataset.i, x = a.ex[i];
-  const c = await actionSheet(exFull(x.eid), [{ text: 'History & records', data: 'hist' }, { text: `Rest timer (${x.rest ? clock(x.rest) : 'off'})`, data: 'rest' }, { text: x.note ? 'Edit note' : 'Add note', data: 'note' }, { text: 'Replace exercise', data: 'rep' }, ...(i > 0 ? [{ text: 'Move up', data: 'up' }] : []), ...(i < a.ex.length - 1 ? [{ text: 'Move down', data: 'down' }] : []), { text: 'Remove exercise', data: 'rm', danger: true }]);
+  const c = await actionSheet(exFull(x.eid), [{ text: 'History & records', data: 'hist' }, ...(['Barbell', 'Smith Machine', 'EZ Bar', 'Trap Bar', 'Landmine'].includes((exById[x.eid] || {}).equip) ? [{ text: 'Plate calculator', data: 'plates' }] : []), { text: 'Rep range & progression', data: 'range' }, { text: `Rest timer (${x.rest ? clock(x.rest) : 'off'})`, data: 'rest' }, { text: x.note ? 'Edit note' : 'Add note', data: 'note' }, { text: 'Replace exercise', data: 'rep' }, ...(i > 0 ? [{ text: 'Move up', data: 'up' }] : []), ...(i < a.ex.length - 1 ? [{ text: 'Move down', data: 'down' }] : []), { text: 'Remove exercise', data: 'rm', danger: true }]);
   if (c === 'hist') openExerciseModal(x.eid);
+  else if (c === 'plates') { const nx = x.sets.find(s => !s.done) || x.sets[x.sets.length - 1]; const pv = prevFor(prevSets(x.eid, a.editing), x.sets, x.sets.indexOf(nx)); plateCalc((nx && nx.w) || (pv && pv.w) || ''); }
+  else if (c === 'range') ACT.coachInfo({ dataset: { id: x.eid } });
   else if (c === 'rest') { const r = await actionSheet('Rest timer', [0, 30, 45, 60, 90, 120, 150, 180, 240, 300].map(v => ({ text: v ? clock(v) : 'Off', data: String(v) }))); if (r != null) { x.rest = +r; save(); woRerender(); } }
   else if (c === 'note') { const v = await promptBox('Note', { value: x.note, placeholder: 'e.g. seat 4, slow eccentric' }); if (v != null) { x.note = v; save(); woRerender(); } }
   else if (c === 'rep') pickExercises({ multi: false, onPick: ids => { x.eid = ids[0]; x.rest = restDefault(ids[0]); x.sets = x.sets.map(() => blankSet()); save(); woRerender(); } });
@@ -339,6 +410,7 @@ function liftsPage() {
       h += `<div class="sec-title">Routines <span class="act" data-act="newRoutine">${ic('add', 'sm')} New</span></div>`;
       h += S.routines.length ? S.routines.map(r => `<div class="card rt-card"><div class="rt-row"><div class="rt-n" style="flex:1">${esc(r.name)}</div><ion-button fill="clear" size="small" data-act="rtMenu" data-id="${r.id}">${ic('more')}</ion-button></div><div class="rt-e">${r.ex.map(x => `${esc(exName(x.eid))} ×${x.sets}`).join(' · ')}</div><ion-button expand="block" data-act="startRoutine" data-id="${r.id}" ${a ? 'disabled' : ''}>Start</ion-button></div>`).join('')
         : `<div class="card muted sm">Make a routine for each training day (for example Push, Pull, Legs). Then starting a workout fills in every exercise and shows your previous weights.</div>`;
+      h += `<div class="sec-title">Gym calendar</div>${calendarHtml()}`;
       h += `<div class="sec-title">This week</div><div class="card"><div class="grid4"><div class="stat"><div class="v">${tw.n}</div><div class="l">workouts</div></div><div class="stat"><div class="v">${tw.sets}</div><div class="l">sets</div></div><div class="stat"><div class="v">${tw.vol >= 10000 ? r1(tw.vol / 1000) + 'k' : fmt(tw.vol)}</div><div class="l">lb volume</div></div><div class="stat"><div class="v">${fmtDur(tw.time)}</div><div class="l">time</div></div></div>
         <div class="muted xs" style="margin-top:8px">Last 7 days vs the 7 before: ${tw.n - lw.n >= 0 ? '+' : ''}${tw.n - lw.n} workouts, ${tw.sets - lw.sets >= 0 ? '+' : ''}${tw.sets - lw.sets} sets</div></div>`;
       const ms = muscleSets(7), maxS = Math.max(20, ...Object.values(ms));
@@ -350,7 +422,7 @@ function liftsPage() {
         const cur = hist[hist.length - 1].st.best, base = cutBase(hist, cutStart), d = delta(cur, base);
         return `<div class="card tap" data-act="openEx" data-id="${id}"><div class="kn">${esc(exFull(id))}</div><div class="kv">${r0(cur)} <span class="muted" style="font-size:13px;font-weight:500">e1RM</span></div><div class="kd ${d >= -0.5 ? 'up' : 'down'}">${d >= 0 ? '+' : ''}${r1(d)}% since cut start</div>${spark(hist.slice(-12).map(x => ({ y: x.st.best })))}</div>`;
       }).join('')}</div>` : `<div class="card muted sm">Finish a workout and your most-trained lifts show up here with estimated 1-rep max trends.</div>`;
-      h += `<ion-list inset="true" class="inset" style="margin-top:18px"><ion-item button data-act="openHistory"><span slot="start">${ic('history')}</span><ion-label>Workout history</ion-label><ion-note slot="end">${S.workouts.length}</ion-note></ion-item><ion-item button data-act="openLibrary"><span slot="start">${ic('list')}</span><ion-label>Exercises & records</ion-label><ion-note slot="end">${EX.length}</ion-note></ion-item></ion-list>`;
+      h += `<ion-list inset="true" class="inset" style="margin-top:18px"><ion-item button data-act="openHistory"><span slot="start">${ic('history')}</span><ion-label>Workout history</ion-label><ion-note slot="end">${S.workouts.length}</ion-note></ion-item><ion-item button data-act="openLibrary"><span slot="start">${ic('list')}</span><ion-label>Exercises & records</ion-label><ion-note slot="end">${EX.length}</ion-note></ion-item><ion-item button data-act="plateCalc"><span slot="start">${ic('plates')}</span><ion-label>Plate calculator</ion-label></ion-item><ion-item button data-act="coachInfo"><span slot="start">${ic('target')}</span><ion-label>How progressive overload works</ion-label></ion-item></ion-list>`;
       return h;
     }
   });
@@ -439,6 +511,7 @@ function exDetailHtml(id) {
   else h += `<div class="card"><div class="grid4"><div class="stat"><div class="v">${hist.length}</div><div class="l">sessions</div></div><div class="stat"><div class="v">${hist.reduce((m, x) => Math.max(m, x.st.maxReps), 0) || '—'}</div><div class="l">best reps</div></div><div class="stat"><div class="v">${r1(hist.reduce((m, x) => Math.max(m, e.type === 'cardio' ? x.st.dist : x.st.maxAdd), 0)) || '—'}</div><div class="l">${e.type === 'cardio' ? 'best mi' : 'max +lb'}</div></div><div class="stat"><div class="v">${relDay(last.date).replace('Yesterday', 'Yest.')}</div><div class="l">last done</div></div></div></div>`;
   h += `<div class="pad" style="margin:8px 0"><ion-segment value="${st.seg}" data-chg="exSeg" data-id="${id}"><ion-segment-button value="chart"><ion-label>Chart</ion-label></ion-segment-button><ion-segment-button value="history"><ion-label>History</ion-label></ion-segment-button><ion-segment-button value="records"><ion-label>Records</ion-label></ion-segment-button></ion-segment></div>`;
   if (st.seg === 'chart') {
+    { const ch = coachHtml(id); if (ch) h += `<div class="pad" style="margin-bottom:8px"><div class="lbl" style="margin-top:0">Next session</div>${ch}</div>`; }
     const days = { '1M': 30, '3M': 91, '6M': 182, '1Y': 365, 'All': 99999 }[st.range];
     const from = addDays(ymd(), -days), pts = hist.filter(x => x.date >= from).map(x => ({ x: x.date, y: x.st[st.metric] }));
     const unit = st.metric === 'reps' || st.metric === 'maxReps' ? '' : st.metric === 'dur' ? (e.type === 'cardio' ? ' min' : ' s') : st.metric === 'dist' ? ' mi' : ' lb';

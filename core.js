@@ -21,7 +21,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ---------- state ---------- */
-function blank() { return { v: 2, profile: null, logs: {}, weights: [], meals: [], custom: [], recent: [], workouts: [], routines: [], customEx: [], keyLifts: [], active: null }; }
+function blank() { return { v: 2, profile: null, logs: {}, weights: [], meals: [], custom: [], recent: [], workouts: [], routines: [], customEx: [], keyLifts: [], active: null, visits: [], health: [], gym: null, exRange: {} }; }
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = blank(); }
 delete S.settings; S.v = 2;

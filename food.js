@@ -298,6 +298,30 @@ ACT.logBuild = el => {
 
 /* ---------- Progress (weight + nutrition) ---------- */
 U.wRange = '3M';
+function weeklyRows(n = 8) {
+  const rows = [], today = ymd(); let ws = weekStart(today);
+  for (let i = 0; i < n; i++) {
+    const we = addDays(ws, 6), days = []; for (let j = 0; j < 7; j++) { const d = addDays(ws, j); if (d <= today) days.push(d); }
+    const lg = days.map(d => dayTotals(d)).filter(t => t.n > 0), wts = S.weights.filter(w => w.d >= ws && w.d <= we).map(w => w.lb);
+    rows.push({ ws, we, cur: i === 0, n: lg.length, k: lg.length ? lg.reduce((a, t) => a + t.k, 0) / lg.length : 0, p: lg.length ? lg.reduce((a, t) => a + t.p, 0) / lg.length : 0, wt: wts.length ? wts.reduce((a, b) => a + b, 0) / wts.length : null });
+    ws = addDays(ws, -7);
+  }
+  return rows;
+}
+function weeklyHtml(T) {
+  const rows = weeklyRows(8), shown = rows.filter((r, i) => r.n || r.wt != null || i === 0);
+  if (!shown.some(r => r.n)) return '';
+  const maxK = Math.max(T.kcal * 1.25, ...rows.map(r => r.k));
+  const cur = rows[0], prev = rows.slice(1).find(r => r.n);
+  const lbl = r => `${fmtDate(r.ws, { month: 'short', day: 'numeric' })}`;
+  return `<div class="sec-title">Weekly averages</div>
+  <div class="card"><div class="grid2b"><div><div class="muted xs">This week · kcal/day</div><div class="kpi ${cur.n && Math.abs(cur.k - T.kcal) <= T.kcal * 0.08 ? 'up' : cur.k > T.kcal ? 'down' : ''}">${cur.n ? fmt(cur.k) : '—'}</div><div class="muted xs">target ${fmt(T.kcal)}${prev ? ` · last wk ${fmt(prev.k)}` : ''}</div></div>
+    <div><div class="muted xs">This week · protein/day</div><div class="kpi ${cur.n && cur.p >= T.protein * 0.9 ? 'up' : ''}">${cur.n ? r0(cur.p) + 'g' : '—'}</div><div class="muted xs">target ${T.protein}g${prev ? ` · last wk ${r0(prev.p)}g` : ''}</div></div></div>
+  <div class="wkbars">${[...rows].reverse().map(r => `<div class="wkb ${r.cur ? 'cur' : ''}"><div class="col"><i style="height:${r.n ? Math.max(3, r.k / maxK * 100) : 0}%" class="${r.k > T.kcal * 1.08 ? 'hi' : ''}"></i><b style="bottom:${T.kcal / maxK * 100}%"></b></div><span>${parseD(r.ws).getMonth() + 1}/${parseD(r.ws).getDate()}</span></div>`).join('')}</div>
+  <table class="tbl" style="margin-top:10px"><tr><th>Week of</th><th class="r">kcal/day</th><th class="r">protein</th><th class="r">days</th><th class="r">avg wt</th></tr>
+  ${shown.map((r, i) => { const nx = shown[i + 1], dw = r.wt != null && nx && nx.wt != null ? r.wt - nx.wt : null; return `<tr><td>${lbl(r)}${r.cur ? ' <span class="muted xs">now</span>' : ''}</td><td class="r ${!r.n ? 'muted' : Math.abs(r.k - T.kcal) <= T.kcal * 0.08 ? 'up' : r.k > T.kcal ? 'down' : ''}">${r.n ? fmt(r.k) : '—'}</td><td class="r ${r.n && r.p >= T.protein * 0.9 ? 'up' : ''}">${r.n ? r0(r.p) + 'g' : '—'}</td><td class="r">${r.n}/7</td><td class="r">${r.wt != null ? r1(r.wt) : '—'}${dw != null ? `<div class="xs ${dw <= 0 ? 'up' : 'down'}">${dw > 0 ? '+' : ''}${dw.toFixed(1)}</div>` : ''}</td></tr>`; }).join('')}</table>
+  <div class="muted xs" style="margin-top:8px">Averages count only the days you logged food. Green calories are within 8% of target; green protein is at least 90% of target.</div></div>`;
+}
 function progressPage() {
   return makePage({
     title: 'Progress', end: `<ion-button data-act="logWeight">${ic('add', 'lg')}</ion-button>`,
@@ -341,6 +365,7 @@ function progressPage() {
       <div class="card"><div class="bars">${days.map((x, i) => { const v = x.t.k, pct = v / maxK * 100, cls = !logged(x) ? '' : v > T.kcal * 1.1 ? 'hi' : 'ok'; return `<div class="bar ${cls} ${i === 13 ? 'today' : ''}" style="height:${Math.max(1.5, pct)}%"></div>`; }).join('')}<div class="tline" style="bottom:${T.kcal / maxK * 100}%"></div></div>
         <div class="bar-lbls">${days.map((x, i) => `<span>${i % 2 === 1 ? parseD(x.d).toLocaleDateString(undefined, { weekday: 'narrow' }) : ''}</span>`).join('')}</div>
         <div class="grid4" style="margin-top:12px"><div class="stat"><div class="v">${l7avg ? fmt(l7avg) : '—'}</div><div class="l">7-day avg</div></div><div class="stat"><div class="v">${fmt(T.kcal)}</div><div class="l">target</div></div><div class="stat"><div class="v">${pHit}/${l7.length || 7}</div><div class="l">protein hit</div></div><div class="stat"><div class="v">${streak}</div><div class="l">day streak</div></div></div></div>
+      ${weeklyHtml(T)}
       <div class="sec-title">Weigh-ins</div>
       ${w.length ? `<ion-list inset="true" class="inset">${w.slice(-30).reverse().map((x, i, a) => { const prev = a[i + 1]; const d = prev ? x.lb - prev.lb : 0; return `<ion-item-sliding><ion-item><ion-label><div class="it-t">${r1(x.lb)} lb</div><div class="it-s">${fmtDate(x.d)}</div></ion-label><div slot="end" class="sm ${d > 0 ? 'down' : d < 0 ? 'up' : 'muted'}">${prev ? (d > 0 ? '+' : '') + r1(d) : ''}</div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delW" data-d="${x.d}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list>` : ''}
       <div class="muted xs center pad">Weigh in every morning after the bathroom, before eating. The trend line evens out water swings.</div>`;

@@ -1,6 +1,6 @@
 'use strict';
 /* FitPlate main: profile tab, onboarding, install guide, boot. */
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.2';
 const ACTS = [[1.2, 'Mostly sitting'], [1.375, 'Light (1-3 workouts/wk)'], [1.55, 'Moderate (3-5 workouts/wk)'], [1.725, 'Very active (6-7 hard/wk)']];
 
 function profileForm(p) {
@@ -39,6 +39,7 @@ function mePage() {
         <div class="sec-title" style="font-size:17px">Manual overrides <span class="muted sm" style="font-weight:400">optional</span></div>
         <ion-list inset="true" class="inset"><ion-item><ion-input class="r" id="pf-okcal" label="Calories" type="number" inputmode="numeric" value="${p.okcal || ''}" placeholder="auto"></ion-input></ion-item><ion-item><ion-input class="r" id="pf-oprot" label="Protein (g)" type="number" inputmode="numeric" value="${p.oprot || ''}" placeholder="auto"></ion-input></ion-item></ion-list>
         <div class="pad"><ion-button expand="block" class="big" data-act="saveProfile">Save</ion-button></div>
+        ${gymSettingsHtml()}${healthSettingsHtml()}
         <div class="sec-title">Your data</div>
         <ion-list inset="true" class="inset">
           <ion-item button data-act="exportData"><span slot="start">${ic('download')}</span><ion-label>Export backup<div class="it-s">Save everything as a file</div></ion-label></ion-item>
@@ -113,8 +114,9 @@ async function onboarding() {
   if (!S.profile) await onboarding();
   else if (!isStandalone() && window.matchMedia('(pointer: coarse)').matches && !sessionStorage.getItem('fp.gate')) { sessionStorage.setItem('fp.gate', '1'); showInstall(true); }
   if (S.active && S.profile) openWorkout();
+  if (S.profile) { handleLaunchParams(); checkGym(); }
   let lastDay = ymd();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (ymd() !== lastDay) { if (U.date === lastDay) U.date = ymd(); lastDay = ymd(); } refresh(); tickWorkout(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (ymd() !== lastDay) { if (U.date === lastDay) U.date = ymd(); lastDay = ymd(); } refresh(); tickWorkout(); checkGym(); } });
   // warm up lazily loaded Ionic components so they are cached for offline use
   setTimeout(() => ['ion-alert', 'ion-action-sheet', 'ion-toast', 'ion-select', 'ion-select-option', 'ion-range', 'ion-segment', 'ion-segment-button', 'ion-checkbox', 'ion-toggle', 'ion-searchbar', 'ion-item-sliding', 'ion-item-options', 'ion-item-option', 'ion-note', 'ion-footer', 'ion-back-button', 'ion-input', 'ion-select-popover', 'ion-picker-legacy'].forEach(t => { const e = document.createElement(t); e.style.display = 'none'; document.body.appendChild(e); setTimeout(() => e.remove(), 3000); }), 2500);
 })();
