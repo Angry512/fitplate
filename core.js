@@ -60,8 +60,8 @@ let HAP = null;
 function haptic() {
   try {
     if (navigator.vibrate) { navigator.vibrate(12); return; }
-    if (!HAP) { HAP = document.createElement('label'); HAP.setAttribute('aria-hidden', 'true'); HAP.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden'; HAP.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(HAP); }
-    HAP.click();
+    if (!HAP) { HAP = document.createElement('label'); HAP.setAttribute('aria-hidden', 'true'); HAP.style.display = 'none'; HAP.innerHTML = '<input type="checkbox" switch>'; document.body.appendChild(HAP); }
+    const a = document.activeElement; HAP.click(); if (a && a !== document.activeElement && a.focus) a.focus({ preventScroll: true });
   } catch { }
 }
 function toast(message, color) {
@@ -69,10 +69,12 @@ function toast(message, color) {
   Object.assign(t, { message, duration: 1700, position: 'top', color: color || 'dark', cssClass: 'fp-toast' });
   document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => t.remove());
 }
+let UNDO_T = null;
 function undoToast(message, undo) {
-  const t = document.createElement('ion-toast');
-  Object.assign(t, { message, duration: 4500, position: 'bottom', positionAnchor: 'tabbar', color: 'dark', cssClass: 'fp-toast', buttons: [{ text: 'Undo', role: 'undo', handler: () => { undo(); save(); refresh(); } }] });
-  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => t.remove());
+  if (UNDO_T) UNDO_T.dismiss(); // only the latest action can be undone, so restores never run out of order
+  const t = document.createElement('ion-toast'); let used = false; UNDO_T = t;
+  Object.assign(t, { message, duration: 4500, position: 'bottom', positionAnchor: 'tabbar', color: 'dark', cssClass: 'fp-toast', buttons: [{ text: 'Undo', role: 'undo', handler: () => { if (used) return; used = true; undo(); save(); refresh(); } }] });
+  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => { t.remove(); if (UNDO_T === t) UNDO_T = null; });
 }
 async function confirmBox(header, message, ok = 'OK', destructive = false) {
   const a = document.createElement('ion-alert');

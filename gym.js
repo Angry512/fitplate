@@ -190,15 +190,20 @@ function parseCheckinText(txt) {
     if (!(y > 2000 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return;
     const ds = `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     if (ds > today || isNaN(parseD(ds))) return;
-    let h = hh != null ? +hh : 18; if (ap) { ap = ap.toUpperCase(); if (ap === 'PM' && h < 12) h += 12; if (ap === 'AM' && h === 12) h = 0; }
-    const t = new Date(`${ds}T${String(h).padStart(2, '0')}:${String(mm != null ? +mm : 0).padStart(2, '0')}:00`).getTime();
+    let h = hh != null ? +hh : 18; if (ap) { ap = ap.replace(/\./g, '').toUpperCase(); if (ap === 'PM' && h < 12) h += 12; if (ap === 'AM' && h === 12) h = 0; }
+    let t = new Date(`${ds}T${String(h).padStart(2, '0')}:${String(mm != null ? +mm : 0).padStart(2, '0')}:00`).getTime();
+    if (isNaN(t)) t = new Date(ds + 'T18:00:00').getTime();
     if (!out.has(ds) || t < out.get(ds)) out.set(ds, t);
   };
-  const T = '(?:,?\\s*(?:at\\s*)?(\\d{1,2}):(\\d{2})(?::\\d{2})?\\s*([AaPp][Mm])?)?';
+  const T = '(?:,?\\s*(?:at\\s*)?(\\d{1,2}):(\\d{2})(?::\\d{2})?\\s*([AaPp]\\.?[Mm]\\.?)?)?';
+  txt = txt.replace(/(\d\s?[AaPp]\.?[Mm]\.?)(?=[A-Za-z])/g, '$1\n'); // entries appended without a line break: "6:30 PMDec 15"
+  // full ISO timestamps with a zone (Z or +05:30) are converted to this phone's local day
+  for (const m of txt.matchAll(/(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2}))/g)) { const z = new Date(m[1]); if (!isNaN(z)) add(z.getFullYear(), z.getMonth() + 1, z.getDate(), z.getHours(), z.getMinutes()); }
+  txt = txt.replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})/g, ' ');
   for (const m of txt.matchAll(new RegExp('(\\d{4})-(\\d{1,2})-(\\d{1,2})(?:[ T](\\d{1,2}):(\\d{2}))?', 'g'))) add(m[1], m[2], m[3], m[4], m[5]);
-  for (const m of txt.matchAll(new RegExp('\\b(\\d{1,2})/(\\d{1,2})/(\\d{2,4})' + T, 'g'))) add(m[3], m[1], m[2], m[4], m[5], m[6]);
-  for (const m of txt.matchAll(new RegExp('\\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})' + T, 'gi'))) add(m[3], MON[m[1].toLowerCase()], m[2], m[4], m[5], m[6]);
-  for (const m of txt.matchAll(new RegExp('\\b(\\d{1,2})\\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?,?\\s+(\\d{4})' + T, 'gi'))) add(m[3], MON[m[2].toLowerCase()], m[1], m[4], m[5], m[6]);
+  for (const m of txt.matchAll(new RegExp('(?<!\\d)(\\d{1,2})/(\\d{1,2})/(\\d{2,4})' + T, 'g'))) add(m[3], m[1], m[2], m[4], m[5], m[6]);
+  for (const m of txt.matchAll(new RegExp('(?<![a-z])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})' + T, 'gi'))) add(m[3], MON[m[1].toLowerCase()], m[2], m[4], m[5], m[6]);
+  for (const m of txt.matchAll(new RegExp('(?<!\\d)(\\d{1,2})\\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?,?\\s+(\\d{4})' + T, 'gi'))) add(m[3], MON[m[2].toLowerCase()], m[1], m[4], m[5], m[6]);
   return out;
 }
 function addVisits(map, src) {
@@ -233,14 +238,14 @@ ACT.pfHelp = () => openModal({
   <p class="sm">Make an iPhone Shortcut that writes the date to a file each time you open the Planet Fitness app to scan in:</p>
   <div class="steps"><div><span class="n">1</span><span>Open <b>Shortcuts</b> › <b>Automation</b> › <b>+</b> › <b>App</b></span></div>
   <div><span class="n">2</span><span>Choose <b>Planet Fitness</b>, tick <b>Is Opened</b>, and pick <b>Run Immediately</b></span></div>
-  <div><span class="n">3</span><span>Add the action <b>Append to Text File</b>. Set the text to <b>Current Date</b> and the file to <b>PF-checkins.txt</b> (iCloud Drive › Shortcuts)</span></div>
+  <div><span class="n">3</span><span>Add the action <b>Append to Text File</b>. Set the text to <b>Current Date</b>, the file to <b>PF-checkins.txt</b> (iCloud Drive › Shortcuts), and leave <b>Make New Line</b> on</span></div>
   <div><span class="n">4</span><span>Now and then, tap <b>Import check-in file</b> below and pick PF-checkins.txt. Only new days are added</span></div></div>
   <div class="lbl">3 · Any list of dates</div>
-  <p class="sm">The importer reads dates from any text file, such as a note you exported. It understands 2026-12-16, 12/16/2026 and Dec 16, 2026. Each date counts as one gym day.</p>
+  <p class="sm">The importer reads dates from any text file, such as a note you exported. It understands 2026-12-16, Dec 16, 2026 and US-order 12/16/2026 (month first). Each date counts as one gym day.</p>
   <ion-button expand="block" class="big" data-act="visitsImport">Import check-in file</ion-button>
   <p class="muted xs" style="margin-top:12px">Opening the Planet Fitness app on a rest day also counts as a visit. Remove it by tapping that day on the calendar.</p></div>`
 });
-ACT.pfMark = el => { closeModal(el); U.calEdit = true; $('#tabs').select('lifts').then(() => { refresh(); setTimeout(() => { const c = $('#nav-lifts .cal-editing'); c && c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350); }); };
+ACT.pfMark = async el => { closeModal(el); U.calEdit = true; U.calEditKeep = (await $('#tabs').getSelected()) !== 'lifts'; $('#tabs').select('lifts').then(() => { refresh(); setTimeout(() => { const c = $('#nav-lifts .cal-editing'); c && c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350); }); };
 
 /* ---------- gym calendar ---------- */
 U.calM = U.calM || ymd().slice(0, 7);
@@ -266,11 +271,14 @@ function calendarHtml() {
 ACT.calEdit = () => { U.calEdit = !U.calEdit; if (!U.calEdit) toast(`${plural(activeDays(`${U.calM}-01`, `${U.calM}-31`).size, 'gym day')} in this month`); refresh(); };
 ACT.calToggle = el => {
   const d = el.dataset.d; if (d > ymd()) return;
-  if (!S.visits.some(v => v.d === d) && S.workouts.some(w => w.date === d)) { toast('That day already counts: you logged a workout'); return; }
-  if (S.visits.some(v => v.d === d)) S.visits = S.visits.filter(v => v.d !== d);
-  else S.visits.push({ d, t: new Date(d + 'T18:00:00').getTime(), src: 'manual' });
-  haptic(); save(); refresh();
+  const v = S.visits.find(x => x.d === d), a = dayActivity(d);
+  if (!v && a.lifts.length) { toast('That day already counts: you logged a workout'); return; }
+  if (!v && a.health.some(h => GYM_TYPES.test(h.type) || /planet/i.test(h.src || ''))) { toast('That day already counts: Apple Health has a gym workout'); return; }
+  haptic();
+  if (v) { S.visits = S.visits.filter(x => x !== v); save(); refresh(); undoToast(`Removed gym day ${fmtDate(d, { month: 'short', day: 'numeric' })}`, () => { if (!S.visits.some(x => x.d === d)) S.visits.push(v); }); }
+  else { S.visits.push({ d, t: new Date(d + 'T18:00:00').getTime(), src: 'manual' }); save(); refresh(); }
 };
+$('#tabs').addEventListener('ionTabsDidChange', () => { if (U.calEdit && !U.calEditKeep) { U.calEdit = false; refresh(); } U.calEditKeep = false; });
 ACT.calNav = el => { const [y, m] = U.calM.split('-').map(Number), d = new Date(y, m - 1 + +el.dataset.n, 1); U.calM = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; refresh(); };
 ACT.goGymSetup = async () => { await $('#tabs').select('me'); setTimeout(() => { const t = [...$$('.sec-title')].find(x => x.textContent.startsWith('Gym check-in')); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350); };
 ACT.calDay = async el => {

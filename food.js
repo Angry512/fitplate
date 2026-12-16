@@ -55,11 +55,17 @@ function editDist(a, b, max) {
   }
   return p[b.length];
 }
-const wordsOf = f => f._w || (f._w = [...new Set(f.q.split(/[^a-z0-9]+/).filter(w => w.length > 2))]);
-function fuzzyHit(f, w) {
-  if (w.length < 4) return false;
-  const max = w.length >= 7 ? 2 : 1;
-  return wordsOf(f).some(x => (x[0] === w[0] || x[1] === w[1]) && Math.abs(x.length - w.length) <= max + 4 && (editDist(w, x, max) <= max || (x.length > w.length && editDist(w, x.slice(0, w.length), max) <= max)));
+// fuzzy words come from the food's name and aliases only (not its category), and must start with the same letter
+const wordsOf = f => f._w || (f._w = [...new Set((f.name + ' ' + (f.al || '')).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2))]);
+function fuzzyDist(f, w) {
+  if (w.length < 4) return -1;
+  const max = w.length >= 7 ? 2 : 1; let best = max + 1;
+  for (const x of wordsOf(f)) {
+    if (x[0] !== w[0] || Math.abs(x.length - w.length) > max + 4) continue;
+    let d = editDist(w, x, max); if (x.length > w.length) d = Math.min(d, editDist(w, x.slice(0, w.length), max));
+    if (d < best) best = d; if (best === 0) break;
+  }
+  return best <= max ? best : -1;
 }
 function search(q, limit = 60, src = 'all') {
   const ql = q.toLowerCase().trim(), t = ql.split(/\s+/).filter(Boolean); if (!t.length) return [];
@@ -68,7 +74,7 @@ function search(q, limit = 60, src = 'all') {
     for (const w of t) {
       let i = f.q.indexOf(w);
       if (i < 0 && w.length > 3 && w.endsWith('s')) i = f.q.indexOf(w.slice(0, -1));
-      if (i < 0) { if (fuzzy && fuzzyHit(f, w)) { miss++; sc += 2; continue; } return -1; }
+      if (i < 0) { const fd = fuzzy ? fuzzyDist(f, w) : -1; if (fd >= 0) { miss++; sc += 3 - fd; continue; } return -1; }
       sc += (i === 0 || ' (/'.includes(f.q[i - 1])) ? 3 : 1;
     }
     if (fuzzy && !miss) return -1; // already found by the exact pass
@@ -82,7 +88,7 @@ function search(q, limit = 60, src = 'all') {
   const pool = src === 'all' ? FOODS : FOODS.filter(f => srcOk(f, src));
   const out = [];
   for (const f of pool) { const sc = score(f, false); if (sc > 0) out.push([sc, f]); }
-  if (out.length < 8) for (const f of pool) { const sc = score(f, true); if (sc > 0) out.push([sc - 3, f]); } // spelling mistakes: "croisant", "panner", "biriyani"
+  if (out.length < 3) for (const f of pool) { const sc = score(f, true); if (sc > 0) out.push([sc - 3, f]); } // spelling mistakes: "croisant", "panner", "biriyani"
   return out.sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length).slice(0, limit).map(x => x[1]);
 }
 
@@ -166,7 +172,7 @@ function todayPage() {
 }
 ACT.day = el => { const nd = addDays(U.date, +el.dataset.n); if (nd <= ymd()) { U.date = nd; refresh(); } };
 ACT.dayToday = () => { U.date = ymd(); refresh(); };
-function removeEntry(id) { const fe = findEntry(id); if (!fe) return; S.logs[fe.d].splice(fe.i, 1); save(); undoToast(`Removed ${fe.e.name}`, () => (S.logs[fe.d] = S.logs[fe.d] || []).splice(fe.i, 0, fe.e)); }
+function removeEntry(id) { const fe = findEntry(id); if (!fe) return; S.logs[fe.d].splice(fe.i, 1); save(); undoToast(`Removed ${fe.e.name}`, () => { if (!findEntry(fe.e.id)) (S.logs[fe.d] = S.logs[fe.d] || []).splice(fe.i, 0, fe.e); }); }
 ACT.delEntry = el => { removeEntry(el.dataset.id); refresh(); };
 ACT.copyDay = () => { const d = U.date, y = S.logs[addDays(d, -1)] || [], add = y.map(e => ({ ...e, id: uid(), t: Date.now() })), ids = new Set(add.map(e => e.id)); S.logs[d] = (S.logs[d] || []).concat(add); save(); refresh(); undoToast(`Copied ${plural(add.length, 'item')} from yesterday`, () => { S.logs[d] = (S.logs[d] || []).filter(e => !ids.has(e.id)); }); };
 ACT.saveMeal = async el => {
