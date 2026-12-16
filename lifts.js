@@ -42,7 +42,9 @@ const fmtDur = ms => { const m = Math.floor(ms / 60000); return m >= 60 ? `${Mat
 const clock = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function restDefault(eid) { const e = exById[eid]; if (!e || e.type === 'cardio') return 0; if (['Abs', 'Calves', 'Forearms'].includes(e.muscle)) return 60; if (['Barbell', 'Trap Bar'].includes(e.equip) && ['Chest', 'Back', 'Quads', 'Hamstrings', 'Glutes', 'Shoulders'].includes(e.muscle)) return 150; return 90; }
 const blankSet = () => ({ w: '', r: '', t: '', d: '', done: false, kind: 'n' });
-function newExEntry(eid, n) { const prev = prevSets(eid, S.active && S.active.editing, S.active); const sets = prev.length && (!n || n === prev.length) ? prev.map(p => ({ ...blankSet(), kind: p.kind === 'w' ? 'w' : 'n' })) : Array.from({ length: n || 3 }, blankSet); return { eid, rest: restDefault(eid), note: '', sets }; }
+function newExEntry(eid, n) { const prev = prevSets(eid, S.active && S.active.editing, S.active); const sets = prev.length && (!n || n === prev.length) ? prev.map(p => ({ ...blankSet(), kind: p.kind === 'w' ? 'w' : 'n' })) : Array.from({ length: n || 3 }, blankSet); return { eid, rest: restDefault(eid), note: lastNote(eid), sets }; }
+// machine settings carry over: a new session starts with the latest note you wrote for that exercise ("seat 4", "pin 7")
+function lastNote(eid) { const ws = S.workouts.filter(w => w.ex.some(x => x.eid === eid && x.note)).sort((a, b) => (b.date + (b.start || 0)).localeCompare(a.date + (a.start || 0))); if (!ws.length) return ''; return ws[0].ex.find(x => x.eid === eid && x.note).note; }
 function workoutVolume(w) { return w.ex.reduce((a, x) => a + sessStats(x.eid, x.sets, w.date).vol, 0); }
 function workoutSets(w) { return w.ex.reduce((a, x) => a + x.sets.filter(isWork).length, 0); }
 
@@ -249,7 +251,7 @@ ACT.exMenu = async el => {
   else if (c === 'plates') { const nx = x.sets.find(s => !s.done) || x.sets[x.sets.length - 1]; const pv = prevFor(prevSets(x.eid, a.editing, a), x.sets, x.sets.indexOf(nx)); plateCalc((nx && nx.w) || (pv && pv.w) || ''); }
   else if (c === 'range') ACT.coachInfo({ dataset: { id: x.eid } });
   else if (c === 'rest') { const r = await actionSheet('Rest timer', [0, 30, 45, 60, 90, 120, 150, 180, 240, 300].map(v => ({ text: v ? clock(v) : 'Off', data: String(v) }))); if (r != null) { x.rest = +r; save(); woRerender(); } }
-  else if (c === 'note') { const v = await promptBox('Note', { value: x.note, placeholder: 'e.g. seat 4, slow eccentric' }); if (v != null) { x.note = v; save(); woRerender(); } }
+  else if (c === 'note') { const v = await promptBox('Note', { value: x.note, placeholder: 'e.g. seat 4, slow eccentric (carries over to next time)' }); if (v != null) { x.note = v; save(); woRerender(); } }
   else if (c === 'rep') pickExercises({ multi: false, onPick: ids => { x.eid = ids[0]; x.rest = restDefault(ids[0]); x.sets = x.sets.map(() => blankSet()); save(); woRerender(); } });
   else if (c === 'up' || c === 'down') { const k = c === 'up' ? i - 1 : i + 1;[a.ex[i], a.ex[k]] = [a.ex[k], a.ex[i]]; save(); woRerender(); }
   else if (c === 'rm') { if (!x.sets.some(s => s.done) || await confirmBox('Remove exercise?', 'Its logged sets will be removed.', 'Remove', true)) { a.ex.splice(i, 1); save(); woRerender(); } }
