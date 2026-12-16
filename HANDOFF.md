@@ -1,33 +1,41 @@
-# FitPlate: handoff (last updated 2026-12-15)
+# FitPlate: handoff (last updated 2026-12-15, v2.0)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
-**Source of truth:** the GitHub repo. The Google Drive copy is a snapshot for convenience.
+**Source of truth:** the GitHub repo. The Google Drive zip is a snapshot.
 
 ## Pick up from any laptop
 ```
 git clone https://github.com/Angry512/fitplate.git
 cd fitplate
-python -m http.server 8765    # open http://localhost:8765
+python -m http.server 8765    # open http://localhost:8765 in phone-size dev tools
 ```
-After editing: bump `VERSION` in `sw.js`, then commit and push. Pages redeploys in about a minute.
-Any AI coding assistant can continue from this file + README.md + RESEARCH.md.
+After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant (or Antigravity, Cursor, VS Code) can continue from this file + README.md.
+
+## What the user asked for (v2 feedback on v1)
+1. **Must feel like a real app, not a website**: no zoom, proper buttons, native gestures. → Rebuilt on the Ionic 8 framework (iOS mode): real tab bar, push navigation with swipe-back, bottom sheets with drag handles, swipe-to-delete, native alerts and action sheets. Pinch and double-tap zoom are blocked. Shows an install-to-home-screen guide.
+2. **No API keys, ever.** The user has none and won't get one. → Photo AI was removed. Researched alternatives:
+   - **Antigravity**: a free IDE, but there's no free API an app can call.
+   - **Puter.js**: keyless but needs a Puter sign-in, with hidden limits.
+   - **On-device model**: about a 100 MB download, and it guesses the dish but not the portion.
+   - Replacement: the fast offline **"Type what you ate"** matcher plus recents, saved meals and copy yesterday.
+3. **Barcode is useless.** → Removed.
+4. **Keep calorie tracking + progress** (the user liked them). → Kept and polished.
+5. **Add lift tracking**: every exercise, current weights, tables and graphs of strength over time. → The full Lifts tab (see README).
+6. **Don't add unrequested features; develop requested ones thoroughly.**
 
 ## Status
-Done and tested in a mobile viewport:
-- Onboarding → personal targets (with 6'0", 185 lb → 175 lb by mid-March, moderate activity: ≈2,560 kcal / 175 g protein to start)
-- Today log, Add/search, Indian database with oil adjuster, saved meals, copy yesterday
-- Offline "Describe" matcher; Gemini photo/text estimation (needs the user's free key; not yet tested with a real key)
-- Barcode via photo → Open Food Facts (not yet tested on a real phone)
-- Eat out recommender for 16 chains, Chipotle builder
-- Progress chart, adaptive TDEE, goal projection, backup export/import
+Tested in a 375×812 phone viewport, with no console errors:
+- Onboarding, Today, Add (search, typed meal, portion sheet with oil adjuster), Eat Out, Progress, Profile
+- Workout logger: add exercises, log sets, auto-fill from previous, rest timer, finish → PR summary, save as routine
+- Exercise detail: chart, history, records, rep maxes. Key lifts with % since cut start.
+- Not tested on a real phone yet: vibration/beep on rest end, and the iOS add-to-home-screen flow.
 
-## Next steps (in order)
-1. On the phone: install to home screen, set up the profile, add a Gemini key, and test Snap meal on a real Indian plate and a barcode.
-2. Log for 2-3 weeks with daily morning weigh-ins, so the adaptive TDEE kicks in.
-3. Ideas: more chains near the user, more regional Indian dishes, "my recipes" builder (ingredients → per-katori values), weekly average view, reminders.
-4. Optional native app: wrap with Capacitor (`npx cap add ios|android`) and sideload, the same way the user's earlier sideloaded app was installed. This isn't needed: the home-screen web app already works offline.
+## Next steps
+1. User installs from the live URL on their phone and reports anything that feels off. Fix it.
+2. Possible additions, **only if the user asks**: plate calculator, bodyweight-relative strength standards, a superset UI, more Indian dishes or chains.
+3. `app.js` is an unused v1 leftover. Delete it (`git rm app.js`).
 
 ## Notes
-- No personal data is in the repo (public). Stats live only in the phone's storage.
-- Restaurant numbers come from the chains' published nutrition info (approximate, 2025-26). Check before relying on any single item.
+- No personal data in the repo. Everything lives in the phone's localStorage (key `fitplate.v1`, schema v2; v1 data migrates automatically).
+- Workout model: `{id,date,start,end,name,ex:[{eid,rest,note,sets:[{w,r,t,d,done,kind}]}]}`. `kind` is n/w/d/f. Exercise ids are `slug(name-equipment)` from `exercises.js`. **Don't rename exercises** or old history loses its link.

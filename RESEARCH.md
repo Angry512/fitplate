@@ -35,3 +35,14 @@
 - Gemini free tier: https://ai.google.dev/gemini-api/docs/rate-limits
 - iOS PWA / barcode: https://firt.dev/notes/pwa-ios/ , https://progressier.com/pwa-capabilities/qr-code-and-barcode-reader
 - Open Food Facts API: https://dev.to/0012303/8-free-food-nutrition-apis-no-key-tested-2026-3doh
+
+## v2 update (2026-12-15): keyless AI and app feel
+**Constraint from the user:** no API keys of any kind.
+- **Google Antigravity** is a free agent-first IDE for individuals, so it's a good tool for *developing* FitPlate. It doesn't give an app a free model endpoint to call. Calling Gemini from an app still needs a Gemini API key.
+- **Puter.js** ("user pays" AI) needs no developer key, but every user must sign in to a Puter account, and its usage caps aren't published. It would break the "no accounts" rule.
+- **On-device vision** (CLIP-style models in the browser via transformers.js) is free and private. It's a roughly 100 MB download, though, and it can only guess *which dish*, not the portion or the oil, and those are where calorie error comes from.
+- **Decision:** remove photo AI. Make typed and tapped logging fast instead: an offline natural-language matcher tuned for Indian meals, recents, saved meals, copy yesterday, and an oil adjuster.
+
+**App feel:** v1 was a styled web page. v2 uses the Ionic Framework (free, MIT) components in iOS mode: native tab bar, stack navigation with swipe-back, sheet modals with breakpoints, swipe-to-delete lists, action sheets and alerts. Zoom gestures are disabled and inputs are 16 px so iOS doesn't auto-zoom.
+
+**Lift tracking reference points** (Strong, Hevy): a Previous column, rest timer, routines, PRs, and e1RM charts. On a cut, the useful extras are *strength retained since the cut started* and weekly *sets per muscle* (about 10-20 hard sets).
