@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-16, v2.4)
+# FitPlate: handoff (last updated 2026-12-16, v2.4.1)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -43,7 +43,7 @@ After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant
 - **UX**: Undo on deleting food, weigh-ins and copy-yesterday; "Log today's weight" card; backup reminder every 14 days (S.lastBackup, S.backupLater); haptic tick on iOS 18+ (hidden native switch); startup builds Today first and never waits on the other tabs.
 - **Bug fixed**: sheets attached their state only after the open animation, so a tap or keystroke during the animation could crash or log to the wrong meal. openModal now takes `props`/`onCreate` applied before present().
 - **Independent review of v2.4 (v2.4.1)**: a fresh Claude reviewer found 6 issues, all fixed: typo search matched category words (now name + aliases only, same first letter, ranked by edit distance, runs only when the exact pass finds < 3); the haptic switch could steal keyboard focus (label hidden, focus restored); a double-tapped Undo restored twice (one-shot handler, only the latest Undo kept); calendar mark mode stayed on after leaving the tab and could silently delete visits (resets on tab change, Undo on removal, Health/lift days left alone); the check-in parser missed run-together entries, NaN times, UTC timestamps and "p.m."; Undo order.
-- Testing note: the built-in test browser pauses requestAnimationFrame, so Ionic animations never finish there; test logic with JS and use the no-cache server config in .claude/launch.json (port 8766).
+- Testing note: the built-in test browser pauses requestAnimationFrame, so Ionic animations never finish there; test logic with JS, and serve files with `Cache-Control: no-store` so reloads pick up edits (plain `http.server` lets the browser cache old JS).
 
 ## Status
 Tested in a 375×812 phone viewport, with no console errors:
@@ -52,7 +52,8 @@ Tested in a 375×812 phone viewport, with no console errors:
 - Exercise detail: chart, history, records, rep maxes. Key lifts with % since cut start.
 - v2.2/2.3: Apple Health import (5 sample workouts, and re-importing adds 0); location check-in with a simulated position; coach stall and deload; plate calculator (225 and 315 lb); typed grams logged on the first tap; unit conversion; Profile edits kept on refresh; rest bar and workout bar stable.
 - Service worker logic simulated in Node: offline, a 3 s slow network, a 404, and a failed install. The built-in test browser can't register service workers.
-- Not tested on a real iPhone yet: the rest-end sound with the silent switch on, the location permission flow, and Health export import on the phone's file picker.
+- v2.4.1: check-in parser (run-together entries, bad times, UTC, p.m.), mark-days mode (Undo, Health/lift days, resets on tab change), one-tap re-add, Undo (double tap restores once), typo search, Indian category chips, backup card, workout start → set → finish with a PR, taps during the sheet animation.
+- Not tested on a real iPhone yet: the rest-end sound with the silent switch on, the location permission flow, Health export import on the phone's file picker, the haptic tick, and the Planet Fitness Shortcut.
 
 ## Next steps
 1. User tries v2.4 on the phone (check-in Shortcut + import, haptics, Mark past days) and reports anything that feels off. Fix it.
