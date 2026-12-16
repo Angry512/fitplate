@@ -293,7 +293,7 @@ async function workoutSummary(w, prs, edited) {
 
 /* ---------- exercise picker ---------- */
 async function pickExercises({ multi = true, onPick }) {
-  const st = { q: '', muscle: 'All', sel: [] };
+  const st = { q: '', muscle: 'All', equip: U.exEquip || 'All', sel: [] };
   const recentIds = [...new Set(sortedWorkouts().reverse().flatMap(w => w.ex.map(x => x.eid)))].filter(id => exById[id]).slice(0, 10);
   const m = await openModal({
     title: multi ? 'Add Exercises' : 'Replace With', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, props: { _pick: { st, multi, onPick } },
@@ -301,10 +301,11 @@ async function pickExercises({ multi = true, onPick }) {
     search: `<ion-toolbar><ion-searchbar data-inp="exQ" placeholder="Search ${EX.length} exercises" debounce="80"></ion-searchbar></ion-toolbar>`,
     render: () => {
       const q = st.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      let list = EX.filter(e => (st.muscle === 'All' || e.muscle === st.muscle) && q.every(w => (e.name + ' ' + e.equip + ' ' + e.muscle).toLowerCase().includes(w)));
+      let list = EX.filter(e => (st.muscle === 'All' || e.muscle === st.muscle) && (st.equip === 'All' || e.equip === st.equip) && q.every(w => (e.name + ' ' + e.equip + ' ' + e.muscle).toLowerCase().includes(w)));
       const row = e => { const p = prevSets(e.id); const on = st.sel.includes(e.id); return `<ion-item button detail="false" data-act="exTap" data-id="${e.id}"><ion-label><div class="it-t">${esc(e.name)}</div><div class="it-s">${esc(exSub(e))}${p.length ? ' · last ' + esc(setText(e, p[0])) : ''}</div></ion-label>${on ? `<span slot="end" class="pick-sel">${ic('check')}</span>` : ''}</ion-item>`; };
-      let h = `<div class="chips">${['All', ...window.MUSCLES].map(x => `<button class="chip ${st.muscle === x ? 'on' : ''}" data-act="exMus" data-v="${x}">${x}</button>`).join('')}</div>`;
-      if (!q.length && st.muscle === 'All' && recentIds.length) h += `<ion-list inset="true" class="inset"><ion-list-header class="mh">Recent</ion-list-header>${recentIds.map(id => row(exById[id])).join('')}</ion-list>`;
+      let h = `<div class="chips">${['All', ...window.MUSCLES].map(x => `<button class="chip ${st.muscle === x ? 'on' : ''}" data-act="exMus" data-v="${x}">${x}</button>`).join('')}</div>
+        <div class="chips sm-chips">${EQUIP_FILTERS.map(([v, l]) => `<button class="chip ${st.equip === v ? 'on' : ''}" data-act="exEquip" data-v="${v}">${l}</button>`).join('')}</div>`;
+      if (!q.length && st.muscle === 'All' && st.equip === 'All' && recentIds.length) h += `<ion-list inset="true" class="inset"><ion-list-header class="mh">Recent</ion-list-header>${recentIds.map(id => row(exById[id])).join('')}</ion-list>`;
       const rank = e => { const n = e.name.toLowerCase(), qq = st.q.toLowerCase().trim(); return !qq ? 0 : n === qq ? -3 : n.startsWith(qq) ? -2 : n.split(/\W+/).some(w => w.startsWith(qq)) ? -1 : 0; };
       const groups = {}; list.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).forEach(e => (groups[e.muscle] = groups[e.muscle] || []).push(e));
       h += window.MUSCLES.filter(mu => groups[mu]).map(mu => `<ion-list inset="true" class="inset"><ion-list-header class="mh">${mu}</ion-list-header>${groups[mu].map(row).join('')}</ion-list>`).join('');
@@ -319,6 +320,8 @@ async function pickExercises({ multi = true, onPick }) {
 }
 INP.exQ = el => { const m = PM(el); m._pick.st.q = el.value || ''; m._render(); };
 ACT.exMus = el => { const m = PM(el); m._pick.st.muscle = el.dataset.v; m._render(); };
+const EQUIP_FILTERS = [['All', 'Any equipment'], ['Machine', 'Machine'], ['Smith Machine', 'Smith'], ['Cable', 'Cable'], ['Dumbbell', 'Dumbbell'], ['Bodyweight', 'Bodyweight'], ['Barbell', 'Barbell']];
+ACT.exEquip = el => { const m = PM(el); m._pick.st.equip = U.exEquip = el.dataset.v; m._render(); };
 ACT.exTap = el => {
   const m = PM(el), P = m._pick, id = el.dataset.id;
   if (!P.multi) { m.dismiss(); P.onPick([id]); return; }

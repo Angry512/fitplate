@@ -34,6 +34,10 @@ if (window.USDA) {
     addFood(Object.assign(o, withUnit(o, di)));
   });
 }
+(window.INGREDIENTS || []).forEach(([name, k, p, c, f, ps, al]) => {
+  const o = { id: 'ig-' + slug(name), name, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · Ingredients', ingr: true, al: al + ' raw ingredient', tags: '' };
+  addFood(Object.assign(o, withUnit(o, 0)));
+});
 S.custom.forEach(c => addFood(Object.assign({}, c, { src: 'My foods', tags: c.tags || '' })));
 const isPart = f => (f.tags || '').includes('b');
 
@@ -67,7 +71,7 @@ function fuzzyDist(f, w) {
   }
   return best <= max ? best : -1;
 }
-function search(q, limit = 60, src = 'all') {
+function search(q, limit = 60, src = 'all', recipe = false) {
   const ql = q.toLowerCase().trim(), t = ql.split(/\s+/).filter(Boolean); if (!t.length) return [];
   const score = (f, fuzzy) => {
     let sc = 0, miss = 0;
@@ -80,9 +84,10 @@ function search(q, limit = 60, src = 'all') {
     if (fuzzy && !miss) return -1; // already found by the exact pass
     const ln = f.name.toLowerCase();
     if (ln === ql || ln === ql.replace(/s$/, '')) sc += 4;
-    else { const base = ln.split(/ \(|, | \/ /)[0]; if (base === ql || base === ql.replace(/s$/, '')) sc += 3; }
-    if (ln.startsWith(t[0])) sc += 2;
-    if (isPart(f)) sc -= 1; if (!f.usda) sc += 1; if (S.recent.includes(f.id)) sc += 2;
+    else if (!f.ingr || recipe || /\b(dry|raw|uncooked)\b/.test(ql)) { const base = ln.split(/ \(|, | \/ /)[0]; if (base === ql || base === ql.replace(/s$/, '')) sc += 3; }
+    if (ln.startsWith(t[0])) sc += 2; if (t.every(w => ln.includes(w))) sc += 1; // matched the name itself, not just an alias
+    if (t.length === 1) { const pl = ln.match(/\b(plain|cooked|boiled|steamed|regular|homemade|home)\b/g); if (pl && t[0] === ln.split(/[ ,(]/)[0]) sc += 0.5; } // one-word search: everyday versions first (cooked rice, boiled egg)
+    if (isPart(f)) sc -= 1; if (!f.usda) sc += 1; if (f.ingr) sc += recipe ? 4 : /\b(dry|raw|uncooked|flour)\b/.test(ql) ? 0 : -2; // logging a meal: cooked dishes before raw ingredients if (S.recent.includes(f.id)) sc += 2;
     return sc;
   };
   const pool = src === 'all' ? FOODS : FOODS.filter(f => srcOk(f, src));
@@ -253,7 +258,8 @@ ACT.openAdd = async el => {
         h += `<div class="chips">${cats.map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-act="addCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div><ion-list inset="true" class="inset">${FOODS.filter(f => f.cat === cat).map(f => foodItem(f)).join('')}</ion-list>`;
       } else {
         const mine = FOODS.filter(f => f.src === 'My foods');
-        h += mine.length ? `<ion-list inset="true" class="inset">${mine.map(f => foodItem(f)).join('')}</ion-list>` : `<div class="empty">Foods you create are saved here.</div>`;
+        h += `<ion-button class="rc-new" expand="block" fill="outline" data-act="newRecipe">${ic('plusbox', 'sm')}&nbsp;Build a recipe (home-cooked dish)</ion-button>`;
+        h += mine.length ? `<ion-list inset="true" class="inset">${mine.map(f => `<ion-item-sliding>${foodItem(f).replace(esc(f.src), f.rec ? `recipe · ${f.rec.n} servings` : 'My foods')}<ion-item-options side="end"><ion-item-option data-act="editMine" data-id="${esc(f.id)}">Edit</ion-item-option><ion-item-option color="danger" data-act="delMine" data-id="${esc(f.id)}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`).join('')}</ion-list><div class="muted xs center">Swipe left on a food to edit or delete it.</div>` : `<div class="empty">Foods you create are saved here.<br>A <b>recipe</b> adds up the ingredients of a dish you cook (dal, sabzi, curry) and splits it into servings.</div>`;
       }
       return h;
     }
@@ -270,22 +276,104 @@ ACT.logMeal = el => { const m = PM(el), ml = S.meals.find(x => x.id === el.datas
 ACT.delMeal = async el => { if (await confirmBox('Delete saved meal?', '', 'Delete', true)) { S.meals = S.meals.filter(x => x.id !== el.dataset.id); save(); refresh(); } };
 
 /* quick add / new food form */
-async function foodForm({ title, name = '', save: saveDefault = false }) {
+async function foodForm({ title, name = '', save: saveDefault = false, edit }) {
   const am = topModal(); const meal = am && am._st ? am._st.meal : mealNow();
+  const e = edit || {}, val = x => x === undefined || x === '' ? '' : esc(String(x));
   const m = await openModal({
-    sheet: true, bp: [0, 0.92], init: 0.92, noHeader: true, props: { _meal: meal },
+    sheet: true, bp: [0, 0.92], init: 0.92, noHeader: true, props: { _meal: meal, _edit: edit },
     render: () => `<div class="sheet-pad"><div class="sh-title">${esc(title)}</div>
-      <div class="formgrid" style="margin-top:12px"><label class="span2">Name<input class="field" id="nfName" value="${esc(name)}" placeholder="e.g. Mom's aloo matar"></label>
-      <label class="span2">Serving<input class="field" id="nfServ" value="1 serving"></label>
-      <label>Calories<input class="field" id="nfK" type="number" inputmode="decimal"></label><label>Protein (g)<input class="field" id="nfP" type="number" inputmode="decimal"></label>
-      <label>Carbs (g)<input class="field" id="nfC" type="number" inputmode="decimal"></label><label>Fat (g)<input class="field" id="nfF" type="number" inputmode="decimal"></label></div>
-      <ion-item lines="none" style="--background:transparent;--padding-start:0;margin-top:8px"><ion-toggle id="nfSave" ${saveDefault ? 'checked' : ''}>Save to My foods</ion-toggle></ion-item>
-      <ion-button class="big" expand="block" data-act="nfLog">Add to ${meal}</ion-button></div>`
+      <div class="formgrid" style="margin-top:12px"><label class="span2">Name<input class="field" id="nfName" value="${esc(edit ? e.name : name)}" placeholder="e.g. Mom's aloo matar"></label>
+      <label class="span2">Serving<input class="field" id="nfServ" value="${esc(edit ? e.s : '1 serving')}"></label>
+      <label>Calories<input class="field" id="nfK" type="number" inputmode="decimal" value="${val(e.k)}"></label><label>Protein (g)<input class="field" id="nfP" type="number" inputmode="decimal" value="${val(e.p)}"></label>
+      <label>Carbs (g)<input class="field" id="nfC" type="number" inputmode="decimal" value="${val(e.c)}"></label><label>Fat (g)<input class="field" id="nfF" type="number" inputmode="decimal" value="${val(e.f)}"></label></div>
+      ${edit ? `<div class="muted xs" style="margin-top:10px">Changes apply to future logs. Days you already logged keep their numbers.</div><ion-button class="big" expand="block" data-act="nfSaveEdit">Save changes</ion-button>`
+      : `<ion-item lines="none" style="--background:transparent;--padding-start:0;margin-top:8px"><ion-toggle id="nfSave" ${saveDefault ? 'checked' : ''}>Save to My foods</ion-toggle></ion-item>
+      <ion-button class="big" expand="block" data-act="nfLog">Add to ${meal}</ion-button>`}</div>`
   });
+  if (edit) return;
   setTimeout(() => { const i = $(saveDefault ? '#nfK' : '#nfK', m); if (i && !name) $('#nfName', m).focus(); else if (i) i.focus(); }, 400);
 }
 ACT.quickAdd = () => foodForm({ title: 'Quick add calories' });
 ACT.newFood = el => foodForm({ title: 'New food', name: el.dataset.name || '', save: true });
+ACT.nfSaveEdit = el => {
+  const m = PM(el), v = id => $(id, m).value.trim();
+  const o = { name: v('#nfName'), s: v('#nfServ') || '1 serving', k: +v('#nfK'), p: +v('#nfP') || 0, c: +v('#nfC') || 0, f: +v('#nfF') || 0 };
+  if (!o.name) { toast('Enter a name', 'warning'); return; }
+  if (!(o.k > 0)) { toast('Enter calories', 'warning'); return; }
+  updateCustom(m._edit.id, o); haptic(); toast('Saved', 'success'); m.dismiss(); refresh();
+};
+/* custom foods: edit + delete keep S.custom and the in-memory FOODS index in step */
+function updateCustom(id, o) {
+  const c = S.custom.find(x => x.id === id); if (!c) return;
+  Object.assign(c, o); save();
+  const f = byId[id]; if (f) { Object.assign(f, o); f.q = (f.name + ' ' + (f.al || '') + ' ' + f.src).toLowerCase(); delete f._w; }
+}
+ACT.editMine = el => { const c = S.custom.find(x => x.id === el.dataset.id); if (!c) return; closeSliding(el); if (c.rec) openRecipe(c); else foodForm({ title: 'Edit food', edit: c }); };
+ACT.delMine = async el => {
+  const id = el.dataset.id, i = S.custom.findIndex(x => x.id === id); if (i < 0) return; const c = S.custom[i];
+  closeSliding(el);
+  S.custom.splice(i, 1); const fi = FOODS.findIndex(x => x.id === id), f = byId[id]; if (fi >= 0) FOODS.splice(fi, 1); delete byId[id];
+  save(); refresh();
+  undoToast(`Deleted ${c.name}`, () => { if (S.custom.some(x => x.id === id)) return; S.custom.splice(i, 0, c); if (f) { FOODS.push(f); byId[id] = f; } });
+};
+const closeSliding = el => { const s = el.closest('ion-item-sliding'); if (s) s.close(); };
+
+/* ---------- recipe builder: add ingredients, split into servings, save as one of My foods ---------- */
+const rcLine = it => { const q = +it.qty || 0; return { k: it.k * q, p: it.p * q, c: it.c * q, f: it.f * q }; };
+const rcSum = items => items.reduce((a, it) => { const x = rcLine(it); a.k += x.k; a.p += x.p; a.c += x.c; a.f += x.f; return a; }, { k: 0, p: 0, c: 0, f: 0 });
+function rcSnap(f, u) { const fu = withUnit(f, u); return { fid: f.id, name: f.name, u, s: fu.s, k: fu.k, p: fu.p, c: fu.c, f: fu.f }; }
+async function openRecipe(edit) {
+  const st = edit ? { name: edit.name, n: edit.rec.n, serv: edit.s, items: edit.rec.items.map(x => ({ ...x })), q: '' } : { name: '', n: 4, serv: '1 katori (bowl)', items: [], q: '' };
+  await openModal({
+    title: edit ? 'Edit recipe' : 'New recipe', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, end: `<ion-button strong="true" data-act="rcSave">Save</ion-button>`, props: { _rc: st, _edit: edit },
+    search: `<ion-toolbar><ion-searchbar data-inp="rcQ" placeholder="Add an ingredient (atta, toor dal, ghee…)" debounce="120" show-clear-button="always"></ion-searchbar></ion-toolbar>`,
+    render: m => {
+      if (st.q.trim()) {
+        const r = search(st.q, 25, 'all', true).filter(f => !f.preset && !f.rec && !f.rest); // raw ingredients ranked first
+        return `<ion-list inset="true" class="inset">${r.map(f => foodItem(f, 'rcAdd')).join('')}</ion-list>${r.length ? '' : '<div class="empty">No match. Try a simpler word (e.g. "dal", "onion", "oil").</div>'}`;
+      }
+      const t = rcSum(st.items), n = Math.max(1, +st.n || 1);
+      return `<div class="formgrid" style="margin:14px 16px 0"><label class="span2">Dish name<input class="field" data-inp="rcName" value="${esc(st.name)}" placeholder="e.g. Mom's rajma"></label>
+        <label>Makes (servings)<input class="field" data-inp="rcN" type="number" inputmode="numeric" min="1" value="${esc(String(st.n))}"></label>
+        <label>One serving is<input class="field" data-inp="rcServ" value="${esc(st.serv)}"></label></div>
+        <div class="rc-tot">${rcTotHtml(t, n)}</div>
+        <div class="lbl" style="margin:14px 20px 6px">Ingredients (${st.items.length})</div>
+        ${st.items.length ? `<ion-list inset="true" class="inset">${st.items.map((it, i) => {
+          const f = byId[it.fid], x = rcLine(it);
+          const unit = f && f.per ? `<select class="rc-u" data-chg="rcU" data-i="${i}">${f.portions.map(([d, g], j) => `<option value="${j}" ${it.u === j ? 'selected' : ''}>${esc(d)}</option>`).join('')}<option value="-1" ${it.u === -1 ? 'selected' : ''}>100 g</option><option value="g" ${it.u === 'g' ? 'selected' : ''}>grams</option></select>` : `<span class="rc-s">× ${esc(it.s)}</span>`;
+          return `<ion-item lines="full"><div class="rc-row"><div class="rc-n">${esc(it.name)}</div><div class="rc-c"><input class="field rc-q" data-inp="rcQty" data-i="${i}" type="number" inputmode="decimal" value="${esc(String(it.qty))}">${unit}<span class="rc-k" data-k="${i}">${fmt(x.k)}</span><button class="xbtn" data-act="rcDel" data-i="${i}" aria-label="Remove">✕</button></div></div></ion-item>`;
+        }).join('')}</ion-list>` : `<div class="empty">Search above for each ingredient in the whole pot (flour, dal, vegetables, oil or ghee, paneer…).<br>Then set how many servings it makes.</div>`}
+        <div class="muted xs center" style="margin:4px 20px 24px">Tip: oil and ghee are most of the calories in many home dishes. Measure them for the whole pot.</div>`;
+    }
+  });
+}
+function rcTotHtml(t, n) { return `<div class="rc-big">${fmt(t.k / n)} <span>kcal per serving</span></div><div class="muted sm">${r0(t.p / n)}g protein · ${r0(t.c / n)}g carbs · ${r0(t.f / n)}g fat &nbsp;·&nbsp; whole pot ${fmt(t.k)} kcal</div>`; }
+function rcRetotal(m) { const st = m._rc, b = $('.rc-tot', m); if (b) b.innerHTML = rcTotHtml(rcSum(st.items), Math.max(1, +st.n || 1)); st.items.forEach((it, i) => { const k = $(`[data-k="${i}"]`, m); if (k) k.textContent = fmt(rcLine(it).k); }); }
+INP.rcQ = el => { const m = PM(el); m._rc.q = el.value || ''; m._render(); };
+INP.rcName = el => { PM(el)._rc.name = el.value; };
+INP.rcServ = el => { PM(el)._rc.serv = el.value; };
+INP.rcN = el => { const m = PM(el); m._rc.n = el.value; rcRetotal(m); };
+INP.rcQty = el => { const m = PM(el); m._rc.items[+el.dataset.i].qty = el.value; rcRetotal(m); };
+CHG.rcU = el => { const m = PM(el), it = m._rc.items[+el.dataset.i], f = byId[it.fid]; if (!f) return; const u = el.value === 'g' ? 'g' : +el.value; const sn = rcSnap(f, u); const qty = u === 'g' ? 100 : 1; Object.assign(it, sn, { qty }); m._render(); };
+ACT.rcAdd = el => {
+  const m = PM(el), f = byId[el.dataset.id]; if (!f) return;
+  m._rc.items.push({ ...rcSnap(f, f.per ? f.du : undefined), qty: 1 }); m._rc.q = '';
+  const sb = $('ion-searchbar', m); if (sb) sb.value = ''; haptic(); m._render();
+};
+ACT.rcDel = el => { const m = PM(el); m._rc.items.splice(+el.dataset.i, 1); m._render(); };
+ACT.rcSave = el => {
+  const m = PM(el), st = m._rc, n = Math.max(1, Math.round(+st.n || 0));
+  if (!st.name.trim()) { toast('Give the dish a name', 'warning'); return; }
+  if (!st.items.length) { toast('Add at least one ingredient', 'warning'); return; }
+  if (!(+st.n >= 1)) { toast('Enter how many servings it makes', 'warning'); return; }
+  const t = rcSum(st.items), r1x = v => Math.round(v * 10) / 10;
+  const o = { name: st.name.trim(), s: st.serv.trim() || '1 serving', k: Math.round(t.k / n), p: r1x(t.p / n), c: r1x(t.c / n), f: r1x(t.f / n), rec: { n, items: st.items.map(it => ({ ...it, qty: +it.qty || 0 })) } };
+  if (m._edit) { updateCustom(m._edit.id, o); toast('Recipe updated', 'success'); }
+  else { const c = { id: 'cu-' + uid(), ...o, tags: '', al: '' }; S.custom.push(c); save(); addFood(Object.assign({}, c, { src: 'My foods' })); toast(`Saved ${o.name}: ${o.k} kcal per serving`, 'success'); }
+  haptic(); m.dismiss(); refresh();
+};
+ACT.newRecipe = () => openRecipe();
+
 ACT.nfLog = el => {
   const m = PM(el), v = id => $(id, m).value.trim();
   const o = { name: v('#nfName') || 'Quick add', s: v('#nfServ') || '1 serving', k: +v('#nfK'), p: +v('#nfP') || 0, c: +v('#nfC') || 0, f: +v('#nfF') || 0 };

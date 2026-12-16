@@ -55,3 +55,16 @@ window.EXERCISES = [
   ['Running', 'Cardio', 'Other', 'cardio'], ['Treadmill Run', 'Cardio', 'Machine', 'cardio'], ['Incline Treadmill Walk', 'Cardio', 'Machine', 'cardio'], ['Walking', 'Cardio', 'Other', 'cardio'], ['Cycling', 'Cardio', 'Other', 'cardio'], ['Stationary Bike', 'Cardio', 'Machine', 'cardio'],
   ['Rowing Machine', 'Cardio', 'Machine', 'cardio'], ['Elliptical', 'Cardio', 'Machine', 'cardio'], ['Stair Climber', 'Cardio', 'Machine', 'cardio'], ['Jump Rope', 'Cardio', 'Other', 'time'], ['Swimming', 'Cardio', 'Other', 'cardio'], ['Hiking', 'Cardio', 'Other', 'cardio'], ['Basketball', 'Cardio', 'Other', 'cardio']
 ];
+
+// v2.5: Planet Fitness-style equipment (Smith machines, selectorized machines, the 30-minute circuit). Append only: ids are slug(name-equipment), so never rename rows.
+window.EXERCISES.push(
+  ['Decline Bench Press', 'Chest', 'Smith Machine'], ['Close-Grip Bench Press', 'Triceps', 'Smith Machine'],
+  ['Bent-Over Row', 'Back', 'Smith Machine'], ['Shrug', 'Back', 'Smith Machine'], ['Inverted Row', 'Back', 'Smith Machine', 'bw'],
+  ['Upright Row', 'Shoulders', 'Smith Machine'], ['Front Squat', 'Quads', 'Smith Machine'], ['Split Squat', 'Quads', 'Smith Machine'],
+  ['Bulgarian Split Squat', 'Quads', 'Smith Machine'], ['Reverse Lunge', 'Quads', 'Smith Machine'], ['Romanian Deadlift', 'Hamstrings', 'Smith Machine'],
+  ['Deadlift', 'Back', 'Smith Machine'], ['Glute Bridge', 'Glutes', 'Smith Machine'],
+  ['Back Extension', 'Back', 'Machine'], ['Pullover', 'Back', 'Machine'], ['High Row', 'Back', 'Machine'], ['Low Row', 'Back', 'Machine'],
+  ['Seated Dip', 'Triceps', 'Machine'], ['Rear Delt Fly', 'Shoulders', 'Machine'], ['Glute Kickback', 'Glutes', 'Machine'],
+  ['Torso Rotation', 'Abs', 'Machine'], ['Ab Crunch', 'Abs', 'Machine'], ['Captain\'s Chair Knee Raise', 'Abs', 'Bodyweight', 'bw'],
+  ['Arc Trainer', 'Cardio', 'Machine', 'cardio'], ['30-Minute Circuit', 'Cardio', 'Machine', 'cardio']
+);
