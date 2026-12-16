@@ -20,7 +20,7 @@ function activeDays(from, to) {
   const set = new Set();
   S.workouts.forEach(w => w.date >= from && w.date <= to && set.add(w.date));
   S.visits.forEach(v => v.d >= from && v.d <= to && set.add(v.d));
-  S.health.forEach(h => h.d >= from && h.d <= to && set.add(h.d));
+  S.health.forEach(h => h.d >= from && h.d <= to && (GYM_TYPES.test(h.type) || /planet/i.test(h.src || '')) && set.add(h.d));
   return set;
 }
 const weekStart = d => addDays(d, -((parseD(d).getDay() + 6) % 7));
@@ -42,7 +42,9 @@ async function checkGym() {
   if (!S.gym || !S.profile || Date.now() - lastGymCheck < 10 * 60000 || S.visits.some(v => v.d === ymd())) return;
   lastGymCheck = Date.now();
   try {
-    if (navigator.permissions) { const p = await navigator.permissions.query({ name: 'geolocation' }).catch(() => null); if (p && p.state === 'denied') return; }
+    // never pop a location prompt on launch: auto check-in only runs once location is already allowed
+    const p = navigator.permissions ? await navigator.permissions.query({ name: 'geolocation' }).catch(() => null) : null;
+    if (!p || p.state !== 'granted' || S.gym.auto === false) return;
     const pos = await getPos();
     if (distM(pos, S.gym) <= Math.max(200, Math.min(pos.acc || 0, 500))) checkIn('location');
   } catch { }
@@ -120,6 +122,7 @@ async function zipEntryStream(file, want) {
   throw new Error('export.xml not found in the zip');
 }
 async function importHealth(file, onProgress) {
+  if (!('DecompressionStream' in window) && /\.zip$/i.test(file.name)) throw new Error('This iPhone is too old to open the zip here (needs iOS 16.4+). Update iOS, or unzip it in Files and pick export.xml instead.');
   let src;
   if (/\.zip$/i.test(file.name) || file.type.includes('zip')) src = await zipEntryStream(file, n => /(^|\/)export\.xml$/.test(n));
   else src = { stream: file.stream(), size: file.size };
@@ -211,7 +214,7 @@ ACT.calDay = async el => {
   if (!c) return;
   if (c.startsWith('w:')) ACT.openWorkout({ dataset: { id: c.slice(2) }, closest: () => $('#nav-lifts') });
   else if (c === 'rmv') { S.visits = S.visits.filter(v => v.d !== d); save(); refresh(); }
-  else if (c === 'addv') { S.visits.push({ d, t: parseD(d).getTime() + 18 * 3600e3, src: 'manual' }); save(); refresh(); }
+  else if (c === 'addv') { S.visits.push({ d, t: new Date(d + 'T18:00:00').getTime(), src: 'manual' }); save(); refresh(); }
   else if (c === 'log') startWorkout({ date: d, name: S.gym ? S.gym.name : 'Workout' });
 };
 
@@ -230,7 +233,7 @@ async function plateCalc(start) {
     render: () => {
       const { out, made } = platesFor(st.w, S.plates.bar, S.plates.have), off = r1(st.w - made);
       return `<div class="sheet-pad"><div class="sh-title">Plate calculator</div>
-        <div class="stepper"><button data-act="pcStep" data-n="-5">−</button><input type="number" inputmode="decimal" value="${st.w}" data-chg="pcW"><button data-act="pcStep" data-n="5">+</button></div>
+        <div class="stepper"><button data-act="pcStep" data-n="-5">−</button><input type="number" inputmode="decimal" value="${st.w}" data-inp="pcW"><button data-act="pcStep" data-n="5">+</button></div>
         <div class="center muted sm">lb total, including the bar</div>
         <div class="barviz"><span class="shaft"></span>${(() => { const pl = p => `<i style="background:${PLATE_COL[p] || '#aaa'};height:${30 + p * 1.6}px"><small>${p}</small></i>`; return `<div class="side">${[...out].reverse().map(pl).join('')}</div><span class="hub"></span><div class="side">${out.map(pl).join('')}</div>`; })()}</div>
         <div class="center" style="font-size:20px;font-weight:700;margin:6px 0">${out.length ? `Each side: ${out.join(' + ')}` : '—'}</div>
@@ -244,7 +247,7 @@ async function plateCalc(start) {
 window.plateCalc = plateCalc;
 ACT.plateCalc = el => plateCalc(el.dataset.w);
 ACT.pcStep = el => { const m = PM(el); m._pc.w = Math.max(0, m._pc.w + +el.dataset.n); m._render(); };
-CHG.pcW = el => { const m = PM(el); m._pc.w = Math.max(0, +el.value || 0); m._render(); };
+INP.pcW = el => { const m = PM(el), v = +el.value; if (!(v >= 0)) return; m._pc.w = v; clearTimeout(m._pct); m._pct = setTimeout(() => { const a = document.activeElement; m._render(); const i = $('[data-inp=pcW]', m); if (i && a && a.dataset && a.dataset.inp === 'pcW') { i.focus(); const n = i.value.length; try { i.setSelectionRange(n, n); } catch { } } }, 600); };
 CHG.pcBar = el => { S.plates.bar = +el.value; save(); PM(el)._render(); };
 ACT.pcHave = el => { const v = +el.dataset.v, h = S.plates.have; S.plates.have = h.includes(v) ? h.filter(x => x !== v) : [...h, v]; save(); PM(el)._render(); };
 

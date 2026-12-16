@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-16, v2.2)
+# FitPlate: handoff (last updated 2026-12-16, v2.3)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -30,10 +30,11 @@ After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant
 - **Weekly calorie + protein averages** → Progress tab, last 8 weeks.
 - **Plate calculator** → Lifts tab and the barbell exercise menu.
 - **Progressive overload, not weight suggestions** → a double-progression coach on every exercise card, plus an explainer sheet. Rep ranges can be changed.
-- **Planet Fitness visits.** The user has an iPhone. PF has no API or export and doesn't put check-ins anywhere other apps can read. iOS Shortcuts open links in Safari, which can't see the home-screen app's storage. So FitPlate itself checks location when opened. Profile → Gym check-in saves the gym's coordinates, and opening the app within about 200 m logs a visit and auto-starts a workout (it can fill from a routine or repeat the last workout). `?checkin=1` also checks in.
+- **Planet Fitness visits.** The user has an iPhone. PF has no API or export and doesn't put check-ins anywhere other apps can read. iOS Shortcuts open links in Safari, which can't see the home-screen app's storage. So FitPlate itself checks location when opened. Profile → Gym check-in saves the gym's coordinates, and opening the app within about 200 m logs a visit and auto-starts a workout (it can fill from a routine or repeat the last workout). Auto check-in runs only once location is already allowed (it never pops a prompt on launch); otherwise tap Check in on the gym calendar. (`?checkin=1` works only in a browser tab, because iOS opens Shortcuts links in Safari, which has separate storage.)
 - **Apple Health.** A web app can't read HealthKit directly. Instead, Profile → Apple Health imports the Health app's "Export All Health Data" export.zip, reading only workouts and skipping duplicates. Anything the PF app or an Apple Watch saved shows up on the gym calendar. The user re-imports to bring in new workouts.
 - **No streaks for the gym** (rest days) → the calendar shows days per week and month instead.
-- Antigravity review: run with `antigravity-ide chat -r -m agent "<prompt>"` from the repo folder. The agent writes `REVIEW_ANTIGRAVITY.md`.
+- **Independent review (v2.3).** Antigravity's agent only runs in its desktop window and needs a click to proceed, which wasn't possible remotely. Codex was out of usage and Copilot was blocked by account policy. So a fresh Claude reviewer audited the code and found 20 issues, all fixed in v2.3: typed amounts lost on the first tap, a coach stall loop after deloads, the service worker (3 s offline fallback, no caching of errors, failed installs keep the old version), location prompts on launch, past workouts reading future history, the silent rest alarm on iPhone (now also flashes the screen), the safe-area rest bar, unit conversion, rounding, and the Profile form being wiped on refresh.
+- To retry Antigravity from a laptop: `antigravity-ide chat -r -m agent "<prompt>"` from the repo folder, then approve in its window.
 
 ## Status
 Tested in a 375×812 phone viewport, with no console errors:

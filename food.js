@@ -59,7 +59,7 @@ function search(q, limit = 60, src = 'all') {
 /* ---------- logging ---------- */
 function logFood(f, qty = 1, meal, oil = 0, date) {
   const d = date || U.date;
-  (S.logs[d] = S.logs[d] || []).push({ id: uid(), t: Date.now(), meal: meal || mealNow(), fid: f.id || null, name: f.name, s: f.s || '', src: f.src || '', k: +f.k || 0, p: +f.p || 0, c: +f.c || 0, f: +f.f || 0, qty: +qty || 1, oil: +oil || 0, tags: f.tags || '', ...(f.u !== undefined && f.per ? { u: f.u } : {}) });
+  (S.logs[d] = S.logs[d] || []).push({ id: uid(), t: Date.now(), meal: meal || mealNow(), fid: f.id || null, name: f.name, s: f.s || '', src: f.src || '', k: r1(+f.k || 0), p: r1(+f.p || 0), c: r1(+f.c || 0), f: r1(+f.f || 0), qty: +qty || 1, oil: +oil || 0, tags: f.tags || '', ...(f.u !== undefined && f.per ? { u: f.u } : {}) });
   if (f.id) S.recent = [f.id, ...S.recent.filter(x => x !== f.id)].slice(0, 40);
   save();
 }
@@ -122,6 +122,9 @@ ACT.saveMeal = async el => {
 ACT.editEntry = el => { const fe = findEntry(el.dataset.id); if (!fe) return; const base = byId[fe.e.fid]; if (base && base.per) { portionSheet(base, { entry: fe.e }); return; } portionSheet({ name: fe.e.name, s: fe.e.s, src: fe.e.src, k: fe.e.k, p: fe.e.p, c: fe.e.c, f: fe.e.f, tags: fe.e.tags || byId[fe.e.fid]?.tags || '' }, { entry: fe.e }); };
 
 /* ---------- portion sheet ---------- */
+const totInner = x => `<div><div class="v">${fmt(x.k)}</div><div class="l">kcal</div></div><div><div class="v p-col">${r0(x.p)}g</div><div class="l">protein</div></div><div><div class="v c-col">${r0(x.c)}g</div><div class="l">carbs</div></div><div><div class="v f-col">${r0(x.f)}g</div><div class="l">fat</div></div>`;
+const pTot = m => { const st = m._st, fu = withUnit(m._f, st.u); return etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil }); };
+function pSync(m) { const i = $('#pqIn', m); if (i && +i.value > 0) m._st.qty = +i.value; }
 async function portionSheet(f, { entry, meal, date, onDone } = {}) {
   const st = { qty: entry ? entry.qty : 1, oil: entry ? entry.oil || 0 : 0, meal: entry ? entry.meal : meal || mealNow(), u: f.per ? (entry && entry.u !== undefined ? entry.u : f.du) : undefined };
   const m = await openModal({
@@ -131,10 +134,10 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       const x = etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil });
       const hasOil = (f.tags || '').includes('oil');
       return `<div class="sheet-pad"><div class="sh-title">${esc(f.name)}</div><div class="muted sm">${grams ? 'by weight' : esc(fu.s)} · ${esc(f.src)}</div>
-      <div class="totbox"><div><div class="v">${fmt(x.k)}</div><div class="l">kcal</div></div><div><div class="v p-col">${r0(x.p)}g</div><div class="l">protein</div></div><div><div class="v c-col">${r0(x.c)}g</div><div class="l">carbs</div></div><div><div class="v f-col">${r0(x.f)}g</div><div class="l">fat</div></div></div>
+      <div class="totbox">${totInner(x)}</div>
       ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)} <span class="muted">${g}g</span></button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 g</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">grams</button></div>` : ''}
       <div class="lbl">${grams ? 'Grams' : 'Servings'}</div>
-      <div class="stepper"><button data-act="pq" data-n="${grams ? -10 : -0.5}">−</button><input id="pqIn" type="number" inputmode="decimal" step="${grams ? 1 : 0.25}" value="${st.qty}" data-chg="pqIn"><button data-act="pq" data-n="${grams ? 10 : 0.5}">+</button></div>
+      <div class="stepper"><button data-act="pq" data-n="${grams ? -10 : -0.5}">−</button><input id="pqIn" type="number" inputmode="decimal" step="${grams ? 1 : 0.25}" value="${st.qty}" data-inp="pqIn"><button data-act="pq" data-n="${grams ? 10 : 0.5}">+</button></div>
       <div class="chips wrap" style="justify-content:center">${(grams ? [50, 100, 150, 200, 250, 300] : [0.5, 1, 1.5, 2, 3, 4]).map(v => `<button class="chip ${st.qty === v ? 'on' : ''}" data-act="pqs" data-v="${v}">${v}${grams ? 'g' : ''}</button>`).join('')}</div>
       ${hasOil ? `<div class="lbl">Oil / ghee per serving</div><ion-segment value="${st.oil}" data-chg="poil">${OIL_OPTS.map(([v, l]) => `<ion-segment-button value="${v}"><ion-label>${l}</ion-label></ion-segment-button>`).join('')}</ion-segment>` : ''}
       <div class="lbl">Meal</div><ion-segment value="${st.meal}" data-chg="pmeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment>
@@ -145,18 +148,24 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
   return m;
 }
 const PM = el => el.closest('ion-modal');
-ACT.pq = el => { const m = PM(el); m._st.qty = Math.max(m._st.u === 'g' ? 1 : 0.25, r1(m._st.qty + +el.dataset.n)); m._render(); };
+ACT.pq = el => { const m = PM(el); pSync(m); const g = m._st.u === 'g', v = m._st.qty + +el.dataset.n; m._st.qty = g ? Math.max(1, Math.round(v)) : Math.max(0.25, Math.round(v * 4) / 4); m._render(); };
 ACT.punit = el => {
   const m = PM(el), st = m._st, v = el.dataset.v === 'g' ? 'g' : +el.dataset.v;
-  if (v === 'g') st.qty = Math.max(1, Math.round(unitOf(m._f, st.u)[1] * st.qty)); else if (st.u === 'g') st.qty = 1;
+  pSync(m); const grams = unitOf(m._f, st.u)[1] * st.qty;
+  st.qty = v === 'g' ? Math.max(1, Math.round(grams)) : Math.max(0.25, Math.round(grams / unitOf(m._f, v)[1] * 4) / 4);
   st.u = v; m._render();
 };
 ACT.pqs = el => { const m = PM(el); m._st.qty = +el.dataset.v; m._render(); };
-CHG.pqIn = el => { const m = PM(el); m._st.qty = Math.max(0.1, +el.value || 1); m._render(); };
+INP.pqIn = el => {
+  const m = PM(el), v = +el.value; if (!(v > 0)) return; m._st.qty = v;
+  const x = pTot(m), tb = $('.totbox', m); if (tb) tb.innerHTML = totInner(x);
+  const b = $('[data-act=padd]', m); if (b) b.textContent = `Add · ${fmt(x.k)} kcal`;
+  $$('[data-act=pqs]', m).forEach(c => c.classList.toggle('on', +c.dataset.v === v));
+};
 CHG.poil = el => { const m = PM(el); m._st.oil = +el.value; m._render(); };
 CHG.pmeal = el => { const m = PM(el); m._st.meal = el.value; m._render(); };
-ACT.padd = el => { const m = PM(el), st = m._st, fu = withUnit(m._f, st.u); logFood(fu, st.qty, st.meal, st.oil, m._date); toast(`Added ${m._f.name} · ${fmt(etot({ ...fu, qty: st.qty, oil: st.oil }).k)} kcal`, 'success'); m.dismiss(); refresh(); m._done && m._done(); };
-ACT.psave = el => { const m = PM(el), st = m._st; Object.assign(m._entry, { qty: st.qty, oil: st.oil, meal: st.meal }); if (m._f.per) { const fu = withUnit(m._f, st.u); Object.assign(m._entry, { k: fu.k, p: fu.p, c: fu.c, f: fu.f, s: fu.s, u: st.u }); } save(); m.dismiss(); refresh(); };
+ACT.padd = el => { const m = PM(el); pSync(m); const st = m._st, fu = withUnit(m._f, st.u); logFood(fu, st.qty, st.meal, st.oil, m._date); toast(`Added ${m._f.name} · ${fmt(etot({ ...fu, qty: st.qty, oil: st.oil }).k)} kcal`, 'success'); m.dismiss(); refresh(); m._done && m._done(); };
+ACT.psave = el => { const m = PM(el); pSync(m); const st = m._st; Object.assign(m._entry, { qty: st.qty, oil: st.oil, meal: st.meal }); if (m._f.per) { const fu = withUnit(m._f, st.u); Object.assign(m._entry, { k: r1(fu.k), p: r1(fu.p), c: r1(fu.c), f: r1(fu.f), s: fu.s, u: st.u }); } save(); m.dismiss(); refresh(); };
 ACT.pdel = el => { const m = PM(el), fe = findEntry(m._entry.id); if (fe) { S.logs[fe.d].splice(fe.i, 1); save(); } m.dismiss(); refresh(); };
 
 /* ---------- Add food sheet ---------- */
@@ -349,7 +358,7 @@ function progressPage() {
       ], { x0, x1, extra: plan, yfmt: r0, minSpan: 6, empty: 'Log a weigh-in to start your chart.' });
       const ad = T.ad;
       const rate = ad ? ad.perWeek : null;
-      const needRate = -(Math.max(0, trendNow - p.goalLb)) / Math.max(1, daysBetween(ymd(), p.goalDate) / 7);
+      const needRate = -(Math.max(0, trendNow - p.goalLb)) / (Math.max(14, daysBetween(ymd(), p.goalDate)) / 7);
       let proj = '—';
       if (rate && rate < -0.05 && trendNow > p.goalLb) proj = fmtDate(addDays(ymd(), Math.round((trendNow - p.goalLb) / -rate * 7)), { month: 'short', day: 'numeric' });
       else if (trendNow <= p.goalLb) proj = 'Reached!';

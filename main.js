@@ -1,6 +1,6 @@
 'use strict';
 /* FitPlate main: profile tab, onboarding, install guide, boot. */
-const APP_VERSION = '2.2';
+const APP_VERSION = '2.3';
 const ACTS = [[1.2, 'Mostly sitting'], [1.375, 'Light (1-3 workouts/wk)'], [1.55, 'Moderate (3-5 workouts/wk)'], [1.725, 'Very active (6-7 hard/wk)']];
 
 function profileForm(p) {
@@ -30,7 +30,8 @@ function readProfile(root) {
 function mePage() {
   return makePage({
     title: 'Profile',
-    render: () => {
+    render: el => {
+      if (el && el._dirty) return null;
       const T = targets(); if (!T) return '';
       const p = S.profile;
       return `<div class="card"><div class="muted sm" style="margin-bottom:8px">Daily targets</div><div class="grid4"><div class="stat"><div class="v k-col">${fmt(T.kcal)}</div><div class="l">kcal</div></div><div class="stat"><div class="v p-col">${T.protein}g</div><div class="l">protein</div></div><div class="stat"><div class="v c-col">${T.carbs}g</div><div class="l">carbs</div></div><div class="stat"><div class="v f-col">${T.fat}g</div><div class="l">fat</div></div></div>
@@ -54,7 +55,7 @@ function mePage() {
 ACT.saveProfile = el => {
   const pg = el.closest('.fp-page'), p = readProfile(pg); if (!p) return;
   p.okcal = +($('#pf-okcal', pg).value) || 0; p.oprot = +($('#pf-oprot', pg).value) || 0;
-  S.profile = p; save(); refresh(); toast('Saved', 'success');
+  pg._dirty = false; S.profile = p; save(); refresh(); toast('Saved', 'success');
 };
 ACT.exportData = async () => {
   const data = JSON.stringify(S, null, 1), name = `fitplate-backup-${ymd()}.json`;
@@ -65,8 +66,9 @@ ACT.exportData = async () => {
 ACT.importData = () => {
   const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json';
   i.onchange = async () => {
-    try { const j = JSON.parse(await i.files[0].text()); if (!j.logs && !j.workouts) throw 0; if (!(await confirmBox('Replace data?', 'This replaces everything on this phone with the backup.', 'Import', true))) return; localStorage.setItem(KEY, JSON.stringify(j)); location.reload(); }
-    catch { toast('That file is not a FitPlate backup', 'danger'); }
+    let j; try { j = JSON.parse(await i.files[0].text()); if (!j.logs && !j.workouts) throw 0; } catch { toast('That file is not a FitPlate backup', 'danger'); return; }
+    try { if (!(await confirmBox('Replace data?', 'This replaces everything on this phone with the backup.', 'Import', true))) return; localStorage.setItem(KEY, JSON.stringify(j)); location.reload(); }
+    catch (e) { toast(/quota/i.test(e && e.name + e.message) ? 'Not enough storage on this phone for that backup' : 'Import failed: ' + (e && e.message || e), 'danger'); }
   };
   i.click();
 };
@@ -121,3 +123,7 @@ async function onboarding() {
   setTimeout(() => ['ion-alert', 'ion-action-sheet', 'ion-toast', 'ion-select', 'ion-select-option', 'ion-range', 'ion-segment', 'ion-segment-button', 'ion-checkbox', 'ion-toggle', 'ion-searchbar', 'ion-item-sliding', 'ion-item-options', 'ion-item-option', 'ion-note', 'ion-footer', 'ion-back-button', 'ion-input', 'ion-select-popover', 'ion-picker-legacy'].forEach(t => { const e = document.createElement(t); e.style.display = 'none'; document.body.appendChild(e); setTimeout(() => e.remove(), 3000); }), 2500);
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// mark the Profile page dirty while its form is being edited, so refresh() doesn't wipe it
+document.addEventListener('ionInput', e => { const pg = e.target.closest && e.target.closest('.fp-page'); if (pg && pg.closest('#nav-me') && e.target.closest('ion-input')) pg._dirty = true; });
+document.addEventListener('ionChange', e => { const pg = e.target.closest && e.target.closest('.fp-page'); if (pg && pg.closest('#nav-me') && e.target.closest('ion-select,ion-segment,ion-input,ion-datetime') && !e.target.closest('[data-chg]')) pg._dirty = true; });
