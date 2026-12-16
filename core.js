@@ -45,7 +45,7 @@ const ICONS = {
   bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>', trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   flame: '<path d="M12 22c4 0 7-3 7-7 0-5-5-8-6-12-2 3-3 5-3 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/>', play: '<path d="M7 4.5v15l12-7.5z"/>',
   more: '<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',
-  edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', scale: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5 5 0 0 1 8 0l-3 3"/>',
+  edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', scale: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 11a5 5 0 0 1 10 0z"/><path d="m12 11 2-3"/>',
   history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/>', list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
   text: '<path d="M4 7V5h16v2M9 19h6M12 5v14"/>', bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
   share: '<path d="M12 3v13M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', plusbox: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
@@ -55,9 +55,23 @@ const ICONS = {
 const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 
 /* ---------- native-style primitives ---------- */
+/* Haptic tick. iPhone Safari has no vibrate API, but iOS 18+ plays a system haptic when a native switch toggles, so tap a hidden one. */
+let HAP = null;
+function haptic() {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(12); return; }
+    if (!HAP) { HAP = document.createElement('label'); HAP.setAttribute('aria-hidden', 'true'); HAP.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden'; HAP.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(HAP); }
+    HAP.click();
+  } catch { }
+}
 function toast(message, color) {
   const t = document.createElement('ion-toast');
   Object.assign(t, { message, duration: 1700, position: 'top', color: color || 'dark', cssClass: 'fp-toast' });
+  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => t.remove());
+}
+function undoToast(message, undo) {
+  const t = document.createElement('ion-toast');
+  Object.assign(t, { message, duration: 4500, position: 'bottom', positionAnchor: 'tabbar', color: 'dark', cssClass: 'fp-toast', buttons: [{ text: 'Undo', role: 'undo', handler: () => { undo(); save(); refresh(); } }] });
   document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => t.remove());
 }
 async function confirmBox(header, message, ok = 'OK', destructive = false) {
@@ -81,7 +95,7 @@ async function actionSheet(header, buttons) {
   return r.role === 'cancel' || r.role === 'backdrop' ? null : r.data;
 }
 /* Modal: sheet (draggable, breakpoints) or full card. Content gets rendered by render(modal). */
-async function openModal({ render, sheet = false, bp = [0, 0.6, 1], init = 0.6, title = '', start = '', end = '', cls = '', search = '', footer = '', noHeader = false, canDismiss }) {
+async function openModal({ render, sheet = false, bp = [0, 0.6, 1], init = 0.6, title = '', start = '', end = '', cls = '', search = '', footer = '', noHeader = false, canDismiss, props, onCreate }) {
   const m = document.createElement('ion-modal');
   if (sheet) { m.breakpoints = bp; m.initialBreakpoint = init; m.handle = true; m.handleBehavior = 'cycle'; }
   else { const pe = $('ion-tabs'); if (pe) m.presentingElement = pe; }
@@ -90,6 +104,9 @@ async function openModal({ render, sheet = false, bp = [0, 0.6, 1], init = 0.6, 
   m.innerHTML = `${noHeader ? '' : `<ion-header><ion-toolbar><ion-buttons slot="start">${start}</ion-buttons><ion-title class="mt">${esc(title)}</ion-title><ion-buttons slot="end">${end}</ion-buttons></ion-toolbar>${search}</ion-header>`}<ion-content><div class="mbody"></div></ion-content>${footer ? `<ion-footer class="mfoot">${footer}</ion-footer>` : ''}`;
   m._render = () => { $('.mbody', m).innerHTML = render(m); m._after && m._after(); };
   m._title = t => { const e = $('.mt', m); if (e) e.textContent = t; };
+  // state the tap handlers need is attached before the sheet animates in, so a quick tap or keystroke during the animation still works
+  if (props) Object.assign(m, props);
+  if (onCreate) onCreate(m);
   m._render();
   document.body.appendChild(m);
   m.addEventListener('didDismiss', () => { m.remove(); m._onClose && m._onClose(); });

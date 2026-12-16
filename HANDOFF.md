@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-16, v2.3)
+# FitPlate: handoff (last updated 2026-12-16, v2.4)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -36,6 +36,14 @@ After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant
 - **Independent review (v2.3).** Antigravity's agent only runs in its desktop window and needs a click to proceed, which wasn't possible remotely. Codex was out of usage and Copilot was blocked by account policy. So a fresh Claude reviewer audited the code and found 20 issues, all fixed in v2.3: typed amounts lost on the first tap, a coach stall loop after deloads, the service worker (3 s offline fallback, no caching of errors, failed installs keep the old version), location prompts on launch, past workouts reading future history, the silent rest alarm on iPhone (now also flashes the screen), the safe-area rest bar, unit conversion, rounding, and the Profile form being wiped on refresh.
 - To retry Antigravity from a laptop: `antigravity-ide chat -r -m agent "<prompt>"` from the repo folder, then approve in its window.
 
+## v2.4 (2026-12-16): user said Health had most but not all workouts and check-ins; "keep improving"
+- **Missing gym days**: calendar **Mark past days** mode (tap days on/off) and **Import check-ins** (reads dates in any text file: 2026-12-16, 12/16/2026, Dec 16, 2026 at 6:02 PM). The intended source is an iPhone Shortcut automation: App = Planet Fitness, Is Opened, Run Immediately → Append to Text File (Current Date) → PF-checkins.txt in iCloud Drive/Shortcuts. Not yet tried on the user's phone.
+- Health parser now accepts attributes split across lines or tabs.
+- **Food**: Indian list 129 → 350 dishes (new Indo-Chinese and Packaged & brands groups); typo-tolerant search (bounded edit distance, only when the exact pass finds < 8); a **+** on Recent re-adds the last amount.
+- **UX**: Undo on deleting food, weigh-ins and copy-yesterday; "Log today's weight" card; backup reminder every 14 days (S.lastBackup, S.backupLater); haptic tick on iOS 18+ (hidden native switch); startup builds Today first and never waits on the other tabs.
+- **Bug fixed**: sheets attached their state only after the open animation, so a tap or keystroke during the animation could crash or log to the wrong meal. openModal now takes `props`/`onCreate` applied before present().
+- Testing note: the built-in test browser pauses requestAnimationFrame, so Ionic animations never finish there; test logic with JS and use the no-cache server config in .claude/launch.json (port 8766).
+
 ## Status
 Tested in a 375×812 phone viewport, with no console errors:
 - Onboarding, Today, Add (search, typed meal, portion sheet with oil adjuster), Eat Out, Progress, Profile
@@ -46,7 +54,7 @@ Tested in a 375×812 phone viewport, with no console errors:
 - Not tested on a real iPhone yet: the rest-end sound with the silent switch on, the location permission flow, and Health export import on the phone's file picker.
 
 ## Next steps
-1. User installs from the live URL on their phone and reports anything that feels off. Fix it.
+1. User tries v2.4 on the phone (check-in Shortcut + import, haptics, Mark past days) and reports anything that feels off. Fix it.
 2. Possible additions, **only if the user asks**: bodyweight-relative strength standards, a superset UI, more Indian dishes or chains. A native wrapper (Capacitor + sideload) would allow real background geofencing and a direct HealthKit read.
 3. Retry an Antigravity or Codex review (Codex usage resets 2026-12-19).
 4. `app.js` is an unused v1 leftover. Delete it (`git rm app.js`).

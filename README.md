@@ -12,13 +12,13 @@ A free, private calorie tracker, eat-out planner and lift tracker, built for one
 Data lives only on the phone. Profile → **Export backup** saves a JSON file, and **Import backup** restores it. Personal stats are deliberately **not** in this public repo.
 
 ## Features
-- **Today**: calorie ring and macro bars against personal targets. Meals have swipe-to-delete and tap-to-edit. Copy yesterday, saved meals, and a date picker for back-filling.
-- **Add food**: search about 5,600 foods, all offline:
-  - about 120 Indian dishes in household units (roti, katori, cup)
+- **Today**: calorie ring and macro bars against personal targets. Meals have swipe-to-delete (with Undo) and tap-to-edit. Copy yesterday, saved meals, a date picker for back-filling, a "Log today's weight" card until you weigh in, and a backup reminder every 2 weeks.
+- **Add food**: search about 5,800 foods, all offline, and spelling mistakes still match ("croisant", "panner", "chapathi"):
+  - 350 Indian dishes in household units (roti, katori, cup): North and South Indian, Gujarati, Bengali, Maharashtrian, street food, Indo-Chinese, sweets and common packaged brands
   - about 180 restaurant items
   - 5,285 everyday foods from USDA FNDDS (public domain), with their real portions (1 medium, 1 cup, 1 oz) plus 100 g and exact grams
 
-  Also: quick calories, custom foods, and an oil/ghee adjuster on curries and sabzi.
+  Also: quick calories, custom foods, an oil/ghee adjuster on curries and sabzi, and a **+** on each recent food that re-adds the exact amount you logged last time.
 - **Eat Out**: 16 chains. Shows the best order at each place for the calories you have left (budget slider), top combos ranked by protein, the full menu sorted by protein per calorie, and a Chipotle builder.
 - **Lifts**: 221 exercises across 13 muscle groups, plus custom exercises.
   - Live workout logger with a Previous column, auto-fill, warm-up/drop/failure sets, and a rest timer with vibration and a beep.
@@ -28,7 +28,8 @@ Data lives only on the phone. Profile → **Export backup** saves a JSON file, a
 - **Progress**: weigh-ins with a trend line and a plan line, adaptive TDEE, projected goal date, a 14-day calorie chart, and **weekly averages** (8 weeks: kcal/day, protein/day, days logged, average weight and its change).
 - **Gym**:
   - **Automatic check-in**: FitPlate saves your gym's location and checks you in (optionally starting a workout) when you open it there.
-  - **Gym calendar**: lift days, gym visits and other workouts, with per-week counts. No streaks, so rest days don't hurt.
+  - **Gym calendar**: lift days, gym visits and other workouts, with per-week counts. No streaks, so rest days don't hurt. **Mark past days** lets you tap in old visits quickly.
+  - **Planet Fitness check-in file**: an iPhone Shortcut automation (when the PF app opens → Append to Text File with the current date) builds PF-checkins.txt; **Import check-ins** reads the dates from it (or from any text list of dates) and adds the missing gym days.
   - **Apple Health import**: reads export.zip from the Health app and pulls in every workout. Re-importing skips duplicates.
   - **Plate calculator.**
 - **Progressive overload coach**: a double-progression target on every exercise (add a rep, add weight, or hold), stall detection, rep ranges you can change, and an explainer.

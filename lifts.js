@@ -155,13 +155,13 @@ function renderWorkout() {
 async function openWorkout() {
   if (!S.active) return;
   if (WM && document.body.contains(WM)) return;
-  WM = await openModal({
+  await openModal({
     title: '', cls: 'wo-modal',
     start: `<ion-button data-act="woMin">${ic('down', 'lg')}</ion-button>`,
     end: `<ion-button strong="true" color="primary" fill="solid" data-act="woFinish" style="--border-radius:10px">${S.active.editing ? 'Save' : 'Finish'}</ion-button>`,
-    footer: '<div id="restSlot"></div>', render: renderWorkout
+    footer: '<div id="restSlot"></div>', render: renderWorkout,
+    onCreate: m => { WM = m; m._onClose = () => { if (WM === m) WM = null; updateWorkoutBar(); }; }
   });
-  WM._onClose = () => { WM = null; updateWorkoutBar(); };
   updateWorkoutBar(); tickWorkout();
 }
 const woRerender = () => { if (WM) WM._render(); };
@@ -226,7 +226,7 @@ ACT.setDone = el => {
     if (e.type === 'wr' && s.w === '') s.w = '0';
     s.done = true;
     if (x.rest > 0 && !a.past) { a.restEnd = Date.now() + x.rest * 1000; a.restTotal = x.rest; }
-    if (navigator.vibrate) navigator.vibrate(15);
+    haptic();
   } else s.done = false;
   save(); woRerender(); tickWorkout();
 };
@@ -296,7 +296,7 @@ async function pickExercises({ multi = true, onPick }) {
   const st = { q: '', muscle: 'All', sel: [] };
   const recentIds = [...new Set(sortedWorkouts().reverse().flatMap(w => w.ex.map(x => x.eid)))].filter(id => exById[id]).slice(0, 10);
   const m = await openModal({
-    title: multi ? 'Add Exercises' : 'Replace With', start: `<ion-button data-act="closeTop">Cancel</ion-button>`,
+    title: multi ? 'Add Exercises' : 'Replace With', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, props: { _pick: { st, multi, onPick } },
     end: multi ? `<ion-button strong="true" data-act="pickDone">Add</ion-button>` : '',
     search: `<ion-toolbar><ion-searchbar data-inp="exQ" placeholder="Search ${EX.length} exercises" debounce="80"></ion-searchbar></ion-toolbar>`,
     render: () => {
@@ -314,7 +314,6 @@ async function pickExercises({ multi = true, onPick }) {
     },
     footer: multi ? '<div class="pad" style="padding:8px 16px calc(8px + env(safe-area-inset-bottom))"><ion-button expand="block" class="big pickbtn" data-act="pickDone" disabled>Select exercises</ion-button></div>' : ''
   });
-  m._pick = { st, multi, onPick };
   m._after = () => { const b = $('.pickbtn', m); if (b) { b.disabled = !st.sel.length; b.textContent = st.sel.length ? `Add ${plural(st.sel.length, 'exercise')}` : 'Select exercises'; } };
   m._after();
 }
@@ -348,12 +347,11 @@ ACT.saveEx = el => {
 async function routineEditor(r) {
   const st = r ? JSON.parse(JSON.stringify(r)) : { id: uid(), name: '', ex: [] };
   const m = await openModal({
-    title: r ? 'Edit Routine' : 'New Routine', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, end: `<ion-button strong="true" data-act="rtSave">Save</ion-button>`,
+    props: { _rt: st }, title: r ? 'Edit Routine' : 'New Routine', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, end: `<ion-button strong="true" data-act="rtSave">Save</ion-button>`,
     render: () => `<div class="pad" style="margin-top:12px"><input class="field" id="rtN" value="${esc(st.name)}" placeholder="Routine name (e.g. Push Day)" data-inp="rtName"></div>
       ${st.ex.length ? `<ion-list inset="true" class="inset">${st.ex.map((x, i) => `<ion-item><ion-label><div class="it-t">${esc(exName(x.eid))}</div><div class="it-s">${esc(exById[x.eid] ? exSub(exById[x.eid]) : '')}</div></ion-label><div slot="end" class="stepper" style="margin:0;gap:6px"><button style="width:32px;height:32px;font-size:18px" data-act="rtSets" data-i="${i}" data-n="-1">−</button><b style="min-width:44px;text-align:center">${x.sets} sets</b><button style="width:32px;height:32px;font-size:18px" data-act="rtSets" data-i="${i}" data-n="1">+</button><button style="width:32px;height:32px;font-size:16px;background:transparent;color:#ff453a" data-act="rtRm" data-i="${i}">${ic('close', 'sm')}</button></div></ion-item>`).join('')}</ion-list>` : '<div class="empty">Add the exercises for this routine.</div>'}
       <div class="pad"><ion-button expand="block" fill="outline" data-act="rtAdd">${ic('add', 'sm')}&nbsp; Add Exercises</ion-button></div>`
   });
-  m._rt = st;
 }
 INP.rtName = el => { PM(el)._rt.name = el.value; };
 ACT.rtSets = el => { const m = PM(el), x = m._rt.ex[+el.dataset.i]; x.sets = clamp(x.sets + +el.dataset.n, 1, 10); m._render(); };
@@ -548,7 +546,7 @@ function exDetailHtml(id) {
 }
 function exPage(id) { return makePage({ title: exName(id), back: true, large: false, render: () => exDetailHtml(id) }); }
 ACT.openEx = el => { if (el.closest('ion-modal')) { openExerciseModal(el.dataset.id); return; } push(el.closest('ion-nav') ? el : $('#nav-lifts'), exPage(el.dataset.id)); };
-async function openExerciseModal(id) { const m = await openModal({ title: exName(id), start: `<ion-button data-act="closeTop">Close</ion-button>`, render: () => exDetailHtml(id) }); m._live = true; }
+async function openExerciseModal(id) { const m = await openModal({ title: exName(id), start: `<ion-button data-act="closeTop">Close</ion-button>`, render: () => exDetailHtml(id), props: { _live: true } }); }
 CHG.exSeg = el => { U.exd[el.dataset.id].seg = el.value; refresh(); };
 ACT.exMetric = el => { U.exd[el.dataset.id].metric = el.dataset.v; refresh(); };
 ACT.exRange = el => { U.exd[el.dataset.id].range = el.dataset.v; refresh(); };

@@ -31,7 +31,7 @@ const getPos = (maxAge = 120000) => new Promise((ok, no) => navigator.geolocatio
 function checkIn(src) {
   const d = ymd();
   if (S.visits.some(v => v.d === d)) return false;
-  S.visits.push({ d, t: Date.now(), src }); save();
+  S.visits.push({ d, t: Date.now(), src }); save(); haptic();
   const name = S.gym ? S.gym.name : 'the gym';
   if (S.gym && S.gym.auto && !S.active && !S.workouts.some(w => w.date === d)) { toast(`Checked in at ${name}. Workout started.`, 'success'); startWorkout({ name }); }
   else toast(`Checked in at ${name}`, 'success');
@@ -74,6 +74,7 @@ function gymSettingsHtml() {
     <ion-item button data-act="gymRemove"><ion-label color="danger">Remove gym</ion-label></ion-item>` :
     `<ion-item button data-act="setGym"><span slot="start">${ic('pin')}</span><ion-label>Save my gym's location<div class="it-s">Do this once while you're inside Planet Fitness</div></ion-label></ion-item>`}
   </ion-list>
+  <ion-list inset="true" class="inset"><ion-item button data-act="pfHelp"><span slot="start">${ic('upload')}</span><ion-label>Planet Fitness check-ins<div class="it-s">${S.visits.length ? `${plural(S.visits.length, 'gym day')} recorded · ` : ''}add past visits or import a check-in file</div></ion-label></ion-item></ion-list>
   <div class="muted xs pad">Planet Fitness doesn't share check-ins with other apps, so FitPlate uses your phone's location while FitPlate is open. Nothing leaves your phone.</div>`;
 }
 
@@ -81,7 +82,8 @@ function gymSettingsHtml() {
 const HK_NAMES = { TraditionalStrengthTraining: 'Strength training', FunctionalStrengthTraining: 'Functional strength', HighIntensityIntervalTraining: 'HIIT', Elliptical: 'Elliptical', StairClimbing: 'Stair climbing', Stairs: 'Stairs', Walking: 'Walk', Running: 'Run', Cycling: 'Cycling', Rowing: 'Rowing', CoreTraining: 'Core training', Flexibility: 'Flexibility', MixedCardio: 'Mixed cardio', Yoga: 'Yoga', Swimming: 'Swim', Other: 'Workout', CrossTraining: 'Cross training', Cooldown: 'Cooldown', Basketball: 'Basketball', Soccer: 'Soccer', Hiking: 'Hike' };
 const hkName = t => { t = (t || '').replace('HKWorkoutActivityType', ''); return HK_NAMES[t] || t.replace(/([a-z])([A-Z])/g, '$1 $2'); };
 const GYM_TYPES = /Strength|HIIT|Elliptical|Stair|Core|Cross|Mixed cardio|Rowing|Functional/i;
-const attr = (tag, n) => { const m = tag.match(new RegExp(' ' + n + '="([^"]*)"')); return m ? m[1] : ''; };
+const attr = (tag, n) => { const m = tag.match(new RegExp('\\s' + n + '="([^"]*)"')); return m ? m[1] : ''; };
+const WO_RE = /<Workout[\s>]/;
 function hkDate(s) { const m = s.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) ([+-]\d{2})(\d{2})$/); return m ? new Date(`${m[1]}T${m[2]}${m[3]}:${m[4]}`) : new Date(s); }
 function parseWorkoutBlock(b) {
   const tag = b.slice(0, b.indexOf('>') + 1), st = hkDate(attr(tag, 'startDate')), en = hkDate(attr(tag, 'endDate'));
@@ -132,7 +134,7 @@ async function importHealth(file, onProgress) {
     const { value, done } = await reader.read();
     if (value) { buf += value; read += value.length; }
     let i;
-    while ((i = buf.indexOf('<Workout ')) >= 0) {
+    while ((i = buf.search(WO_RE)) >= 0) {
       const tagEnd = buf.indexOf('>', i); if (tagEnd < 0) break;
       let end;
       if (buf[tagEnd - 1] === '/') end = tagEnd + 1;
@@ -140,7 +142,7 @@ async function importHealth(file, onProgress) {
       const w = parseWorkoutBlock(buf.slice(i, end)); if (w) found.push(w);
       buf = buf.slice(end);
     }
-    if (buf.indexOf('<Workout ') < 0) buf = buf.slice(-12); // keep a tail in case a tag is split across chunks
+    if (buf.search(WO_RE) < 0) buf = buf.slice(-12); // keep a tail in case a tag is split across chunks
     if (onProgress && Date.now() - lastTick > 250) { lastTick = Date.now(); onProgress(Math.min(0.99, read / Math.max(1, src.size)), found.length); }
     if (done) break;
   }
@@ -153,7 +155,7 @@ ACT.healthImport = () => {
   const i = document.createElement('input'); i.type = 'file'; i.accept = '.zip,.xml,application/zip,text/xml';
   i.onchange = async () => {
     const f = i.files[0]; if (!f) return;
-    const m = await openModal({ sheet: true, bp: [0, 0.4], init: 0.4, noHeader: true, canDismiss: async () => !m._busy, render: () => `<div class="sheet-pad center"><div class="sh-title">Reading Apple Health…</div><div class="muted sm" id="hkp">Starting</div><div class="rp" style="margin:16px 0"><div id="hkbar" style="width:0%"></div></div><div class="muted xs">Big exports can take a minute. Keep FitPlate open.</div></div>` });
+    const m = await openModal({ sheet: true, bp: [0, 0.4], init: 0.4, noHeader: true, props: { _busy: true }, canDismiss: async () => !m._busy, render: () => `<div class="sheet-pad center"><div class="sh-title">Reading Apple Health…</div><div class="muted sm" id="hkp">Starting</div><div class="rp" style="margin:16px 0"><div id="hkbar" style="width:0%"></div></div><div class="muted xs">Big exports can take a minute. Keep FitPlate open.</div></div>` });
     m._busy = true;
     try {
       const r = await importHealth(f, (p, n) => { const b = $('#hkbar', m), t = $('#hkp', m); if (b) b.style.width = r0(p * 100) + '%'; if (t) t.textContent = `${r0(p * 100)}% · ${n} workouts found`; });
@@ -179,6 +181,67 @@ function healthSettingsHtml() {
 }
 ACT.healthClear = async () => { if (await confirmBox('Remove Health workouts?', 'Only the imported copies in FitPlate are removed.', 'Remove', true)) { S.health = []; save(); refresh(); } };
 
+/* ---------- check-in file import ---------- */
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function parseCheckinText(txt) {
+  const out = new Map(), today = ymd();
+  const add = (y, mo, d, hh, mm, ap) => {
+    y = +y; if (y < 100) y += 2000; mo = +mo; d = +d;
+    if (!(y > 2000 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return;
+    const ds = `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    if (ds > today || isNaN(parseD(ds))) return;
+    let h = hh != null ? +hh : 18; if (ap) { ap = ap.toUpperCase(); if (ap === 'PM' && h < 12) h += 12; if (ap === 'AM' && h === 12) h = 0; }
+    const t = new Date(`${ds}T${String(h).padStart(2, '0')}:${String(mm != null ? +mm : 0).padStart(2, '0')}:00`).getTime();
+    if (!out.has(ds) || t < out.get(ds)) out.set(ds, t);
+  };
+  const T = '(?:,?\\s*(?:at\\s*)?(\\d{1,2}):(\\d{2})(?::\\d{2})?\\s*([AaPp][Mm])?)?';
+  for (const m of txt.matchAll(new RegExp('(\\d{4})-(\\d{1,2})-(\\d{1,2})(?:[ T](\\d{1,2}):(\\d{2}))?', 'g'))) add(m[1], m[2], m[3], m[4], m[5]);
+  for (const m of txt.matchAll(new RegExp('\\b(\\d{1,2})/(\\d{1,2})/(\\d{2,4})' + T, 'g'))) add(m[3], m[1], m[2], m[4], m[5], m[6]);
+  for (const m of txt.matchAll(new RegExp('\\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})' + T, 'gi'))) add(m[3], MON[m[1].toLowerCase()], m[2], m[4], m[5], m[6]);
+  for (const m of txt.matchAll(new RegExp('\\b(\\d{1,2})\\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?,?\\s+(\\d{4})' + T, 'gi'))) add(m[3], MON[m[2].toLowerCase()], m[1], m[4], m[5], m[6]);
+  return out;
+}
+function addVisits(map, src) {
+  const have = new Set(S.visits.map(v => v.d)); let added = 0;
+  for (const [d, t] of map) if (!have.has(d)) { S.visits.push({ d, t, src }); have.add(d); added++; }
+  if (added) save();
+  return added;
+}
+ACT.visitsImport = el => {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = '.txt,.csv,.text,text/plain,text/csv';
+  i.onchange = async () => {
+    const f = i.files[0]; if (!f) return;
+    try {
+      const map = parseCheckinText(await f.text());
+      if (!map.size) { toast('No dates found in that file', 'warning'); return; }
+      const ds = [...map.keys()].sort(), added = addVisits(map, 'file');
+      const m = el && el.closest && el.closest('ion-modal'); if (m) m.dismiss();
+      if (ds.length) U.calM = ds[ds.length - 1].slice(0, 7);
+      refresh(); toast(`${plural(added, 'new gym day')} added (${map.size} in the file, ${fmtDate(ds[0], { month: 'short', day: 'numeric' })} to ${fmtDate(ds[ds.length - 1], { month: 'short', day: 'numeric' })})`, 'success');
+    } catch (e) { toast('Could not read that file: ' + (e.message || e), 'danger'); }
+  };
+  i.click();
+};
+ACT.pfHelp = () => openModal({
+  sheet: true, bp: [0, 0.92, 1], init: 0.92, noHeader: true,
+  render: () => `<div class="sheet-pad"><div class="sh-title">Planet Fitness check-ins</div>
+  <p class="muted sm">Planet Fitness keeps check-ins inside its own app and doesn't send them to Apple Health. Three ways to get them into FitPlate:</p>
+  <div class="lbl">1 · Past visits, by hand (fastest)</div>
+  <p class="sm">Tap <b>Mark past days</b>, then tap each day you went. If your Planet Fitness app shows past check-ins, keep it open beside this as a guide.</p>
+  <ion-button expand="block" fill="outline" data-act="pfMark">Mark past days</ion-button>
+  <div class="lbl">2 · Every future visit, automatically</div>
+  <p class="sm">Make an iPhone Shortcut that writes the date to a file each time you open the Planet Fitness app to scan in:</p>
+  <div class="steps"><div><span class="n">1</span><span>Open <b>Shortcuts</b> › <b>Automation</b> › <b>+</b> › <b>App</b></span></div>
+  <div><span class="n">2</span><span>Choose <b>Planet Fitness</b>, tick <b>Is Opened</b>, and pick <b>Run Immediately</b></span></div>
+  <div><span class="n">3</span><span>Add the action <b>Append to Text File</b>. Set the text to <b>Current Date</b> and the file to <b>PF-checkins.txt</b> (iCloud Drive › Shortcuts)</span></div>
+  <div><span class="n">4</span><span>Now and then, tap <b>Import check-in file</b> below and pick PF-checkins.txt. Only new days are added</span></div></div>
+  <div class="lbl">3 · Any list of dates</div>
+  <p class="sm">The importer reads dates from any text file, such as a note you exported. It understands 2026-12-16, 12/16/2026 and Dec 16, 2026. Each date counts as one gym day.</p>
+  <ion-button expand="block" class="big" data-act="visitsImport">Import check-in file</ion-button>
+  <p class="muted xs" style="margin-top:12px">Opening the Planet Fitness app on a rest day also counts as a visit. Remove it by tapping that day on the calendar.</p></div>`
+});
+ACT.pfMark = el => { closeModal(el); U.calEdit = true; $('#tabs').select('lifts').then(() => { refresh(); setTimeout(() => { const c = $('#nav-lifts .cal-editing'); c && c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350); }); };
+
 /* ---------- gym calendar ---------- */
 U.calM = U.calM || ymd().slice(0, 7);
 function calendarHtml() {
@@ -187,18 +250,27 @@ function calendarHtml() {
   for (let i = 1; i <= days; i++) {
     const d = `${U.calM}-${String(i).padStart(2, '0')}`, a = dayActivity(d);
     const cls = a.lifts.length ? 'lift' : a.visit ? 'visit' : a.health.length ? (a.health.some(h => GYM_TYPES.test(h.type) || /planet/i.test(h.src)) ? 'visit' : 'cardio') : '';
-    cells.push(`<button class="cd ${cls} ${d === today ? 'now' : ''} ${d > today ? 'fut' : ''}" data-act="calDay" data-d="${d}" ${d > today ? 'disabled' : ''}>${i}</button>`);
+    cells.push(`<button class="cd ${cls} ${d === today ? 'now' : ''} ${d > today ? 'fut' : ''}" data-act="${U.calEdit ? 'calToggle' : 'calDay'}" data-d="${d}" ${d > today ? 'disabled' : ''}>${i}</button>`);
   }
   const mEnd = `${U.calM}-${String(days).padStart(2, '0')}`, inMonth = activeDays(first, mEnd).size;
   const wk = activeDays(weekStart(today), today).size;
   const w8 = activeDays(addDays(weekStart(today), -56), addDays(weekStart(today), -1)).size / 8;
   const title = new Date(y, mo - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  return `<div class="card"><div class="cal-h"><button data-act="calNav" data-n="-1">${ic('left')}</button><b>${title}</b><button data-act="calNav" data-n="1" ${U.calM >= today.slice(0, 7) ? 'disabled' : ''}>${ic('right')}</button></div>
+  return `<div class="card ${U.calEdit ? 'cal-editing' : ''}">${U.calEdit ? `<div class="cal-edit-h">${ic('edit', 'sm')} Tap each day you went to the gym. Tap again to clear it.</div>` : ''}<div class="cal-h"><button data-act="calNav" data-n="-1">${ic('left')}</button><b>${title}</b><button data-act="calNav" data-n="1" ${U.calM >= today.slice(0, 7) ? 'disabled' : ''}>${ic('right')}</button></div>
     <div class="cal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="dow">${x}</span>`).join('')}${cells.join('')}</div>
     <div class="legend" style="margin-top:10px"><span><i style="background:#30d158"></i>lifted</span><span><i style="background:#0a84ff"></i>gym visit</span><span><i style="background:#bf5af2"></i>other workout</span></div>
     <div class="grid3" style="margin-top:12px"><div class="stat"><div class="v">${wk}</div><div class="l">days this week</div></div><div class="stat"><div class="v">${inMonth}</div><div class="l">days this month</div></div><div class="stat"><div class="v">${r1(w8)}</div><div class="l">per week (8 wk avg)</div></div></div>
-    ${S.gym ? `<ion-button expand="block" fill="clear" size="small" data-act="checkInNow" ${S.visits.some(v => v.d === today) ? 'disabled' : ''}>${ic('pin', 'sm')}&nbsp;${S.visits.some(v => v.d === today) ? 'Checked in today' : 'Check in now'}</ion-button>` : `<ion-button expand="block" fill="clear" size="small" data-act="goGymSetup">${ic('pin', 'sm')}&nbsp;Set up automatic gym check-in</ion-button>`}</div>`;
+    ${U.calEdit ? `<ion-button expand="block" class="big" data-act="calEdit" style="margin-top:12px">Done</ion-button>` : `<div class="cal-acts"><button data-act="calEdit">${ic('edit', 'sm')} Mark past days</button><button data-act="pfHelp">${ic('upload', 'sm')} Import check-ins</button></div>`}
+    ${U.calEdit ? '' : S.gym ? `<ion-button expand="block" fill="clear" size="small" data-act="checkInNow" ${S.visits.some(v => v.d === today) ? 'disabled' : ''}>${ic('pin', 'sm')}&nbsp;${S.visits.some(v => v.d === today) ? 'Checked in today' : 'Check in now'}</ion-button>` : `<ion-button expand="block" fill="clear" size="small" data-act="goGymSetup">${ic('pin', 'sm')}&nbsp;Set up automatic gym check-in</ion-button>`}</div>`;
 }
+ACT.calEdit = () => { U.calEdit = !U.calEdit; if (!U.calEdit) toast(`${plural(activeDays(`${U.calM}-01`, `${U.calM}-31`).size, 'gym day')} in this month`); refresh(); };
+ACT.calToggle = el => {
+  const d = el.dataset.d; if (d > ymd()) return;
+  if (!S.visits.some(v => v.d === d) && S.workouts.some(w => w.date === d)) { toast('That day already counts: you logged a workout'); return; }
+  if (S.visits.some(v => v.d === d)) S.visits = S.visits.filter(v => v.d !== d);
+  else S.visits.push({ d, t: new Date(d + 'T18:00:00').getTime(), src: 'manual' });
+  haptic(); save(); refresh();
+};
 ACT.calNav = el => { const [y, m] = U.calM.split('-').map(Number), d = new Date(y, m - 1 + +el.dataset.n, 1); U.calM = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; refresh(); };
 ACT.goGymSetup = async () => { await $('#tabs').select('me'); setTimeout(() => { const t = [...$$('.sec-title')].find(x => x.textContent.startsWith('Gym check-in')); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350); };
 ACT.calDay = async el => {
@@ -229,7 +301,7 @@ function platesFor(total, bar, have) {
 async function plateCalc(start) {
   const st = { w: +start || Math.max(S.plates.bar, 135) };
   const m = await openModal({
-    sheet: true, bp: [0, 0.8, 1], init: 0.8, noHeader: true,
+    sheet: true, bp: [0, 0.8, 1], init: 0.8, noHeader: true, props: { _pc: st },
     render: () => {
       const { out, made } = platesFor(st.w, S.plates.bar, S.plates.have), off = r1(st.w - made);
       return `<div class="sheet-pad"><div class="sh-title">Plate calculator</div>
@@ -242,7 +314,6 @@ async function plateCalc(start) {
         <div class="lbl">Plates at your gym</div><div class="chips wrap">${[45, 35, 25, 10, 5, 2.5].map(p => `<button class="chip ${S.plates.have.includes(p) ? 'on' : ''}" data-act="pcHave" data-v="${p}">${p}</button>`).join('')}</div></div>`;
     }
   });
-  m._pc = st;
 }
 window.plateCalc = plateCalc;
 ACT.plateCalc = el => plateCalc(el.dataset.w);

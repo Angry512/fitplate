@@ -1,6 +1,6 @@
 'use strict';
 /* FitPlate main: profile tab, onboarding, install guide, boot. */
-const APP_VERSION = '2.3';
+const APP_VERSION = '2.4';
 const ACTS = [[1.2, 'Mostly sitting'], [1.375, 'Light (1-3 workouts/wk)'], [1.55, 'Moderate (3-5 workouts/wk)'], [1.725, 'Very active (6-7 hard/wk)']];
 
 function profileForm(p) {
@@ -43,7 +43,7 @@ function mePage() {
         ${gymSettingsHtml()}${healthSettingsHtml()}
         <div class="sec-title">Your data</div>
         <ion-list inset="true" class="inset">
-          <ion-item button data-act="exportData"><span slot="start">${ic('download')}</span><ion-label>Export backup<div class="it-s">Save everything as a file</div></ion-label></ion-item>
+          <ion-item button data-act="exportData"><span slot="start">${ic('download')}</span><ion-label>Export backup<div class="it-s">${S.lastBackup ? `Last backup ${relDay(S.lastBackup).replace(/^(Today|Yesterday)$/, x => x.toLowerCase())} · ` : 'Never backed up · '}save to Files or iCloud Drive</div></ion-label></ion-item>
           <ion-item button data-act="importData"><span slot="start">${ic('upload')}</span><ion-label>Import backup</ion-label></ion-item>
           <ion-item button data-act="showInstall"><span slot="start">${ic('share')}</span><ion-label>Install on home screen</ion-label></ion-item>
           <ion-item button data-act="eraseAll"><span slot="start" class="danger">${ic('trash')}</span><ion-label color="danger">Erase all data</ion-label></ion-item>
@@ -60,8 +60,9 @@ ACT.saveProfile = el => {
 ACT.exportData = async () => {
   const data = JSON.stringify(S, null, 1), name = `fitplate-backup-${ymd()}.json`;
   const file = new File([data], name, { type: 'application/json' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'FitPlate backup' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  const done = () => { S.lastBackup = ymd(); save(); refresh(); };
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'FitPlate backup' }); done(); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); done();
 };
 ACT.importData = () => {
   const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json';
@@ -105,13 +106,19 @@ async function onboarding() {
 (async function boot() {
   $$('.tb-ic').forEach(s => s.innerHTML = ic(s.dataset.ic));
   await Promise.all(['ion-nav', 'ion-tabs', 'ion-modal', 'ion-content'].map(t => customElements.whenDefined(t)));
+  performance.mark('fp-defined');
   const roots = { today: todayPage, eat: eatPage, lifts: liftsPage, progress: progressPage, me: mePage };
-  for (const [k, fn] of Object.entries(roots)) await $('#nav-' + k).setRoot(fn(), null, { animated: false });
+  // build the Today tab first so it can show at once; the other tabs fill in alongside
+  const settle = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+  const first = $('#nav-today').setRoot(todayPage(), null, { animated: false });
+  const rest = Object.entries(roots).filter(([k]) => k !== 'today').map(([k, fn]) => $('#nav-' + k).setRoot(fn(), null, { animated: false }));
   const tabs = $('#tabs');
   tabs.addEventListener('ionTabsDidChange', () => refresh());
-  await tabs.select('today');
+  await settle(first, 1500); performance.mark('fp-today');
+  await settle(tabs.select('today'), 600); performance.mark('fp-select');
   setTimeout(() => $('#boot').classList.add('gone'), 120);
   setTimeout(() => $('#boot').remove(), 500);
+  await settle(Promise.all(rest), 1500); performance.mark('fp-rest');
   updateWorkoutBar();
   if (!S.profile) await onboarding();
   else if (!isStandalone() && window.matchMedia('(pointer: coarse)').matches && !sessionStorage.getItem('fp.gate')) { sessionStorage.setItem('fp.gate', '1'); showInstall(true); }

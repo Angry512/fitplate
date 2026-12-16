@@ -39,20 +39,50 @@ const isPart = f => (f.tags || '').includes('b');
 
 const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['mine', 'Mine']];
 const srcOk = (f, k) => k === 'indian' ? f.src.startsWith('Indian') : k === 'rest' ? !!f.rest : k === 'usda' ? !!f.usda : k === 'mine' ? f.src === 'My foods' : true;
+/* bounded edit distance (Levenshtein with transpositions); returns max+1 when over max */
+function editDist(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let pp = null, p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i]; let lo = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, pp[j - 2] + 1);
+      c.push(v); if (v < lo) lo = v;
+    }
+    if (lo > max) return max + 1;
+    pp = p; p = c;
+  }
+  return p[b.length];
+}
+const wordsOf = f => f._w || (f._w = [...new Set(f.q.split(/[^a-z0-9]+/).filter(w => w.length > 2))]);
+function fuzzyHit(f, w) {
+  if (w.length < 4) return false;
+  const max = w.length >= 7 ? 2 : 1;
+  return wordsOf(f).some(x => (x[0] === w[0] || x[1] === w[1]) && Math.abs(x.length - w.length) <= max + 4 && (editDist(w, x, max) <= max || (x.length > w.length && editDist(w, x.slice(0, w.length), max) <= max)));
+}
 function search(q, limit = 60, src = 'all') {
-  const t = q.toLowerCase().trim().split(/\s+/).filter(Boolean); if (!t.length) return [];
-  const out = [];
-  for (const f of FOODS) {
-    if (src !== 'all' && !srcOk(f, src)) continue;
-    let sc = 0;
+  const ql = q.toLowerCase().trim(), t = ql.split(/\s+/).filter(Boolean); if (!t.length) return [];
+  const score = (f, fuzzy) => {
+    let sc = 0, miss = 0;
     for (const w of t) {
       let i = f.q.indexOf(w);
       if (i < 0 && w.length > 3 && w.endsWith('s')) i = f.q.indexOf(w.slice(0, -1));
-      if (i < 0) { sc = -1; break; }
+      if (i < 0) { if (fuzzy && fuzzyHit(f, w)) { miss++; sc += 2; continue; } return -1; }
       sc += (i === 0 || ' (/'.includes(f.q[i - 1])) ? 3 : 1;
     }
-    if (sc > 0) { const ln = f.name.toLowerCase(); if (ln === q.toLowerCase().trim() || ln === q.toLowerCase().trim().replace(/s$/, '')) sc += 4; if (ln.startsWith(t[0])) sc += 2; if (isPart(f)) sc -= 1; if (!f.usda) sc += 1; if (S.recent.includes(f.id)) sc += 2; out.push([sc, f]); }
-  }
+    if (fuzzy && !miss) return -1; // already found by the exact pass
+    const ln = f.name.toLowerCase();
+    if (ln === ql || ln === ql.replace(/s$/, '')) sc += 4;
+    else { const base = ln.split(/ \(|, | \/ /)[0]; if (base === ql || base === ql.replace(/s$/, '')) sc += 3; }
+    if (ln.startsWith(t[0])) sc += 2;
+    if (isPart(f)) sc -= 1; if (!f.usda) sc += 1; if (S.recent.includes(f.id)) sc += 2;
+    return sc;
+  };
+  const pool = src === 'all' ? FOODS : FOODS.filter(f => srcOk(f, src));
+  const out = [];
+  for (const f of pool) { const sc = score(f, false); if (sc > 0) out.push([sc, f]); }
+  if (out.length < 8) for (const f of pool) { const sc = score(f, true); if (sc > 0) out.push([sc - 3, f]); } // spelling mistakes: "croisant", "panner", "biriyani"
   return out.sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length).slice(0, limit).map(x => x[1]);
 }
 
@@ -74,6 +104,29 @@ function foodItem(f, act = 'pickFood') {
   return `<ion-item button detail="false" data-act="${act}" data-id="${esc(f.id)}"><ion-label><div class="it-t">${esc(f.name)}</div><div class="it-s">${esc(f.s)} · ${esc(f.src)}</div></ion-label><div slot="end" class="it-r">${fmt(f.k)}<div class="p-col">${r0(f.p)}g P</div></div></ion-item>`;
 }
 
+/* recent foods: one tap re-adds the amount you logged last time */
+function lastUses() { const m = {}; Object.keys(S.logs).sort().forEach(d => S.logs[d].forEach(e => { if (e.fid) m[e.fid] = e; })); return m; }
+function recentItem(f, e) {
+  if (!e) return foodItem(f);
+  const x = etot(e);
+  return `<ion-item button detail="false" data-act="pickFood" data-id="${esc(f.id)}"><ion-label><div class="it-t">${esc(f.name)}</div><div class="it-s">last: ${qtyLabel(e)}${e.oil ? ` · oil ${e.oil > 0 ? '+' : ''}${e.oil} tsp` : ''}</div></ion-label><div slot="end" class="it-r">${fmt(x.k)}<div class="p-col">${r0(x.p)}g P</div></div><button slot="end" class="relog" data-act="relog" data-id="${esc(f.id)}" aria-label="Add again">${ic('add')}</button></ion-item>`;
+}
+ACT.relog = el => {
+  const e = lastUses()[el.dataset.id]; if (!e) return;
+  const am = PM(el), meal = am && am._st ? am._st.meal : mealNow(), d = U.date;
+  const n = { ...e, id: uid(), t: Date.now(), meal };
+  (S.logs[d] = S.logs[d] || []).push(n); S.recent = [e.fid, ...S.recent.filter(x => x !== e.fid)].slice(0, 40);
+  haptic(); save(); refresh();
+  undoToast(`Added ${e.name} · ${fmt(etot(n).k)} kcal to ${meal}`, () => { S.logs[d] = (S.logs[d] || []).filter(q => q.id !== n.id); });
+};
+
+/* backup nudge: at most once every 2 weeks, only once there is real data to lose */
+function needsBackup() {
+  const last = [S.lastBackup, S.backupLater].filter(Boolean).sort().pop();
+  return Object.keys(S.logs).length + S.workouts.length >= 14 && (!last || daysBetween(last, ymd()) >= 14);
+}
+ACT.backupLater = () => { S.backupLater = ymd(); save(); refresh(); };
+
 /* ---------- Today ---------- */
 function ring(eaten, target) {
   const pct = Math.min(1, eaten / Math.max(1, target)), R = 56, C = 2 * Math.PI * R;
@@ -90,6 +143,8 @@ function todayPage() {
       let h = `<div class="datenav"><ion-button fill="clear" data-act="day" data-n="-1">${ic('left')}</ion-button><ion-button fill="clear" color="medium" data-act="dayToday" class="dl">${fmtDate(U.date, { weekday: 'long', month: 'long', day: 'numeric' })}</ion-button><ion-button fill="clear" data-act="day" data-n="1" ${isToday ? 'disabled' : ''}>${ic('right')}</ion-button></div>
       <div class="card sum"><div class="ring-wrap">${ring(t.k, T.kcal)}<div class="ring-txt"><div class="big">${fmt(Math.abs(left))}</div><div class="muted sm">${left >= 0 ? 'kcal left' : 'kcal over'}</div></div></div>
       <div class="macros"><div class="muted sm">${fmt(t.k)} eaten · goal ${fmt(T.kcal)}</div>${mbar('Protein', t.p, T.protein, 'var(--fp-p)')}${mbar('Carbs', t.c, T.carbs, 'var(--fp-c)')}${mbar('Fat', t.f, T.fat, 'var(--fp-f)')}</div></div>`;
+      if (isToday && !S.weights.some(x => x.d === U.date)) { const lw = sortedWeights().pop(); h += `<div class="card wcard tap" data-act="logWeight"><span class="wci">${ic('scale')}</span><div style="flex:1;min-width:0"><div class="b">Log today's weight</div><div class="muted xs">${lw ? `Last: ${r1(lw.lb)} lb, ${relDay(lw.d).replace(/^(Today|Yesterday)$/, m => m.toLowerCase())}` : 'Weigh in each morning so FitPlate can learn your real burn'}</div></div>${ic('right', 'sm muted')}</div>`; }
+      if (isToday && needsBackup()) h += `<div class="card wcard"><span class="wci" style="background:#3a2a00;color:#ffd60a">${ic('download')}</span><div style="flex:1;min-width:0" class="tap" data-act="exportData"><div class="b">Back up your data</div><div class="muted xs">${S.lastBackup ? `Last backup ${daysBetween(S.lastBackup, ymd())} days ago` : 'Everything lives only on this phone'}. Tap to save a copy to Files.</div></div><button class="xbtn" data-act="backupLater" aria-label="Later">${ic('close', 'sm')}</button></div>`;
       if (!list.length) {
         const y = S.logs[addDays(U.date, -1)] || [];
         if (y.length) h += `<div class="pad"><ion-button expand="block" fill="outline" data-act="copyDay">${ic('copy', 'sm')}&nbsp; Copy yesterday (${plural(y.length, 'item')})</ion-button></div>`;
@@ -111,8 +166,9 @@ function todayPage() {
 }
 ACT.day = el => { const nd = addDays(U.date, +el.dataset.n); if (nd <= ymd()) { U.date = nd; refresh(); } };
 ACT.dayToday = () => { U.date = ymd(); refresh(); };
-ACT.delEntry = el => { const fe = findEntry(el.dataset.id); if (fe) { S.logs[fe.d].splice(fe.i, 1); save(); } refresh(); };
-ACT.copyDay = () => { const y = S.logs[addDays(U.date, -1)] || []; S.logs[U.date] = (S.logs[U.date] || []).concat(y.map(e => ({ ...e, id: uid(), t: Date.now() }))); save(); refresh(); toast('Copied yesterday'); };
+function removeEntry(id) { const fe = findEntry(id); if (!fe) return; S.logs[fe.d].splice(fe.i, 1); save(); undoToast(`Removed ${fe.e.name}`, () => (S.logs[fe.d] = S.logs[fe.d] || []).splice(fe.i, 0, fe.e)); }
+ACT.delEntry = el => { removeEntry(el.dataset.id); refresh(); };
+ACT.copyDay = () => { const d = U.date, y = S.logs[addDays(d, -1)] || [], add = y.map(e => ({ ...e, id: uid(), t: Date.now() })), ids = new Set(add.map(e => e.id)); S.logs[d] = (S.logs[d] || []).concat(add); save(); refresh(); undoToast(`Copied ${plural(add.length, 'item')} from yesterday`, () => { S.logs[d] = (S.logs[d] || []).filter(e => !ids.has(e.id)); }); };
 ACT.saveMeal = async el => {
   const es = (S.logs[U.date] || []).filter(e => e.meal === el.dataset.meal); if (!es.length) return;
   const name = await promptBox('Save as a meal', { value: es.map(e => e.name.split(' (')[0]).slice(0, 3).join(' + '), message: 'Log it again later in one tap.' });
@@ -128,7 +184,7 @@ function pSync(m) { const i = $('#pqIn', m); if (i && +i.value > 0) m._st.qty = 
 async function portionSheet(f, { entry, meal, date, onDone } = {}) {
   const st = { qty: entry ? entry.qty : 1, oil: entry ? entry.oil || 0 : 0, meal: entry ? entry.meal : meal || mealNow(), u: f.per ? (entry && entry.u !== undefined ? entry.u : f.du) : undefined };
   const m = await openModal({
-    sheet: true, bp: [0, 0.82, 1], init: 0.82, noHeader: true,
+    sheet: true, bp: [0, 0.82, 1], init: 0.82, noHeader: true, props: { _st: st, _f: f, _entry: entry, _date: date, _done: onDone },
     render: () => {
       const fu = withUnit(f, st.u), grams = st.u === 'g';
       const x = etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil });
@@ -144,7 +200,6 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       <div class="btn-row">${entry ? `<ion-button class="big" color="danger" fill="outline" data-act="pdel">Delete</ion-button><ion-button class="big" data-act="psave">Save</ion-button>` : `<ion-button class="big" expand="block" data-act="padd">Add · ${fmt(x.k)} kcal</ion-button>`}</div></div>`;
     }
   });
-  m._st = st; m._f = f; m._entry = entry; m._date = date; m._done = onDone;
   return m;
 }
 const PM = el => el.closest('ion-modal');
@@ -164,15 +219,15 @@ INP.pqIn = el => {
 };
 CHG.poil = el => { const m = PM(el); m._st.oil = +el.value; m._render(); };
 CHG.pmeal = el => { const m = PM(el); m._st.meal = el.value; m._render(); };
-ACT.padd = el => { const m = PM(el); pSync(m); const st = m._st, fu = withUnit(m._f, st.u); logFood(fu, st.qty, st.meal, st.oil, m._date); toast(`Added ${m._f.name} · ${fmt(etot({ ...fu, qty: st.qty, oil: st.oil }).k)} kcal`, 'success'); m.dismiss(); refresh(); m._done && m._done(); };
+ACT.padd = el => { const m = PM(el); pSync(m); haptic(); const st = m._st, fu = withUnit(m._f, st.u); logFood(fu, st.qty, st.meal, st.oil, m._date); toast(`Added ${m._f.name} · ${fmt(etot({ ...fu, qty: st.qty, oil: st.oil }).k)} kcal`, 'success'); m.dismiss(); refresh(); m._done && m._done(); };
 ACT.psave = el => { const m = PM(el); pSync(m); const st = m._st; Object.assign(m._entry, { qty: st.qty, oil: st.oil, meal: st.meal }); if (m._f.per) { const fu = withUnit(m._f, st.u); Object.assign(m._entry, { k: r1(fu.k), p: r1(fu.p), c: r1(fu.c), f: r1(fu.f), s: fu.s, u: st.u }); } save(); m.dismiss(); refresh(); };
-ACT.pdel = el => { const m = PM(el), fe = findEntry(m._entry.id); if (fe) { S.logs[fe.d].splice(fe.i, 1); save(); } m.dismiss(); refresh(); };
+ACT.pdel = el => { const m = PM(el); removeEntry(m._entry.id); m.dismiss(); refresh(); };
 
 /* ---------- Add food sheet ---------- */
 ACT.openAdd = async el => {
   const st = { meal: el.dataset.meal || (U.date === ymd() ? mealNow() : 'Lunch'), q: '', seg: 'recent', src: 'all' };
   const m = await openModal({
-    title: 'Add Food', end: `<ion-button strong="true" data-act="closeTop">Done</ion-button>`,
+    title: 'Add Food', end: `<ion-button strong="true" data-act="closeTop">Done</ion-button>`, props: { _st: st, _live: true },
     search: `<ion-toolbar><ion-searchbar data-inp="addQ" placeholder="Search ${fmt(FOODS.length)} foods" debounce="100" show-clear-button="focus"></ion-searchbar></ion-toolbar>
       <ion-toolbar><ion-segment value="${st.meal}" data-chg="addMeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment></ion-toolbar>`,
     render: () => {
@@ -183,12 +238,13 @@ ACT.openAdd = async el => {
       let h = `<div class="grid2" style="margin-top:12px"><ion-button fill="outline" data-act="quickAdd">${ic('bolt', 'sm')}&nbsp;Quick calories</ion-button><ion-button fill="outline" data-act="newFood">${ic('plusbox', 'sm')}&nbsp;New food</ion-button></div>
       <div class="chips">${[['recent', 'Recent'], ['meals', 'My meals'], ['indian', 'Indian'], ['mine', 'My foods']].map(([k, l]) => `<button class="chip ${st.seg === k ? 'on' : ''}" data-act="addSeg" data-v="${k}">${l}</button>`).join('')}</div>`;
       if (st.seg === 'recent') {
-        const r = S.recent.map(id => byId[id]).filter(Boolean);
-        h += r.length ? `<ion-list inset="true" class="inset">${r.map(f => foodItem(f)).join('')}</ion-list>` : `<div class="empty">${ic('history')}<br>Foods you log show up here for one-tap re-adding.</div>`;
+        const r = S.recent.map(id => byId[id]).filter(Boolean), lu = lastUses();
+        h += r.length ? `<ion-list inset="true" class="inset">${r.map(f => recentItem(f, lu[f.id])).join('')}</ion-list><div class="muted xs center">Tap <b>+</b> to add the same amount as last time, or tap the name to change it.</div>` : `<div class="empty">${ic('history')}<br>Foods you log show up here for one-tap re-adding.</div>`;
       } else if (st.seg === 'meals') {
         h += S.meals.length ? `<ion-list inset="true" class="inset">${S.meals.map(ml => { const t = ml.items.reduce((a, e) => { const x = etot(e); a.k += x.k; a.p += x.p; return a; }, { k: 0, p: 0 }); return `<ion-item-sliding><ion-item button detail="false" data-act="logMeal" data-id="${ml.id}"><ion-label><div class="it-t">${esc(ml.name)}</div><div class="it-s">${ml.items.map(e => esc(e.name)).join(', ')}</div></ion-label><div slot="end" class="it-r">${fmt(t.k)}<div class="p-col">${r0(t.p)}g P</div></div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delMeal" data-id="${ml.id}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list><div class="muted xs center">Tap to add the whole meal. Swipe left to delete.</div>` : `<div class="empty">${ic('bookmark')}<br>On Today, tap <b>Save</b> under a meal (for example your usual dal-roti-sabzi). It then shows up here.</div>`;
       } else if (st.seg === 'indian') {
-        h += Object.keys(window.INDIAN).map(cat => `<ion-list inset="true" class="inset"><ion-list-header class="mh">${cat}</ion-list-header>${FOODS.filter(f => f.cat === cat).map(f => foodItem(f)).join('')}</ion-list>`).join('');
+        const cats = Object.keys(window.INDIAN), cat = cats.includes(st.cat) ? st.cat : cats[0];
+        h += `<div class="chips">${cats.map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-act="addCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div><ion-list inset="true" class="inset">${FOODS.filter(f => f.cat === cat).map(f => foodItem(f)).join('')}</ion-list>`;
       } else {
         const mine = FOODS.filter(f => f.src === 'My foods');
         h += mine.length ? `<ion-list inset="true" class="inset">${mine.map(f => foodItem(f)).join('')}</ion-list>` : `<div class="empty">Foods you create are saved here.</div>`;
@@ -196,12 +252,12 @@ ACT.openAdd = async el => {
       return h;
     }
   });
-  m._st = st; m._live = true;
 };
 ACT.closeTop = el => closeModal(el);
 INP.addQ = el => { const m = PM(el); m._st.q = el.value || ''; m._render(); };
 CHG.addMeal = el => { const m = PM(el); m._st.meal = el.value; m._render(); };
 ACT.addSrc = el => { const m = PM(el); m._st.src = el.dataset.v; m._render(); };
+ACT.addCat = el => { const m = PM(el); m._st.cat = el.dataset.v; m._render(); const c = $('.mbody .chips + .chips .chip.on', m); c && c.scrollIntoView({ inline: 'center', block: 'nearest' }); };
 ACT.addSeg = el => { const m = PM(el); m._st.seg = el.dataset.v; m._render(); };
 ACT.pickFood = el => { const f = byId[el.dataset.id], am = PM(el); if (am && am._st) portionSheet(f, { meal: am._st.meal, date: U.date }); else portionSheet(f, { date: el.closest('.fp-eat') ? ymd() : U.date }); };
 ACT.logMeal = el => { const m = PM(el), ml = S.meals.find(x => x.id === el.dataset.id); const meal = m._st.meal; ml.items.forEach(e => (S.logs[U.date] = S.logs[U.date] || []).push({ ...e, id: uid(), t: Date.now(), meal })); save(); toast(`Added ${ml.name}`, 'success'); refresh(); };
@@ -211,7 +267,7 @@ ACT.delMeal = async el => { if (await confirmBox('Delete saved meal?', '', 'Dele
 async function foodForm({ title, name = '', save: saveDefault = false }) {
   const am = topModal(); const meal = am && am._st ? am._st.meal : mealNow();
   const m = await openModal({
-    sheet: true, bp: [0, 0.92], init: 0.92, noHeader: true,
+    sheet: true, bp: [0, 0.92], init: 0.92, noHeader: true, props: { _meal: meal },
     render: () => `<div class="sheet-pad"><div class="sh-title">${esc(title)}</div>
       <div class="formgrid" style="margin-top:12px"><label class="span2">Name<input class="field" id="nfName" value="${esc(name)}" placeholder="e.g. Mom's aloo matar"></label>
       <label class="span2">Serving<input class="field" id="nfServ" value="1 serving"></label>
@@ -220,7 +276,6 @@ async function foodForm({ title, name = '', save: saveDefault = false }) {
       <ion-item lines="none" style="--background:transparent;--padding-start:0;margin-top:8px"><ion-toggle id="nfSave" ${saveDefault ? 'checked' : ''}>Save to My foods</ion-toggle></ion-item>
       <ion-button class="big" expand="block" data-act="nfLog">Add to ${meal}</ion-button></div>`
   });
-  m._meal = meal;
   setTimeout(() => { const i = $(saveDefault ? '#nfK' : '#nfK', m); if (i && !name) $('#nfName', m).focus(); else if (i) i.focus(); }, 400);
 }
 ACT.quickAdd = () => foodForm({ title: 'Quick add calories' });
@@ -386,7 +441,7 @@ function progressPage() {
   });
 }
 ACT.wRange = el => { U.wRange = el.dataset.v; refresh(); };
-ACT.delW = el => { S.weights = S.weights.filter(x => x.d !== el.dataset.d); save(); refresh(); };
+ACT.delW = el => { const old = S.weights.find(x => x.d === el.dataset.d); S.weights = S.weights.filter(x => x.d !== el.dataset.d); save(); refresh(); if (old) undoToast(`Removed ${r1(old.lb)} lb on ${fmtDate(old.d, { month: 'short', day: 'numeric' })}`, () => { if (!S.weights.some(x => x.d === old.d)) S.weights.push(old); }); };
 ACT.logWeight = async () => {
   const m = await openModal({
     sheet: true, bp: [0, 0.6], init: 0.6, noHeader: true,
