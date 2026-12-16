@@ -141,12 +141,12 @@ function renderWorkout() {
       <table class="sets"><tr><th>Set</th><th>Previous</th><th>${cols[0]}</th><th>${cols[1]}</th><th>${ic('check', 'sm')}</th></tr>`;
     x.sets.forEach((s, j) => {
       const label = s.kind === 'w' ? 'W' : s.kind === 'd' ? 'D' : s.kind === 'f' ? 'F' : String(++n);
-      const p = prevFor(prev, x.sets, j), pt = p ? setText(e, p) : '—';
+      const p = prevFor(prev, x.sets, j), pt = p ? setText(e, p) : '—', ph = p || (!s.done && x.sets.slice(0, j).reverse().find(q => q.done)) || null; // greyed hint = what ✓ will log
       const isPR = e.type !== 'cardio' && e.type !== 'time' && isWork(s) && pbest > 0 && e1rm(loadOf(e, s, a.date), +s.r) > pbest + 0.01;
       h += `<tr class="${s.done ? 'done' : ''}"><td class="sn"><button class="${s.kind}" data-act="setKind" data-i="${i}" data-j="${j}">${label}</button></td>
         <td class="prev" data-act="usePrev" data-i="${i}" data-j="${j}">${esc(pt)}${isPR ? '<span class="pr-badge">PR</span>' : ''}</td>
-        <td><input type="number" inputmode="decimal" step="any" value="${esc(s[keys[0]])}" placeholder="${p ? esc(p[keys[0]] ?? '') : ''}" data-inp="setV" data-i="${i}" data-j="${j}" data-k="${keys[0]}"></td>
-        <td><input type="number" inputmode="${keys[1] === 'd' ? 'decimal' : 'numeric'}" step="any" value="${esc(s[keys[1]])}" placeholder="${p ? esc(p[keys[1]] ?? '') : ''}" data-inp="setV" data-i="${i}" data-j="${j}" data-k="${keys[1]}"></td>
+        <td><input type="number" inputmode="decimal" step="any" value="${esc(s[keys[0]])}" placeholder="${ph ? esc(ph[keys[0]] ?? '') : ''}" data-inp="setV" data-i="${i}" data-j="${j}" data-k="${keys[0]}"></td>
+        <td><input type="number" inputmode="${keys[1] === 'd' ? 'decimal' : 'numeric'}" step="any" value="${esc(s[keys[1]])}" placeholder="${ph ? esc(ph[keys[1]] ?? '') : ''}" data-inp="setV" data-i="${i}" data-j="${j}" data-k="${keys[1]}"></td>
         <td class="ck"><button data-act="setDone" data-i="${i}" data-j="${j}">${ic('check', 'sm')}</button></td></tr>`;
     });
     h += `</table><button class="addset" data-act="addSet" data-i="${i}">+ Add Set</button></div>`;
