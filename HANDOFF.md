@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-16, v2.4.1)
+# FitPlate: handoff (last updated 2026-12-16, v2.5)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -43,6 +43,14 @@ After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant
 - **UX**: Undo on deleting food, weigh-ins and copy-yesterday; "Log today's weight" card; backup reminder every 14 days (S.lastBackup, S.backupLater); haptic tick on iOS 18+ (hidden native switch); startup builds Today first and never waits on the other tabs.
 - **Bug fixed**: sheets attached their state only after the open animation, so a tap or keystroke during the animation could crash or log to the wrong meal. openModal now takes `props`/`onCreate` applied before present().
 - **Independent review of v2.4 (v2.4.1)**: a fresh Claude reviewer found 6 issues, all fixed: typo search matched category words (now name + aliases only, same first letter, ranked by edit distance, runs only when the exact pass finds < 3); the haptic switch could steal keyboard focus (label hidden, focus restored); a double-tapped Undo restored twice (one-shot handler, only the latest Undo kept); calendar mark mode stayed on after leaving the tab and could silently delete visits (resets on tab change, Undo on removal, Health/lift days left alone); the check-in parser missed run-together entries, NaN times, UTC timestamps and "p.m."; Undo order.
+
+## v2.5 (2026-12-16): "keep improving it"
+- **Recipe builder** (Add Food › My foods › Build a recipe): search ingredients, set amounts and units, number of servings and serving name; saves as a custom food with `.rec {n, items}` so it can be reopened and edited. Ingredient rows snapshot macros per unit.
+- **70 raw ingredients** (`window.INGREDIENTS` in data.js, ids `ig-…`, flag `.ingr`): per 100 g with kitchen portions. Ranked first in the recipe builder (`search(q, n, src, true)`), ranked below cooked dishes when logging a meal unless the search says dry/raw.
+- **My foods**: swipe to Edit (form or recipe) or Delete (with Undo). Edits change future logs only; logged entries keep their snapshot.
+- **Exercises**: 25 Planet Fitness-style additions (Smith variations, selectorized machines, Arc Trainer, 30-minute circuit), appended only. Equipment filter chips in the picker.
+- **Ready-made splits** (Lifts › Routines): Push/Pull/Legs, Upper/Lower, Full body, using PF equipment (`RT_TEMPLATES` in lifts.js).
+- Smaller: one full "First time" tip per workout then one-liners; weigh-in list shows 10 with Show all; "1 day this week"; one-word searches prefer plain/cooked versions.
 - Testing note: the built-in test browser pauses requestAnimationFrame, so Ionic animations never finish there; test logic with JS, and serve files with `Cache-Control: no-store` so reloads pick up edits (plain `http.server` lets the browser cache old JS).
 
 ## Status

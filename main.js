@@ -1,6 +1,6 @@
 'use strict';
 /* FitPlate main: profile tab, onboarding, install guide, boot. */
-const APP_VERSION = '2.5.1';
+const APP_VERSION = '2.5.2';
 const ACTS = [[1.2, 'Mostly sitting'], [1.375, 'Light (1-3 workouts/wk)'], [1.55, 'Moderate (3-5 workouts/wk)'], [1.725, 'Very active (6-7 hard/wk)']];
 
 function profileForm(p) {

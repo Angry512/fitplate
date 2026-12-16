@@ -263,3 +263,9 @@ body.flash::after { content: ''; position: fixed; inset: 0; background: rgba(48,
 
 .coach.mini { display: block; padding: 8px 12px; font-size: 13px; }
 .coach.mini em { float: none; display: inline; font-size: 12px; }
+
+.pnudge { padding: 12px 14px; }
+.pn-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; margin-bottom: 4px; }
+.pn-r { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: .5px solid var(--fp-line); }
+.pn-r .b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pnudge .muted.xs { margin-top: 8px; }

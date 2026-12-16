@@ -117,6 +117,19 @@ function foodItem(f, act = 'pickFood') {
 
 /* recent foods: one tap re-adds the amount you logged last time */
 function lastUses() { const m = {}; Object.keys(S.logs).sort().forEach(d => S.logs[d].forEach(e => { if (e.fid) m[e.fid] = e; })); return m; }
+/* afternoon/evening and well behind on protein: the most protein-dense foods you already eat, one tap to add */
+function proteinNudge(T, t, left) {
+  const need = T.protein - t.p;
+  if (new Date().getHours() < 15 || need < 30 || left < 150 || U.protHide === ymd()) return '';
+  const lu = lastUses();
+  const c = S.recent.map(id => byId[id] && lu[id] ? { f: byId[id], e: lu[id], x: etot(lu[id]) } : null)
+    .filter(o => o && o.x.p >= 12 && o.x.k <= left + 50).sort((a, b) => b.x.p / b.x.k - a.x.p / a.x.k).slice(0, 3);
+  if (!c.length) return '';
+  return `<div class="card pnudge"><div class="pn-h"><span><b class="p-col">${r0(need)}g protein</b> to go with ${fmt(left)} kcal left</span><button class="xbtn" data-act="protHide" aria-label="Hide for today">${ic('close', 'sm')}</button></div>
+    ${c.map(o => `<div class="pn-r"><div style="flex:1;min-width:0"><div class="it-t">${esc(o.f.name)}</div><div class="it-s">${qtyLabel(o.e)} · ${fmt(o.x.k)} kcal</div></div><span class="p-col b">${r0(o.x.p)}g</span><button class="relog" data-act="relog" data-id="${esc(o.f.id)}" aria-label="Add">${ic('add')}</button></div>`).join('')}
+    <div class="muted xs">Your own foods with the most protein per calorie. + adds your usual amount to ${mealNow()}.</div></div>`;
+}
+ACT.protHide = () => { U.protHide = ymd(); refresh(); };
 function recentItem(f, e) {
   if (!e) return foodItem(f);
   const x = etot(e);
@@ -155,6 +168,7 @@ function todayPage() {
       <div class="card sum"><div class="ring-wrap">${ring(t.k, T.kcal)}<div class="ring-txt"><div class="big">${fmt(Math.abs(left))}</div><div class="muted sm">${left >= 0 ? 'kcal left' : 'kcal over'}</div></div></div>
       <div class="macros"><div class="muted sm">${fmt(t.k)} eaten · goal ${fmt(T.kcal)}</div>${mbar('Protein', t.p, T.protein, 'var(--fp-p)')}${mbar('Carbs', t.c, T.carbs, 'var(--fp-c)')}${mbar('Fat', t.f, T.fat, 'var(--fp-f)')}</div></div>`;
       if (isToday && !S.weights.some(x => x.d === U.date)) { const lw = sortedWeights().pop(); h += `<div class="card wcard tap" data-act="logWeight"><span class="wci">${ic('scale')}</span><div style="flex:1;min-width:0"><div class="b">Log today's weight</div><div class="muted xs">${lw ? `Last: ${r1(lw.lb)} lb, ${relDay(lw.d).replace(/^(Today|Yesterday)$/, m => m.toLowerCase())}` : 'Weigh in each morning so FitPlate can learn your real burn'}</div></div>${ic('right', 'sm muted')}</div>`; }
+      if (isToday) h += proteinNudge(T, t, left);
       if (isToday && needsBackup()) h += `<div class="card wcard"><span class="wci" style="background:#3a2a00;color:#ffd60a">${ic('download')}</span><div style="flex:1;min-width:0" class="tap" data-act="exportData"><div class="b">Back up your data</div><div class="muted xs">${S.lastBackup ? `Last backup ${daysBetween(S.lastBackup, ymd())} days ago` : 'Everything lives only on this phone'}. Tap to save a copy to Files.</div></div><button class="xbtn" data-act="backupLater" aria-label="Later">${ic('close', 'sm')}</button></div>`;
       if (!list.length) {
         const y = S.logs[addDays(U.date, -1)] || [];
@@ -399,6 +413,7 @@ function combos(R, budget, pT, n = 5) {
   for (let i = 0; i < mains.length; i++) {
     consider([mains[i]]); sides.forEach(s => consider([mains[i], s]));
     for (let j = i; j < mains.length; j++) {
+      if (Math.min(mains[i].k, mains[j].k) > 350) continue; // a second entrée only as a light add-on (nuggets, a taco), never two full meals
       consider([mains[i], mains[j]]); sides.forEach(s => consider([mains[i], mains[j], s]));
       if (small(mains[i]) && small(mains[j])) for (let l = j; l < mains.length; l++) if (small(mains[l])) consider([mains[i], mains[j], mains[l]]);
     }
@@ -407,11 +422,11 @@ function combos(R, budget, pT, n = 5) {
 }
 const comboLabel = arr => { const m = new Map(); arr.forEach(f => m.set(f, (m.get(f) || 0) + 1)); return [...m].map(([f, c]) => (c > 1 ? c + '× ' : '') + f.name).join(' + '); };
 const comboRow = (cb, R) => `<div class="combo"><div style="flex:1;min-width:0">${R ? `<div class="cr">${esc(R.name)}</div>` : ''}<div class="ct">${esc(comboLabel(cb.arr))}</div><div class="cm">${macroLine(cb)}</div></div><ion-button size="small" data-act="logCombo" data-ids="${cb.arr.map(f => f.id).join(',')}">Log</ion-button></div>`;
-function eatBudget() { const rm = remainingToday(); const def = clamp(Math.round((rm.k > 250 ? rm.k : 600) / 50) * 50, 300, 1500); return { rm, budget: U.budget || def, pT: Math.max(30, Math.min(rm.p, (U.budget || def) / rm.T.kcal * rm.T.protein * 1.2)) }; }
+function eatBudget() { const rm = remainingToday(), h = new Date().getHours(), left = h < 11 ? 3 : h < 16 ? 2 : 1; /* split what's left over the main meals still ahead */ const def = clamp(Math.round((rm.k > 250 ? rm.k / left : 600) / 50) * 50, 300, 1500); return { rm, budget: U.budget || def, pT: Math.max(30, Math.min(rm.p, (U.budget || def) / rm.T.kcal * rm.T.protein * 1.2)) }; }
 function budgetCard() {
   const { rm, budget } = eatBudget();
   return `<div class="card"><div class="muted sm">Left today: <b style="color:#fff">${fmt(Math.max(0, rm.k))} kcal</b> · <b class="p-col">${r0(Math.max(0, rm.p))}g protein</b></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px"><span class="muted sm">Budget for this meal</span><span><span class="budget-v" id="bv">${budget}</span> <span class="muted">kcal</span></span></div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px"><span class="muted sm">Budget for this meal${U.budget ? '' : ' <span class="xs">(today\'s calories left ÷ meals left)</span>'}</span><span><span class="budget-v" id="bv">${budget}</span> <span class="muted">kcal</span></span></div>
   <ion-range min="200" max="1500" step="50" value="${budget}" data-inp="budget" data-chg="budgetSet" aria-label="Meal budget"></ion-range></div>`;
 }
 INP.budget = el => { const b = $('#bv', el.closest('.pg')); if (b) b.textContent = el.value; };
