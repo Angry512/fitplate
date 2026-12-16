@@ -221,3 +221,5 @@ ion-footer.mfoot { background: #1c1c1e; }
 body.has-wbar .fp-page .pg { padding-bottom: 76px; }
 .barviz { gap: 0; } .barviz .side { display: flex; align-items: center; gap: 2px; z-index: 1; } .barviz .hub { width: 70px; height: 14px; background: #636366; border-radius: 3px; z-index: 1; margin: 0 2px; }
 .barviz i { position: relative; width: 15px; } .barviz i small { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; color: var(--fp-mu); font-style: normal; }
+.barviz { margin-bottom: 26px; }
+ion-segment-button ion-label { font-size: 13px; letter-spacing: -0.1px; }

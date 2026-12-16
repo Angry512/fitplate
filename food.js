@@ -37,10 +37,13 @@ if (window.USDA) {
 S.custom.forEach(c => addFood(Object.assign({}, c, { src: 'My foods', tags: c.tags || '' })));
 const isPart = f => (f.tags || '').includes('b');
 
-function search(q, limit = 50) {
+const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['mine', 'Mine']];
+const srcOk = (f, k) => k === 'indian' ? f.src.startsWith('Indian') : k === 'rest' ? !!f.rest : k === 'usda' ? !!f.usda : k === 'mine' ? f.src === 'My foods' : true;
+function search(q, limit = 60, src = 'all') {
   const t = q.toLowerCase().trim().split(/\s+/).filter(Boolean); if (!t.length) return [];
   const out = [];
   for (const f of FOODS) {
+    if (src !== 'all' && !srcOk(f, src)) continue;
     let sc = 0;
     for (const w of t) {
       let i = f.q.indexOf(w);
@@ -134,7 +137,7 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       <div class="stepper"><button data-act="pq" data-n="${grams ? -10 : -0.5}">−</button><input id="pqIn" type="number" inputmode="decimal" step="${grams ? 1 : 0.25}" value="${st.qty}" data-chg="pqIn"><button data-act="pq" data-n="${grams ? 10 : 0.5}">+</button></div>
       <div class="chips wrap" style="justify-content:center">${(grams ? [50, 100, 150, 200, 250, 300] : [0.5, 1, 1.5, 2, 3, 4]).map(v => `<button class="chip ${st.qty === v ? 'on' : ''}" data-act="pqs" data-v="${v}">${v}${grams ? 'g' : ''}</button>`).join('')}</div>
       ${hasOil ? `<div class="lbl">Oil / ghee per serving</div><ion-segment value="${st.oil}" data-chg="poil">${OIL_OPTS.map(([v, l]) => `<ion-segment-button value="${v}"><ion-label>${l}</ion-label></ion-segment-button>`).join('')}</ion-segment>` : ''}
-      <div class="lbl">Meal</div><ion-segment value="${st.meal}" data-chg="pmeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x === 'Breakfast' ? 'Bfast' : x}</ion-label></ion-segment-button>`).join('')}</ion-segment>
+      <div class="lbl">Meal</div><ion-segment value="${st.meal}" data-chg="pmeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment>
       <div class="btn-row">${entry ? `<ion-button class="big" color="danger" fill="outline" data-act="pdel">Delete</ion-button><ion-button class="big" data-act="psave">Save</ion-button>` : `<ion-button class="big" expand="block" data-act="padd">Add · ${fmt(x.k)} kcal</ion-button>`}</div></div>`;
     }
   });
@@ -158,15 +161,15 @@ ACT.pdel = el => { const m = PM(el), fe = findEntry(m._entry.id); if (fe) { S.lo
 
 /* ---------- Add food sheet ---------- */
 ACT.openAdd = async el => {
-  const st = { meal: el.dataset.meal || (U.date === ymd() ? mealNow() : 'Lunch'), q: '', seg: 'recent' };
+  const st = { meal: el.dataset.meal || (U.date === ymd() ? mealNow() : 'Lunch'), q: '', seg: 'recent', src: 'all' };
   const m = await openModal({
     title: 'Add Food', end: `<ion-button strong="true" data-act="closeTop">Done</ion-button>`,
     search: `<ion-toolbar><ion-searchbar data-inp="addQ" placeholder="Search ${fmt(FOODS.length)} foods" debounce="100" show-clear-button="focus"></ion-searchbar></ion-toolbar>
-      <ion-toolbar><ion-segment value="${st.meal}" data-chg="addMeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x === 'Breakfast' ? 'Bfast' : x}</ion-label></ion-segment-button>`).join('')}</ion-segment></ion-toolbar>`,
+      <ion-toolbar><ion-segment value="${st.meal}" data-chg="addMeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment></ion-toolbar>`,
     render: () => {
       if (st.q.trim()) {
-        const r = search(st.q);
-        return `<ion-list inset="true" class="inset">${r.map(f => foodItem(f)).join('')}<ion-item button detail="false" data-act="newFood" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('plusbox', 'sm')} Create “${esc(st.q)}”</ion-label></ion-item></ion-list>${r.length ? '' : '<div class="empty">No match. Tap Create above to add it with its label numbers.</div>'}`;
+        const r = search(st.q, 60, st.src);
+        return `<div class="chips">${SRC_FILTERS.map(([k, l]) => `<button class="chip ${st.src === k ? 'on' : ''}" data-act="addSrc" data-v="${k}">${l}</button>`).join('')}</div><ion-list inset="true" class="inset">${r.map(f => foodItem(f)).join('')}<ion-item button detail="false" data-act="newFood" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('plusbox', 'sm')} Create “${esc(st.q)}”</ion-label></ion-item></ion-list>${r.length ? (r.length >= 60 ? '<div class="muted xs center" style="margin-bottom:16px">Top 60 shown. Add another word to narrow it down (e.g. "chicken breast grilled").</div>' : '') : `<div class="empty">No match${st.src !== 'all' ? ' in this filter. Try <b>All</b>' : ''}. Or tap Create above to add it with its label numbers.</div>`}`;
       }
       let h = `<div class="grid2" style="margin-top:12px"><ion-button fill="outline" data-act="quickAdd">${ic('bolt', 'sm')}&nbsp;Quick calories</ion-button><ion-button fill="outline" data-act="newFood">${ic('plusbox', 'sm')}&nbsp;New food</ion-button></div>
       <div class="chips">${[['recent', 'Recent'], ['meals', 'My meals'], ['indian', 'Indian'], ['mine', 'My foods']].map(([k, l]) => `<button class="chip ${st.seg === k ? 'on' : ''}" data-act="addSeg" data-v="${k}">${l}</button>`).join('')}</div>`;
@@ -189,6 +192,7 @@ ACT.openAdd = async el => {
 ACT.closeTop = el => closeModal(el);
 INP.addQ = el => { const m = PM(el); m._st.q = el.value || ''; m._render(); };
 CHG.addMeal = el => { const m = PM(el); m._st.meal = el.value; m._render(); };
+ACT.addSrc = el => { const m = PM(el); m._st.src = el.dataset.v; m._render(); };
 ACT.addSeg = el => { const m = PM(el); m._st.seg = el.dataset.v; m._render(); };
 ACT.pickFood = el => { const f = byId[el.dataset.id], am = PM(el); if (am && am._st) portionSheet(f, { meal: am._st.meal, date: U.date }); else portionSheet(f, { date: el.closest('.fp-eat') ? ymd() : U.date }); };
 ACT.logMeal = el => { const m = PM(el), ml = S.meals.find(x => x.id === el.dataset.id); const meal = m._st.meal; ml.items.forEach(e => (S.logs[U.date] = S.logs[U.date] || []).push({ ...e, id: uid(), t: Date.now(), meal })); save(); toast(`Added ${ml.name}`, 'success'); refresh(); };

@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-15, v2.0)
+# FitPlate: handoff (last updated 2026-12-16, v2.2)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -23,6 +23,17 @@ After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant
 4. **Keep calorie tracking + progress** (the user liked them). → Kept and polished.
 5. **Add lift tracking**: every exercise, current weights, tables and graphs of strength over time. → The full Lifts tab (see README).
 6. **Don't add unrequested features; develop requested ones thoroughly.**
+
+## v2.1-2.2 requests (2026-12-15/16)
+- **Food list was too small** → added 5,285 USDA FNDDS foods (public domain) with real portions and a grams option (`foods-usda.js`, rebuilt by `tools/build_usda.py` from the FNDDS CSV at fdc.nal.usda.gov). About 5,600 foods in total.
+- **"Describe a food" box unused** → removed. It was offline text matching, not AI.
+- **Weekly calorie + protein averages** → Progress tab, last 8 weeks.
+- **Plate calculator** → Lifts tab and the barbell exercise menu.
+- **Progressive overload, not weight suggestions** → a double-progression coach on every exercise card, plus an explainer sheet. Rep ranges can be changed.
+- **Planet Fitness visits.** The user has an iPhone. PF has no API or export and doesn't put check-ins anywhere other apps can read. iOS Shortcuts open links in Safari, which can't see the home-screen app's storage. So FitPlate itself checks location when opened. Profile → Gym check-in saves the gym's coordinates, and opening the app within about 200 m logs a visit and auto-starts a workout (it can fill from a routine or repeat the last workout). `?checkin=1` also checks in.
+- **Apple Health.** A web app can't read HealthKit directly. Instead, Profile → Apple Health imports the Health app's "Export All Health Data" export.zip, reading only workouts and skipping duplicates. Anything the PF app or an Apple Watch saved shows up on the gym calendar. The user re-imports to bring in new workouts.
+- **No streaks for the gym** (rest days) → the calendar shows days per week and month instead.
+- Antigravity review: run with `antigravity-ide chat -r -m agent "<prompt>"` from the repo folder. The agent writes `REVIEW_ANTIGRAVITY.md`.
 
 ## Status
 Tested in a 375×812 phone viewport, with no console errors:
