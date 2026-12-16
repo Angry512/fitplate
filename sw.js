@@ -1,7 +1,7 @@
 // Bump VERSION whenever you change app files so phones pick up the update.
-const VERSION = 'fitplate-v2.0.1';
+const VERSION = 'fitplate-v2.1';
 const CDN = 'https://cdn.jsdelivr.net/npm/@ionic/core@8.8.21/';
-const SHELL = ['./', 'index.html', 'styles.css', 'core.js', 'food.js', 'lifts.js', 'main.js', 'data.js', 'exercises.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+const SHELL = ['./', 'index.html', 'styles.css', 'core.js', 'food.js', 'lifts.js', 'main.js', 'data.js', 'foods-usda.js', 'exercises.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   CDN + 'css/ionic.bundle.css', CDN + 'css/palettes/dark.always.css', CDN + 'dist/ionic/ionic.esm.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
