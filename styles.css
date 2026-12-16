@@ -243,7 +243,7 @@ body.flash::after { content: ''; position: fixed; inset: 0; background: rgba(48,
 .relog svg.i { width: 20px; height: 20px; stroke-width: 2.4; }
 .relog:active { transform: scale(.9); background: #1d4d2c; }
 
-.xbtn { background: none; border: 0; color: var(--fp-mu); padding: 6px; margin: -6px -6px -6px 0; }
+.xbtn { background: none; border: 0; color: var(--fp-mu); padding: 0; margin: -8px -8px -8px 0; min-width: 40px; min-height: 40px; display: inline-grid; place-items: center; font-size: 16px; }
 
 .chips.sm-chips { padding-top: 0; }
 .chips.sm-chips .chip { padding: 6px 12px; font-size: 13px; background: transparent; box-shadow: inset 0 0 0 1px var(--fp-line); }
