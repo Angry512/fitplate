@@ -134,7 +134,7 @@ function renderWorkout() {
   let newShown = false; // the full first-time tip shows once per workout; later new exercises get a one-liner
   a.ex.forEach((x, i) => {
     const e = exById[x.eid] || { name: 'Deleted', type: 'wr', equip: '' }, prev = prevSets(x.eid, a.editing, a), pbest = bestBefore(x.eid, a.editing, a);
-    const isNew = !prev.length && e.type === 'wr';
+    const isNew = !prev.length && e.type !== 'cardio';
     const cols = e.type === 'cardio' ? ['min', 'mi'] : e.type === 'time' ? ['lb', 'sec'] : e.type === 'bw' ? ['+lb', 'reps'] : ['lb', 'reps'];
     const keys = e.type === 'cardio' ? ['t', 'd'] : e.type === 'time' ? ['w', 't'] : ['w', 'r'];
     let n = 0;
@@ -298,7 +298,7 @@ async function workoutSummary(w, prs, edited) {
 
 /* ---------- exercise picker ---------- */
 async function pickExercises({ multi = true, onPick }) {
-  const st = { q: '', muscle: 'All', equip: U.exEquip || 'All', sel: [] };
+  const st = { q: '', muscle: 'All', equip: 'All', sel: [] };
   const recentIds = [...new Set(sortedWorkouts().reverse().flatMap(w => w.ex.map(x => x.eid)))].filter(id => exById[id]).slice(0, 10);
   const m = await openModal({
     title: multi ? 'Add Exercises' : 'Replace With', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, props: { _pick: { st, multi, onPick } },
@@ -314,7 +314,7 @@ async function pickExercises({ multi = true, onPick }) {
       const rank = e => { const n = e.name.toLowerCase(), qq = st.q.toLowerCase().trim(); return !qq ? 0 : n === qq ? -3 : n.startsWith(qq) ? -2 : n.split(/\W+/).some(w => w.startsWith(qq)) ? -1 : 0; };
       const groups = {}; list.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).forEach(e => (groups[e.muscle] = groups[e.muscle] || []).push(e));
       h += window.MUSCLES.filter(mu => groups[mu]).map(mu => `<ion-list inset="true" class="inset"><ion-list-header class="mh">${mu}</ion-list-header>${groups[mu].map(row).join('')}</ion-list>`).join('');
-      if (!list.length) h += `<div class="empty">No exercise matches “${esc(st.q)}”.</div>`;
+      if (!list.length) h += `<div class="empty">${st.q.trim() ? `No exercise matches “${esc(st.q)}”.` : 'No exercises for these filters.'}</div>`;
       h += `<div class="pad"><ion-button expand="block" fill="clear" data-act="newEx" data-name="${esc(st.q)}">${ic('plusbox', 'sm')}&nbsp; Create custom exercise</ion-button></div>`;
       return h;
     },
@@ -326,7 +326,7 @@ async function pickExercises({ multi = true, onPick }) {
 INP.exQ = el => { const m = PM(el); m._pick.st.q = el.value || ''; m._render(); };
 ACT.exMus = el => { const m = PM(el); m._pick.st.muscle = el.dataset.v; m._render(); };
 const EQUIP_FILTERS = [['All', 'Any equipment'], ['Machine', 'Machine'], ['Smith Machine', 'Smith'], ['Cable', 'Cable'], ['Dumbbell', 'Dumbbell'], ['Bodyweight', 'Bodyweight'], ['Barbell', 'Barbell']];
-ACT.exEquip = el => { const m = PM(el); m._pick.st.equip = U.exEquip = el.dataset.v; m._render(); };
+ACT.exEquip = el => { const m = PM(el); m._pick.st.equip = el.dataset.v; m._render(); };
 ACT.exTap = el => {
   const m = PM(el), P = m._pick, id = el.dataset.id;
   if (!P.multi) { m.dismiss(); P.onPick([id]); return; }

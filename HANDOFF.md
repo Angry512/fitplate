@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-16, v2.5)
+# FitPlate: handoff (last updated 2026-12-16, v2.5.3)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -51,6 +51,8 @@ After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant
 - **Exercises**: 25 Planet Fitness-style additions (Smith variations, selectorized machines, Arc Trainer, 30-minute circuit), appended only. Equipment filter chips in the picker.
 - **Ready-made splits** (Lifts › Routines): Push/Pull/Legs, Upper/Lower, Full body, using PF equipment (`RT_TEMPLATES` in lifts.js).
 - Smaller: one full "First time" tip per workout then one-liners; weigh-in list shows 10 with Show all; "1 day this week"; one-word searches prefer plain/cooked versions.
+- v2.5.2-2.5.3: Eat Out default budget = calories left ÷ main meals left, and a second entrée only as a ≤350 kcal add-on; evening protein card (after 3 pm, ≥30 g behind) lists your own most protein-dense recent foods with one-tap add; later sets show the previous set's numbers as grey hints (what ✓ logs); exercise notes ("seat 4") carry to the next session; 40px close buttons.
+- **Independent review of v2.5** found 9 issues, all fixed in v2.5.3: the recent-food search boost had been commented out by accident; one-tap re-add used stale numbers after a custom food was edited (now `freshEntry`); raw rice missing from recipe search; swiping away a half-built recipe lost it (now asks); changing an ingredient's unit reset the amount (now converts); 0 kcal recipes saved; the equipment filter stuck between pickers; Show all capped at 120; "My foods" label replacement could hit the food name. Ingredient names made distinct (Ghee (by the spoon), Onion/Potato/Tomato, raw).
 - Testing note: the built-in test browser pauses requestAnimationFrame, so Ionic animations never finish there; test logic with JS, and serve files with `Cache-Control: no-store` so reloads pick up edits (plain `http.server` lets the browser cache old JS).
 
 ## Status
