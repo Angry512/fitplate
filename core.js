@@ -21,13 +21,19 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ---------- state ---------- */
-function blank() { return { v: 2, profile: null, logs: {}, weights: [], meals: [], custom: [], recent: [], workouts: [], routines: [], customEx: [], keyLifts: [], active: null, visits: [], health: [], gym: null, exRange: {} }; }
+function blank() { return { v: 2, profile: null, logs: {}, weights: [], meals: [], custom: [], recent: [], workouts: [], routines: [], customEx: [], keyLifts: [], active: null, visits: [], health: [], gym: null, exRange: {}, missing: [] }; }
 let S;
-try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = blank(); }
+let LOAD_ERR = '', SAVE_BLOCKED = false;
+try { const raw = localStorage.getItem(KEY), j = raw ? JSON.parse(raw) : {}; if (!j || typeof j !== 'object' || Array.isArray(j)) throw 0; S = Object.assign(blank(), j); }
+catch {
+  // unreadable saved data: keep the raw text under another key before anything can overwrite it
+  S = blank(); try { const raw = localStorage.getItem(KEY); if (raw) { localStorage.setItem(KEY + '.unreadable-' + Date.now(), raw); LOAD_ERR = 'Saved data could not be read. A copy was kept; restore a backup in Profile.'; } } catch { SAVE_BLOCKED = true; LOAD_ERR = 'Saved data could not be read, and there is no room to keep a copy. Changes will not be saved until you import a backup in Profile.'; }
+}
+delete S._meta;
 delete S.settings; S.v = 2;
 ['logs'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
-['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Storage is full. Export a backup in Profile.', 'danger'); } }
+['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'missing'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
+function save() { if (SAVE_BLOCKED) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Storage is full. Export a backup in Profile.', 'danger'); } }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 const U = { date: ymd() }; // ui state (not persisted)
 
@@ -219,7 +225,7 @@ function formula() {
 }
 function slopeOf(pts) { const n = pts.length; if (n < 2) return 0; const mx = pts.reduce((a, b) => a + b.x, 0) / n, my = pts.reduce((a, b) => a + b.y, 0) / n; let nu = 0, de = 0; pts.forEach(p => { nu += (p.x - mx) * (p.y - my); de += (p.x - mx) ** 2; }); return de ? nu / de : 0; }
 function adaptive() {
-  if (!S.profile) return null;
+  if (!S.profile || isMinor()) return null; // a growing teen's weight trend is not an energy-balance signal
   const end = addDays(ymd(), -1), start = addDays(end, -27);
   const w = sortedWeights().filter(x => x.d >= start && x.d <= ymd());
   if (w.length < 5) return null;
@@ -233,18 +239,41 @@ function adaptive() {
   const wt = Math.min(1, days / 21) * Math.min(1, span / 21);
   return { obs, wt, days, span, perWeek: slope * 7, avgIn: sum / days };
 }
+/* Under 18: no adult BMR formula, no deficit, no weight goal. Calories are a reference from the US Dietary Guidelines
+   2020-2025, Table A2-2 (estimated needs by age, sex, activity: [sedentary, moderately active, active]).
+   Protein is the RDA from Table A1-2 (a minimum, not a cap). Fat 30% of calories (AMDR 25-35% for ages 4-18). */
+const DGA_KCAL = {
+  m: { 12: [1800, 2200, 2400], 13: [2000, 2200, 2600], 14: [2000, 2400, 2800], 15: [2200, 2600, 3000], 16: [2400, 2800, 3200], 17: [2400, 2800, 3200] },
+  f: { 12: [1600, 2000, 2200], 13: [1600, 2000, 2200], 14: [1800, 2000, 2400], 15: [1800, 2000, 2400], 16: [1800, 2000, 2400], 17: [1800, 2000, 2400] }
+};
+const DGA_PROT = (age, sex) => age <= 13 ? 34 : sex === 'f' ? 46 : 52;
+// age as typed, plus whole years since it was entered (so a 17-year-old's profile becomes adult on its own, never earlier)
+function ageNow(p = S.profile) { if (!p || !p.age) return 0; const since = p.ageOn || p.startDate; return +p.age + (since ? Math.floor(Math.max(0, daysBetween(since, ymd())) / 365.25) : 0); }
+const isMinor = (p = S.profile) => !!p && ageNow(p) < 18;
+const hasGoal = (p = S.profile) => !!p && !isMinor(p) && +p.goalLb > 0 && !!p.goalDate;
+function teenTargets(p) {
+  const age = clamp(ageNow(p), 12, 17), row = DGA_KCAL[p.sex === 'f' ? 'f' : 'm'][age], lvl = p.act >= 1.7 ? 2 : p.act >= 1.3 ? 1 : 0;
+  // an override (e.g. from a doctor) is used, but never below the lowest reference for the age, the sedentary level
+  const kcal = p.okcal ? Math.max(+p.okcal, row[0]) : row[lvl], protein = +p.oprot || DGA_PROT(age, p.sex);
+  const fat = Math.round(kcal * 0.3 / 9), carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
+  return { minor: true, kcal, protein, fat, carbs, ref: row, lvl, floored: !!p.okcal && +p.okcal < row[0], tdee: kcal, bmr: 0, formulaTdee: kcal, deficit: 0, ad: null, perWeek: 0, toLose: 0, daysLeft: 0 };
+}
+// a weight goal saved before v2.6 on an under-18 profile is cleared, so it can't come back on the 18th birthday unasked
+if (S.profile && isMinor() && (S.profile.goalLb || S.profile.goalDate)) { S.profile.goalLb = 0; S.profile.goalDate = ''; save(); }
+const cutting = () => { const T = targets(); return !!T && T.deficit >= 100; };
 function targets() {
   const p = S.profile; if (!p) return null;
+  if (isMinor(p)) return teenTargets(p);
   const fm = formula(), ad = adaptive();
   const tdee = ad ? ad.wt * ad.obs + (1 - ad.wt) * fm.tdee : fm.tdee;
-  const lb = curWeight(), toLose = Math.max(0, lb - p.goalLb);
-  const daysLeft = Math.max(14, daysBetween(ymd(), p.goalDate));
-  const deficit = Math.min(toLose * 3500 / daysLeft, tdee * 0.25, 1000);
+  const lb = curWeight(), toLose = hasGoal(p) ? Math.max(0, lb - p.goalLb) : 0;
+  const daysLeft = hasGoal(p) ? Math.max(14, daysBetween(ymd(), p.goalDate)) : 0;
+  const deficit = toLose > 0 ? Math.min(toLose * 3500 / daysLeft, tdee * 0.25, 1000) : 0;
   let kcal = Math.round(Math.max(tdee - deficit, fm.bmr, p.sex === 'f' ? 1200 : 1500) / 10) * 10;
-  let protein = Math.round(Math.min(lb, Math.max(p.goalLb, lb * 0.8)));
+  let protein = Math.round(Math.min(lb, Math.max(+p.goalLb || lb, lb * 0.8)));
   if (p.okcal) kcal = +p.okcal;
   if (p.oprot) protein = +p.oprot;
   const fat = Math.round(Math.max(lb * 0.3, kcal * 0.25 / 9));
   const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
-  return { kcal, protein, fat, carbs, tdee, bmr: fm.bmr, formulaTdee: fm.tdee, deficit: tdee - kcal, ad, perWeek: (tdee - kcal) * 7 / 3500, toLose, daysLeft };
+  return { kcal, protein, fat, carbs, tdee, bmr: fm.bmr, formulaTdee: fm.tdee, deficit: Math.abs(tdee - kcal) < 15 ? 0 : tdee - kcal, ad, perWeek: Math.abs(tdee - kcal) < 15 ? 0 : (tdee - kcal) * 7 / 3500, toLose, daysLeft };
 }

@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-16, v2.5.3)
+# FitPlate: handoff (last updated 2026-12-18, v2.6.0 on branch dev/v2.6-foundation, not yet deployed)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -8,9 +8,10 @@
 ```
 git clone https://github.com/Angry512/fitplate.git
 cd fitplate
-python -m http.server 8765    # open http://localhost:8765 in phone-size dev tools
+python tools/devserver.py     # http://localhost:8765 with no-store caching
+node tests/run.js && node tests/sw-sim.js
 ```
-After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant (or Antigravity, Cursor, VS Code) can continue from this file + README.md.
+After editing: run the tests, bump `VERSION` in `sw.js` and `APP_VERSION` in `main.js`, then commit and push. Read BACKLOG.md for what's next and DATA_SOURCES.md before adding any food data. Any AI assistant (or Antigravity, Cursor, VS Code) can continue from this file + README.md.
 
 ## What the user asked for (v2 feedback on v1)
 1. **Must feel like a real app, not a website**: no zoom, proper buttons, native gestures. → Rebuilt on the Ionic 8 framework (iOS mode): real tab bar, push navigation with swipe-back, bottom sheets with drag handles, swipe-to-delete, native alerts and action sheets. Pinch and double-tap zoom are blocked. Shows an install-to-home-screen guide.
@@ -54,6 +55,35 @@ After editing: bump `VERSION` in `sw.js`, then commit and push. Any AI assistant
 - v2.5.2-2.5.3: Eat Out default budget = calories left ÷ main meals left, and a second entrée only as a ≤350 kcal add-on; evening protein card (after 3 pm, ≥30 g behind) lists your own most protein-dense recent foods with one-tap add; later sets show the previous set's numbers as grey hints (what ✓ logs); exercise notes ("seat 4") carry to the next session; 40px close buttons.
 - **Independent review of v2.5** found 9 issues, all fixed in v2.5.3: the recent-food search boost had been commented out by accident; one-tap re-add used stale numbers after a custom food was edited (now `freshEntry`); raw rice missing from recipe search; swiping away a half-built recipe lost it (now asks); changing an ingredient's unit reset the amount (now converts); 0 kcal recipes saved; the equipment filter stuck between pickers; Show all capped at 120; "My foods" label replacement could hit the food name. Ingredient names made distinct (Ghee (by the spoon), Onion/Potato/Tomato, raw).
 - Testing note: the built-in test browser pauses requestAnimationFrame, so Ionic animations never finish there; test logic with JS, and serve files with `Cache-Control: no-store` so reloads pick up edits (plain `http.server` lets the browser cache old JS).
+
+## v2.6.0 (2026-12-17/18, laptop session, Claude Code): foundation release from the master brief
+The user's master brief (in this session) sets the priorities: food coverage and accuracy, logging speed, strength, an iPhone feel, data safety, $0 cost, no keys or accounts, local-first, and age-appropriate nutrition.
+- **Under-18 safety (P0).** The profile accepted ages from 12 but used adult Mifflin-St Jeor with an automatic deficit. Now, under 18: no goal, deficit or adaptive TDEE. Calories are a reference from DGA 2020-2025 Table A2-2, and protein is the RDA from Table A1-2; both were extracted from the official PDF, not recalled. Today shows "kcal eaten" with no red over-state. Progress hides goal, pace and projection. "Cut" wording only appears when an adult is actually in a deficit. `ageNow()` counts up from `profile.ageOn` (or `startDate` for old profiles). Adults: the goal is optional, and blank means maintain.
+- **Backups (P0).** Exports carry `_meta` (format, app version, counts, sha256 of the data). Import validates the structure and numbers, refuses tampered or damaged files without touching data, previews the counts and date range, keeps the current data under `fitplate.v1.preimport`, and Profile shows **Undo last import**. Unreadable saved data at startup is copied to `fitplate.v1.unreadable-<time>` before anything can overwrite it.
+- **Service worker (P0).** v2.5.3 was network-first per file with skipWaiting, so a slow or partial update could mix versions. Now each version precaches every file atomically and waits. The page switches at a safe moment (no workout, no sheet, nothing focused), otherwise it shows an "Update ready" toast. Ionic lives in a separate `ionic-8.8.21` cache that survives app updates. Simulated in Node only.
+- **Search.** Regional synonyms (begun/baingan/eggplant, doi/dahi, chingri/prawn, chapathi/roti, mach/fish…) match the name and aliases, not the category. A restaurant name in the query ("chick fil a") lists that chain. Fixed duplicate results from the typo pass. Benchmark: 50/55 → 55/55 useful top-3.
+- **Missing foods.** "Note as missing" under search results feeds a private list (Profile › Foods not found, shareable). The search also offers "Build it as a recipe".
+- **USDA importer.** It now reads the 4 MB JSON zip, keeps FDC ids, writes null rather than 0 for missing macros, and reports name collisions. The rebuild equals the old file except for ≤0.1 g rounding on 203 values. Finding: no missing macros, and 2 harmless collisions. The portion sheet shows each food's source.
+- **Licensing** (DATA_SOURCES.md): USDA is CC0 (use it). INDB has no license found and IFCT 2017 says "all rights reserved", so neither is copied. Open Food Facts is ODbL and only allowed as a separate pack.
+- **Independent review** (a fresh Claude agent, read-only, given a targeted prompt) found 12 issues. All are fixed, with tests:
+  - Recovery copies are now stored raw, expire after 14 days or at the next export, and Erase removes them. Unreadable copies can be saved or deleted from Profile.
+  - Old teen goals are cleared on load, so they can't come back at 18. A teen calorie override is floored at the sedentary reference.
+  - The remaining restriction wording for minors (Eat Out "left today", protein nudge, red/green weight changes, the weigh-in prompt, "on a cut" coaching) is now neutral, or shown only when an adult is actually cutting.
+  - The v2.5.3 Ionic cache, including lazily loaded parts, carries over on update. The Ionic core is required, so the install fails instead of leaving a blank offline app.
+  - Bad single entries are repaired or set aside instead of blocking a restore.
+  - A restaurant must be named in full ("chick" no longer means Chick-fil-A). Synonym-only matches rank lower.
+  - Fixed the blurb for an adult override with no goal.
+  - Saves are blocked while a restore is reloading.
+  - Updates: re-offered after a workout ends, unsaved Profile edits count as not safe, and no stuck state after the first install.
+  - One-button notices.
+- **Not done / next:** see BACKLOG.md. Top items: an iPhone check of v2.6, Bengali and regional dishes as documented recipes from CC0 ingredients, USDA Foundation/SR raw ingredients, calibrated katori, Recipe 2.0 yield, and exercise substitution.
+
+### iPhone checklist for v2.6 (needs the user's phone; not testable here)
+1. Open the live app after the deploy. Within a minute (or on the next open) it should switch to 2.6.0 (Profile footer) without losing data.
+2. Start a workout, close the app, deploy or wait for an update, then reopen: the workout is still there, and there's no reload until you finish it.
+3. Airplane mode: open from the home screen, search foods, log a meal, start a workout, and open Eat Out, Progress and Profile.
+4. Export a backup to Files, then import it: the preview shows the right counts, and Undo last import puts the data back.
+5. Rest timer: lock the phone during rest, then unlock. The timer is correct (it is timestamp-based). iOS does not play sound in the background.
 
 ## Status
 Tested in a 375×812 phone viewport, with no console errors:

@@ -100,9 +100,9 @@ ACT.coachInfo = el => openModal({
   <li><b>Add reps first.</b> Keep the weight and try to do one more rep on at least one set than last time.</li>
   <li><b>Add weight when you top the range.</b> Once every working set reaches the top of the range, go up the smallest step (+5 lb, or +10 lb on squats and deadlifts) and start again at the bottom.</li>
   <li><b>Form counts as progress.</b> A rep only counts if it looks like last time: same depth, full range, controlled lowering (about 2-3 seconds), no bouncing. Cleaner reps at the same weight are progress too.</li>
-  <li><b>Leave 1-3 reps in the tank</b> on most sets. Grinding to failure every set slows recovery, especially on a cut.</li>
+  <li><b>Leave 1-3 reps in the tank</b> on most sets. Grinding to failure every set slows recovery${cutting() ? ', especially on a cut' : ''}.</li>
   <li><b>Stalled 3 sessions?</b> Do one lighter session at about 90%, check sleep and protein, then build back up.</li></ol>
-  <p class="sm"><b>On a cut:</b> you eat less, so matching last week's numbers is a win and beating them is a bonus. Losing strength fast is a sign the deficit is too big or protein too low.</p>
+  ${cutting() ? `<p class="sm"><b>On a cut:</b> you eat less, so matching last week's numbers is a win and beating them is a bonus. Losing strength fast is a sign the deficit is too big or protein too low.</p>` : ''}
   ${el.dataset.id && exById[el.dataset.id] && exById[el.dataset.id].type === 'wr' ? `<div class="lbl">Rep range for ${esc(exName(el.dataset.id))}</div><div class="chips wrap">${[[3, 5], [5, 8], [6, 10], [8, 12], [10, 15], [12, 20]].map(([a, b]) => { const cur = repRange(el.dataset.id); return `<button class="chip ${cur[0] === a && cur[1] === b ? 'on' : ''}" data-act="setRange" data-id="${el.dataset.id}" data-v="${a}-${b}">${a}-${b}</button>`; }).join('')}</div>` : ''}</div>`
 });
 ACT.setRange = el => { const [a, b] = el.dataset.v.split('-').map(Number); S.exRange[el.dataset.id] = [a, b]; save(); PM(el)._render(); woRerender(); refresh(); };
@@ -284,6 +284,7 @@ ACT.woFinish = async () => {
   });
   if (a.editing && S.workouts.some(o => o.id === a.editing)) S.workouts = S.workouts.map(o => o.id === a.editing ? w : o); else S.workouts.push(w);
   S.active = null; save(); if (WM) WM.dismiss(); refresh();
+  setTimeout(() => window.offerUpdate && offerUpdate(), 4000); // an app update held back during the workout
   workoutSummary(w, prs, !!a.editing);
 };
 async function workoutSummary(w, prs, edited) {
@@ -291,7 +292,7 @@ async function workoutSummary(w, prs, edited) {
     sheet: true, bp: [0, 0.75, 1], init: 0.75, noHeader: true,
     render: () => `<div class="sheet-pad"><div class="center" style="margin-top:8px">${ic('trophy', 'lg')}</div><div class="sh-title center">${edited ? 'Workout updated' : 'Workout complete'}</div><div class="muted center sm">${esc(w.name)} · ${relDay(w.date)}</div>
       <div class="totbox"><div><div class="v">${w.end ? fmtDur(w.end - w.start) : '—'}</div><div class="l">time</div></div><div><div class="v">${fmt(workoutVolume(w))}</div><div class="l">lb volume</div></div><div><div class="v">${workoutSets(w)}</div><div class="l">sets</div></div><div><div class="v">${prs.length}</div><div class="l">PRs</div></div></div>
-      ${prs.length ? prs.map(p => `<div class="summary-pr">${ic('trophy', 'sm')}<span>${esc(p)}</span></div>`).join('') : '<div class="muted center sm">No PRs this time. Keeping your strength on a cut is a win.</div>'}
+      ${prs.length ? prs.map(p => `<div class="summary-pr">${ic('trophy', 'sm')}<span>${esc(p)}</span></div>`).join('') : `<div class="muted center sm">No PRs this time.${cutting() ? ' Keeping your strength on a cut is a win.' : ' Showing up and matching your numbers still counts.'}</div>`}
       <div class="btn-row"><ion-button class="big" fill="outline" data-act="saveAsRoutine" data-id="${w.id}">Save as routine</ion-button><ion-button class="big" data-act="closeTop">Done</ion-button></div></div>`
   });
 }
@@ -432,6 +433,10 @@ function muscleSets(days = 7) {
   S.workouts.filter(w => w.date >= start).forEach(w => w.ex.forEach(x => { const e = exById[x.eid]; if (e && e.muscle !== 'Cardio') o[e.muscle] = (o[e.muscle] || 0) + x.sets.filter(isWork).length; }));
   return o;
 }
+function strengthNote(d) {
+  if (!cutting()) return `<b>Strength since you started:</b> <span class="${d >= -0.5 ? 'up' : 'muted'}">${r1(100 + d)}%</span> of your starting best. Dips after a break or a lighter week are normal.`;
+  return `<b>Strength on your cut:</b> ${d >= -0.5 ? `you're at <span class="up">${r1(100 + d)}%</span> of your strength at cut start. That's what you want while losing weight.` : `you're at <span class="down">${r1(100 + d)}%</span> of your cut-start strength. Check that protein is hitting ${targets() ? targets().protein : ''} g, and avoid cutting too fast.`}`;
+}
 function cutBase(hist, cutStart) { const before = hist.filter(x => x.date < cutStart && x.st.best > 0); return (before.length ? before[before.length - 1] : hist[0]).st.best; }
 const delta = (v, base) => base ? (v - base) / base * 100 : 0;
 
@@ -457,7 +462,7 @@ function liftsPage() {
       h += kl.length ? `<div class="kl">${kl.map(id => {
         const hist = exHistory(id); if (!hist.length) return `<div class="card tap" data-act="openEx" data-id="${id}"><div class="kn">${esc(exFull(id))}</div><div class="kv muted">—</div></div>`;
         const cur = hist[hist.length - 1].st.best, base = cutBase(hist, cutStart), d = delta(cur, base);
-        return `<div class="card tap" data-act="openEx" data-id="${id}"><div class="kn">${esc(exFull(id))}</div><div class="kv">${r0(cur)} <span class="muted" style="font-size:13px;font-weight:500">e1RM</span></div><div class="kd ${d >= -0.5 ? 'up' : 'down'}">${d >= 0 ? '+' : ''}${r1(d)}% since cut start</div>${spark(hist.slice(-12).map(x => ({ y: x.st.best })))}</div>`;
+        return `<div class="card tap" data-act="openEx" data-id="${id}"><div class="kn">${esc(exFull(id))}</div><div class="kv">${r0(cur)} <span class="muted" style="font-size:13px;font-weight:500">e1RM</span></div><div class="kd ${d >= -0.5 ? 'up' : 'down'}">${d >= 0 ? '+' : ''}${r1(d)}% since ${cutting() ? 'cut start' : 'you started'}</div>${spark(hist.slice(-12).map(x => ({ y: x.st.best })))}</div>`;
       }).join('')}</div>` : `<div class="card muted sm">Finish a workout and your most-trained lifts show up here with estimated 1-rep max trends.</div>`;
       h += `<ion-list inset="true" class="inset" style="margin-top:18px"><ion-item button data-act="openHistory"><span slot="start">${ic('history')}</span><ion-label>Workout history</ion-label><ion-note slot="end">${S.workouts.length}</ion-note></ion-item><ion-item button data-act="openLibrary"><span slot="start">${ic('list')}</span><ion-label>Exercises & records</ion-label><ion-note slot="end">${EX.length}</ion-note></ion-item><ion-item button data-act="plateCalc"><span slot="start">${ic('plates')}</span><ion-label>Plate calculator</ion-label></ion-item><ion-item button data-act="coachInfo"><span slot="start">${ic('target')}</span><ion-label>How progressive overload works</ion-label></ion-item></ion-list>`;
       return h;
@@ -559,7 +564,7 @@ function exDetailHtml(id) {
       <div class="chips" style="padding:10px 0 0;justify-content:center">${['1M', '3M', '6M', '1Y', 'All'].map(r => `<button class="chip ${st.range === r ? 'on' : ''}" data-act="exRange" data-id="${id}" data-v="${r}">${r}</button>`).join('')}</div></div>`;
     if (e.type === 'wr' && S.profile) {
       const cutStart = S.profile.startDate || hist[0].date, base = cutBase(hist, cutStart), d = delta(last.st.best, base);
-      h += `<div class="card sm">${ic('target', 'sm')} <b>Strength on your cut:</b> ${d >= -0.5 ? `you're at <span class="up">${r1(100 + d)}%</span> of your strength at cut start. That's what you want while losing weight.` : `you're at <span class="down">${r1(100 + d)}%</span> of your cut-start strength. Check that protein is hitting ${targets() ? targets().protein : ''} g, and avoid cutting too fast.`}</div>`;
+      h += `<div class="card sm">${ic('target', 'sm')} ${strengthNote(d)}</div>`;
     }
   } else if (st.seg === 'history') {
     h += [...hist].reverse().map(x => `<div class="card"><div style="display:flex;justify-content:space-between"><div class="b">${fmtDate(x.date)}</div><div class="muted sm">${esc(x.wname)}</div></div><div class="setlist" style="margin-top:4px">${x.sets.map((s, j) => `<div class="${s.kind === 'w' ? 'w' : ''}">${s.kind === 'w' ? 'W' : j + 1}. ${esc(setText(e, s))}${e.type === 'wr' && isWork(s) ? ` <span class="muted xs">· e1RM ${r0(e1rm(+s.w, +s.r))}</span>` : ''}</div>`).join('')}</div>${e.type === 'wr' ? `<div class="muted xs" style="margin-top:4px">Volume ${fmt(x.st.vol)} lb</div>` : ''}</div>`).join('');

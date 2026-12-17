@@ -1,0 +1,51 @@
+{
+ "source": "FoodData_Central_survey_food_json_2024-10-31.zip",
+ "input_foods": 5432,
+ "skipped_infant": 145,
+ "skipped_no_energy": [],
+ "missing_macro": [],
+ "collisions": [
+  {
+   "name": "Potato, mashed, ready-to-heat",
+   "kept_fdc": 2709495,
+   "dropped_fdc": 2709507,
+   "dropped_name": "Potato, mashed, ready-to-heat, NFS",
+   "max_rel_diff": 0.0,
+   "kept": [
+    106.0,
+    1.97,
+    13.3,
+    5.01
+   ],
+   "dropped": [
+    106.0,
+    1.97,
+    13.3,
+    5.01
+   ]
+  },
+  {
+   "name": "Popsicle",
+   "kept_fdc": 2710319,
+   "dropped_fdc": 2710320,
+   "dropped_name": "Popsicle",
+   "max_rel_diff": 0.0,
+   "kept": [
+    79.0,
+    0.0,
+    19.2,
+    0.24
+   ],
+   "dropped": [
+    79.0,
+    0.0,
+    19.2,
+    0.24
+   ]
+  }
+ ],
+ "output_rows": 5285,
+ "categories": 162,
+ "kb": 755,
+ "collisions_over_10pct": 0
+}

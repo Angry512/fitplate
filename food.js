@@ -28,9 +28,9 @@ function withUnit(f, u) {
 }
 if (window.USDA) {
   const C = window.USDA.cats;
-  window.USDA.rows.forEach(([name, k, p, c, f, ci, ps, di]) => {
+  window.USDA.rows.forEach(([name, k, p, c, f, ci, ps, di, fdc]) => {
     let id = 'us-' + slug(name); while (byId[id]) id += '-';
-    const o = { id, name, per: [k, p, c, f], portions: ps ? ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }) : [], du: di, src: C[ci], usda: true, tags: '' };
+    const o = { id, name, fdc, per: [k, p, c, f], portions: ps ? ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }) : [], du: di, src: C[ci], usda: true, tags: '' };
     addFood(Object.assign(o, withUnit(o, di)));
   });
 }
@@ -40,6 +40,18 @@ if (window.USDA) {
 });
 S.custom.forEach(c => addFood(Object.assign({}, c, { src: 'My foods', tags: c.tags || '' })));
 const isPart = f => (f.tags || '').includes('b');
+/* where a food's numbers come from, shown on the portion sheet so estimates never look like lab values */
+function provenance(f) {
+  if (f.usda) return `USDA FoodData Central${f.fdc ? ` · FDC ${f.fdc}` : ''} · lab/survey data per 100 g`;
+  if (f.ingr) return 'Raw ingredient · typical values per 100 g';
+  if (f.rec) return `Your recipe · calculated from ${plural(f.rec.items.length, 'ingredient')}, an estimate`;
+  if (f.src === 'My foods' || f.src === 'Quick add') return 'Your own numbers';
+  if (f.rest === 'indian') return 'Typical restaurant estimate · varies a lot by kitchen';
+  if (f.rest) return `${f.src} published nutrition · portions vary`;
+  if ((f.src || '').startsWith('Indian')) return 'Typical home-style estimate · oil and portion change it';
+  return '';
+}
+const missingMacros = f => f.per ? ['protein', 'carbs', 'fat'].filter((_, i) => f.per[i + 1] == null) : [];
 
 const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['mine', 'Mine']];
 const srcOk = (f, k) => k === 'indian' ? f.src.startsWith('Indian') : k === 'rest' ? !!f.rest : k === 'usda' ? !!f.usda : k === 'mine' ? f.src === 'My foods' : true;
@@ -71,23 +83,61 @@ function fuzzyDist(f, w) {
   }
   return best <= max ? best : -1;
 }
+/* Regional spellings and translations: a query word also matches these (slightly lower score than the word itself).
+   Groups are symmetric; keep each word in only one group. */
+const SYN_GROUPS = [
+  'begun|baingan|baigan|brinjal|eggplant|aubergine', 'doi|dahi|curd|yogurt|yoghurt', 'chingri|prawn|shrimp|jhinga', 'chawal|chaval|rice|bhaat|bhat',
+  'mung|moong|moog|mug', 'roti|chapati|chapathi|chappati|chapatti|phulka|fulka', 'paneer|panner|paner|chhena|chena', 'mach|maach|machh|macher|machher|fish|meen|meen',
+  'aloo|alu|potato', 'gobi|gobhi|cauliflower|phulkopi', 'bhindi|okra|dherosh|bhendi|vendakkai', 'palak|spinach|palong', 'matar|mattar|mutter|peas',
+  'dal|daal|dhal|dahl|paruppu|pappu', 'chana|channa|chole|cholar|chickpea|chickpeas|garbanzo|kabuli', 'rajma|kidney', 'murgh|murg|chicken|kozhi',
+  'gosht|mutton|mangsho|mangso|goat', 'anda|egg|eggs|dim|motte|mutta', 'lauki|lau|dudhi|ghiya|sorakaya', 'kaddu|kumro|pumpkin|kaddoo', 'posto|poppy|khus',
+  'sarson|shorshe|sorshe|mustard', 'ilish|hilsa|hilsha', 'rui|rohu|ruhi', 'bhetki|barramundi', 'luchi|poori|puri', 'sabzi|sabji|subzi|torkari|tarkari|curry',
+  'shukto|shukto', 'kheer|payesh|payasam|payasa', 'besan|gram flour|chickpea flour', 'atta|wheat flour', 'maida|all purpose flour|refined flour',
+  'ghee|clarified butter', 'jeera|cumin', 'haldi|turmeric', 'imli|tamarind', 'nariyal|coconut|narkel|thengai', 'idli|idly', 'dosa|dosai|dose',
+  'sambar|sambhar|saambar', 'upma|uppittu', 'poha|chivda|aval|chira|chire', 'khichdi|khichri|khichuri|kichadi', 'biryani|biriyani|briyani|biriani',
+  'pulao|pulav|pilaf|polao', 'raita|raitha', 'lassi', 'chai|tea', 'makhana|fox nut|lotus seed', 'soya|soy|nutrela|meal maker'
+];
+const SYN = {};
+SYN_GROUPS.forEach(g => { const ws = [...new Set(g.split('|'))]; ws.forEach(w => { SYN[w] = ws.filter(x => x !== w); }); });
+const nameQ = f => f._n || (f._n = (f.name + ' ' + (f.al || '')).toLowerCase());
+const squash = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '');
 function search(q, limit = 60, src = 'all', recipe = false) {
   const ql = q.toLowerCase().trim(), t = ql.split(/\s+/).filter(Boolean); if (!t.length) return [];
+  const alts = t.map(w => SYN[w] || (w.length > 3 && w.endsWith('s') && SYN[w.slice(0, -1)]) || []);
+  const qs = squash(ql), qOne = t.length === 1 ? [t[0], t[0].replace(/s$/, ''), ...alts[0]] : [ql, ql.replace(/s$/, '')];
+  const wb = c => ' (/,-'.includes(c);
+  const at = (f, w) => { const i = f.q.indexOf(w); return i < 0 ? -1 : (i === 0 || wb(f.q[i - 1])) ? 3 : 1; };
+  const atName = (f, w) => { const s = nameQ(f), i = s.indexOf(w); return i < 0 ? -1 : (i === 0 || wb(s[i - 1])) ? 3 : 1; }; // regional spellings match the name and aliases, not the category
+  const restQ = {}; // restaurant asked for by name ("chick fil a", "chipotle")
+  window.RESTAURANTS.forEach(R => { const n = squash(R.name); if ((n.length > 3 && qs.includes(n)) || t.includes(n) || (R.id.length > 1 && t.includes(R.id))) restQ[R.id] = 1; });
+  const anyRest = Object.keys(restQ).length > 0;
   const score = (f, fuzzy) => {
-    let sc = 0, miss = 0;
-    for (const w of t) {
-      let i = f.q.indexOf(w);
-      if (i < 0 && w.length > 3 && w.endsWith('s')) i = f.q.indexOf(w.slice(0, -1));
-      if (i < 0) { const fd = fuzzy ? fuzzyDist(f, w) : -1; if (fd >= 0) { miss++; sc += 3 - fd; continue; } return -1; }
-      sc += (i === 0 || ' (/'.includes(f.q[i - 1])) ? 3 : 1;
+    let sc = 0, miss = 0, viaSyn = 0;
+    if (anyRest && f.rest && restQ[f.rest]) { if (fuzzy) return -1; // the restaurant itself matched: score the remaining words against the item
+      const rn = squash(f.src); const rest = t.filter(w => !rn.includes(squash(w))); let ok = true;
+      for (const w of rest) { const m = at(f, w); if (m < 0) { ok = false; break; } sc += m; }
+      if (ok) return sc + 20 + (rest.length ? 0 : (f.tags || '').includes('m') ? 1 : 0);
+      return -1;
+    }
+    for (let k = 0; k < t.length; k++) {
+      const w = t[k];
+      let m = at(f, w);
+      if (m < 0 && w.length > 3 && w.endsWith('s')) m = at(f, w.slice(0, -1));
+      if (m < 0) { let b = -1; for (const a of alts[k]) { const x = atName(f, a); if (x > b) b = x; } if (b > 0) { m = b - 0.5; viaSyn++; } } // a regional spelling: just below the word itself
+      if (m < 0) { const fd = fuzzy ? fuzzyDist(f, w) : -1; if (fd >= 0) { miss++; sc += 3 - fd; continue; } return -1; }
+      sc += m;
     }
     if (fuzzy && !miss) return -1; // already found by the exact pass
+    if (viaSyn) sc -= 1.5 * viaSyn;
     const ln = f.name.toLowerCase();
-    if (ln === ql || ln === ql.replace(/s$/, '')) sc += 4;
-    else if (recipe ? f.ingr : !f.ingr || /\b(dry|raw|uncooked)\b/.test(ql)) { const base = ln.split(/ \(|, | \/ /)[0]; if (base === ql || base === ql.replace(/s$/, '')) sc += 3; }
-    if (ln.startsWith(t[0])) sc += 2; if (t.every(w => ln.includes(w))) sc += 1; // matched the name itself, not just an alias
+    const own = qOne.indexOf(ln); // the typed word scores higher than a regional spelling of it
+    if (own >= 0) sc += own < 2 ? 4 : 1.5;
+    else if (recipe ? f.ingr : !f.ingr || /\b(dry|raw|uncooked)\b/.test(ql)) { const base = ln.split(/ \(|, | \/ /)[0], ob = qOne.indexOf(base); if (ob >= 0) sc += ob < 2 ? 3 : 1.5; }
+    if (ln.startsWith(t[0])) sc += 2; else if (alts[0].some(a => ln.startsWith(a))) sc += 1.5;
+    if (t.every((w, k) => ln.includes(w) || alts[k].some(a => ln.includes(a)))) sc += 1; // matched the name itself, not just an alias
     if (t.length === 1) { const pl = ln.match(/\b(plain|cooked|boiled|steamed|regular|homemade|home)\b/g); if (pl && !recipe && t[0] === ln.split(/[ ,(]/)[0] && (ln.split(',').length <= 2 || /\bboiled\b/.test(ln))) sc += 0.5; } // one-word search: everyday versions first (cooked rice, boiled egg)
     if (isPart(f)) sc -= 1; if (!f.usda) sc += 1; if (f.ingr) sc += recipe ? 6 : /\b(dry|raw|uncooked|flour)\b/.test(ql) ? 0 : -2; // logging a meal: cooked dishes before raw ingredients
+    if (f.rest && !recipe) sc -= 1.5; // a restaurant's version only when you ask for that restaurant, or nothing else fits
     if (S.recent.includes(f.id)) sc += 2;
     return sc;
   };
@@ -123,12 +173,12 @@ function freshEntry(e) { const f = byId[e.fid]; if (!f || f.src !== 'My foods' |
 /* afternoon/evening and well behind on protein: the most protein-dense foods you already eat, one tap to add */
 function proteinNudge(T, t, left) {
   const need = T.protein - t.p;
-  if (new Date().getHours() < 15 || need < 30 || left < 150 || U.protHide === ymd()) return '';
+  if (new Date().getHours() < 15 || need < 30 || (!T.minor && left < 150) || U.protHide === ymd()) return '';
   const lu = lastUses();
   const c = S.recent.map(id => byId[id] && lu[id] ? { f: byId[id], e: lu[id], x: etot(lu[id]) } : null)
-    .filter(o => o && o.x.p >= 12 && o.x.k <= left + 50).sort((a, b) => b.x.p / b.x.k - a.x.p / a.x.k).slice(0, 3);
+    .filter(o => o && o.x.p >= 12 && (T.minor || o.x.k <= left + 50)).sort((a, b) => b.x.p / b.x.k - a.x.p / a.x.k).slice(0, 3);
   if (!c.length) return '';
-  return `<div class="card pnudge"><div class="pn-h"><span><b class="p-col">${r0(need)}g protein</b> to go with ${fmt(left)} kcal left</span><button class="xbtn" data-act="protHide" aria-label="Hide for today">${ic('close', 'sm')}</button></div>
+  return `<div class="card pnudge"><div class="pn-h"><span><b class="p-col">${r0(need)}g protein</b> to go${T.minor ? ' today' : ` with ${fmt(left)} kcal left`}</span><button class="xbtn" data-act="protHide" aria-label="Hide for today">${ic('close', 'sm')}</button></div>
     ${c.map(o => `<div class="pn-r"><div style="flex:1;min-width:0"><div class="it-t">${esc(o.f.name)}</div><div class="it-s">${qtyLabel(o.e)} · ${fmt(o.x.k)} kcal</div></div><span class="p-col b">${r0(o.x.p)}g</span><button class="relog" data-act="relog" data-id="${esc(o.f.id)}" aria-label="Add">${ic('add')}</button></div>`).join('')}
     <div class="muted xs">Your own foods with the most protein per calorie. + adds your usual amount to ${mealNow()}.</div></div>`;
 }
@@ -155,9 +205,9 @@ function needsBackup() {
 ACT.backupLater = () => { S.backupLater = ymd(); save(); refresh(); };
 
 /* ---------- Today ---------- */
-function ring(eaten, target) {
+function ring(eaten, target, neutral) {
   const pct = Math.min(1, eaten / Math.max(1, target)), R = 56, C = 2 * Math.PI * R;
-  return `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${R}" class="ring-bg"/><circle cx="66" cy="66" r="${R}" class="ring-fg ${eaten > target ? 'over' : ''}" stroke-dasharray="${C * pct} ${C}" ${pct === 0 ? 'opacity="0"' : ''} transform="rotate(-90 66 66)"/></svg>`;
+  return `<svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${R}" class="ring-bg"/><circle cx="66" cy="66" r="${R}" class="ring-fg ${eaten > target && !neutral ? 'over' : ''}" stroke-dasharray="${C * pct} ${C}" ${pct === 0 ? 'opacity="0"' : ''} transform="rotate(-90 66 66)"/></svg>`;
 }
 const mbar = (l, v, t, col) => `<div class="mb"><div class="mb-top"><span>${l}</span><span>${r0(v)} / ${r0(t)}g</span></div><div class="mb-track"><div class="mb-fill" style="width:${Math.min(100, v / Math.max(1, t) * 100)}%;background:${col}"></div></div></div>`;
 function todayPage() {
@@ -168,9 +218,9 @@ function todayPage() {
       const T = targets(); if (!T) return '';
       const t = dayTotals(U.date), list = S.logs[U.date] || [], left = T.kcal - t.k, isToday = U.date === ymd();
       let h = `<div class="datenav"><ion-button fill="clear" data-act="day" data-n="-1">${ic('left')}</ion-button><ion-button fill="clear" color="medium" data-act="dayToday" class="dl">${fmtDate(U.date, { weekday: 'long', month: 'long', day: 'numeric' })}</ion-button><ion-button fill="clear" data-act="day" data-n="1" ${isToday ? 'disabled' : ''}>${ic('right')}</ion-button></div>
-      <div class="card sum"><div class="ring-wrap">${ring(t.k, T.kcal)}<div class="ring-txt"><div class="big">${fmt(Math.abs(left))}</div><div class="muted sm">${left >= 0 ? 'kcal left' : 'kcal over'}</div></div></div>
-      <div class="macros"><div class="muted sm">${fmt(t.k)} eaten · goal ${fmt(T.kcal)}</div>${mbar('Protein', t.p, T.protein, 'var(--fp-p)')}${mbar('Carbs', t.c, T.carbs, 'var(--fp-c)')}${mbar('Fat', t.f, T.fat, 'var(--fp-f)')}</div></div>`;
-      if (isToday && !S.weights.some(x => x.d === U.date)) { const lw = sortedWeights().pop(); h += `<div class="card wcard tap" data-act="logWeight"><span class="wci">${ic('scale')}</span><div style="flex:1;min-width:0"><div class="b">Log today's weight</div><div class="muted xs">${lw ? `Last: ${r1(lw.lb)} lb, ${relDay(lw.d).replace(/^(Today|Yesterday)$/, m => m.toLowerCase())}` : 'Weigh in each morning so FitPlate can learn your real burn'}</div></div>${ic('right', 'sm muted')}</div>`; }
+      <div class="card sum"><div class="ring-wrap">${ring(t.k, T.kcal, T.minor)}<div class="ring-txt">${T.minor ? `<div class="big">${fmt(t.k)}</div><div class="muted sm">kcal eaten</div>` : `<div class="big">${fmt(Math.abs(left))}</div><div class="muted sm">${left >= 0 ? 'kcal left' : 'kcal over'}</div>`}</div></div>
+      <div class="macros"><div class="muted sm">${T.minor ? `typical for you ~${fmt(T.kcal)} kcal` : `${fmt(t.k)} eaten · goal ${fmt(T.kcal)}`}</div>${mbar('Protein', t.p, T.protein, 'var(--fp-p)')}${mbar('Carbs', t.c, T.carbs, 'var(--fp-c)')}${mbar('Fat', t.f, T.fat, 'var(--fp-f)')}</div></div>`;
+      if (isToday && !S.weights.some(x => x.d === U.date)) { const lw = sortedWeights().pop(); h += `<div class="card wcard tap" data-act="logWeight"><span class="wci">${ic('scale')}</span><div style="flex:1;min-width:0"><div class="b">Log today's weight</div><div class="muted xs">${lw ? `Last: ${r1(lw.lb)} lb, ${relDay(lw.d).replace(/^(Today|Yesterday)$/, m => m.toLowerCase())}` : (isMinor() ? 'Optional. Weigh-ins only show your trend' : 'Weigh in each morning so FitPlate can learn your real burn')}</div></div>${ic('right', 'sm muted')}</div>`; }
       if (isToday) h += proteinNudge(T, t, left);
       if (isToday && needsBackup()) h += `<div class="card wcard"><span class="wci" style="background:#3a2a00;color:#ffd60a">${ic('download')}</span><div style="flex:1;min-width:0" class="tap" data-act="exportData"><div class="b">Back up your data</div><div class="muted xs">${S.lastBackup ? `Last backup ${daysBetween(S.lastBackup, ymd())} days ago` : 'Everything lives only on this phone'}. Tap to save a copy to Files.</div></div><button class="xbtn" data-act="backupLater" aria-label="Later">${ic('close', 'sm')}</button></div>`;
       if (!list.length) {
@@ -217,7 +267,8 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       const fu = withUnit(f, st.u), grams = st.u === 'g';
       const x = etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil });
       const hasOil = (f.tags || '').includes('oil');
-      return `<div class="sheet-pad"><div class="sh-title">${esc(f.name)}</div><div class="muted sm">${grams ? 'by weight' : esc(fu.s)} · ${esc(f.src)}</div>
+      const pv = provenance(f), mm = missingMacros(f);
+      return `<div class="sheet-pad"><div class="sh-title">${esc(f.name)}</div><div class="muted sm">${grams ? 'by weight' : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not reported by the source: ${mm.join(', ')}. Shown as 0 in totals.</div>` : ''}
       <div class="totbox">${totInner(x)}</div>
       ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)} <span class="muted">${g}g</span></button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 g</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">grams</button></div>` : ''}
       <div class="lbl">${grams ? 'Grams' : 'Servings'}</div>
@@ -261,7 +312,7 @@ ACT.openAdd = async el => {
     render: () => {
       if (st.q.trim()) {
         const r = search(st.q, 60, st.src);
-        return `<div class="chips">${SRC_FILTERS.map(([k, l]) => `<button class="chip ${st.src === k ? 'on' : ''}" data-act="addSrc" data-v="${k}">${l}</button>`).join('')}</div><ion-list inset="true" class="inset">${r.map(f => foodItem(f)).join('')}<ion-item button detail="false" data-act="newFood" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('plusbox', 'sm')} Create “${esc(st.q)}”</ion-label></ion-item></ion-list>${r.length ? (r.length >= 60 ? '<div class="muted xs center" style="margin-bottom:16px">Top 60 shown. Add another word to narrow it down (e.g. "chicken breast grilled").</div>' : '') : `<div class="empty">No match${st.src !== 'all' ? ' in this filter. Try <b>All</b>' : ''}. Or tap Create above to add it with its label numbers.</div>`}`;
+        return `<div class="chips">${SRC_FILTERS.map(([k, l]) => `<button class="chip ${st.src === k ? 'on' : ''}" data-act="addSrc" data-v="${k}">${l}</button>`).join('')}</div><ion-list inset="true" class="inset">${r.map(f => foodItem(f)).join('')}<ion-item button detail="false" data-act="newFood" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('plusbox', 'sm')} Create “${esc(st.q)}”</ion-label></ion-item><ion-item button detail="false" data-act="newRecipe" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('list', 'sm')} Build it as a recipe</ion-label></ion-item>${isMissing(st.q) ? `<ion-item lines="none"><ion-label class="muted sm">Noted as a missing food. See Profile › Foods not found.</ion-label></ion-item>` : `<ion-item button detail="false" data-act="noteMissing" data-name="${esc(st.q)}"><ion-label class="addrow muted">${ic('bookmark', 'sm')} Not the right food? Note “${esc(st.q)}” as missing</ion-label></ion-item>`}</ion-list>${r.length ? (r.length >= 60 ? '<div class="muted xs center" style="margin-bottom:16px">Top 60 shown. Add another word to narrow it down (e.g. "chicken breast grilled").</div>' : '') : `<div class="empty">No match${st.src !== 'all' ? ' in this filter. Try <b>All</b>' : ''}. Or tap Create above to add it with its label numbers.</div>`}`;
       }
       let h = `<div class="grid2" style="margin-top:12px"><ion-button fill="outline" data-act="quickAdd">${ic('bolt', 'sm')}&nbsp;Quick calories</ion-button><ion-button fill="outline" data-act="newFood">${ic('plusbox', 'sm')}&nbsp;New food</ion-button></div>
       <div class="chips">${[['recent', 'Recent'], ['meals', 'My meals'], ['indian', 'Indian'], ['mine', 'My foods']].map(([k, l]) => `<button class="chip ${st.seg === k ? 'on' : ''}" data-act="addSeg" data-v="${k}">${l}</button>`).join('')}</div>`;
@@ -311,7 +362,17 @@ async function foodForm({ title, name = '', save: saveDefault = false, edit }) {
   setTimeout(() => { const i = $(saveDefault ? '#nfK' : '#nfK', m); if (i && !name) $('#nfName', m).focus(); else if (i) i.focus(); }, 400);
 }
 ACT.quickAdd = () => foodForm({ title: 'Quick add calories' });
-ACT.newFood = el => foodForm({ title: 'New food', name: el.dataset.name || '', save: true });
+ACT.newFood = el => { if (el.dataset.name) noteMissing(el.dataset.name, true); foodForm({ title: 'New food', name: el.dataset.name || '', save: true }); };
+/* foods you searched for and didn't find: kept only on this phone, so you can export the list to guide database additions */
+const isMissing = q => S.missing.some(x => x.q === q.trim().toLowerCase());
+function noteMissing(q, quiet) {
+  q = q.trim().toLowerCase().slice(0, 80); if (q.length < 2) return;
+  const x = S.missing.find(m => m.q === q);
+  if (x) { x.n++; x.t = ymd(); } else S.missing.unshift({ q, n: 1, t: ymd() });
+  S.missing = S.missing.slice(0, 200); save();
+  if (!quiet) { haptic(); toast(`Noted “${q}” as missing`); refresh(); }
+}
+ACT.noteMissing = el => noteMissing(el.dataset.name);
 ACT.nfSaveEdit = el => {
   const m = PM(el), v = id => $(id, m).value.trim();
   const o = { name: v('#nfName'), s: v('#nfServ') || '1 serving', k: +v('#nfK'), p: +v('#nfP') || 0, c: +v('#nfC') || 0, f: +v('#nfF') || 0 };
@@ -323,7 +384,7 @@ ACT.nfSaveEdit = el => {
 function updateCustom(id, o) {
   const c = S.custom.find(x => x.id === id); if (!c) return;
   Object.assign(c, o); save();
-  const f = byId[id]; if (f) { Object.assign(f, o); f.q = (f.name + ' ' + (f.al || '') + ' ' + f.src).toLowerCase(); delete f._w; }
+  const f = byId[id]; if (f) { Object.assign(f, o); f.q = (f.name + ' ' + (f.al || '') + ' ' + f.src).toLowerCase(); delete f._w; delete f._n; }
 }
 ACT.editMine = el => { const c = S.custom.find(x => x.id === el.dataset.id); if (!c) return; closeSliding(el); if (c.rec) openRecipe(c); else foodForm({ title: 'Edit food', edit: c }); };
 ACT.delMine = async el => {
@@ -341,7 +402,8 @@ const rcSum = items => items.reduce((a, it) => { const x = rcLine(it); a.k += x.
 function rcSnap(f, u) { const fu = withUnit(f, u); return { fid: f.id, name: f.name, u, s: fu.s, k: fu.k, p: fu.p, c: fu.c, f: fu.f }; }
 async function openRecipe(edit) {
   let rm = null;
-  const st = edit ? { name: edit.name, n: edit.rec.n, serv: edit.s, items: edit.rec.items.map(x => ({ ...x })), q: '' } : { name: '', n: 4, serv: '1 katori (bowl)', items: [], q: '' };
+  const draft = edit && edit.draftName; if (draft) edit = undefined;
+  const st = edit ? { name: edit.name, n: edit.rec.n, serv: edit.s, items: edit.rec.items.map(x => ({ ...x })), q: '' } : { name: draft ? draft.replace(/^./, c => c.toUpperCase()) : '', n: 4, serv: '1 katori (bowl)', items: [], q: '' };
   await openModal({
     title: edit ? 'Edit recipe' : 'New recipe', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, end: `<ion-button strong="true" data-act="rcSave">Save</ion-button>`, props: { _rc: st, _edit: edit, _saved: false },
     onCreate: x => { rm = x; }, canDismiss: async () => { const m = rm; if (!m || m._saved || !(st.items.length || st.name.trim())) return true; if (edit && JSON.stringify(st.items) === JSON.stringify(edit.rec.items) && st.name === edit.name && +st.n === edit.rec.n && st.serv === edit.s) return true; return confirmBox('Discard this recipe?', 'Your ingredients and amounts will be lost.', 'Discard', true); },
@@ -392,7 +454,7 @@ ACT.rcSave = el => {
   else { const c = { id: 'cu-' + uid(), ...o, tags: '', al: '' }; S.custom.push(c); save(); addFood(Object.assign({}, c, { src: 'My foods' })); toast(`Saved ${o.name}: ${o.k} kcal per serving`, 'success'); }
   haptic(); m._saved = true; m.dismiss(); refresh();
 };
-ACT.newRecipe = () => openRecipe();
+ACT.newRecipe = el => { if (el && el.dataset && el.dataset.name) noteMissing(el.dataset.name, true); openRecipe(el && el.dataset && el.dataset.name ? { draftName: el.dataset.name } : undefined); };
 
 ACT.nfLog = el => {
   const m = PM(el), v = id => $(id, m).value.trim();
@@ -431,8 +493,8 @@ const comboRow = (cb, R) => `<div class="combo"><div style="flex:1;min-width:0">
 function eatBudget() { const rm = remainingToday(), h = new Date().getHours(), left = h < 11 ? 3 : h < 16 ? 2 : 1; /* split what's left over the main meals still ahead */ const def = clamp(Math.round((rm.k > 250 ? rm.k / left : 600) / 50) * 50, 300, 1500); return { rm, budget: U.budget || def, pT: Math.max(30, Math.min(rm.p, (U.budget || def) / rm.T.kcal * rm.T.protein * 1.2)) }; }
 function budgetCard() {
   const { rm, budget } = eatBudget();
-  return `<div class="card"><div class="muted sm">Left today: <b style="color:#fff">${fmt(Math.max(0, rm.k))} kcal</b> · <b class="p-col">${r0(Math.max(0, rm.p))}g protein</b></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px"><span class="muted sm">Budget for this meal${U.budget ? '' : ' <span class="xs">(today\'s calories left ÷ meals left)</span>'}</span><span><span class="budget-v" id="bv">${budget}</span> <span class="muted">kcal</span></span></div>
+  return `<div class="card"><div class="muted sm">${rm.T.minor ? `Eaten today: <b style="color:#fff">${fmt(rm.T.kcal - rm.k)} kcal</b> · <b class="p-col">${r0(rm.T.protein - rm.p)}g protein</b>` : `Left today: <b style="color:#fff">${fmt(Math.max(0, rm.k))} kcal</b> · <b class="p-col">${r0(Math.max(0, rm.p))}g protein</b>`}</div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px"><span class="muted sm">${rm.T.minor ? 'Meal size to compare' : `Budget for this meal${U.budget ? '' : ' <span class="xs">(today\'s calories left ÷ meals left)</span>'}`}</span><span><span class="budget-v" id="bv">${budget}</span> <span class="muted">kcal</span></span></div>
   <ion-range min="200" max="1500" step="50" value="${budget}" data-inp="budget" data-chg="budgetSet" aria-label="Meal budget"></ion-range></div>`;
 }
 INP.budget = el => { const b = $('#bv', el.closest('.pg')); if (b) b.textContent = el.value; };
@@ -498,12 +560,12 @@ function weeklyHtml(T) {
   const cur = rows[0], prev = rows.slice(1).find(r => r.n);
   const lbl = r => `${fmtDate(r.ws, { month: 'short', day: 'numeric' })}`;
   return `<div class="sec-title">Weekly averages</div>
-  <div class="card"><div class="grid2b"><div><div class="muted xs">This week · kcal/day</div><div class="kpi ${cur.n && Math.abs(cur.k - T.kcal) <= T.kcal * 0.08 ? 'up' : cur.k > T.kcal ? 'down' : ''}">${cur.n ? fmt(cur.k) : '—'}</div><div class="muted xs">target ${fmt(T.kcal)}${prev ? ` · last wk ${fmt(prev.k)}` : ''}</div></div>
+  <div class="card"><div class="grid2b"><div><div class="muted xs">This week · kcal/day</div><div class="kpi ${T.minor ? '' : cur.n && Math.abs(cur.k - T.kcal) <= T.kcal * 0.08 ? 'up' : cur.k > T.kcal ? 'down' : ''}">${cur.n ? fmt(cur.k) : '—'}</div><div class="muted xs">${T.minor ? 'reference' : 'target'} ${fmt(T.kcal)}${prev ? ` · last wk ${fmt(prev.k)}` : ''}</div></div>
     <div><div class="muted xs">This week · protein/day</div><div class="kpi ${cur.n && cur.p >= T.protein * 0.9 ? 'up' : ''}">${cur.n ? r0(cur.p) + 'g' : '—'}</div><div class="muted xs">target ${T.protein}g${prev ? ` · last wk ${r0(prev.p)}g` : ''}</div></div></div>
-  <div class="wkbars">${[...rows].reverse().map(r => `<div class="wkb ${r.cur ? 'cur' : ''}"><div class="col"><i style="height:${r.n ? Math.max(3, r.k / maxK * 100) : 0}%" class="${r.k > T.kcal * 1.08 ? 'hi' : ''}"></i><b style="bottom:${T.kcal / maxK * 100}%"></b></div><span>${parseD(r.ws).getMonth() + 1}/${parseD(r.ws).getDate()}</span></div>`).join('')}</div>
+  <div class="wkbars">${[...rows].reverse().map(r => `<div class="wkb ${r.cur ? 'cur' : ''}"><div class="col"><i style="height:${r.n ? Math.max(3, r.k / maxK * 100) : 0}%" class="${r.k > T.kcal * 1.08 && !T.minor ? 'hi' : ''}"></i><b style="bottom:${T.kcal / maxK * 100}%"></b></div><span>${parseD(r.ws).getMonth() + 1}/${parseD(r.ws).getDate()}</span></div>`).join('')}</div>
   <table class="tbl" style="margin-top:10px"><tr><th>Week of</th><th class="r">kcal/day</th><th class="r">protein</th><th class="r">days</th><th class="r">avg wt</th></tr>
-  ${shown.map((r, i) => { const nx = shown[i + 1], dw = r.wt != null && nx && nx.wt != null ? r.wt - nx.wt : null; return `<tr><td>${lbl(r)}${r.cur ? ' <span class="muted xs">now</span>' : ''}</td><td class="r ${!r.n ? 'muted' : Math.abs(r.k - T.kcal) <= T.kcal * 0.08 ? 'up' : r.k > T.kcal ? 'down' : ''}">${r.n ? fmt(r.k) : '—'}</td><td class="r ${r.n && r.p >= T.protein * 0.9 ? 'up' : ''}">${r.n ? r0(r.p) + 'g' : '—'}</td><td class="r">${r.n}/7</td><td class="r">${r.wt != null ? r1(r.wt) : '—'}${dw != null ? `<div class="xs ${dw <= 0 ? 'up' : 'down'}">${dw > 0 ? '+' : ''}${dw.toFixed(1)}</div>` : ''}</td></tr>`; }).join('')}</table>
-  <div class="muted xs" style="margin-top:8px">Averages count only the days you logged food. Green calories are within 8% of target; green protein is at least 90% of target.</div></div>`;
+  ${shown.map((r, i) => { const nx = shown[i + 1], dw = r.wt != null && nx && nx.wt != null ? r.wt - nx.wt : null; return `<tr><td>${lbl(r)}${r.cur ? ' <span class="muted xs">now</span>' : ''}</td><td class="r ${!r.n ? 'muted' : T.minor ? '' : Math.abs(r.k - T.kcal) <= T.kcal * 0.08 ? 'up' : r.k > T.kcal ? 'down' : ''}">${r.n ? fmt(r.k) : '—'}</td><td class="r ${r.n && r.p >= T.protein * 0.9 ? 'up' : ''}">${r.n ? r0(r.p) + 'g' : '—'}</td><td class="r">${r.n}/7</td><td class="r">${r.wt != null ? r1(r.wt) : '—'}${dw != null ? `<div class="xs ${T.minor ? 'muted' : dw <= 0 ? 'up' : 'down'}">${dw > 0 ? '+' : ''}${dw.toFixed(1)}</div>` : ''}</td></tr>`; }).join('')}</table>
+  <div class="muted xs" style="margin-top:8px">Averages count only the days you logged food. ${T.minor ? 'Green protein is at least 90% of the reference.' : 'Green calories are within 8% of target; green protein is at least 90% of target.'}</div></div>`;
 }
 function progressPage() {
   return makePage({
@@ -515,8 +577,8 @@ function progressPage() {
       const startLb = p.startLb || p.lb, lost = startLb - trendNow;
       const rangeDays = { '1M': 30, '3M': 91, '6M': 182, 'All': 9999 }[U.wRange];
       const x0 = U.wRange === 'All' ? (w[0] ? w[0].d : ymd()) : [addDays(ymd(), -rangeDays), w[0] ? w[0].d : ymd(), addDays(ymd(), -14)].sort()[1];
-      const x1 = U.wRange === 'All' && p.goalDate > ymd() ? p.goalDate : ymd();
-      const plan = (X, Y, a, b) => {
+      const goal = hasGoal(p), x1 = goal && U.wRange === 'All' && p.goalDate > ymd() ? p.goalDate : ymd();
+      const plan = (X, Y, a, b) => { if (!goal) return '';
         const ps = parseD(p.startDate || (w[0] ? w[0].d : ymd())).getTime(), pe = parseD(p.goalDate).getTime();
         const at = t => startLb + (p.goalLb - startLb) * clamp((t - ps) / Math.max(DAY, pe - ps), 0, 1);
         const s = Math.max(a, ps), e = b; if (e <= s) return '';
@@ -528,9 +590,10 @@ function progressPage() {
       ], { x0, x1, extra: plan, yfmt: r0, minSpan: 6, empty: 'Log a weigh-in to start your chart.' });
       const ad = T.ad;
       const rate = ad ? ad.perWeek : null;
-      const needRate = -(Math.max(0, trendNow - p.goalLb)) / (Math.max(14, daysBetween(ymd(), p.goalDate)) / 7);
+      const needRate = goal ? -(Math.max(0, trendNow - p.goalLb)) / (Math.max(14, daysBetween(ymd(), p.goalDate)) / 7) : 0;
       let proj = '—';
-      if (rate && rate < -0.05 && trendNow > p.goalLb) proj = fmtDate(addDays(ymd(), Math.round((trendNow - p.goalLb) / -rate * 7)), { month: 'short', day: 'numeric' });
+      if (!goal) proj = '—';
+      else if (rate && rate < -0.05 && trendNow > p.goalLb) proj = fmtDate(addDays(ymd(), Math.round((trendNow - p.goalLb) / -rate * 7)), { month: 'short', day: 'numeric' });
       else if (trendNow <= p.goalLb) proj = 'Reached!';
       // nutrition, last 14 days
       const days = []; for (let i = 13; i >= 0; i--) { const d = addDays(ymd(), -i); days.push({ d, t: dayTotals(d) }); }
@@ -538,19 +601,19 @@ function progressPage() {
       const logged = d => d.t.n > 0;
       const l7 = days.slice(-8, -1).filter(logged), l7avg = l7.length ? l7.reduce((a, x) => a + x.t.k, 0) / l7.length : 0;
       const pHit = l7.filter(x => x.t.p >= T.protein * 0.9).length;
-      let streak = 0; for (let i = 0; ; i++) { const d = addDays(ymd(), -i); if ((S.logs[d] || []).length) streak++; else if (i > 0) break; if (i > 999) break; }
-      return `<div class="card"><div class="chart-head"><div><div class="muted sm">Trend weight</div><div class="big">${r1(trendNow)} <span class="muted" style="font-size:17px;font-weight:500">lb</span></div><div class="sm ${lost >= 0 ? 'up' : 'down'}">${lost >= 0 ? '−' : '+'}${r1(Math.abs(lost))} lb since start</div></div><div style="text-align:right"><div class="muted sm">Goal</div><div class="kpi">${p.goalLb}</div><div class="muted xs">by ${fmtDate(p.goalDate, { month: 'short', day: 'numeric' })}</div></div></div>
-        ${chart}<div class="legend"><span><i style="background:#30d158"></i>trend</span><span><i style="background:#636366;height:6px;width:6px;border-radius:50%"></i>weigh-ins</span><span><i style="background:#ffd60a"></i>plan</span></div>
+      const daysLogged = days.filter(logged).length;
+      return `<div class="card"><div class="chart-head"><div><div class="muted sm">Trend weight</div><div class="big">${r1(trendNow)} <span class="muted" style="font-size:17px;font-weight:500">lb</span></div><div class="sm ${goal ? (lost >= 0 ? 'up' : 'down') : 'muted'}">${Math.abs(lost) < 0.05 ? 'no change' : `${lost >= 0 ? '−' : '+'}${r1(Math.abs(lost))} lb`} since start</div></div>${goal ? `<div style="text-align:right"><div class="muted sm">Goal</div><div class="kpi">${p.goalLb}</div><div class="muted xs">by ${fmtDate(p.goalDate, { month: 'short', day: 'numeric' })}</div></div>` : ''}</div>
+        ${chart}<div class="legend"><span><i style="background:#30d158"></i>trend</span><span><i style="background:#636366;height:6px;width:6px;border-radius:50%"></i>weigh-ins</span>${goal ? '<span><i style="background:#ffd60a"></i>plan</span>' : ''}</div>
         <div class="chips" style="padding:10px 0 0;justify-content:center">${['1M', '3M', '6M', 'All'].map(r => `<button class="chip ${U.wRange === r ? 'on' : ''}" data-act="wRange" data-v="${r}">${r}</button>`).join('')}</div></div>
-      <div class="card"><div class="grid4"><div class="stat"><div class="v">${rate != null ? (rate > 0 ? '+' : '') + r1(rate) : '—'}</div><div class="l">lb/wk now</div></div><div class="stat"><div class="v">${r1(needRate)}</div><div class="l">lb/wk needed</div></div><div class="stat"><div class="v">${r1(Math.max(0, trendNow - p.goalLb))}</div><div class="l">lb to go</div></div><div class="stat"><div class="v" style="font-size:16px">${proj}</div><div class="l">projected</div></div></div>
-        <p class="muted sm" style="margin:12px 0 0">Burn (TDEE) <b style="color:#fff">${fmt(T.tdee)}</b> kcal/day. ${ad ? `${r0(ad.wt * 100)}% of that comes from your own data (${ad.days} logged days), and the rest from the formula.` : 'This is a formula estimate. After about 2 weeks of daily weigh-ins and logging, FitPlate learns your real burn and adjusts your target.'}</p></div>
+      ${T.minor ? '' : `<div class="card">${goal ? `<div class="grid4" style="margin-bottom:12px"><div class="stat"><div class="v">${rate != null ? (rate > 0 ? '+' : '') + r1(rate) : '—'}</div><div class="l">lb/wk now</div></div><div class="stat"><div class="v">${r1(needRate)}</div><div class="l">lb/wk needed</div></div><div class="stat"><div class="v">${r1(Math.max(0, trendNow - p.goalLb))}</div><div class="l">lb to go</div></div><div class="stat"><div class="v" style="font-size:16px">${proj}</div><div class="l">projected</div></div></div>` : ''}
+        <p class="muted sm" style="margin:0">Burn (TDEE) <b style="color:#fff">${fmt(T.tdee)}</b> kcal/day. ${ad ? `${r0(ad.wt * 100)}% of that comes from your own data (${ad.days} logged days), and the rest from the formula.` : 'This is a formula estimate. After about 2 weeks of daily weigh-ins and logging, FitPlate learns your real burn and adjusts your target.'}</p></div>`}
       <div class="sec-title">Calories, last 14 days</div>
-      <div class="card"><div class="bars">${days.map((x, i) => { const v = x.t.k, pct = v / maxK * 100, cls = !logged(x) ? '' : v > T.kcal * 1.1 ? 'hi' : 'ok'; return `<div class="bar ${cls} ${i === 13 ? 'today' : ''}" style="height:${Math.max(1.5, pct)}%"></div>`; }).join('')}<div class="tline" style="bottom:${T.kcal / maxK * 100}%"></div></div>
+      <div class="card"><div class="bars">${days.map((x, i) => { const v = x.t.k, pct = v / maxK * 100, cls = !logged(x) ? '' : v > T.kcal * 1.1 && !T.minor ? 'hi' : 'ok'; return `<div class="bar ${cls} ${i === 13 ? 'today' : ''}" style="height:${Math.max(1.5, pct)}%"></div>`; }).join('')}<div class="tline" style="bottom:${T.kcal / maxK * 100}%"></div></div>
         <div class="bar-lbls">${days.map((x, i) => `<span>${i % 2 === 1 ? parseD(x.d).toLocaleDateString(undefined, { weekday: 'narrow' }) : ''}</span>`).join('')}</div>
-        <div class="grid4" style="margin-top:12px"><div class="stat"><div class="v">${l7avg ? fmt(l7avg) : '—'}</div><div class="l">7-day avg</div></div><div class="stat"><div class="v">${fmt(T.kcal)}</div><div class="l">target</div></div><div class="stat"><div class="v">${pHit}/${l7.length || 7}</div><div class="l">protein hit</div></div><div class="stat"><div class="v">${streak}</div><div class="l">day streak</div></div></div></div>
+        <div class="grid4" style="margin-top:12px"><div class="stat"><div class="v">${l7avg ? fmt(l7avg) : '—'}</div><div class="l">7-day avg</div></div><div class="stat"><div class="v">${fmt(T.kcal)}</div><div class="l">${T.minor ? 'reference' : 'target'}</div></div><div class="stat"><div class="v">${pHit}/${l7.length || 7}</div><div class="l">protein hit</div></div><div class="stat"><div class="v">${daysLogged}/14</div><div class="l">days logged</div></div></div></div>
       ${weeklyHtml(T)}
       <div class="sec-title">Weigh-ins</div>
-      ${w.length ? `<ion-list inset="true" class="inset">${w.slice(-(U.wAll ? w.length : 10) - 1).reverse().slice(0, U.wAll ? w.length : 10).map((x, i) => { const prev = w[w.length - 2 - i]; const d = prev ? x.lb - prev.lb : 0; return `<ion-item-sliding><ion-item><ion-label><div class="it-t">${r1(x.lb)} lb</div><div class="it-s">${fmtDate(x.d)}</div></ion-label><div slot="end" class="sm ${d > 0 ? 'down' : d < 0 ? 'up' : 'muted'}">${prev ? (d > 0 ? '+' : '') + r1(d) : ''}</div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delW" data-d="${x.d}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list>${w.length > 10 ? `<div class="center"><ion-button fill="clear" size="small" data-act="wAll">${U.wAll ? 'Show fewer' : `Show all ${w.length}`}</ion-button></div>` : ''}` : ''}
+      ${w.length ? `<ion-list inset="true" class="inset">${w.slice(-(U.wAll ? w.length : 10) - 1).reverse().slice(0, U.wAll ? w.length : 10).map((x, i) => { const prev = w[w.length - 2 - i]; const d = prev ? x.lb - prev.lb : 0; return `<ion-item-sliding><ion-item><ion-label><div class="it-t">${r1(x.lb)} lb</div><div class="it-s">${fmtDate(x.d)}</div></ion-label><div slot="end" class="sm ${T.minor ? 'muted' : d > 0 ? 'down' : d < 0 ? 'up' : 'muted'}">${prev ? (d > 0 ? '+' : '') + r1(d) : ''}</div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delW" data-d="${x.d}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list>${w.length > 10 ? `<div class="center"><ion-button fill="clear" size="small" data-act="wAll">${U.wAll ? 'Show fewer' : `Show all ${w.length}`}</ion-button></div>` : ''}` : ''}
       <div class="muted xs center pad">Weigh in every morning after the bathroom, before eating. The trend line evens out water swings.</div>`;
     }
   });

@@ -1,32 +1,52 @@
 'use strict';
 /* FitPlate main: profile tab, onboarding, install guide, boot. */
-const APP_VERSION = '2.5.3';
+const APP_VERSION = '2.6.0';
 const ACTS = [[1.2, 'Mostly sitting'], [1.375, 'Light (1-3 workouts/wk)'], [1.55, 'Moderate (3-5 workouts/wk)'], [1.725, 'Very active (6-7 hard/wk)']];
 
 function profileForm(p) {
-  p = p || { sex: 'm', ft: 6, inch: 0, act: 1.55, goalDate: addDays(ymd(), 91) };
-  const inp = (id, label, val, ph = '', type = 'number', mode = 'decimal') => `<ion-item><ion-input class="r" id="${id}" label="${label}" type="${type}" inputmode="${mode}" value="${esc(val ?? '')}" placeholder="${ph}"></ion-input></ion-item>`;
+  p = p || { sex: 'm', act: 1.55 }; // no prefilled height: typing into a prefilled field appended digits ("6" + "5" = 65)
+  const inp = (id, label, val, ph = '', type = 'number', mode = 'decimal', extra = '') => `<ion-item><ion-input class="r" id="${id}" label="${label}" type="${type}" inputmode="${mode}" value="${esc(val ?? '')}" placeholder="${ph}" ${extra}></ion-input></ion-item>`;
+  const minor = p.age ? isMinor(p) : false;
   return `<ion-list inset="true" class="inset">
     <ion-item><ion-select id="pf-sex" label="Sex" interface="action-sheet" value="${p.sex || 'm'}"><ion-select-option value="m">Male</ion-select-option><ion-select-option value="f">Female</ion-select-option></ion-select></ion-item>
-    ${inp('pf-age', 'Age', p.age, 'years', 'number', 'numeric')}
+    ${inp('pf-age', 'Age', p.age ? ageNow(p) : '', 'years', 'number', 'numeric', 'data-inp="pfAge"')}
     ${inp('pf-ft', 'Height (ft)', p.ft, 'ft', 'number', 'numeric')}
-    ${inp('pf-in', 'Height (in)', p.inch ?? 0, 'in', 'number', 'numeric')}
+    ${inp('pf-in', 'Height (in)', p.inch ?? '', '0', 'number', 'numeric')}
     ${inp('pf-lb', S.profile ? 'Starting weight (lb)' : 'Weight now (lb)', S.profile ? p.startLb || p.lb : p.lb, 'lb')}
-    ${inp('pf-goal', 'Goal weight (lb)', p.goalLb, 'lb')}
-    <ion-item><ion-input class="r" id="pf-date" label="Reach goal by" type="date" value="${p.goalDate}"></ion-input></ion-item>
     <ion-item><ion-select id="pf-act" label="Activity" interface="action-sheet" value="${p.act}">${ACTS.map(([v, l]) => `<ion-select-option value="${v}">${l}</ion-select-option>`).join('')}</ion-select></ion-item>
-  </ion-list>`;
+  </ion-list>
+  <div id="pf-goalbox" ${minor ? 'hidden' : ''}><div class="sec-title" style="font-size:17px">Weight goal <span class="muted sm" style="font-weight:400">optional · leave blank to maintain</span></div>
+  <ion-list inset="true" class="inset">
+    ${inp('pf-goal', 'Goal weight (lb)', p.goalLb || '', 'none')}
+    <ion-item><ion-input class="r" id="pf-date" label="Reach goal by" type="date" value="${p.goalDate || ''}"></ion-input></ion-item>
+  </ion-list></div>
+  <div id="pf-teen" class="muted sm pad" ${minor ? '' : 'hidden'} style="line-height:1.5">Under 18, FitPlate tracks what you eat without weight-loss goals or calorie cuts. Your body is still growing, so calories are shown as a typical range for your age, not a limit. For a personal plan, ask a doctor or registered dietitian.</div>`;
 }
+INP.pfAge = el => { const a = +el.value, root = el.closest('ion-modal, .fp-page'); if (!root) return; const teen = a > 0 && a < 18; const g = $('#pf-goalbox', root), t = $('#pf-teen', root); if (g) g.hidden = teen; if (t) t.hidden = !teen; };
 function readProfile(root) {
   const v = id => { const e = $('#' + id, root); return e ? e.value : ''; };
-  const p = { ...(S.profile || {}), sex: v('pf-sex') || 'm', age: +v('pf-age'), ft: +v('pf-ft'), inch: +v('pf-in') || 0, goalLb: +v('pf-goal'), goalDate: v('pf-date'), act: +v('pf-act') || 1.55 };
+  const p = { ...(S.profile || {}), sex: v('pf-sex') || 'm', age: +v('pf-age'), ageOn: ymd(), ft: +v('pf-ft'), inch: +v('pf-in') || 0, act: +v('pf-act') || 1.55 };
   const lb = +v('pf-lb');
-  if (!(p.age >= 12 && p.age < 100 && p.ft >= 4 && p.ft <= 7 && lb > 70 && p.goalLb > 70 && p.goalDate)) { toast('Fill in age, height, weight, goal and date', 'warning'); return null; }
+  if (!(p.age >= 12 && p.age < 100 && p.ft >= 4 && p.ft <= 7 && lb > 70)) { toast(p.age > 0 && p.age < 12 ? 'FitPlate is made for ages 12 and up' : 'Fill in age, height and weight', 'warning'); return null; }
+  if (p.age < 18) { p.goalLb = 0; p.goalDate = ''; }
+  else {
+    const g = +v('pf-goal'), d = v('pf-date');
+    if (g && !(g > 70)) { toast('Enter a goal weight in lb, or leave it blank', 'warning'); return null; }
+    if (g && !d) { toast('Pick a date for your goal, or clear the goal weight', 'warning'); return null; }
+    p.goalLb = g || 0; p.goalDate = g ? d : '';
+  }
   if (S.profile) p.startLb = lb; else { p.lb = lb; p.startLb = lb; p.startDate = ymd(); }
   if (!p.lb) p.lb = lb;
   return p;
 }
 
+function targetsBlurb(T, p) {
+  if (T.minor) return `For your age and activity, the US Dietary Guidelines estimate about <b style="color:#fff">${fmt(T.ref[0])}-${fmt(T.ref[2])} kcal/day</b> (inactive to very active)${T.floored ? `. Your own number is below the lowest reference for your age, so FitPlate shows ${fmt(T.kcal)}` : p.okcal ? '. You set your own number below' : `. FitPlate shows ${fmt(T.kcal)} as a reference for your activity level`}. Growing bodies need enough energy, so this is not a limit to stay under. Protein ${p.oprot ? 'is your own number' : `of at least ${T.protein} g is the recommended daily amount for your age`}. If a doctor or dietitian gave you numbers, enter them under Manual overrides.`;
+  const base = `You burn about ${fmt(T.tdee)} kcal/day${T.ad ? ' (learned from your data)' : ''}.`;
+  if (T.deficit >= 100 && !(T.toLose > 0)) return `${base} Your own target of ${fmt(T.kcal)} is about ${fmt(T.deficit)} kcal below that (about ${r1(T.perWeek)} lb/week). Protein is about 0.8-1 g per lb of body weight. Fat stays at 25% of calories or more, and carbs fill the rest.`;
+  if (!(T.deficit >= 100)) return `${base} ${p.okcal ? 'Your target is your own number.' : 'Eating about that much keeps your weight steady.'} Protein is about 0.8-1 g per lb of body weight to build and keep muscle. Fat stays at 25% of calories or more, and carbs fill the rest.`;
+  return `${base} Eating ${fmt(T.kcal)} gives a ${fmt(T.deficit)} kcal deficit, about <b style="color:#fff">${r1(T.perWeek)} lb/week</b>. That covers ${r1(T.toLose)} lb in ${r0(T.daysLeft)} days. Protein is about 1 g per lb of goal weight, to keep muscle while you cut. Fat stays at 25% of calories or more, and carbs fill the rest. The deficit is capped at 25% of your burn.`;
+}
 function mePage() {
   return makePage({
     title: 'Profile',
@@ -34,17 +54,20 @@ function mePage() {
       if (el && el._dirty) return null;
       const T = targets(); if (!T) return '';
       const p = S.profile;
-      return `<div class="card"><div class="muted sm" style="margin-bottom:8px">Daily targets</div><div class="grid4"><div class="stat"><div class="v k-col">${fmt(T.kcal)}</div><div class="l">kcal</div></div><div class="stat"><div class="v p-col">${T.protein}g</div><div class="l">protein</div></div><div class="stat"><div class="v c-col">${T.carbs}g</div><div class="l">carbs</div></div><div class="stat"><div class="v f-col">${T.fat}g</div><div class="l">fat</div></div></div>
-        <p class="muted sm" style="margin:12px 0 0;line-height:1.5">You burn about ${fmt(T.tdee)} kcal/day${T.ad ? ' (learned from your data)' : ''}. Eating ${fmt(T.kcal)} gives a ${fmt(T.deficit)} kcal deficit, about <b style="color:#fff">${r1(T.perWeek)} lb/week</b>. That covers ${r1(T.toLose)} lb in ${r0(T.daysLeft)} days. Protein is about 1 g per lb of goal weight, to keep muscle while you cut. Fat stays at 25% of calories or more, and carbs fill the rest. The deficit is capped at 25% of your burn.</p></div>
+      return `<div class="card"><div class="muted sm" style="margin-bottom:8px">${T.minor ? 'Daily reference' : 'Daily targets'}</div><div class="grid4"><div class="stat"><div class="v k-col">${fmt(T.kcal)}</div><div class="l">kcal</div></div><div class="stat"><div class="v p-col">${T.protein}g</div><div class="l">protein</div></div><div class="stat"><div class="v c-col">${T.carbs}g</div><div class="l">carbs</div></div><div class="stat"><div class="v f-col">${T.fat}g</div><div class="l">fat</div></div></div>
+        <p class="muted sm" style="margin:12px 0 0;line-height:1.5">${targetsBlurb(T, p)}</p></div>
         <div class="sec-title">You</div>${profileForm(p)}
-        <div class="sec-title" style="font-size:17px">Manual overrides <span class="muted sm" style="font-weight:400">optional</span></div>
+        <div class="sec-title" style="font-size:17px">Manual overrides <span class="muted sm" style="font-weight:400">optional${isMinor(p) ? ', e.g. from your doctor' : ''}</span></div>
         <ion-list inset="true" class="inset"><ion-item><ion-input class="r" id="pf-okcal" label="Calories" type="number" inputmode="numeric" value="${p.okcal || ''}" placeholder="auto"></ion-input></ion-item><ion-item><ion-input class="r" id="pf-oprot" label="Protein (g)" type="number" inputmode="numeric" value="${p.oprot || ''}" placeholder="auto"></ion-input></ion-item></ion-list>
         <div class="pad"><ion-button expand="block" class="big" data-act="saveProfile">Save</ion-button></div>
         ${gymSettingsHtml()}${healthSettingsHtml()}
         <div class="sec-title">Your data</div>
         <ion-list inset="true" class="inset">
           <ion-item button data-act="exportData"><span slot="start">${ic('download')}</span><ion-label>Export backup<div class="it-s">${S.lastBackup ? `Last backup ${relDay(S.lastBackup).replace(/^(Today|Yesterday)$/, x => x.toLowerCase())} · ` : 'Never backed up · '}save to Files or iCloud Drive</div></ion-label></ion-item>
-          <ion-item button data-act="importData"><span slot="start">${ic('upload')}</span><ion-label>Import backup</ion-label></ion-item>
+          <ion-item button data-act="importData"><span slot="start">${ic('upload')}</span><ion-label>Import backup<div class="it-s">Checked first · shows what it contains before replacing anything</div></ion-label></ion-item>
+          ${preImport() ? `<ion-item button data-act="undoImport"><span slot="start">${ic('history')}</span><ion-label>Undo last import<div class="it-s">Recovery copy from ${new Date(preImport().at).toLocaleDateString()} · kept ${PRE_DAYS} days or until your next export</div></ion-label></ion-item>` : ''}
+          ${unreadableKeys().length ? `<ion-item button data-act="unreadable"><span slot="start" class="danger">${ic('note')}</span><ion-label>Unreadable data copy<div class="it-s">Kept when saved data could not be read · save or delete it</div></ion-label></ion-item>` : ''}
+          <ion-item button data-act="showMissing"><span slot="start">${ic('search')}</span><ion-label>Foods not found<div class="it-s">${S.missing.length ? `${plural(S.missing.length, 'search')} you noted · export to request additions` : 'Searches you mark as missing are listed here'}</div></ion-label></ion-item>
           <ion-item button data-act="showInstall"><span slot="start">${ic('share')}</span><ion-label>Install on home screen</ion-label></ion-item>
           <ion-item button data-act="eraseAll"><span slot="start" class="danger">${ic('trash')}</span><ion-label color="danger">Erase all data</ion-label></ion-item>
         </ion-list>
@@ -57,23 +80,121 @@ ACT.saveProfile = el => {
   p.okcal = +($('#pf-okcal', pg).value) || 0; p.oprot = +($('#pf-oprot', pg).value) || 0;
   pg._dirty = false; S.profile = p; save(); refresh(); toast('Saved', 'success');
 };
+/* ---------- backups: versioned, checksummed, validated before anything is replaced ---------- */
+const PRE_KEY = KEY + '.preimport', PRE_DAYS = 14;
+async function sha256(str) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch { return ''; } }
+async function noticeBox(header, message) { const a = document.createElement('ion-alert'); Object.assign(a, { header, message, buttons: ['OK'] }); document.body.appendChild(a); await a.present(); await a.onDidDismiss(); a.remove(); }
+function dataCounts(d) {
+  const days = Object.keys(d.logs || {}).filter(k => (d.logs[k] || []).length).sort();
+  return { days: days.length, entries: days.reduce((a, k) => a + d.logs[k].length, 0), from: days[0] || '', to: days[days.length - 1] || '', workouts: (d.workouts || []).length, weights: (d.weights || []).length, custom: (d.custom || []).length, meals: (d.meals || []).length, routines: (d.routines || []).length, visits: (d.visits || []).length + (d.health || []).length };
+}
+const isDay = k => /^\d{4}-\d{2}-\d{2}$/.test(k);
+// a number, or numeric text (older data may hold "135")
+const numLike = v => (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '' && !isNaN(v))) && isFinite(+v);
+const num = (v, max = 1e5) => numLike(v) && +v >= 0 && +v <= max;
+/* Structure problems are errors (nothing is imported). Single bad numbers are repaired or set aside and reported,
+   so one odd entry (e.g. a typed "-5 g protein") never blocks a whole restore. Returns { errors, warnings, counts, data, meta } */
+function validateBackup(j) {
+  const E = [], W = [];
+  if (!j || typeof j !== 'object' || Array.isArray(j)) return { errors: ['This is not a FitPlate backup.'], warnings: W };
+  const { _meta, ...raw } = j, d = JSON.parse(JSON.stringify(raw));
+  if (!d.logs && !d.workouts && !d.profile) E.push('No food logs, workouts or profile found.');
+  if (d.v != null && d.v > 2) E.push(`It was made by a newer FitPlate (data version ${d.v}). Update the app first.`);
+  let fixed = 0, dropped = 0;
+  if (d.logs != null && (typeof d.logs !== 'object' || Array.isArray(d.logs))) E.push('Food logs are damaged.');
+  else for (const [day, es] of Object.entries(d.logs || {})) {
+    if (!isDay(day)) { E.push(`Food log has a bad date: "${String(day).slice(0, 20)}".`); break; }
+    if (!Array.isArray(es)) { E.push(`Food log for ${day} is damaged.`); break; }
+    d.logs[day] = es.filter(e => {
+      if (!e || typeof e !== 'object' || typeof e.name !== 'string' || !numLike(e.k)) { dropped++; return false; }
+      for (const m of ['k', 'p', 'c', 'f']) if (e[m] != null && !(numLike(e[m]) && +e[m] >= 0 && +e[m] <= 1e5)) { if (numLike(e[m])) { e[m] = clamp(+e[m], 0, 1e5); fixed++; } else { dropped++; return false; } }
+      if (e.qty != null && !num(e.qty, 1e4)) { dropped++; return false; }
+      return true;
+    });
+  }
+  const arr = ['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'visits', 'health', 'missing'];
+  arr.forEach(k => { if (d[k] != null && !Array.isArray(d[k])) E.push(`"${k}" is damaged.`); });
+  if (Array.isArray(d.weights)) { const n = d.weights.length; d.weights = d.weights.filter(w => w && isDay(w.d) && num(w.lb, 1500)); dropped += n - d.weights.length; }
+  if (Array.isArray(d.workouts) && d.workouts.some(w => !w || typeof w.id !== 'string' || !isDay(w.date) || !Array.isArray(w.ex) || w.ex.some(x => !x || typeof x.eid !== 'string' || !Array.isArray(x.sets)))) E.push('A workout is damaged.');
+  if (Array.isArray(d.custom)) { const n = d.custom.length; d.custom = d.custom.filter(c => c && typeof c.id === 'string' && typeof c.name === 'string' && numLike(c.k)); dropped += n - d.custom.length; }
+  if (d.profile != null && (typeof d.profile !== 'object' || !(+d.profile.age > 0))) E.push('The profile is damaged.');
+  if (fixed) W.push(`${plural(fixed, 'negative number')} will be set to 0.`);
+  if (dropped) W.push(`${plural(dropped, 'damaged record')} will be left out.`);
+  if (!_meta) W.push('This older backup has no checksum, so it cannot be checked for damage.');
+  else if (!_meta.sha256) W.push('This backup has no checksum, so it cannot be checked for damage.');
+  return { errors: E, warnings: W, counts: dataCounts(d), data: d, raw, meta: _meta };
+}
 ACT.exportData = async () => {
-  const data = JSON.stringify(S, null, 1), name = `fitplate-backup-${ymd()}.json`;
-  const file = new File([data], name, { type: 'application/json' });
-  const done = () => { S.lastBackup = ymd(); save(); refresh(); };
+  const data = JSON.parse(JSON.stringify(S)); delete data._meta;
+  const body = JSON.stringify(data), _meta = { app: 'FitPlate', format: 1, appVersion: APP_VERSION, dataVersion: S.v, created: new Date().toISOString(), counts: dataCounts(data), sha256: await sha256(body) };
+  const out = JSON.stringify({ ...data, _meta }, null, 1), name = `fitplate-backup-${ymd()}.json`;
+  const file = new File([out], name, { type: 'application/json' });
+  const done = () => { S.lastBackup = ymd(); clearRecovery(); save(); refresh(); }; // a fresh backup replaces the on-phone recovery copy
   if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'FitPlate backup' }); done(); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); done();
 };
+const countsLine = c => [c.days && `${plural(c.days, 'day')} of food (${plural(c.entries, 'entry').replace('entrys', 'entries')}${c.from ? `, ${fmtDate(c.from, { month: 'short', day: 'numeric', year: 'numeric' })} to ${fmtDate(c.to, { month: 'short', day: 'numeric', year: 'numeric' })}` : ''})`, c.workouts && plural(c.workouts, 'workout'), c.weights && plural(c.weights, 'weigh-in'), c.custom && plural(c.custom, 'custom food'), c.meals && plural(c.meals, 'saved meal'), c.routines && plural(c.routines, 'routine'), c.visits && plural(c.visits, 'gym visit')].filter(Boolean).join(', ') || 'no records';
+// write the whole state and reload; nothing in memory may save over it afterwards (e.g. a rest timer tick)
+function replaceAllAndReload(text) { SAVE_BLOCKED = true; try { localStorage.setItem(KEY, text); } catch (e) { SAVE_BLOCKED = false; throw e; } location.reload(); }
+/* imports go through here: validate, preview, keep a recovery copy, then replace */
+async function importBackupText(text) {
+  let j; try { j = JSON.parse(text); } catch { await noticeBox('Backup not imported', 'That file is not a FitPlate backup (not valid JSON). Nothing on this phone was changed.'); return false; }
+  const v = validateBackup(j);
+  if (v.errors.length) { await noticeBox('Backup not imported', v.errors.slice(0, 3).join(' ') + ' Nothing on this phone was changed.'); return false; }
+  if (v.meta && v.meta.sha256) { const h = await sha256(JSON.stringify(v.raw)); if (h && h !== v.meta.sha256) { await noticeBox('Backup not imported', 'The file was changed or damaged after it was exported (checksum mismatch). Nothing on this phone was changed.'); return false; } }
+  const when = v.meta && v.meta.created ? ` Exported ${new Date(v.meta.created).toLocaleDateString()}${v.meta.appVersion ? ` from FitPlate ${v.meta.appVersion}` : ''}.` : '';
+  const cur = dataCounts(S);
+  const msg = `The backup has ${countsLine(v.counts)}.${when}${v.warnings.length ? ' ' + v.warnings.join(' ') : ''} It replaces what is on this phone now (${countsLine(cur)}). A recovery copy of the current data is kept for ${PRE_DAYS} days (or until your next export), so you can undo this from Profile.`;
+  if (!(await confirmBox('Replace data with this backup?', msg, 'Import', true))) return false;
+  const now = localStorage.getItem(KEY);
+  try { clearRecovery(); if (now) { localStorage.setItem(PRE_KEY, now); localStorage.setItem(PRE_KEY + '.at', new Date().toISOString()); } }
+  catch { clearRecovery(); if (!(await confirmBox('No room for a recovery copy', 'This phone has no space to keep a copy of the current data. Export a backup first if you might need it. Import anyway?', 'Import anyway', true))) return false; }
+  const next = Object.assign(blank(), v.data); delete next._meta; delete next.active;
+  if (v.data.active && typeof v.data.active === 'object' && Array.isArray(v.data.active.ex)) next.active = v.data.active;
+  try { replaceAllAndReload(JSON.stringify(next)); }
+  catch (e) { if (now) try { localStorage.setItem(KEY, now); } catch { } toast(/quota/i.test(e && e.name + e.message) ? 'Not enough storage on this phone for that backup. Nothing was changed.' : 'Import failed: ' + (e && e.message || e), 'danger'); return false; }
+  return true;
+}
 ACT.importData = () => {
   const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json';
-  i.onchange = async () => {
-    let j; try { j = JSON.parse(await i.files[0].text()); if (!j.logs && !j.workouts) throw 0; } catch { toast('That file is not a FitPlate backup', 'danger'); return; }
-    try { if (!(await confirmBox('Replace data?', 'This replaces everything on this phone with the backup.', 'Import', true))) return; localStorage.setItem(KEY, JSON.stringify(j)); location.reload(); }
-    catch (e) { toast(/quota/i.test(e && e.name + e.message) ? 'Not enough storage on this phone for that backup' : 'Import failed: ' + (e && e.message || e), 'danger'); }
-  };
+  i.onchange = async () => { const f = i.files && i.files[0]; if (!f) return; if (f.size > 50e6) { toast('That file is too large to be a FitPlate backup', 'danger'); return; } importBackupText(await f.text()); };
   i.click();
 };
-ACT.eraseAll = async () => { if (await confirmBox('Erase everything?', 'All food logs, weigh-ins and workouts on this phone will be deleted. Export a backup first if unsure.', 'Erase', true)) { localStorage.removeItem(KEY); location.reload(); } };
+function preImport() { const data = localStorage.getItem(PRE_KEY), at = localStorage.getItem(PRE_KEY + '.at'); return data && at ? { data, at } : null; }
+function clearRecovery() { try { localStorage.removeItem(PRE_KEY); localStorage.removeItem(PRE_KEY + '.at'); } catch { } }
+// recovery copies expire, so they never keep half of the phone's storage for good
+function pruneRecovery() { const x = preImport(); if (x && (Date.now() - new Date(x.at).getTime()) / DAY > PRE_DAYS) clearRecovery(); }
+pruneRecovery();
+ACT.undoImport = async () => {
+  const x = preImport(); if (!x) return;
+  let c = ''; try { c = countsLine(dataCounts(JSON.parse(x.data))); } catch { }
+  if (!(await confirmBox('Restore data from before the import?', `This puts back the data that was on this phone on ${new Date(x.at).toLocaleString()} (${c}). The imported data is replaced.`, 'Restore', true))) return;
+  try { const d = x.data; clearRecovery(); replaceAllAndReload(d); } catch (e) { toast('Restore failed: ' + (e && e.message || e), 'danger'); }
+};
+/* copies of saved data that could not be read at startup: never deleted automatically (they may be the only copy) */
+const unreadableKeys = () => Object.keys(localStorage).filter(k => k.startsWith(KEY + '.unreadable-'));
+ACT.unreadable = async () => {
+  const k = unreadableKeys()[0]; if (!k) return;
+  const raw = localStorage.getItem(k) || '', kb = Math.round(raw.length / 1024);
+  const r = await actionSheet(`Unreadable data copy (${kb} KB, ${new Date(+k.split('-').pop()).toLocaleDateString()})`, [{ text: 'Save it as a file', data: 'save' }, { text: 'Delete it', data: 'del', danger: true }]);
+  if (r === 'save') { const f = new File([raw], `fitplate-unreadable-${ymd()}.txt`, { type: 'text/plain' }); const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+  if (r === 'del' && await confirmBox('Delete the copy?', 'It cannot be recovered afterwards.', 'Delete', true)) { localStorage.removeItem(k); refresh(); }
+};
+ACT.showMissing = () => openModal({
+  title: 'Foods not found', end: `<ion-button data-act="closeTop">Done</ion-button>`, props: { _live: true },
+  render: () => S.missing.length ? `<ion-list inset="true" class="inset">${S.missing.map(x => `<ion-item-sliding><ion-item><ion-label><div class="it-t">${esc(x.q)}</div><div class="it-s">${x.n > 1 ? `${x.n} times · ` : ''}last ${relDay(x.t)}</div></ion-label></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delMissing" data-q="${esc(x.q)}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`).join('')}</ion-list>
+    <div class="pad"><ion-button expand="block" data-act="exportMissing">${ic('share', 'sm')}&nbsp; Share the list</ion-button><ion-button expand="block" fill="clear" color="danger" data-act="clearMissing">Clear list</ion-button></div>
+    <div class="muted xs center pad">This list stays on this phone. Share it only if you want these foods added to FitPlate. It contains just the search words.</div>`
+    : `<div class="empty">${ic('search')}<br>Nothing noted yet. When a search doesn't find your food, tap <b>Note as missing</b> under the results.</div>`
+});
+ACT.delMissing = el => { S.missing = S.missing.filter(x => x.q !== el.dataset.q); save(); refresh(); };
+ACT.clearMissing = async () => { if (await confirmBox('Clear the list?', '', 'Clear', true)) { S.missing = []; save(); refresh(); } };
+ACT.exportMissing = async () => {
+  const text = ['FitPlate: foods not found', ...S.missing.map(x => `${x.q}${x.n > 1 ? ` (${x.n}×)` : ''}`)].join(String.fromCharCode(10));
+  if (navigator.share) { try { await navigator.share({ title: 'FitPlate: foods not found', text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast('Copied the list'); } catch { toast('Could not share the list', 'danger'); }
+};
+ACT.eraseAll = async () => { if (await confirmBox('Erase everything?', 'All food logs, weigh-ins and workouts on this phone will be deleted, including recovery copies. Export a backup first if unsure.', 'Erase', true)) { SAVE_BLOCKED = true; Object.keys(localStorage).filter(k => k === KEY || k.startsWith(KEY + '.')).forEach(k => localStorage.removeItem(k)); location.reload(); } };
 
 /* ---------- install guide ---------- */
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -97,9 +218,9 @@ async function onboarding() {
   let ok = false;
   const m = await openModal({
     noHeader: true, canDismiss: async () => ok,
-    render: () => `<div class="gate" style="padding-bottom:10px"><div class="logo"></div><h1>Welcome to FitPlate</h1><div class="muted">A one-time setup. FitPlate uses it to work out your calories, protein and goal pace.</div></div>${profileForm(null)}<div class="pad"><ion-button expand="block" class="big" data-act="finishSetup">Start</ion-button></div><div style="height:40px"></div>`
+    render: () => `<div class="gate" style="padding-bottom:10px"><div class="logo"></div><h1>Welcome to FitPlate</h1><div class="muted">A one-time setup. FitPlate uses it to estimate your calories and protein.</div></div>${profileForm(null)}<div class="pad"><ion-button expand="block" class="big" data-act="finishSetup">Start</ion-button></div><div style="height:40px"></div>`
   });
-  ACT.finishSetup = el => { const p = readProfile(m); if (!p) return; S.profile = p; S.weights = S.weights.filter(x => x.d !== ymd()).concat({ d: ymd(), lb: p.lb }); save(); ok = true; m.dismiss(); refresh(); toast('Your plan is ready', 'success'); };
+  ACT.finishSetup = el => { const p = readProfile(m); if (!p) return; S.profile = p; S.weights = S.weights.filter(x => x.d !== ymd()).concat({ d: ymd(), lb: p.lb }); save(); ok = true; m.dismiss(); refresh(); toast('All set', 'success'); };
 }
 
 /* ---------- boot ---------- */
@@ -120,6 +241,7 @@ async function onboarding() {
   setTimeout(() => $('#boot').remove(), 500);
   await settle(Promise.all(rest), 1500); performance.mark('fp-rest');
   updateWorkoutBar();
+  if (LOAD_ERR) await noticeBox('Data problem', LOAD_ERR);
   if (!S.profile) await onboarding();
   else if (!isStandalone() && window.matchMedia('(pointer: coarse)').matches && !sessionStorage.getItem('fp.gate')) { sessionStorage.setItem('fp.gate', '1'); showInstall(true); }
   if (S.active && S.profile) openWorkout();
@@ -129,7 +251,37 @@ async function onboarding() {
   // warm up lazily loaded Ionic components so they are cached for offline use
   setTimeout(() => ['ion-alert', 'ion-action-sheet', 'ion-toast', 'ion-select', 'ion-select-option', 'ion-range', 'ion-segment', 'ion-segment-button', 'ion-checkbox', 'ion-toggle', 'ion-searchbar', 'ion-item-sliding', 'ion-item-options', 'ion-item-option', 'ion-note', 'ion-footer', 'ion-back-button', 'ion-input', 'ion-select-popover', 'ion-picker-legacy'].forEach(t => { const e = document.createElement(t); e.style.display = 'none'; document.body.appendChild(e); setTimeout(() => e.remove(), 3000); }), 2500);
 })();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+/* ---------- app updates: a downloaded update is switched in only at a safe moment ---------- */
+const SW = { reg: null, reloading: false };
+// safe = no workout in progress, no sheet or dialog open, nothing being typed
+const updateSafe = () => !S.active && !$$('.fp-page').some(p => p._dirty) && !$$('ion-modal, ion-alert, ion-action-sheet').length && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName));
+function applyUpdate(force) {
+  const w = SW.reg && SW.reg.waiting; if (!w || (!force && !updateSafe())) return false;
+  w.postMessage('skipWaiting'); return true;
+}
+let UPD_SHOWN = false;
+function offerUpdate() {
+  if (!SW.reg || !SW.reg.waiting) return;
+  if (applyUpdate()) return;
+  if (UPD_SHOWN || S.active) return; // during a workout, wait until it is finished
+  UPD_SHOWN = true;
+  const t = document.createElement('ion-toast');
+  Object.assign(t, { message: 'A FitPlate update is ready', duration: 0, position: 'top', color: 'dark', cssClass: 'fp-toast', buttons: [{ text: 'Update', handler: () => applyUpdate(true) }, { text: 'Later', role: 'cancel' }] });
+  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => t.remove());
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || localStorage.getItem('fp.devsw'))) {
+  // first install: the new worker takes control of an already-current page, no reload needed; later updates reload once
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!SW.hadController) { SW.hadController = true; return; } if (SW.reloading) return; SW.reloading = true; location.reload(); });
+  SW.hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    SW.reg = reg;
+    const watch = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(); });
+    if (reg.waiting) offerUpdate();
+    watch(reg.installing); reg.addEventListener('updatefound', () => watch(reg.installing));
+  }).catch(() => {});
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && SW.reg) { if (SW.reg.waiting) offerUpdate(); else SW.reg.update().catch(() => {}); } });
+}
+window.offerUpdate = offerUpdate;
 
 // mark the Profile page dirty while its form is being edited, so refresh() doesn't wipe it
 document.addEventListener('ionInput', e => { const pg = e.target.closest && e.target.closest('.fp-page'); if (pg && pg.closest('#nav-me') && e.target.closest('ion-input')) pg._dirty = true; });
