@@ -292,3 +292,7 @@ ion-item.bon { --background: #16301d; }
 .pbar { height: 6px; border-radius: 3px; background: #2c2c2e; margin-top: 8px; overflow: hidden; }
 .pbar i { display: block; height: 100%; background: var(--ion-color-primary); transition: width .2s; }
 @media (prefers-reduced-motion: reduce) { .pbar i { transition: none; } }
+.wkstrip { display: flex; gap: 6px; align-items: flex-end; height: 56px; margin-top: 12px; }
+.wkstrip > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; }
+.wkstrip i { display: block; width: 100%; max-width: 22px; border-radius: 3px; background: var(--ion-color-primary); opacity: .8; }
+.wkstrip span { font-size: 10px; color: #8e8e93; }

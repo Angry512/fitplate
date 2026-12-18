@@ -252,7 +252,13 @@ ACT.exMenu = async el => {
   else if (c === 'range') ACT.coachInfo({ dataset: { id: x.eid } });
   else if (c === 'rest') { const r = await actionSheet('Rest timer', [0, 30, 45, 60, 90, 120, 150, 180, 240, 300].map(v => ({ text: v ? clock(v) : 'Off', data: String(v) }))); if (r != null) { x.rest = +r; save(); woRerender(); } }
   else if (c === 'note') { const v = await promptBox('Note', { value: x.note, placeholder: 'e.g. seat 4, slow eccentric (carries over to next time)' }); if (v != null) { x.note = v; save(); woRerender(); } }
-  else if (c === 'rep') pickExercises({ multi: false, onPick: ids => { x.eid = ids[0]; x.rest = restDefault(ids[0]); x.sets = x.sets.map(() => blankSet()); save(); woRerender(); } });
+  // a substitute gets its own entry and its own history: sets already done stay with the exercise they were done on
+  else if (c === 'rep') pickExercises({ multi: false, onPick: ids => {
+    const done = x.sets.filter(q => q.done), left = Math.max(1, x.sets.length - done.length), nx = newExEntry(ids[0], left);
+    if (done.length) { x.sets = done; a.ex.splice(i + 1, 0, nx); toast(`Your ${done.length} done set${done.length > 1 ? 's stay' : ' stays'} on ${exFull(x.eid)}`); }
+    else a.ex[i] = nx;
+    save(); woRerender();
+  } });
   else if (c === 'up' || c === 'down') { const k = c === 'up' ? i - 1 : i + 1;[a.ex[i], a.ex[k]] = [a.ex[k], a.ex[i]]; save(); woRerender(); }
   else if (c === 'rm') { if (!x.sets.some(s => s.done) || await confirmBox('Remove exercise?', 'Its logged sets will be removed.', 'Remove', true)) { a.ex.splice(i, 1); save(); woRerender(); } }
 };
@@ -400,8 +406,11 @@ ACT.rtTemplates = async () => {
 ACT.startRoutine = el => { const r = S.routines.find(x => x.id === el.dataset.id); startWorkout({ name: r.name, routineId: r.id, items: r.ex.map(x => ({ eid: x.eid, sets: x.sets })) }); };
 ACT.rtMenu = async el => {
   const r = S.routines.find(x => x.id === el.dataset.id);
-  const c = await actionSheet(r.name, [{ text: 'Edit routine', data: 'edit' }, { text: 'Delete routine', data: 'del', danger: true }]);
+  const i = S.routines.indexOf(r);
+  const c = await actionSheet(r.name, [{ text: 'Edit routine', data: 'edit' }, { text: 'Duplicate', data: 'dup' }, ...(i > 0 ? [{ text: 'Move up', data: 'up' }] : []), ...(i < S.routines.length - 1 ? [{ text: 'Move down', data: 'down' }] : []), { text: 'Delete routine', data: 'del', danger: true }]);
   if (c === 'edit') routineEditor(r);
+  if (c === 'dup') { const d = JSON.parse(JSON.stringify(r)); d.id = uid(); d.name = (r.name + ' (copy)').slice(0, 60); S.routines.splice(i + 1, 0, d); save(); refresh(); toast('Routine duplicated'); }
+  if (c === 'up' || c === 'down') { const k = c === 'up' ? i - 1 : i + 1;[S.routines[i], S.routines[k]] = [S.routines[k], S.routines[i]]; save(); refresh(); }
   if (c === 'del' && await confirmBox('Delete routine?', r.name, 'Delete', true)) { S.routines = S.routines.filter(x => x.id !== r.id); save(); refresh(); }
 };
 ACT.saveAsRoutine = async el => {
@@ -422,6 +431,12 @@ function keyLiftIds() {
   if (S.keyLifts.length) return S.keyLifts.filter(id => exById[id]);
   const cnt = {}; S.workouts.forEach(w => w.ex.forEach(x => { const e = exById[x.eid]; if (e && e.type === 'wr' && x.sets.some(isWork)) cnt[x.eid] = (cnt[x.eid] || 0) + 1; }));
   return Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+}
+// workouts and hard sets in each of the last 8 weeks (oldest first); a week off is just a short bar, never a broken streak
+function weeksStrip() {
+  const W = Array.from({ length: 8 }, (_, k) => weekStats(7 - k)); if (!W.some(w => w.n)) return '';
+  const mx = Math.max(1, ...W.map(w => w.sets));
+  return `<div class="wkstrip" role="img" aria-label="Sets per week, last 8 weeks: ${W.map(w => w.sets).join(', ')}">${W.map((w, k) => `<div><i style="height:${Math.max(2, w.sets / mx * 36)}px"></i><span>${w.n}</span></div>`).join('')}</div><div class="muted xs">Sets per week for 8 weeks; the number under each bar is workouts that week.</div>`;
 }
 function weekStats(offsetWeeks = 0) {
   const end = addDays(ymd(), -7 * offsetWeeks), start = addDays(end, -6);
@@ -454,7 +469,7 @@ function liftsPage() {
       if (S.routines.length) h += `<div class="center"><ion-button fill="clear" size="small" data-act="rtTemplates">Add a ready-made split</ion-button></div>`;
       h += `<div class="sec-title">Gym calendar</div>${calendarHtml()}`;
       h += `<div class="sec-title">Last 7 days</div><div class="card"><div class="grid4"><div class="stat"><div class="v">${tw.n}</div><div class="l">workouts</div></div><div class="stat"><div class="v">${tw.sets}</div><div class="l">sets</div></div><div class="stat"><div class="v">${tw.vol >= 10000 ? r1(tw.vol / 1000) + 'k' : fmt(tw.vol)}</div><div class="l">lb volume</div></div><div class="stat"><div class="v">${fmtDur(tw.time)}</div><div class="l">time</div></div></div>
-        <div class="muted xs" style="margin-top:8px">Last 7 days vs the 7 before: ${tw.n - lw.n >= 0 ? '+' : ''}${tw.n - lw.n} workouts, ${tw.sets - lw.sets >= 0 ? '+' : ''}${tw.sets - lw.sets} sets</div></div>`;
+        <div class="muted xs" style="margin-top:8px">Last 7 days vs the 7 before: ${tw.n - lw.n >= 0 ? '+' : ''}${tw.n - lw.n} workouts, ${tw.sets - lw.sets >= 0 ? '+' : ''}${tw.sets - lw.sets} sets</div>${weeksStrip()}</div>`;
       const ms = muscleSets(7), maxS = Math.max(20, ...Object.values(ms));
       h += `<div class="sec-title">Sets per muscle (7 days)</div><div class="card"><div class="musc">${window.MUSCLES.filter(m => m !== 'Cardio').map(m => `<span>${m}</span><div class="tr"><div class="band" style="left:${10 / maxS * 100}%;width:${10 / maxS * 100}%"></div><div class="fl" style="width:${(ms[m] || 0) / maxS * 100}%"></div></div><span class="n">${ms[m] || 0}</span>`).join('')}</div><div class="muted xs" style="margin-top:8px">The shaded band is 10-20 hard sets a week, a good range for keeping muscle on a cut.</div></div>`;
       const kl = keyLiftIds(), cutStart = S.profile ? S.profile.startDate || '0000' : '0000';
