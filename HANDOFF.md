@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-18, v2.6.0 on branch dev/v2.6-foundation, not yet deployed)
+# FitPlate: handoff (last updated 2026-12-18, v2.6.0 live on main; real-iPhone checklist below still to run)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
