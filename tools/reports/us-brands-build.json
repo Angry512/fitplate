@@ -1,0 +1,392 @@
+{
+ "built": "2026-12-18",
+ "source": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_csv_2026-10-29.zip",
+ "counts": {
+  "branded_rows": 2010212,
+  "skip_no_barcode": 17,
+  "brand_matched_barcodes": 68908,
+  "skip_category": 14625,
+  "skip_discontinued": 651,
+  "skip_country": 27,
+  "selected_barcodes": 53605,
+  "transferred_mb": 419.4,
+  "merged_same_product": 8489,
+  "reject_kcal_mismatch": 328,
+  "reject_no_kcal": 1135,
+  "kept_with_missing_macro": 517,
+  "reject_macros_over_100g": 68,
+  "reject_out_of_range": 79,
+  "skip_narrowed_config": 162,
+  "reject_implausible_drink": 11,
+  "reject_no_name": 1,
+  "brand_spellings_merged": 21,
+  "dropped_over_brand_cap": 11172
+ },
+ "products": 32160,
+ "brands": 433,
+ "by_group": {
+  "Snacks and sweets": 8016,
+  "Meat and frozen meals": 5908,
+  "Yogurt and dairy": 3035,
+  "Drinks": 2812,
+  "Bread and grains": 2734,
+  "Protein and fitness": 2706,
+  "Breakfast and cereal": 2470,
+  "Great Value (Walmart)": 1202,
+  "Kroger": 978,
+  "Target": 909,
+  "Indian brands": 313,
+  "Whole Foods 365": 300,
+  "Member's Mark (Sam's Club)": 300,
+  "Aldi": 201,
+  "Trader Joe's": 183,
+  "Kirkland Signature (Costco)": 93
+ },
+ "by_category": {
+  "Snack, Energy & Granola Bars": 1862,
+  "Chips, Pretzels & Snacks": 1859,
+  "Yogurt": 1333,
+  "Frozen Dinners & Entrees": 1209,
+  "Popcorn, Peanuts, Seeds & Related Snacks": 1117,
+  "Cookies & Biscuits": 1111,
+  "Other Snacks": 1109,
+  "Candy": 1050,
+  "Cereal": 1003,
+  "Ice Cream & Frozen Yogurt": 992,
+  "Cakes, Cupcakes, Snack Cakes": 845,
+  "Pepperoni, Salami & Cold Cuts": 801,
+  "Soda": 783,
+  "Breads & Buns": 776,
+  "Cheese": 767,
+  "Processed Cereal Products": 759,
+  "Frozen Appetizers & Hors D'oeuvres": 709,
+  "Biscuits/Cookies": 673,
+  "Fruit & Vegetable Juice, Nectars & Fruit Drinks": 657,
+  "Milk/Milk Substitutes": 635,
+  "Chocolate": 572,
+  "Pizza": 512,
+  "Sausages, Hotdogs & Brats": 505,
+  "Non Alcoholic Beverages - Ready to Drink": 476,
+  "Snacks": 460,
+  "Energy, Protein & Muscle Recovery Drinks": 432,
+  "Other Drinks": 393,
+  "Croissants, Sweet Rolls, Muffins & Other Pastries": 390,
+  "Crackers & Biscotti": 388,
+  "Dips & Salsa": 309,
+  "Canned Tuna": 301,
+  "Yogurt/Yogurt Substitutes": 297,
+  "Iced & Bottle Tea": 284,
+  "Entrees, Sides & Small Meals": 276,
+  "Milk": 275,
+  "Frozen Breakfast Sandwiches, Biscuits & Meals": 272,
+  "Non Alcoholic Beverages  Ready to Drink": 268,
+  "Pasta Dinners": 263,
+  "Other Soups": 258,
+  "Frozen Fish & Seafood": 239,
+  "Sport Drinks": 226,
+  "Bacon, Sausages & Ribs": 216,
+  "Nut & Seed Butters": 213,
+  "Plant Based Milk": 202,
+  "Lunch Snacks & Combinations": 193,
+  "Wholesome Snacks": 187,
+  "Flavored Snack Crackers": 185,
+  "Ready-Made Combination Meals": 183,
+  "Rice": 181,
+  "Other Meats": 179,
+  "Poultry, Chicken & Turkey": 176,
+  "Frozen Patties and Burgers": 170,
+  "Canned Soup": 168,
+  "Flavored Rice Dishes": 156,
+  "Canned Seafood": 153,
+  "Frozen Pancakes, Waffles, French Toast & Crepes": 145,
+  "Bread": 126,
+  "Sandwiches/Filled Rolls/Wraps": 124,
+  "Butter & Spread": 122,
+  "Eggs & Egg Substitutes": 117,
+  "Frozen Poultry, Chicken & Turkey": 114,
+  "Prepared Subs & Sandwiches": 109,
+  "Vegetarian Frozen Meats": 101,
+  "Frozen Prepared Sides": 96,
+  "All Noodles": 93,
+  "Chili & Stew": 90,
+  "Vegetable and Lentil Mixes": 84,
+  "Frozen Bread & Dough": 83,
+  "Prepared Soups": 83,
+  "Canned & Bottled Beans": 77,
+  "Prepared Wraps and Burittos": 75,
+  "Crusts & Dough": 72,
+  "Canned Meat": 68,
+  "Deli Salads": 67,
+  "Breakfast Sandwiches, Biscuits & Meals": 57,
+  "French Fries, Potatoes & Onion Rings": 54,
+  "Canned Condensed Soup": 36,
+  "Oriental, Mexican & Ethnic Sauces": 29,
+  "Coffee": 27,
+  "Pickles, Olives, Peppers & Relishes": 26,
+  "Pizza Mixes & Other Dry Dinners": 16,
+  "Other Cooking Sauces": 10,
+  "Flours & Corn Meal": 7,
+  "Cake, Cookie & Cupcake Mixes": 7,
+  "Vegetable & Cooking Oils": 5,
+  "Salad Dressing & Mayonnaise": 3,
+  "Frozen Vegetables": 3,
+  "Ketchup, Mustard, BBQ & Cheese Sauce": 3,
+  "Granulated, Brown & Powdered Sugar": 3,
+  "Powdered Drinks": 3,
+  "Canned Fruit": 2,
+  "Herbal Supplements": 2,
+  "Other Deli": 2,
+  "Sauces/Spreads/Dips/Condiments": 2,
+  "Gravy Mix": 2,
+  "Bread & Muffin Mixes": 2,
+  "Puddings & Custards": 1,
+  "Frozen Fruit & Fruit Juice Concentrates": 1,
+  "Other Grains & Seeds": 1,
+  "Pre-Packaged Fruit & Vegetables": 1,
+  "Pasta/Noodles": 1
+ },
+ "top_brands": [
+  [
+   "365 Whole Foods",
+   300
+  ],
+  [
+   "Amy's",
+   300
+  ],
+  [
+   "Boar's Head",
+   300
+  ],
+  [
+   "Chobani",
+   300
+  ],
+  [
+   "Favorite Day",
+   300
+  ],
+  [
+   "Freshness Guaranteed",
+   300
+  ],
+  [
+   "Gatorade",
+   300
+  ],
+  [
+   "General Mills",
+   300
+  ],
+  [
+   "Good & Gather",
+   300
+  ],
+  [
+   "Great Value",
+   300
+  ],
+  [
+   "Hershey's",
+   300
+  ],
+  [
+   "Hormel",
+   300
+  ],
+  [
+   "Hostess",
+   300
+  ],
+  [
+   "Kellogg's",
+   300
+  ],
+  [
+   "KIND",
+   300
+  ],
+  [
+   "Kraft",
+   300
+  ],
+  [
+   "Kroger",
+   300
+  ],
+  [
+   "Lay's",
+   300
+  ],
+  [
+   "M&M's",
+   300
+  ],
+  [
+   "Market Pantry",
+   300
+  ],
+  [
+   "Marketside",
+   300
+  ],
+  [
+   "Member's Mark",
+   300
+  ],
+  [
+   "Nature Valley",
+   300
+  ],
+  [
+   "Pepperidge Farm",
+   300
+  ],
+  [
+   "Polar",
+   300
+  ],
+  [
+   "Private Selection",
+   300
+  ],
+  [
+   "Quaker",
+   300
+  ],
+  [
+   "Reese's",
+   300
+  ],
+  [
+   "Sam's Choice",
+   300
+  ],
+  [
+   "Simple Truth",
+   300
+  ],
+  [
+   "Tillamook",
+   300
+  ],
+  [
+   "Utz",
+   300
+  ],
+  [
+   "Yoplait",
+   300
+  ],
+  [
+   "Stouffer's",
+   296
+  ],
+  [
+   "Ocean Spray",
+   280
+  ],
+  [
+   "Tyson",
+   275
+  ],
+  [
+   "Planters",
+   273
+  ],
+  [
+   "Snyder's of Hanover",
+   272
+  ],
+  [
+   "Herr's",
+   266
+  ],
+  [
+   "Little Debbie",
+   258
+  ],
+  [
+   "Oreo",
+   252
+  ],
+  [
+   "Wise",
+   250
+  ],
+  [
+   "Bob's Red Mill",
+   248
+  ],
+  [
+   "Jack Link's",
+   245
+  ],
+  [
+   "Larabar",
+   244
+  ],
+  [
+   "Oscar Mayer",
+   238
+  ],
+  [
+   "Sargento",
+   238
+  ],
+  [
+   "Keebler",
+   233
+  ],
+  [
+   "Entenmann's",
+   226
+  ],
+  [
+   "Atkins",
+   217
+  ],
+  [
+   "Jimmy Dean",
+   217
+  ],
+  [
+   "Dr Pepper",
+   215
+  ],
+  [
+   "Dannon",
+   211
+  ],
+  [
+   "Annie's",
+   206
+  ],
+  [
+   "Jennie-O",
+   206
+  ],
+  [
+   "Doritos",
+   205
+  ],
+  [
+   "Sara Lee",
+   201
+  ],
+  [
+   "Blue Diamond",
+   192
+  ],
+  [
+   "Lipton",
+   190
+  ],
+  [
+   "Bumble Bee",
+   189
+  ]
+ ],
+ "pack_bytes": 3762958,
+ "sha256": "2f91560ece6170fe385c53b0116aa0c2d00fe7e60a81eab678b20687a84045f5"
+}

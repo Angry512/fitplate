@@ -1,6 +1,6 @@
 'use strict';
 /* FitPlate main: profile tab, onboarding, install guide, boot. */
-const APP_VERSION = '2.6.1';
+const APP_VERSION = '2.7.0';
 const ACTS = [[1.2, 'Mostly sitting'], [1.375, 'Light (1-3 workouts/wk)'], [1.55, 'Moderate (3-5 workouts/wk)'], [1.725, 'Very active (6-7 hard/wk)']];
 
 function profileForm(p) {
@@ -68,6 +68,7 @@ function mePage() {
           ${preImport() ? `<ion-item button data-act="undoImport"><span slot="start">${ic('history')}</span><ion-label>Undo last import<div class="it-s">Recovery copy from ${new Date(preImport().at).toLocaleDateString()} · kept ${PRE_DAYS} days or until your next export</div></ion-label></ion-item>` : ''}
           ${unreadableKeys().length ? `<ion-item button data-act="unreadable"><span slot="start" class="danger">${ic('note')}</span><ion-label>Unreadable data copy<div class="it-s">Kept when saved data could not be read · save or delete it</div></ion-label></ion-item>` : ''}
           <ion-item button data-act="showMissing"><span slot="start">${ic('search')}</span><ion-label>Foods not found<div class="it-s">${S.missing.length ? `${plural(S.missing.length, 'search')} you noted · export to request additions` : 'Searches you mark as missing are listed here'}</div></ion-label></ion-item>
+          <ion-item button data-act="showPacks"><span slot="start">${ic('download')}</span><ion-label>Food packs<div class="it-s">${Object.keys(S.packs || {}).length ? Object.keys(S.packs).map(id => PACKS[id] ? `${fmt(PACKS[id].count)} packaged foods added` : 'Not downloaded on this phone yet').join(' · ') : 'Optional: US grocery brands, downloaded once, works offline'}</div></ion-label></ion-item>
           <ion-item button data-act="showInstall"><span slot="start">${ic('share')}</span><ion-label>Install on home screen</ion-label></ion-item>
           <ion-item button data-act="eraseAll"><span slot="start" class="danger">${ic('trash')}</span><ion-label color="danger">Erase all data</ion-label></ion-item>
         </ion-list>
@@ -112,6 +113,7 @@ function validateBackup(j) {
       return true;
     });
   }
+  if (d.packs != null) { const ok = typeof d.packs === 'object' && !Array.isArray(d.packs); const clean = {}; if (ok) for (const [k, v] of Object.entries(d.packs)) if (typeof v === 'string' && /^[\w.-]{1,40}$/.test(k)) clean[k] = v; if (!ok || Object.keys(clean).length !== Object.keys(d.packs).length) W.push('The list of food packs was damaged and will be reset. Packs already on this phone stay.'); d.packs = clean; }
   const arr = ['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'visits', 'health', 'missing'];
   arr.forEach(k => { if (d[k] != null && !Array.isArray(d[k])) E.push(`"${k}" is damaged.`); });
   if (Array.isArray(d.weights)) { const n = d.weights.length; d.weights = d.weights.filter(w => w && isDay(w.d) && num(w.lb, 1500)); dropped += n - d.weights.length; }
@@ -194,7 +196,55 @@ ACT.exportMissing = async () => {
   if (navigator.share) { try { await navigator.share({ title: 'FitPlate: foods not found', text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(text); toast('Copied the list'); } catch { toast('Could not share the list', 'danger'); }
 };
-ACT.eraseAll = async () => { if (await confirmBox('Erase everything?', 'All food logs, weigh-ins and workouts on this phone will be deleted, including recovery copies. Export a backup first if unsure.', 'Erase', true)) { SAVE_BLOCKED = true; Object.keys(localStorage).filter(k => k === KEY || k.startsWith(KEY + '.')).forEach(k => localStorage.removeItem(k)); location.reload(); } };
+/* ---------- optional food packs ---------- */
+const PACKUI = { man: null, err: '', busy: '' };
+async function fetchManifest() {
+  try { const r = await fetch('packs/manifest.json', { cache: 'no-store' }); if (!r.ok) throw 0; const m = await r.json(); if (!m || !Array.isArray(m.packs)) throw 0; PACKUI.man = m; PACKUI.err = ''; }
+  catch { PACKUI.err = navigator.onLine === false ? 'You are offline. Connect to the internet to download or update a pack.' : 'Could not reach the pack list. Try again later.'; }
+  refresh();
+}
+async function sha256Bytes(buf) { const b = await crypto.subtle.digest('SHA-256', buf); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function packsHtml() {
+  const man = (PACKUI.man && PACKUI.man.packs) || [], ids = [...new Set([...man.map(p => p.id), ...Object.keys(S.packs || {}), ...Object.keys(PACKS)])];
+  if (!ids.length) return `<div class="empty">${PACKUI.err ? esc(PACKUI.err) : 'Loading the list of packs…'}</div>`;
+  return `<ion-list inset="true" class="inset">${ids.map(id => {
+    const m = man.find(p => p.id === id), on = (S.packs || {})[id] || PACKS[id], got = PACKS[id], newer = !!(m && got && (m.sha256 !== got.sha || m.version !== got.version));
+    const size = m ? `${(m.bytes / 1048576).toFixed(1)} MB download · ${fmt(m.count)} foods` : '';
+    const status = PACKUI.busy === id ? 'Downloading and checking…' : got ? `Added · ${fmt(got.count)} foods${newer ? ` · update available (${size})` : ''}` : on ? `Not downloaded on this phone yet${m ? ` · ${size}` : ''}` : size;
+    const add = m && (!got || newer) ? `<ion-button slot="end" data-act="packAdd" data-id="${esc(id)}">${got ? 'Update' : on ? 'Download' : 'Add'}</ion-button>` : '';
+    const rem = on ? `<ion-button slot="end" fill="clear" color="danger" data-act="packRemove" data-id="${esc(id)}">Remove</ion-button>` : '';
+    return `<ion-item><ion-label class="ion-text-wrap"><div class="it-t">${esc(m ? m.title : id)}</div>${m ? `<div class="it-s">${esc(m.about)}</div>` : ''}<div class="it-s">${status}</div>${m ? `<div class="it-s">Source: ${esc(m.attribution)} · ${esc(m.license)}</div>` : ''}</ion-label>${PACKUI.busy ? '' : add + rem}</ion-item>`;
+  }).join('')}</ion-list>${PACKUI.err ? `<div class="muted xs center pad">${esc(PACKUI.err)}</div>` : ''}
+  <div class="muted xs center pad">A pack is downloaded once and kept on this phone, so it works offline. It holds food data only, never your logs, and isn't part of backups. Foods you already logged keep their numbers if you remove a pack. Label values come from manufacturers; check the package when it matters.</div>`;
+}
+ACT.showPacks = () => { fetchManifest(); PACKS_READY.then(refresh); return openModal({ title: 'Food packs', end: `<ion-button data-act="closeTop">Done</ion-button>`, props: { _live: true }, render: packsHtml }); };
+ACT.packAdd = async el => {
+  const id = el.dataset.id, m = PACKUI.man && PACKUI.man.packs.find(p => p.id === id); if (!m || PACKUI.busy) return;
+  PACKUI.busy = id; refresh();
+  try {
+    await PACKS_READY; // the copy on this phone may still be loading
+    if (PACKS[id] && PACKS[id].sha === m.sha256) { toast('This pack is already on this phone'); return; }
+    if (!(window.crypto && crypto.subtle)) throw new Error('This page can’t check downloads (it needs https). Nothing was changed.');
+    const r = await fetch('packs/' + encodeURIComponent(m.file), { cache: 'no-store' }); if (!r.ok) throw new Error(`The download failed (${r.status}). Nothing was changed.`);
+    const buf = await r.arrayBuffer();
+    if (await sha256Bytes(buf) !== m.sha256) throw new Error('The download was incomplete or damaged (checksum mismatch). Nothing was changed.');
+    const text = new TextDecoder().decode(buf), pk = JSON.parse(text); if (pk.id !== id || !Array.isArray(pk.rows)) throw new Error('The pack file has unexpected contents. Nothing was changed.');
+    await packPut(id, { version: pk.version, sha256: m.sha256, data: text }); // stored first; the foods switch over only after it is safely saved
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+    if (PACKS[id]) dropPack(id);
+    const n = addPack(pk, m.sha256); (S.packs = S.packs || {})[id] = pk.version; save();
+    toast(`Added ${fmt(n)} packaged foods`, 'success');
+  } catch (e) { noticeBox('Could not add the pack', (e && e.message) || 'Storage failed. Nothing was changed.'); }
+  finally { PACKUI.busy = ''; refresh(); }
+};
+ACT.packRemove = async el => {
+  const id = el.dataset.id; if (PACKUI.busy) return;
+  if (!await confirmBox('Remove this pack?', 'Its foods leave search. Foods you already logged keep their numbers. You can add it again later.', 'Remove', true)) return;
+  await PACKS_READY; // don't let a pack still loading come back after removal
+  try { await packDel(id); } catch (e) { noticeBox('Could not remove the pack', ((e && e.message) || 'Storage failed.') + ' Nothing was changed. Try again.'); return; }
+  dropPack(id); if (S.packs) delete S.packs[id]; save(); refresh();
+};
+ACT.eraseAll = async () => { if (await confirmBox('Erase everything?', 'All food logs, weigh-ins and workouts on this phone will be deleted, including recovery copies. Export a backup first if unsure.', 'Erase', true)) { SAVE_BLOCKED = true; Object.keys(localStorage).filter(k => k === KEY || k.startsWith(KEY + '.')).forEach(k => localStorage.removeItem(k)); try { indexedDB.deleteDatabase('fitplate-packs'); } catch { } location.reload(); } };
 
 /* ---------- install guide ---------- */
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -241,6 +291,7 @@ async function onboarding() {
   setTimeout(() => $('#boot').remove(), 500);
   await settle(Promise.all(rest), 1500); performance.mark('fp-rest');
   updateWorkoutBar();
+  loadPacks().then(() => { if (Object.keys(PACKS).length) refresh(); }); // optional food packs, from this phone's storage
   if (LOAD_ERR) await noticeBox('Data problem', LOAD_ERR);
   if (!S.profile) await onboarding();
   else if (!isStandalone() && window.matchMedia('(pointer: coarse)').matches && !sessionStorage.getItem('fp.gate')) { sessionStorage.setItem('fp.gate', '1'); showInstall(true); }

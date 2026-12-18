@@ -21,7 +21,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ---------- state ---------- */
-function blank() { return { v: 2, profile: null, logs: {}, weights: [], meals: [], custom: [], recent: [], workouts: [], routines: [], customEx: [], keyLifts: [], active: null, visits: [], health: [], gym: null, exRange: {}, missing: [] }; }
+function blank() { return { v: 2, profile: null, logs: {}, weights: [], meals: [], custom: [], recent: [], workouts: [], routines: [], customEx: [], keyLifts: [], active: null, visits: [], health: [], gym: null, exRange: {}, missing: [], packs: {} }; }
 let S;
 let LOAD_ERR = '', SAVE_BLOCKED = false;
 try { const raw = localStorage.getItem(KEY), j = raw ? JSON.parse(raw) : {}; if (!j || typeof j !== 'object' || Array.isArray(j)) throw 0; S = Object.assign(blank(), j); }

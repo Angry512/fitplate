@@ -18,6 +18,6 @@ module.exports = function load({ state, files = ['data.js', 'foods-usda.js', 'fo
   ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
   const src = files.map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
   // top-level const/let in classic scripts are not globals in a VM, so export what tests need
-  vm.runInContext(src + `\n;${extra}\n;globalThis.__fp = { ACT, search, targets, isMinor, ageNow, hasGoal, FOODS, byId, get S() { return S; }, set S(v) { S = v; }, save, dayTotals, etot, blank, withUnit, logFood, KEY, ymd, addDays, typeof_validate: typeof validateBackup };`, ctx, { filename: 'fitplate-bundle.js' });
+  vm.runInContext(src + `\n;${extra}\n;globalThis.__fp = { ACT, search, targets, isMinor, ageNow, hasGoal, FOODS, byId, get S() { return S; }, set S(v) { S = v; }, save, dayTotals, etot, blank, withUnit, logFood, KEY, ymd, addDays, missingMacros, PACKS, EVERYDAY, BRANDQ, typeof_validate: typeof validateBackup };`, ctx, { filename: 'fitplate-bundle.js' });
   return Object.assign(ctx.__fp, { ctx, store });
 };

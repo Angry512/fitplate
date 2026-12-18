@@ -1,0 +1,16 @@
+{
+ "packs": [
+  {
+   "id": "us-brands",
+   "title": "US grocery brands",
+   "file": "us-brands.2f91560ece61.json",
+   "version": "2026-10-29.cb55c2d1",
+   "count": 32160,
+   "bytes": 3762958,
+   "sha256": "2f91560ece6170fe385c53b0116aa0c2d00fe7e60a81eab678b20687a84045f5",
+   "license": "CC0 1.0 (public domain)",
+   "attribution": "USDA FoodData Central, Branded Foods",
+   "about": "32,160 US packaged foods from 433 brands"
+  }
+ ]
+}

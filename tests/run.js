@@ -175,7 +175,7 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
   /* ---------- documented regional recipes (foods-recipes.js) ---------- */
   {
     const fp = load(); const rx = fp.FOODS.filter(f => f.doc);
-    ok(rx.length >= 17, 'documented recipe dishes loaded', rx.length);
+    ok(rx.length >= 64, 'documented recipe dishes loaded', rx.length);
     ok(rx.every(f => f.id.startsWith('ir-') && f.src.startsWith('Indian · ') && f.per.every(Number.isFinite) && f.portions.length), 'recipe dishes have stable ids, per-100 g values and portions');
     ok(rx.every(f => f.doc.ing.every(([n, g, id]) => g > 0 && (id > 0 || /^water/i.test(n)))), 'every recipe ingredient except water has a USDA id');
     ok(new Set(fp.FOODS.map(f => f.id)).size === fp.FOODS.length, 'no duplicate food ids after adding recipes');
@@ -187,17 +187,118 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
       ['dhokar dalna', 'Dhokar dalna'], ['chingri malai curry', 'Chingri malai curry'], ['prawn malai curry', 'Chingri malai curry'], ['kosha mangsho', 'Kosha mangsho'],
       ['kosha mangso', 'Kosha mangsho'], ['mutton kosha', 'Kosha mangsho'], ['bhapa ilish', 'Bhapa ilish'], ['hilsa', 'Bhapa ilish'], ['bhetki paturi', 'Bhetki paturi'],
       ['fish fry', 'Bhetki fish fry (Kolkata)'], ['rui kalia', 'Rui kalia'], ['rohu curry', 'Rui kalia'], ['labra', 'Labra (Bengali mixed vegetables)'],
-      ['moong dal bengali', 'Bhaja moong dal (Bengali)'], ['puttu', 'Puttu'], ['khichu', 'Khichu'], ['dal dhokli', 'Dal dhokli']];
+      ['moong dal bengali', 'Bhaja moong dal (Bengali)'], ['puttu', 'Puttu'], ['khichu', 'Khichu'], ['dal dhokli', 'Dal dhokli'],
+      ['kadala curry', 'Kadala curry'], ['kerala fish curry', 'Meen curry (Kerala fish curry)'], ['meen curry', 'Meen curry (Kerala fish curry)'], ['olan', 'Olan'],
+      ['egg roast', 'Kerala egg roast'], ['mutta roast', 'Kerala egg roast'], ['pithla', 'Pithla'], ['zunka', 'Zunka'], ['varan bhaat', 'Varan (Maharashtrian dal)'],
+      ['thalipeeth', 'Thalipeeth'], ['sev tamatar', 'Sev tameta nu shaak'], ['dalma', 'Dalma'], ['pakhala', 'Pakhala bhata'], ['panta bhat', 'Pakhala bhata'],
+      ['santula', 'Santula'], ['chenna poda', 'Chhena poda'], ['masor tenga', 'Masor tenga'], ['alu pitika', 'Aloo pitika'], ['chicken xacuti', 'Chicken xacuti'],
+      ['litti chokha', 'Litti chokha'], ['sattu drink', 'Sattu sharbat (salted)'], ['ghugni', 'Ghugni'], ['doi mach', 'Doi maach'], ['chanar dalna', 'Chhanar dalna'],
+      ['narkel naru', 'Narkel naru'], ['coconut ladoo', 'Narkel naru'], ['pork bamboo shoot', 'Pork with bamboo shoot (Naga style)'],
+      ['gongura mutton', 'Gongura mutton'], ['tomato pappu', 'Tomato pappu (Andhra dal)'], ['gutti vankaya', 'Gutti vankaya'], ['bagara baingan', 'Bagara baingan'],
+      ['mirchi ka salan', 'Mirchi ka salan'], ['chepala pulusu', 'Chepala pulusu'], ['kara kuzhambu', 'Vatha kuzhambu (kara kuzhambu)'], ['vathal kulambu', 'Vatha kuzhambu (kara kuzhambu)'],
+      ['mor kuzhambu', 'Mor kuzhambu'], ['majjige huli', 'Mor kuzhambu'], ['keerai masiyal', 'Keerai masiyal'], ['erissery', 'Erissery'], ['kothu parotta', 'Kothu parotta (egg)'],
+      ['kothu paratha', 'Kothu parotta (egg)'], ['meen gassi', 'Meen gassi (Mangalorean fish)'], ['ragi mudde', 'Ragi mudde'], ['ragi ball', 'Ragi mudde'], ['akki rotti', 'Akki rotti'],
+      ['akki roti', 'Akki rotti'], ['kosambari', 'Kosambari'], ['kadhi pakora', 'Kadhi pakora (Punjabi)'], ['laal maas', 'Laal maas'], ['lal maas', 'Laal maas'],
+      ['dal baati', 'Baati (Rajasthani)'], ['churma', 'Churma'], ['ker sangri', 'Ker sangri'], ['haak', 'Haak (Kashmiri greens)'], ['kashmiri dum aloo', 'Dum aloo (Kashmiri)'],
+      ['nadru yakhni', 'Nadru yakhni'], ['mutton yakhni', 'Mutton yakhni (Kashmiri)']];
     const miss = q.filter(([s, n]) => !fp.search(s, 10).slice(0, 3).some(f => f.name === n)).map(([s]) => `${s} → ${fp.search(s, 3).map(f => f.name).join(' | ')}`);
     ok(!miss.length, `regional dish names find the dish in the top 3 (${q.length - miss.length}/${q.length})`, miss);
     const iu = fp.FOODS.filter(f => f.id.startsWith('iu-'));
-    ok(iu.length >= 12 && iu.every(f => f.ingr && Number.isInteger(f.fdc) && f.per.every(Number.isFinite)), 'new raw ingredients carry USDA SR Legacy ids', iu.length);
+    ok(iu.length >= 16 && iu.every(f => f.ingr && Number.isInteger(f.fdc) && f.per.every(Number.isFinite)), 'new raw ingredients carry USDA SR Legacy ids', iu.length);
     ok(/USDA SR Legacy · FDC 173696 .*shad/.test(fp.ctx.provenance(fp.byId['iu-hilsa-ilish-raw'])), 'a stand-in ingredient says what it stands in for');
     ok(['mustard oil', 'poppy', 'green banana'].every(s => fp.search(s, 1, 'all', true)[0].id.startsWith('iu-')), 'recipe builder finds mustard oil, poppy seeds and green banana first');
     // logs keep their snapshot when a recipe's numbers change in a later release
     const f = fp.byId['ir-cholar-dal'], fu = fp.ctx.withUnit(f, 0); fp.ctx.logFood(fu, 1, 'Lunch');
     const e = Object.values(fp.S.logs).flat().find(x => x.fid === 'ir-cholar-dal'), k0 = e.k; f.per[0] *= 2;
     ok(e.k === k0 && Math.abs(k0 - 182.1) < 0.2, 'a logged recipe dish keeps its snapshot (182.1 kcal per katori) when the recipe changes', [k0, e.k]);
+  }
+
+  /* ---------- one-word searches: the everyday version first ---------- */
+  {
+    const fp = load();
+    const E = fp.EVERYDAY;
+    ok(Object.values(E).flat().every(id => fp.byId[id]), 'every everyday-default id exists', Object.values(E).flat().filter(id => !fp.byId[id]));
+    for (const [q, re] of [['chicken', /^Chicken breast/], ['coffee', /^Coffee, brewed$/], ['tuna', /tuna, canned/], ['peas', /^Green peas/], ['bread', /^Bread, (white|whole wheat)$/], ['salmon', /salmon, baked/]])
+      ok(re.test(fp.search(q, 1)[0].name), `"${q}" lists the everyday version first`, fp.search(q, 3).map(f => f.name));
+    ok(fp.search('tea', 2).some(f => f.id === 'in-chai-no-sugar'), '"tea" shows chai in the top 2');
+    ok(fp.search('chicken curry', 1)[0].name === 'Chicken curry', 'longer searches are unaffected');
+  }
+
+  /* ---------- food packs: loader behaviour on a small made-up pack (always runs) ---------- */
+  {
+    const fp = load(), c = fp.ctx, before = fp.FOODS.length;
+    const pk = { id: 'test-pack', version: 'v1', brands: ['Testbrandco', 'Fizzco'], cats: ['Yogurt', 'Soda'], rows: [
+      ['Greek yogurt, vanilla', 0, 0, 80, 9, 7, 1.5, 0, 150, '1 container (150 g)', '1001', 11],
+      ['Eggs', 0, 0, 143, 12.6, 0.7, 9.5, 0, 50, '1 egg', '1002', 12],
+      ['Cola', 1, 1, 42, 0, 10.6, 0, 1, 355, '1 can (355 ml)', '1003', 13],
+      ['Mystery bar', 0, 0, 400, null, 50, 18, 0, 0, '', '1004', 14],
+      ['No calories listed', 0, 0, null, 1, 1, 1, 0, 30, '', '1005', 15],
+      ['Proto', 0, 0, 100, 1, 1, 1, 0, 30, '', '1006', 16]] };
+    ok(c.addPack(pk, 'abc') === 5 && fp.FOODS.length === before + 5, 'a pack loads; a row without kcal is skipped (kcal is never assumed)');
+    const y = fp.byId['ub-1001'], cola = fp.byId['ub-1003'], bar = fp.byId['ub-1004'];
+    ok(y.s === '1 container (150 g)' && !/\(\d+ g\) \(/.test(y.s), 'a serving label that already has grams is not doubled', y.s);
+    ok(cola.s === '1 can (355 ml)' && fp.ctx.withUnit(cola, 'g').s === '1 ml' && fp.ctx.withUnit(cola, -1).s === '100 ml', 'drinks are measured in ml', [cola.s, fp.ctx.withUnit(cola, -1).s]);
+    ok(Math.abs(fp.ctx.withUnit(cola, 0).k - 42 * 3.55) < 0.01, 'a 355 ml can has 3.55 × the per-100 ml calories');
+    ok(bar.du === -1 && bar.s === '100 g' && fp.missingMacros(bar).join() === 'protein', 'no serving: logged per 100 g; a missing protein is flagged, not 0', [bar.s, fp.missingMacros(bar)]);
+    ok(fp.missingMacros(y).length === 0 && !y.miss, 'complete labels have nothing flagged');
+    ok(fp.search('eggs', 3).every(f => !f.pack), 'a store product named just "Eggs" does not outrank everyday eggs', fp.search('eggs', 3).map(f => f.name));
+    ok(fp.search('testbrandco eggs', 1)[0] === fp.byId['ub-1002'], 'naming the brand puts its product first');
+    ok(fp.search('cola', 60, 'brand').length === 1 && fp.search('cola', 60, 'brand')[0] === cola, 'the Brands filter shows only packaged products');
+    ok(fp.search('yogurt', 60, 'brand')[0] === y && fp.search('greek yogurt vanilla', 60).includes(y), 'packaged products are found without their brand name (Brands filter and All)');
+    let threw = ''; try { for (const q of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) fp.search(q, 5); } catch (e) { threw = e.message; }
+    ok(!threw, 'searching for JavaScript property names does not crash', threw);
+    ok(c.addPack(pk) === 0, 'the same pack is not added twice');
+    c.dropPack('test-pack');
+    ok(fp.FOODS.length === before && !fp.byId['ub-1001'] && !fp.BRANDQ.size, 'removing a pack removes its foods and brand names');
+    const v = load({ files: ALL }).ctx.validateBackup({ logs: {}, packs: ['x'] });
+    ok(v.errors.length === 0 && v.warnings.some(w => /food packs/.test(w)) && !v.warnings.some(w => /negative/.test(w)), 'a damaged pack list in a backup gets its own warning', v.warnings);
+  }
+
+  /* ---------- optional US brands pack (packs/) ---------- */
+  if (require('fs').existsSync(require('path').join(__dirname, '..', 'packs', 'manifest.json'))) {
+    const fs = require('fs'), path = require('path'), crypto = require('crypto');
+    const dir = path.join(__dirname, '..', 'packs'), man = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    const m = man.packs.find(p => p.id === 'us-brands'), text = fs.readFileSync(path.join(dir, m.file), 'utf8');
+    ok(crypto.createHash('sha256').update(text, 'utf8').digest('hex') === m.sha256 && Buffer.byteLength(text) === m.bytes, 'pack file matches its manifest checksum and size');
+    const fp = load(), before = fp.FOODS.length, pk = JSON.parse(text);
+    const n = fp.ctx.addPack(pk);
+    ok(n === m.count && fp.FOODS.length === before + n, 'every pack product loads', [n, m.count]);
+    ok(fp.ctx.addPack(pk) === 0 && fp.FOODS.length === before + n, 'loading the same pack twice adds nothing');
+    const ub = fp.FOODS.filter(f => f.pack);
+    ok(new Set(fp.FOODS.map(f => f.id)).size === fp.FOODS.length, 'no duplicate food ids with the pack');
+    ok(ub.every(f => /^ub-\d+$/.test(f.id) && Number.isInteger(f.fdc) && f.per.every(Number.isFinite) && (f.portions.length ? f.du === 0 && f.portions[0][1] > 0 : f.du === -1)), 'pack products: barcode ids, FDC ids, numeric values, a serving or per 100 g');
+    const withMiss = ub.find(f => f.miss);
+    ok(!withMiss || fp.missingMacros(withMiss).length > 0, 'a macro missing on the label is reported as missing, not 0');
+    ok(/label, via USDA FoodData Central Branded Foods · FDC \d+/.test(fp.ctx.provenance(ub[0])), 'pack products show their source');
+    const brandTop = q => fp.search(q, 5).map(f => f.pack ? f.brand : '(generic) ' + f.name);
+    ok(fp.search('chobani', 5).every(f => f.pack && /chobani/i.test(f.brand)), '"chobani" lists Chobani products', brandTop('chobani'));
+    ok(fp.search('fairlife', 3).every(f => f.pack && /fairlife/i.test(f.brand)), '"fairlife" lists Fairlife products', brandTop('fairlife'));
+    for (const q of ['greek yogurt', 'yogurt', 'rice', 'chicken breast', 'dal', 'protein bar', 'bread'])
+      ok(!fp.search(q, 3).every(f => f.pack), `"${q}" is not taken over by packaged products`, brandTop(q));
+    ok(fp.search('kirkland', 3).length && fp.search('kirkland', 3).every(f => f.pack), '"kirkland" finds Kirkland Signature products', brandTop('kirkland'));
+    ok(fp.search('haldiram', 3).some(f => f.pack), '"haldiram" lists Haldiram\'s packaged products in the top 3 (the Indian list has some too)', brandTop('haldiram'));
+    const qs = ['dal', 'rice', 'chicken', 'paneer', 'greek yogurt', 'protein bar', 'chobani vanilla', 'roti', 'egg', 'banana', 'oats', 'chips', 'pizza', 'coke', 'milk', 'aloo posto', 'big mac', 'panner', 'biriyani', 'quest bar'];
+    const t = qs.map(q => { const t0 = process.hrtime.bigint(); fp.search(q, 60); return Number(process.hrtime.bigint() - t0) / 1e6; }).sort((a, b) => a - b);
+    console.log(`search with the pack (${fp.FOODS.length} foods): median ${t[10].toFixed(1)} ms, slowest ${t[19].toFixed(1)} ms (Node on this laptop, not an iPhone)`);
+    const typo = ['pizzza', 'protien bar', 'chiken breast', 'croisant', 'yogrt'].map(q => { const t0 = process.hrtime.bigint(); fp.search(q, 60); return [q, Number(process.hrtime.bigint() - t0) / 1e6]; });
+    console.log('typo searches with the pack: ' + typo.map(([q, ms]) => `${q} ${ms.toFixed(0)} ms`).join(', '));
+    ok(typo.every(([, ms]) => ms < 400), 'typo searches stay fast with the pack (Node, generous limit)', typo);
+    for (const q of ['eggs', 'bagels', 'tortillas', 'granola', 'tofu', 'naan', 'roti', 'dal', 'cookies', 'salad'])
+      ok(!fp.search(q, 1)[0].pack, `"${q}": an everyday food comes first, not a packaged product`, fp.search(q, 3).map(f => (f.pack ? f.brand + ': ' : '') + f.name));
+    // a food word that also starts a brand name is a food, not the brand ("chicken" is not Chicken of the Sea, "chips" is not Chips Ahoy!)
+    for (const q of ['chicken', 'chips', 'wheat', 'coffee', 'honey', 'pepper', 'fresh', 'fiber'])
+      ok(!fp.search(q, 3).some(f => f.pack), `"${q}": no packaged product in the top 3`, brandTop(q));
+    const firstBrand = q => (fp.search(q, 1)[0] || {}).brand;
+    ok(firstBrand('mms') === "M&M's" && firstBrand("m&m's") === "M&M's", 'brands typed without punctuation are found ("mms")', [brandTop('mms'), brandTop("m&m's")]);
+    ok(firstBrand('v8') === 'V8' && firstBrand('good and gather') === 'Good & Gather', 'short brands and "and" for "&" are found', [brandTop('v8'), brandTop('good and gather')]);
+    ok(/milk/i.test(fp.search('great value milk', 1)[0].name) && !/chocolate/i.test(fp.search('great value milk', 1)[0].name), '"great value milk" shows milk, not milk chocolate', brandTop('great value milk'));
+    ok(/almond/i.test(fp.search('blue diamond almonds', 1)[0].name) && !/^blueberry/i.test(fp.search('blue diamond almonds', 1)[0].name), 'words that spell the brand do not match the product name ("blue" is not blueberry)', brandTop('blue diamond almonds'));
+    ok(fp.search('great value eggs', 3).some(f => /\beggs?\b/i.test(f.name) && /egg/i.test(f.cat || f.qn)), 'store brands keep their staples under the per-brand cap ("great value eggs")', brandTop('great value eggs'));
+    ok(!ub.some(f => f.ml && f.per[0] > 110 && /\b(tea|water|soda|cola)\b/i.test(f.name) && !/concentrat|mix|syrup|powder/i.test(f.name)), 'no ready-to-drink tea, water or soda over 110 kcal per 100 ml (label entry errors)');
+    const B = new Set(ub.map(f => f.brand)), bkey = b => b.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/s$/, '');
+    ok(new Set([...B].map(bkey)).size === B.size, 'one display name per brand (no "Angies" beside "Angie\'s")');
+    fp.ctx.dropPack('us-brands');
+    ok(fp.FOODS.length === before && !fp.FOODS.some(f => f.pack) && !fp.byId[ub[0].id], 'removing the pack takes its foods out of search');
   }
 
   console.log(`\n${pass} passed, ${fail} failed`);

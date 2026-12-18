@@ -1,6 +1,6 @@
 {
   "about": "Documented home-style recipes for FitPlate. Each recipe lists every ingredient for the whole pot as raw grams, the USDA FoodData Central SR Legacy food it is calculated from (fdc id + description, CC0 public domain), and the cooked weight of the finished pot. tools/build_recipes.py adds up the ingredients and divides by the cooked weight to get values per 100 g. The recipes are typical home versions written for FitPlate (not lab measurements and not copied from a cookbook). Salt, water and whole spices used in tiny amounts have no meaningful calories; water is listed so the cooked yield can be checked. Where SR Legacy has no exact match, a close relative is used and the note says so. Correct a dish for your own kitchen with the recipe builder.",
-  "version": 1,
+  "version": 3,
   "checked": "2026-12-18",
   "recipes": [
     {
@@ -331,6 +331,900 @@
         ["Red chili powder", 3, 171319, "Spices, chili powder"],
         ["Water", 900, null, ""]
       ]
+    },
+    {
+      "name": "Kadala curry",
+      "cat": "South Indian",
+      "al": "kadala curry kerala black chana kala chana coconut curry puttu kadala",
+      "yield": 950,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Kerala black chickpeas cooked in a roasted-coconut masala with onion, tomato and coconut oil.",
+      "ing": [
+        ["Kala chana, dry", 200, 173756, "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw", "Bengal gram (desi chickpea) used for kala chana"],
+        ["Fresh coconut, grated", 80, 170169, "Nuts, coconut meat, raw"],
+        ["Coconut oil", 20, 171412, "Oil, coconut"],
+        ["Onion", 100, 170000, "Onions, raw"],
+        ["Tomato", 50, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Coriander powder", 5, 170922, "Spices, coriander seed"],
+        ["Red chili powder", 3, 171319, "Spices, chili powder"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 700, null, ""]
+      ]
+    },
+    {
+      "name": "Meen curry (Kerala fish curry)",
+      "cat": "South Indian",
+      "al": "meen curry kerala fish curry ayala mackerel coconut milk meen kuzhambu",
+      "yield": 900,
+      "portions": [["1 piece with gravy", 170], ["1 katori", 150]],
+      "notes": "Mackerel (ayala) simmered in coconut milk with shallots, tomato, ginger, garlic and a souring agent, finished with coconut oil.",
+      "ing": [
+        ["Mackerel, edible part", 500, 175119, "Fish, mackerel, Atlantic, raw"],
+        ["Coconut milk", 200, 170172, "Nuts, coconut milk, raw (liquid expressed from grated meat and water)"],
+        ["Coconut oil", 20, 171412, "Oil, coconut"],
+        ["Shallots", 80, 170499, "Shallots, raw"],
+        ["Tomato", 50, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Tamarind (for kudampuli)", 15, 167763, "Tamarinds, raw", "kudampuli (Malabar tamarind) is not in SR Legacy; tamarind is used"],
+        ["Red chili powder", 5, 171319, "Spices, chili powder"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 150, null, ""]
+      ]
+    },
+    {
+      "name": "Olan",
+      "cat": "South Indian",
+      "al": "olan kerala ash gourd kumbalanga cowpea coconut milk sadya",
+      "yield": 800,
+      "portions": [["1 katori", 150]],
+      "notes": "Ash gourd and red cowpeas in thin coconut milk with green chili and a little coconut oil.",
+      "ing": [
+        ["Ash gourd", 400, 170069, "Waxgourd, (chinese preserving melon), raw"],
+        ["Red cowpeas, dry", 50, 173758, "Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw", "red cowpea counted as common cowpea"],
+        ["Coconut milk", 200, 170172, "Nuts, coconut milk, raw (liquid expressed from grated meat and water)"],
+        ["Coconut oil", 10, 171412, "Oil, coconut"],
+        ["Green chili", 10, 170497, "Peppers, hot chili, green, raw"],
+        ["Water", 200, null, ""]
+      ]
+    },
+    {
+      "name": "Kerala egg roast",
+      "cat": "South Indian",
+      "al": "mutta roast egg roast kerala nadan egg roast anda masala",
+      "yield": 650,
+      "portions": [["1 egg with masala", 110]],
+      "notes": "Hard-boiled eggs in a slow-cooked onion-tomato masala with coconut oil. 6 eggs.",
+      "ing": [
+        ["Eggs (6)", 300, 171287, "Egg, whole, raw, fresh"],
+        ["Onion", 300, 170000, "Onions, raw"],
+        ["Tomato", 100, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Coconut oil", 30, 171412, "Oil, coconut"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Red chili powder", 5, 171319, "Spices, chili powder"],
+        ["Coriander powder", 3, 170922, "Spices, coriander seed"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Garam masala (as cardamom)", 2, 170919, "Spices, cardamom", "garam masala counted as cardamom"]
+      ]
+    },
+    {
+      "name": "Pithla",
+      "cat": "Dal & legumes",
+      "al": "pithla pitla besan curry maharashtrian pithla bhakri",
+      "yield": 520,
+      "portions": [["1 katori", 150]],
+      "notes": "Gram flour whisked into water and cooked with onion, garlic and green chili over a mustard-cumin tempering.",
+      "ing": [
+        ["Besan", 100, 174288, "Chickpea flour (besan)"],
+        ["Onion", 80, 170000, "Onions, raw"],
+        ["Oil", 15, 172370, "Oil, vegetable, soybean, refined"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Garlic", 5, 169230, "Garlic, raw"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Water", 400, null, ""]
+      ]
+    },
+    {
+      "name": "Zunka",
+      "cat": "Dal & legumes",
+      "al": "zunka jhunka zunka bhakar maharashtrian dry besan onion",
+      "yield": 330,
+      "portions": [["1 katori", 100]],
+      "notes": "A dry Maharashtrian dish of gram flour steamed with plenty of onion in oil.",
+      "ing": [
+        ["Besan", 120, 174288, "Chickpea flour (besan)"],
+        ["Onion", 150, 170000, "Onions, raw"],
+        ["Oil", 25, 172370, "Oil, vegetable, soybean, refined"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Garlic", 5, 169230, "Garlic, raw"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Water", 100, null, ""]
+      ]
+    },
+    {
+      "name": "Varan (Maharashtrian dal)",
+      "cat": "Dal & legumes",
+      "al": "varan varan bhaat maharashtrian toor dal plain dal amti",
+      "yield": 700,
+      "portions": [["1 katori", 150]],
+      "notes": "Plain toor dal cooked soft with turmeric and a little jaggery, served with ghee.",
+      "ing": [
+        ["Toor dal, dry", 150, 172436, "Pigeon peas (red gram), mature seeds, raw"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Jaggery (as brown sugar)", 5, 168833, "Sugars, brown", "jaggery is not in SR Legacy"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 650, null, ""]
+      ]
+    },
+    {
+      "name": "Thalipeeth",
+      "cat": "Breads",
+      "al": "thalipeeth thalipith maharashtrian multigrain flatbread bhajani",
+      "yield": 300,
+      "portions": [["1 piece", 75]],
+      "notes": "Flatbread of mixed flours (wheat, gram, rice and jowar) with onion, cooked on a griddle with oil. Makes 4.",
+      "ing": [
+        ["Whole wheat flour", 50, 168893, "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"],
+        ["Besan", 40, 174288, "Chickpea flour (besan)"],
+        ["Rice flour", 30, 169714, "Rice flour, white, unenriched"],
+        ["Jowar flour", 30, 168943, "Sorghum flour, whole-grain"],
+        ["Onion", 60, 170000, "Onions, raw"],
+        ["Oil", 15, 172370, "Oil, vegetable, soybean, refined"],
+        ["Water", 80, null, ""]
+      ]
+    },
+    {
+      "name": "Sev tameta nu shaak",
+      "cat": "Sabzi & veg curries",
+      "al": "sev tameta sev tamatar sabzi gujarati kathiyawadi tomato sev",
+      "yield": 450,
+      "portions": [["1 katori", 150]],
+      "notes": "Tomatoes cooked sweet-sour with jaggery and spices, topped with fried gram-flour sev.",
+      "ing": [
+        ["Tomato", 400, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Sev: besan", 60, 174288, "Chickpea flour (besan)"],
+        ["Sev: oil absorbed", 25, 172370, "Oil, vegetable, soybean, refined", "assumed absorbed"],
+        ["Oil (cooking)", 15, 172370, "Oil, vegetable, soybean, refined"],
+        ["Jaggery (as brown sugar)", 10, 168833, "Sugars, brown", "jaggery is not in SR Legacy"],
+        ["Red chili powder", 3, 171319, "Spices, chili powder"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Water", 50, null, ""]
+      ]
+    },
+    {
+      "name": "Dalma",
+      "cat": "Dal & legumes",
+      "al": "dalma odia dalma odisha dal vegetables toor",
+      "yield": 1150,
+      "portions": [["1 katori", 150]],
+      "notes": "Odia toor dal cooked with pumpkin, potato, eggplant and green banana, tempered with ghee, cumin and coconut.",
+      "ing": [
+        ["Toor dal, dry", 150, 172436, "Pigeon peas (red gram), mature seeds, raw"],
+        ["Pumpkin", 100, 168448, "Pumpkin, raw"],
+        ["Potato", 100, 170026, "Potatoes, flesh and skin, raw"],
+        ["Eggplant", 100, 169228, "Eggplant, raw"],
+        ["Green banana", 100, 168215, "Plantains, green, raw"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Fresh coconut, grated", 20, 170169, "Nuts, coconut meat, raw"],
+        ["Cumin seeds", 3, 170923, "Spices, cumin seed"],
+        ["Red chili powder", 2, 171319, "Spices, chili powder"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 700, null, ""]
+      ]
+    },
+    {
+      "name": "Pakhala bhata",
+      "cat": "Rice & grains",
+      "al": "pakhala pakhala bhata panta bhat odia water rice fermented rice",
+      "yield": 650,
+      "portions": [["1 bowl", 300]],
+      "notes": "Cooked rice soaked in water with a little curd. The water and curd add almost nothing; most of the calories are the rice.",
+      "ing": [
+        ["Cooked rice", 300, 168878, "Rice, white, long-grain, regular, enriched, cooked"],
+        ["Curd", 50, 171284, "Yogurt, plain, whole milk"],
+        ["Water", 300, null, ""]
+      ]
+    },
+    {
+      "name": "Santula",
+      "cat": "Sabzi & veg curries",
+      "al": "santula odia santula mixed vegetable low oil",
+      "yield": 700,
+      "portions": [["1 katori", 150]],
+      "notes": "Odia mixed vegetables simmered with very little oil, garlic and green chili.",
+      "ing": [
+        ["Potato", 150, 170026, "Potatoes, flesh and skin, raw"],
+        ["Pumpkin", 150, 168448, "Pumpkin, raw"],
+        ["Eggplant", 100, 169228, "Eggplant, raw"],
+        ["Green banana", 100, 168215, "Plantains, green, raw"],
+        ["Green beans", 80, 169961, "Beans, snap, green, raw"],
+        ["Tomato", 60, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Mustard oil", 5, 172337, "Oil, mustard"],
+        ["Garlic", 5, 169230, "Garlic, raw"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Water", 150, null, ""]
+      ]
+    },
+    {
+      "name": "Chhena poda",
+      "cat": "Sweets",
+      "al": "chhena poda chenna poda odia baked cheesecake sweet",
+      "yield": 520,
+      "portions": [["1 slice", 80]],
+      "notes": "Fresh chhena kneaded with sugar, semolina and ghee, baked until caramelised.",
+      "ing": [
+        ["Chhena", 500, 172223, "Cheese, fresh, queso fresco", "chhena is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"],
+        ["Sugar", 100, 169655, "Sugars, granulated"],
+        ["Semolina", 30, 168933, "Semolina, unenriched"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Cardamom", 1, 170919, "Spices, cardamom"]
+      ]
+    },
+    {
+      "name": "Masor tenga",
+      "cat": "Sabzi & veg curries",
+      "al": "masor tenga maasor tenga assamese sour fish curry tomato lemon rohu",
+      "yield": 900,
+      "portions": [["1 piece with gravy", 170], ["1 katori", 150]],
+      "notes": "Assamese light, sour fish curry with tomato and lemon; the fish is lightly fried in mustard oil.",
+      "ing": [
+        ["Rohu pieces, edible part", 500, 171952, "Fish, carp, raw", "rohu (Labeo rohita) is not in SR Legacy; common carp is a close relative"],
+        ["Tomato", 200, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Mustard oil", 30, 172337, "Oil, mustard"],
+        ["Lemon juice", 15, 167747, "Lemon juice, raw"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 300, null, ""]
+      ]
+    },
+    {
+      "name": "Aloo pitika",
+      "cat": "Sabzi & veg curries",
+      "al": "aloo pitika alu pitika assamese mashed potato mustard oil aloo bharta aloo bhaate",
+      "yield": 430,
+      "portions": [["1 katori", 120]],
+      "notes": "Boiled potato mashed with raw mustard oil, onion, green chili and coriander.",
+      "ing": [
+        ["Potato", 400, 170026, "Potatoes, flesh and skin, raw"],
+        ["Mustard oil", 15, 172337, "Oil, mustard"],
+        ["Onion", 30, 170000, "Onions, raw"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Coriander leaves", 5, 169997, "Coriander (cilantro) leaves, raw"]
+      ]
+    },
+    {
+      "name": "Chicken xacuti",
+      "cat": "Sabzi & veg curries",
+      "al": "chicken xacuti shakuti goan chicken curry coconut",
+      "yield": 1000,
+      "portions": [["1 katori", 150]],
+      "notes": "Goan chicken curry with a roasted coconut, poppy-seed and whole-spice paste. Uses boneless dark meat; skin adds fat.",
+      "ing": [
+        ["Chicken, dark meat, boneless", 600, 171067, "Chicken, broilers or fryers, dark meat, meat only, raw"],
+        ["Fresh coconut, grated and roasted", 100, 170169, "Nuts, coconut meat, raw"],
+        ["Poppy seeds", 10, 171330, "Spices, poppy seed"],
+        ["Onion", 150, 170000, "Onions, raw"],
+        ["Oil", 30, 172370, "Oil, vegetable, soybean, refined"],
+        ["Coriander seeds", 5, 170922, "Spices, coriander seed"],
+        ["Cumin seeds", 3, 170923, "Spices, cumin seed"],
+        ["Red chili powder", 5, 171319, "Spices, chili powder"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Whole garam masala (as cardamom)", 3, 170919, "Spices, cardamom", "counted as cardamom"],
+        ["Tamarind", 10, 167763, "Tamarinds, raw"],
+        ["Water", 200, null, ""]
+      ]
+    },
+    {
+      "name": "Litti chokha",
+      "cat": "Snacks & street food",
+      "al": "litti chokha bihari litti sattu baati chokha baingan bharta",
+      "yield": 950,
+      "portions": [["1 plate (2 litti + chokha)", 240], ["1 litti", 70]],
+      "notes": "Wheat dough balls stuffed with spiced sattu, baked and dipped in ghee, served with chokha of roasted eggplant, potato and tomato in mustard oil. Makes about 8 litti.",
+      "ing": [
+        ["Whole wheat flour", 200, 168893, "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"],
+        ["Ghee (in dough)", 10, 173412, "Butter oil, anhydrous"],
+        ["Sattu (filling)", 100, 174288, "Chickpea flour (besan)", "sattu (roasted Bengal gram flour) is not in SR Legacy; raw chickpea flour (besan) is used"],
+        ["Mustard oil (filling)", 10, 172337, "Oil, mustard"],
+        ["Onion", 50, 170000, "Onions, raw"],
+        ["Garlic", 20, 169230, "Garlic, raw"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Lemon juice", 10, 167747, "Lemon juice, raw"],
+        ["Green chili", 10, 170497, "Peppers, hot chili, green, raw"],
+        ["Ghee (dipping)", 30, 173412, "Butter oil, anhydrous"],
+        ["Eggplant (chokha)", 300, 169228, "Eggplant, raw"],
+        ["Potato (chokha)", 200, 170026, "Potatoes, flesh and skin, raw"],
+        ["Tomato (chokha)", 150, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Mustard oil (chokha)", 15, 172337, "Oil, mustard"],
+        ["Water", 100, null, ""]
+      ]
+    },
+    {
+      "name": "Sattu sharbat (salted)",
+      "cat": "Dairy & drinks",
+      "al": "sattu sharbat sattu drink sattu ghol bihari protein drink",
+      "yield": 360,
+      "portions": [["1 glass", 360]],
+      "notes": "Roasted gram flour stirred into water with lemon, onion and salt.",
+      "ing": [
+        ["Sattu", 40, 174288, "Chickpea flour (besan)", "sattu (roasted Bengal gram flour) is not in SR Legacy; raw chickpea flour (besan) is used"],
+        ["Lemon juice", 10, 167747, "Lemon juice, raw"],
+        ["Onion", 10, 170000, "Onions, raw"],
+        ["Water", 300, null, ""]
+      ]
+    },
+    {
+      "name": "Ghugni",
+      "cat": "Snacks & street food",
+      "al": "ghugni ghugni chaat bengali odia yellow peas curry matar ghugni",
+      "yield": 900,
+      "portions": [["1 katori", 150]],
+      "notes": "Dried yellow peas cooked with potato, onion, tomato, ginger and coconut. Peas counted as boiled split peas (about 200 g dry makes 500 g cooked).",
+      "ing": [
+        ["Dried yellow peas, boiled", 500, 172429, "Peas, split, mature seeds, cooked, boiled, without salt", "boiled split peas; SR Legacy has no raw dried yellow peas"],
+        ["Potato", 100, 170026, "Potatoes, flesh and skin, raw"],
+        ["Onion", 80, 170000, "Onions, raw"],
+        ["Tomato", 60, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Oil", 20, 172370, "Oil, vegetable, soybean, refined"],
+        ["Fresh coconut, diced", 15, 170169, "Nuts, coconut meat, raw"],
+        ["Cumin powder", 3, 170923, "Spices, cumin seed"],
+        ["Red chili powder", 2, 171319, "Spices, chili powder"],
+        ["Water", 200, null, ""]
+      ]
+    },
+    {
+      "name": "Doi maach",
+      "cat": "Bengali",
+      "al": "doi maach doi mach dahi machh bengali fish in yogurt rohu doi",
+      "yield": 850,
+      "portions": [["1 piece with gravy", 170], ["1 katori", 150]],
+      "notes": "Rohu pieces fried in mustard oil and simmered in a yogurt-onion gravy with ginger and a few raisins.",
+      "ing": [
+        ["Rohu pieces, edible part", 500, 171952, "Fish, carp, raw", "rohu (Labeo rohita) is not in SR Legacy; common carp is a close relative"],
+        ["Yogurt", 150, 171284, "Yogurt, plain, whole milk"],
+        ["Onion", 100, 170000, "Onions, raw"],
+        ["Mustard oil absorbed (frying the fish)", 20, 172337, "Oil, mustard", "assumed absorbed"],
+        ["Mustard oil (gravy)", 15, 172337, "Oil, mustard"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Raisins", 10, 168165, "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"],
+        ["Sugar", 5, 169655, "Sugars, granulated"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 100, null, ""]
+      ]
+    },
+    {
+      "name": "Chhanar dalna",
+      "cat": "Bengali",
+      "al": "chhanar dalna chanar dalna paneer potato curry bengali chhena curry",
+      "yield": 750,
+      "portions": [["1 katori", 150]],
+      "notes": "Pieces of fresh chhena, lightly fried, simmered with potato in a tomato-ginger gravy finished with ghee.",
+      "ing": [
+        ["Chhena", 250, 172223, "Cheese, fresh, queso fresco", "chhena is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"],
+        ["Mustard oil absorbed (frying the chhena)", 15, 172337, "Oil, mustard", "assumed absorbed"],
+        ["Potato", 200, 170026, "Potatoes, flesh and skin, raw"],
+        ["Tomato", 100, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Mustard oil (gravy)", 10, 172337, "Oil, mustard"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Sugar", 5, 169655, "Sugars, granulated"],
+        ["Cumin seeds", 3, 170923, "Spices, cumin seed"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 250, null, ""]
+      ]
+    },
+    {
+      "name": "Narkel naru",
+      "cat": "Sweets",
+      "al": "narkel naru narkol naru narikel laddu coconut ladoo bengali",
+      "yield": 280,
+      "portions": [["1 piece", 20]],
+      "notes": "Fresh grated coconut cooked down with jaggery and cardamom, rolled into balls. Makes about 14.",
+      "ing": [
+        ["Fresh coconut, grated", 200, 170169, "Nuts, coconut meat, raw"],
+        ["Jaggery (as brown sugar)", 120, 168833, "Sugars, brown", "jaggery is not in SR Legacy"],
+        ["Cardamom", 1, 170919, "Spices, cardamom"]
+      ]
+    },
+    {
+      "name": "Pork with bamboo shoot (Naga style)",
+      "cat": "Sabzi & veg curries",
+      "al": "naga pork bamboo shoot northeast pork curry axone smoked pork",
+      "yield": 850,
+      "portions": [["1 katori", 150]],
+      "notes": "Pork shoulder cooked down with fermented bamboo shoot, ginger, garlic, chili and tomato. Uses fresh, not smoked, pork; bamboo shoot counted as fresh.",
+      "ing": [
+        ["Pork shoulder", 600, 167843, "Pork, fresh, shoulder, whole, separable lean and fat, raw"],
+        ["Bamboo shoot", 200, 169210, "Bamboo shoots, raw", "fresh bamboo shoot used for fermented"],
+        ["Green or king chili", 15, 170497, "Peppers, hot chili, green, raw"],
+        ["Ginger", 15, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Tomato", 50, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Water", 200, null, ""]
+      ]
+    },
+    {
+      "name": "Gongura mutton",
+      "cat": "South Indian",
+      "al": "gongura mutton gongura mamsam gongura maamsam gongura gosht ambadi gosht andhra telangana sorrel leaves mutton",
+      "yield": 1100,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Andhra goat curry cooked with onion, ginger-garlic and chili, then simmered with a large amount of sour gongura (sorrel) leaves cooked down to a paste. USDA's goat meat is very lean; bone-in curry cuts with fat will have more fat and calories than shown.",
+      "ing": [
+        ["Goat meat, edible part (about 800 g bone-in)", 600, 175303, "Game meat, goat, raw", "lean goat meat; fattier cuts give more fat"],
+        ["Gongura leaves", 250, 168170, "Roselle, raw", "SR Legacy has no gongura leaf; roselle (Hibiscus sabdariffa, one of the plants sold as gongura) is used"],
+        ["Onion", 200, 170000, "Onions, raw"],
+        ["Oil", 60, 172370, "Oil, vegetable, soybean, refined"],
+        ["Ginger", 15, 169231, "Ginger root, raw"],
+        ["Garlic", 20, 169230, "Garlic, raw"],
+        ["Red chili powder", 10, 171319, "Spices, chili powder"],
+        ["Green chili", 10, 170497, "Peppers, hot chili, green, raw"],
+        ["Coriander powder", 5, 170922, "Spices, coriander seed"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Garam masala (as cardamom)", 3, 170919, "Spices, cardamom", "whole garam masala counted as cardamom"],
+        ["Water", 300, null, ""]
+      ]
+    },
+    {
+      "name": "Tomato pappu (Andhra dal)",
+      "cat": "Dal & legumes",
+      "al": "pappu tomato pappu tamata pappu tomato pappu andhra telugu pappu mudda pappu andhra style toor",
+      "yield": 950,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Toor dal cooked soft with tomato, onion, green chili and a little tamarind, mashed, and tempered with oil, ghee, mustard seeds, cumin and garlic.",
+      "ing": [
+        ["Toor dal, dry", 150, 172436, "Pigeon peas (red gram), mature seeds, raw"],
+        ["Tomato", 200, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Onion", 50, 170000, "Onions, raw"],
+        ["Green chili", 10, 170497, "Peppers, hot chili, green, raw"],
+        ["Tamarind", 5, 167763, "Tamarinds, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Oil", 10, 172370, "Oil, vegetable, soybean, refined"],
+        ["Ghee", 5, 173412, "Butter oil, anhydrous"],
+        ["Mustard seeds", 2, 170929, "Spices, mustard seed, ground"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 650, null, ""]
+      ]
+    },
+    {
+      "name": "Gutti vankaya",
+      "cat": "South Indian",
+      "al": "gutti vankaya gutti vankaya kura guthi vankaya gutti vankai andhra stuffed brinjal stuffed eggplant peanut sesame",
+      "yield": 700,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Small brinjals slit and stuffed with a roasted peanut, sesame, dry coconut and spice paste, then slow-cooked in oil with onion and a little tamarind.",
+      "ing": [
+        ["Small brinjals (vankaya)", 500, 169228, "Eggplant, raw"],
+        ["Peanuts", 50, 172430, "Peanuts, all types, raw"],
+        ["Sesame seeds", 20, 170150, "Seeds, sesame seeds, whole, dried"],
+        ["Dry coconut (kopra)", 20, 170170, "Nuts, coconut meat, dried (desiccated), not sweetened"],
+        ["Onion", 100, 170000, "Onions, raw"],
+        ["Oil", 50, 172370, "Oil, vegetable, soybean, refined"],
+        ["Tamarind", 10, 167763, "Tamarinds, raw"],
+        ["Red chili powder", 6, 171319, "Spices, chili powder"],
+        ["Coriander seeds", 5, 170922, "Spices, coriander seed"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Jaggery (as brown sugar)", 5, 168833, "Sugars, brown"],
+        ["Water", 100, null, ""]
+      ]
+    },
+    {
+      "name": "Bagara baingan",
+      "cat": "South Indian",
+      "al": "bagara baingan baghara baingan bagare baingan baghare baingan bagara baigan hyderabadi brinjal eggplant peanut sesame",
+      "yield": 700,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Hyderabadi small brinjals fried in oil and simmered in a roasted peanut, sesame and dry coconut gravy soured with tamarind.",
+      "ing": [
+        ["Small brinjals", 400, 169228, "Eggplant, raw"],
+        ["Onion", 100, 170000, "Onions, raw"],
+        ["Peanuts", 40, 172430, "Peanuts, all types, raw"],
+        ["Sesame seeds", 20, 170150, "Seeds, sesame seeds, whole, dried"],
+        ["Dry coconut (kopra)", 20, 170170, "Nuts, coconut meat, dried (desiccated), not sweetened"],
+        ["Tamarind", 15, 167763, "Tamarinds, raw"],
+        ["Oil", 50, 172370, "Oil, vegetable, soybean, refined"],
+        ["Jaggery (as brown sugar)", 5, 168833, "Sugars, brown"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Red chili powder", 6, 171319, "Spices, chili powder"],
+        ["Coriander seeds", 5, 170922, "Spices, coriander seed"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Water", 250, null, ""]
+      ]
+    },
+    {
+      "name": "Mirchi ka salan",
+      "cat": "South Indian",
+      "al": "mirchi ka salan mirchi salan mirch ka salan mirchi ki salan hyderabadi chili gravy biryani side peanut sesame",
+      "yield": 650,
+      "portions": [["1 small katori", 100], ["1 katori", 150]],
+      "notes": "Large mild green chilies fried in oil and simmered in a roasted peanut, sesame and dry coconut gravy with tamarind; the usual side for Hyderabadi biryani.",
+      "ing": [
+        ["Large mild green chilies", 250, 168578, "Peppers, hungarian, raw", "bhavnagri / salan chilies counted as Hungarian wax peppers"],
+        ["Peanuts", 50, 172430, "Peanuts, all types, raw"],
+        ["Sesame seeds", 25, 170150, "Seeds, sesame seeds, whole, dried"],
+        ["Dry coconut (kopra)", 20, 170170, "Nuts, coconut meat, dried (desiccated), not sweetened"],
+        ["Onion", 100, 170000, "Onions, raw"],
+        ["Oil (frying the chilies + gravy)", 60, 172370, "Oil, vegetable, soybean, refined"],
+        ["Tamarind", 20, 167763, "Tamarinds, raw"],
+        ["Jaggery (as brown sugar)", 5, 168833, "Sugars, brown"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Red chili powder", 3, 171319, "Spices, chili powder"],
+        ["Coriander seeds", 5, 170922, "Spices, coriander seed"],
+        ["Cumin seeds", 3, 170923, "Spices, cumin seed"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Water", 300, null, ""]
+      ]
+    },
+    {
+      "name": "Chepala pulusu",
+      "cat": "South Indian",
+      "al": "chepala pulusu chapala pulusu chepa pulusu chepala pulusu andhra fish pulusu telugu tamarind fish nellore",
+      "yield": 900,
+      "portions": [["1 piece with gravy", 170], ["1 katori", 150]],
+      "notes": "Andhra fish simmered in a tangy tamarind, onion and tomato gravy with chili and roasted fenugreek. SR Legacy has no rohu or murrel; common carp (same carp family as rohu) is used.",
+      "ing": [
+        ["Fish pieces (rohu / murrel), edible part", 500, 171952, "Fish, carp, raw", "common carp used for rohu"],
+        ["Tamarind", 40, 167763, "Tamarinds, raw"],
+        ["Onion", 150, 170000, "Onions, raw"],
+        ["Tomato", 100, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Oil", 50, 172370, "Oil, vegetable, soybean, refined"],
+        ["Red chili powder", 10, 171319, "Spices, chili powder"],
+        ["Coriander powder", 5, 170922, "Spices, coriander seed"],
+        ["Fenugreek seeds", 2, 171324, "Spices, fenugreek seed"],
+        ["Mustard seeds", 2, 170929, "Spices, mustard seed, ground"],
+        ["Jaggery (as brown sugar)", 5, 168833, "Sugars, brown"],
+        ["Ginger", 8, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 300, null, ""]
+      ]
+    },
+    {
+      "name": "Vatha kuzhambu (kara kuzhambu)",
+      "cat": "South Indian",
+      "al": "vatha kuzhambu vathal kuzhambu vathakuzhambu vatha kulambu vathal kulambu kara kuzhambu kara kulambu karakuzhambu puli kuzhambu tamil tamarind gravy sundakkai",
+      "yield": 450,
+      "portions": [["1 serving with rice", 80], ["1 katori", 150]],
+      "notes": "Thick Tamil tamarind gravy with sun-dried berries (sundakkai or manathakkali vathal), shallots and garlic, cooked down in plenty of gingelly (sesame) oil with sambar powder.",
+      "ing": [
+        ["Tamarind", 40, 167763, "Tamarinds, raw"],
+        ["Gingelly (sesame) oil", 45, 171016, "Oil, sesame, salad or cooking"],
+        ["Shallots", 100, 170499, "Shallots, raw"],
+        ["Garlic", 20, 169230, "Garlic, raw"],
+        ["Sundakkai vathal (dried turkey berry)", 15, 169228, "Eggplant, raw", "counted as eggplant (same Solanum genus); the dried berries carry a little more"],
+        ["Sambar powder (as coriander seed)", 10, 170922, "Spices, coriander seed", "spice blend counted as coriander seed"],
+        ["Red chili powder", 5, 171319, "Spices, chili powder"],
+        ["Fenugreek seeds", 2, 171324, "Spices, fenugreek seed"],
+        ["Mustard seeds", 2, 170929, "Spices, mustard seed, ground"],
+        ["Jaggery (as brown sugar)", 5, 168833, "Sugars, brown"],
+        ["Rice flour (to thicken)", 5, 169714, "Rice flour, white, unenriched"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Water", 500, null, ""]
+      ]
+    },
+    {
+      "name": "Mor kuzhambu",
+      "cat": "South Indian",
+      "al": "mor kuzhambu mor kulambu more kuzhambu morkuzhambu majjige huli majjige pulusu moru curry pulissery buttermilk yogurt ash gourd",
+      "yield": 900,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Sour curd (yogurt) thinned with water and simmered briefly with a ground coconut, green chili and soaked chana dal paste and ash gourd, tempered in coconut oil.",
+      "ing": [
+        ["Sour curd (yogurt)", 400, 171284, "Yogurt, plain, whole milk"],
+        ["Water", 250, null, ""],
+        ["Fresh coconut, grated", 50, 170169, "Nuts, coconut meat, raw"],
+        ["Ash gourd (pooshanikai)", 200, 170069, "Waxgourd, (chinese preserving melon), raw"],
+        ["Coconut oil", 15, 171412, "Oil, coconut"],
+        ["Chana dal, soaked (in the paste)", 10, 173756, "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Ginger", 5, 169231, "Ginger root, raw"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Mustard seeds", 2, 170929, "Spices, mustard seed, ground"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"]
+      ]
+    },
+    {
+      "name": "Keerai masiyal",
+      "cat": "South Indian",
+      "al": "keerai masiyal keerai kadaiyal keerai masial mulai keerai arai keerai siru keerai amaranth greens tamil mashed greens chaulai",
+      "yield": 450,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Amaranth greens (mulai or arai keerai) cooked with shallots, garlic and green chili, mashed, and tempered in a little coconut oil with mustard seeds and cumin.",
+      "ing": [
+        ["Amaranth leaves (keerai)", 500, 168385, "Amaranth leaves, raw"],
+        ["Shallots", 40, 170499, "Shallots, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Coconut oil", 10, 171412, "Oil, coconut"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Mustard seeds", 2, 170929, "Spices, mustard seed, ground"],
+        ["Water", 50, null, ""]
+      ]
+    },
+    {
+      "name": "Erissery",
+      "cat": "South Indian",
+      "al": "erissery erisseri erisheri mathanga erissery mathan erissery pumpkin cowpea vanpayar kerala sadya coconut",
+      "yield": 900,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Pumpkin and red cowpeas cooked with a coconut, cumin and green chili paste, topped with coconut roasted golden in coconut oil.",
+      "ing": [
+        ["Pumpkin (mathan)", 400, 168448, "Pumpkin, raw"],
+        ["Red cowpeas (vanpayar), dry", 75, 173758, "Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw"],
+        ["Fresh coconut, grated (paste + roasted)", 120, 170169, "Nuts, coconut meat, raw"],
+        ["Coconut oil", 15, 171412, "Oil, coconut"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Mustard seeds", 2, 170929, "Spices, mustard seed, ground"],
+        ["Black pepper", 1, 170931, "Spices, pepper, black"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Water", 500, null, ""]
+      ]
+    },
+    {
+      "name": "Kothu parotta (egg)",
+      "cat": "Snacks & street food",
+      "al": "kothu parotta kothu porotta kottu parotta kothu paratha kothu barotta egg kothu parotta muttai kothu tamil street food madurai",
+      "yield": 650,
+      "portions": [["1 plate", 300], ["1 small plate", 200]],
+      "notes": "Maida parottas shredded on a griddle and chopped together with eggs, onion, tomato, oil and a splash of salna (spiced gravy). Makes about 2 plates.",
+      "ing": [
+        ["Parotta: maida", 200, 168894, "Wheat flour, white, all-purpose, enriched, bleached"],
+        ["Parotta: oil (dough + griddle)", 30, 172370, "Oil, vegetable, soybean, refined"],
+        ["Water (parotta dough)", 100, null, ""],
+        ["Eggs (3)", 150, 171287, "Egg, whole, raw, fresh"],
+        ["Onion", 100, 170000, "Onions, raw"],
+        ["Tomato", 100, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Oil (kothu)", 25, 172370, "Oil, vegetable, soybean, refined"],
+        ["Water (salna, counted as spiced water)", 100, null, ""],
+        ["Red chili powder", 5, 171319, "Spices, chili powder"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Garam masala (as cardamom)", 3, 170919, "Spices, cardamom", "spice blend counted as cardamom"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"]
+      ]
+    },
+    {
+      "name": "Meen gassi (Mangalorean fish)",
+      "cat": "South Indian",
+      "al": "meen gassi meen gassi mangalorean mangalore fish gassi fish gassi surmai gassi anjal gassi kingfish seer coconut udupi tulu",
+      "yield": 900,
+      "portions": [["1 piece with gravy", 170], ["1 katori", 150]],
+      "notes": "Seer fish (surmai / anjal) simmered in a ground coconut, roasted byadgi chili and coriander masala soured with tamarind, finished with coconut oil. King mackerel (same Spanish-mackerel genus as seer) is used.",
+      "ing": [
+        ["Seer fish (surmai), edible part", 500, 175122, "Fish, mackerel, king, raw", "king mackerel used for seer (same genus)"],
+        ["Fresh coconut, grated", 120, 170169, "Nuts, coconut meat, raw"],
+        ["Coconut oil", 25, 171412, "Oil, coconut"],
+        ["Onion", 100, 170000, "Onions, raw"],
+        ["Tamarind", 15, 167763, "Tamarinds, raw"],
+        ["Byadgi chilies (as chili powder)", 10, 171319, "Spices, chili powder"],
+        ["Coriander seeds", 10, 170922, "Spices, coriander seed"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Fenugreek seeds", 1, 171324, "Spices, fenugreek seed"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water", 300, null, ""]
+      ]
+    },
+    {
+      "name": "Ragi mudde",
+      "cat": "Rice & grains",
+      "al": "ragi mudde ragi muddhe ragi mudda ragi sangati ragi sankati ragi kali ragi ball nachni finger millet karnataka",
+      "yield": 600,
+      "portions": [["1 ball", 150]],
+      "notes": "Finger millet flour stirred into boiling water and cooked into stiff balls, eaten with saaru or bassaru. SR Legacy has no finger millet; millet flour is used, which reads about 15% higher in calories than ragi.",
+      "ing": [
+        ["Ragi flour", 200, 172023, "Millet flour", "millet flour used for finger millet (ragi); ragi is lower in calories and higher in fibre"],
+        ["Water", 450, null, ""]
+      ]
+    },
+    {
+      "name": "Akki rotti",
+      "cat": "Breads",
+      "al": "akki rotti akki roti akki rotti karnataka rice roti rice flour roti rice rotti",
+      "yield": 470,
+      "portions": [["1 rotti", 95]],
+      "notes": "Rice flour dough with onion, grated coconut, green chili, coriander and cumin, patted thin on a griddle and cooked with oil. Makes 5.",
+      "ing": [
+        ["Rice flour", 200, 169714, "Rice flour, white, unenriched"],
+        ["Onion", 80, 170000, "Onions, raw"],
+        ["Fresh coconut, grated", 40, 170169, "Nuts, coconut meat, raw"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Coriander leaves", 10, 169997, "Coriander (cilantro) leaves, raw"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Oil", 25, 172370, "Oil, vegetable, soybean, refined"],
+        ["Water", 180, null, ""]
+      ]
+    },
+    {
+      "name": "Kosambari",
+      "cat": "South Indian",
+      "al": "kosambari kosambri kosumalli kosumalli salad hesarubele kosambari karnataka moong salad cucumber carrot",
+      "yield": 480,
+      "portions": [["1 katori", 120]],
+      "notes": "Soaked split moong dal tossed with cucumber, carrot, grated coconut, green chili, coriander and lemon, with a small mustard-seed tempering.",
+      "ing": [
+        ["Moong dal, dry (soaked)", 100, 174256, "Mung beans, mature seeds, raw"],
+        ["Water absorbed in soaking", 100, null, ""],
+        ["Cucumber", 150, 168409, "Cucumber, with peel, raw"],
+        ["Carrot", 80, 170393, "Carrots, raw"],
+        ["Fresh coconut, grated", 30, 170169, "Nuts, coconut meat, raw"],
+        ["Lemon juice", 15, 167747, "Lemon juice, raw"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Coriander leaves", 10, 169997, "Coriander (cilantro) leaves, raw"],
+        ["Oil", 5, 172370, "Oil, vegetable, soybean, refined"],
+        ["Mustard seeds", 2, 170929, "Spices, mustard seed, ground"]
+      ]
+    },
+    {
+      "name": "Kadhi pakora (Punjabi)",
+      "cat": "Dal & legumes",
+      "al": "kadhi pakora kadhi pakoda kadi pakora kadi pakoda punjabi kadhi pakode wali kadhi",
+      "yield": 1100,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Sour yogurt and gram flour simmered slowly with turmeric and ginger, with fried onion-besan pakoras added, finished with a ghee tempering of fenugreek, cumin and chili.",
+      "ing": [
+        ["Sour yogurt", 300, 171284, "Yogurt, plain, whole milk"],
+        ["Besan (kadhi)", 50, 174288, "Chickpea flour (besan)"],
+        ["Water (kadhi)", 700, null, ""],
+        ["Pakoras: besan", 80, 174288, "Chickpea flour (besan)"],
+        ["Pakoras: onion", 100, 170000, "Onions, raw"],
+        ["Water (pakora batter)", 50, null, ""],
+        ["Pakoras: oil absorbed (deep-frying)", 35, 172370, "Oil, vegetable, soybean, refined"],
+        ["Ghee (tempering)", 10, 173412, "Butter oil, anhydrous"],
+        ["Oil (tempering)", 5, 172370, "Oil, vegetable, soybean, refined"],
+        ["Fenugreek seeds", 2, 171324, "Spices, fenugreek seed"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Red chili powder", 3, 171319, "Spices, chili powder"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Ginger", 5, 169231, "Ginger root, raw"]
+      ]
+    },
+    {
+      "name": "Laal maas",
+      "cat": "Chicken, egg, meat, fish",
+      "al": "laal maas lal maas laal maans lal mans rajasthani red mutton goat mathania chili",
+      "yield": 900,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Rajasthani goat curry cooked slowly in ghee with yogurt, onion, a lot of garlic and fiery red chilies. USDA's goat meat is very lean; bone-in curry cuts with fat will have more fat and calories than shown.",
+      "ing": [
+        ["Goat meat, edible part (about 800 g bone-in)", 600, 175303, "Game meat, goat, raw", "lean goat meat; fattier cuts give more fat"],
+        ["Ghee", 60, 173412, "Butter oil, anhydrous"],
+        ["Yogurt", 150, 171284, "Yogurt, plain, whole milk"],
+        ["Onion", 150, 170000, "Onions, raw"],
+        ["Garlic", 25, 169230, "Garlic, raw"],
+        ["Red chili powder (mathania)", 15, 171319, "Spices, chili powder"],
+        ["Coriander powder", 5, 170922, "Spices, coriander seed"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Cardamom, cinnamon, clove", 3, 170919, "Spices, cardamom", "whole garam masala counted as cardamom"],
+        ["Water", 200, null, ""]
+      ]
+    },
+    {
+      "name": "Baati (Rajasthani)",
+      "cat": "Breads",
+      "al": "baati bati baatis dal baati dal bati daal baati rajasthani baked wheat ball ghee",
+      "yield": 450,
+      "portions": [["1 baati", 65]],
+      "notes": "Stiff whole-wheat and semolina dough rich in ghee, shaped into balls, baked until hard and dipped in melted ghee. Makes 7. Eat with panchmel dal, logged separately.",
+      "ing": [
+        ["Whole wheat flour", 280, 168893, "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"],
+        ["Semolina", 20, 168933, "Semolina, unenriched"],
+        ["Ghee (in dough)", 40, 173412, "Butter oil, anhydrous"],
+        ["Water", 120, null, ""],
+        ["Ghee (dipping)", 60, 173412, "Butter oil, anhydrous"]
+      ]
+    },
+    {
+      "name": "Churma",
+      "cat": "Sweets",
+      "al": "churma choorma churma ladoo rajasthani churma baati churma wheat ghee sugar",
+      "yield": 380,
+      "portions": [["1 katori", 80], ["2 tbsp", 30]],
+      "notes": "Whole-wheat dough fists fried in ghee, crushed to crumbs and mixed with more ghee, powdered sugar and cardamom.",
+      "ing": [
+        ["Whole wheat flour", 200, 168893, "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"],
+        ["Ghee (dough, frying and mixing)", 80, 173412, "Butter oil, anhydrous"],
+        ["Powdered sugar", 90, 169655, "Sugars, granulated"],
+        ["Water", 60, null, ""],
+        ["Cardamom", 2, 170919, "Spices, cardamom"]
+      ]
+    },
+    {
+      "name": "Ker sangri",
+      "cat": "Sabzi & veg curries",
+      "al": "ker sangri kair sangri ker sangari kair sangari rajasthani desert beans berries",
+      "yield": 330,
+      "portions": [["1 small katori", 80], ["1 katori", 150]],
+      "notes": "Dried sangri pods and ker berries soaked, boiled and cooked dry in plenty of oil with yogurt, raisins and spices. SR Legacy has neither; dried cowpeas stand in for both (similar protein and starch to dried sangri, less fibre), so treat the values as approximate.",
+      "ing": [
+        ["Dried sangri and ker", 80, 173758, "Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw", "SR Legacy has no sangri or ker; dried cowpeas (a close legume match for dried sangri pods) are used"],
+        ["Water absorbed in soaking and boiling", 160, null, ""],
+        ["Oil", 45, 172370, "Oil, vegetable, soybean, refined"],
+        ["Yogurt", 50, 171284, "Yogurt, plain, whole milk"],
+        ["Raisins", 10, 168165, "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"],
+        ["Red chili powder", 5, 171319, "Spices, chili powder"],
+        ["Coriander powder", 5, 170922, "Spices, coriander seed"],
+        ["Turmeric", 1, 172231, "Spices, turmeric, ground"],
+        ["Water", 50, null, ""]
+      ]
+    },
+    {
+      "name": "Haak (Kashmiri greens)",
+      "cat": "Sabzi & veg curries",
+      "al": "haak haakh haak saag kashmiri haak monji haakh kashmiri collard greens",
+      "yield": 600,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Whole Kashmiri collard greens simmered in water with mustard oil, dried red chilies and a pinch of asafoetida.",
+      "ing": [
+        ["Collard greens (haak)", 500, 170406, "Collards, raw"],
+        ["Mustard oil", 25, 172337, "Oil, mustard"],
+        ["Dried red chilies (as chili powder)", 3, 171319, "Spices, chili powder"],
+        ["Water", 250, null, ""]
+      ]
+    },
+    {
+      "name": "Dum aloo (Kashmiri)",
+      "cat": "Sabzi & veg curries",
+      "al": "kashmiri dum aloo dum olav dum oluv kashmiri dum alu kashmiri potato yogurt fennel",
+      "yield": 800,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Small potatoes, pricked and fried in mustard oil, simmered in a whisked yogurt gravy with fennel, dry ginger and Kashmiri chili; no onion or tomato.",
+      "ing": [
+        ["Baby potatoes", 500, 170026, "Potatoes, flesh and skin, raw"],
+        ["Mustard oil absorbed (frying the potatoes)", 30, 172337, "Oil, mustard"],
+        ["Mustard oil (gravy)", 30, 172337, "Oil, mustard"],
+        ["Yogurt", 200, 171284, "Yogurt, plain, whole milk"],
+        ["Fennel powder", 5, 171323, "Spices, fennel seed"],
+        ["Dry ginger powder (sonth)", 3, 170926, "Spices, ginger, ground"],
+        ["Kashmiri chili powder", 8, 171329, "Spices, paprika", "mild Kashmiri chili counted as paprika"],
+        ["Cardamom", 2, 170919, "Spices, cardamom"],
+        ["Water", 200, null, ""]
+      ]
+    },
+    {
+      "name": "Nadru yakhni",
+      "cat": "Sabzi & veg curries",
+      "al": "nadru yakhni nadur yakhni nadru yakhn lotus stem yakhni kamal kakdi yogurt kashmiri",
+      "yield": 800,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Lotus stem slices boiled and simmered in a yogurt gravy with fennel, dry ginger and cardamom, tempered in mustard oil and ghee.",
+      "ing": [
+        ["Lotus stem (nadru)", 400, 169250, "Lotus root, raw"],
+        ["Yogurt", 300, 171284, "Yogurt, plain, whole milk"],
+        ["Mustard oil", 15, 172337, "Oil, mustard"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Fennel powder", 5, 171323, "Spices, fennel seed"],
+        ["Dry ginger powder (sonth)", 3, 170926, "Spices, ginger, ground"],
+        ["Cardamom", 2, 170919, "Spices, cardamom"],
+        ["Water", 200, null, ""]
+      ]
+    },
+    {
+      "name": "Mutton yakhni (Kashmiri)",
+      "cat": "Chicken, egg, meat, fish",
+      "al": "mutton yakhni kashmiri yakhni yakhni gosht yakhni goat yogurt fennel wazwan",
+      "yield": 1150,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Goat simmered in a mild yogurt gravy with fennel, dry ginger and cardamom, tempered in mustard oil and ghee. USDA's goat meat is very lean; bone-in curry cuts with fat will have more fat and calories than shown.",
+      "ing": [
+        ["Goat meat, edible part (about 800 g bone-in)", 600, 175303, "Game meat, goat, raw", "lean goat meat; fattier cuts give more fat"],
+        ["Yogurt", 400, 171284, "Yogurt, plain, whole milk"],
+        ["Mustard oil", 30, 172337, "Oil, mustard"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Fennel powder", 8, 171323, "Spices, fennel seed"],
+        ["Dry ginger powder (sonth)", 4, 170926, "Spices, ginger, ground"],
+        ["Cardamom", 4, 170919, "Spices, cardamom"],
+        ["Water", 500, null, ""]
+      ]
     }
   ],
   "ingredients_about": "Raw ingredients these dishes need that FitPlate's ingredient list lacked, so a family version can be built in the recipe builder. Values per 100 g raw from SR Legacy; portions are SR Legacy household measures.",
@@ -346,6 +1240,10 @@
     ["Raisins", 168165, "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)", [["50 raisins", 26], ["1 cup", 145]], "kishmish kishmis kismis"],
     ["Hilsa (ilish), raw", 173696, "Fish, shad, american, raw", [["3 oz", 85], ["1 fillet", 184]], "ilish hilsa hilsha fish raw", "American shad used for hilsa (same herring family)"],
     ["Bhetki (barramundi), raw", 175142, "Fish, sea bass, mixed species, raw", [["3 oz", 85], ["1 fillet", 129]], "bhetki bhekti barramundi sea bass fish raw", "sea bass used for bhetki"],
-    ["Drumstick pods (sajne)", 168532, "Drumstick pods, cooked, boiled, drained, with salt", [["1 cup slices", 118]], "sajne data moringa drumstick murungakkai", "SR Legacy has only boiled pods"]
+    ["Drumstick pods (sajne)", 168532, "Drumstick pods, cooked, boiled, drained, with salt", [["1 cup slices", 118]], "sajne data moringa drumstick murungakkai", "SR Legacy has only boiled pods"],
+    ["Gongura (roselle), raw", 168170, "Roselle, raw", [["1 cup", 57]], "gongura ambadi pitwa sorrel leaves roselle", "SR Legacy roselle (Hibiscus sabdariffa) used for gongura"],
+    ["Amaranth leaves (keerai), raw", 168385, "Amaranth leaves, raw", [["1 cup", 28], ["1 leaf", 14]], "keerai mulai keerai arai keerai chaulai lal saag amaranth greens"],
+    ["Lotus stem (nadru), raw", 169250, "Lotus root, raw", [["10 slices", 81], ["1 root (9.5 in)", 115]], "nadru kamal kakdi bhein lotus root lotus stem"],
+    ["Seer fish (surmai), raw", 175122, "Fish, mackerel, king, raw", [["3 oz", 85], ["half fillet", 198]], "surmai seer fish anjal vanjaram kingfish king mackerel raw", "king mackerel used for seer (same genus)"]
   ]
 }

@@ -1,5 +1,5 @@
 // Bump VERSION whenever you change app files so phones pick up the update.
-const VERSION = 'fitplate-v2.6.1';
+const VERSION = 'fitplate-v2.7.0';
 const IONIC = 'ionic-8.8.21'; // library cache, kept across app updates (its lazily loaded parts are cached as they are used)
 const CDN = 'https://cdn.jsdelivr.net/npm/@ionic/core@8.8.21/';
 const LOCAL = ['./', 'index.html', 'styles.css', 'core.js', 'food.js', 'lifts.js', 'gym.js', 'main.js', 'data.js', 'foods-usda.js', 'foods-recipes.js', 'exercises.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];

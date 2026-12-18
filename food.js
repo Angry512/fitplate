@@ -20,11 +20,12 @@ window.RESTAURANTS.forEach(R => {
   });
 });
 /* USDA generic foods: values per 100 g plus household portions. Unit u = portion index, -1 = 100 g, 'g' = grams. */
-function unitOf(f, u) { if (u === 'g') return ['g', 1]; return (u >= 0 && f.portions[u]) || ['100 g', 100]; }
+const uom = f => f.ml ? 'ml' : 'g'; // packaged drinks are per 100 ml (1 ml counted as 1 g)
+function unitOf(f, u) { if (u === 'g') return [uom(f), 1]; return (u >= 0 && f.portions[u]) || ['100 ' + uom(f), 100]; }
 function withUnit(f, u) {
   if (!f.per) return f;
   const [d, g] = unitOf(f, u), m = g / 100;
-  return { ...f, k: f.per[0] * m, p: f.per[1] * m, c: f.per[2] * m, f: f.per[3] * m, s: u === 'g' ? '1 g' : d === '100 g' ? '100 g' : `${d} (${g} g)`, u };
+  return { ...f, k: f.per[0] * m, p: f.per[1] * m, c: f.per[2] * m, f: f.per[3] * m, s: u === 'g' ? '1 ' + uom(f) : d === '100 ' + uom(f) || /\d\s*(g|ml)\b/i.test(d) ? d : `${d} (${g} ${uom(f)})`, u };
 }
 if (window.USDA) {
   const C = window.USDA.cats;
@@ -44,6 +45,78 @@ if (window.USDA) {
   const o = { id: 'iu-' + slug(name), name, fdc, note, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · Ingredients', ingr: true, al: al + ' raw ingredient', tags: '' };
   addFood(Object.assign(o, withUnit(o, 0)));
 });
+// One-word searches whose plain reading is clear but whose alphabetical USDA match is not ("chicken" -> chicken back).
+// Only ids that exist are boosted (tests check them); more specific searches are unaffected.
+const EVERYDAY = Object.assign(Object.create(null), {
+  egg: ['us-egg-whole-boiled-or-poached'], tea: ['in-chai-no-sugar', 'us-tea-hot-leaf-black'], chai: ['in-chai-no-sugar'], coffee: ['us-coffee-brewed'],
+  chicken: ['us-chicken-breast-baked-broiled-or-roasted-skin-not-eaten-from-raw'], pea: ['us-green-peas-fresh-cooked-no-added-fat'],
+  bread: ['us-bread-white', 'us-bread-whole-wheat'], salmon: ['us-fish-salmon-baked-or-broiled'], tuna: ['us-fish-tuna-canned'],
+  juice: ['us-orange-juice-100'], corn: ['us-corn-canned-cooked-no-added-fat'], lettuce: ['us-lettuce-raw'], salad: ['us-lettuce-salad-with-assorted-vegetables-excluding-tomatoes-and-carrots-no-dressing']
+});
+/* ---------- optional food packs: downloaded only when the user adds them (Profile › Food packs), kept in IndexedDB ---------- */
+const PACKS = {}, BRANDQ = new Set(), BRANDFOODS = new Map(); // loaded pack id -> {version, sha, count}; squashed brand names (to notice a brand in a search) -> their products
+const PACKIDX = new Map(); // first 3 letters of each word of a packaged product -> products, so a search scores only the few that can match
+// keys: each word split at punctuation ("s'mores" -> mores) and each typed-style token with punctuation removed (smores, mms for M&M's, 8020 for 80/20)
+const wordKeys = x => { const out = new Set(); for (const tok of x.split(/\s+/)) { for (const w of tok.split(/[^a-z0-9]+/)) if (w.length >= 3) out.add(w.slice(0, 3)); const sq = squash(tok); if (sq.length >= 3) out.add(sq.slice(0, 3)); } return out; };
+function indexPackFood(o) {
+  for (const k of wordKeys(o.q)) { let a = PACKIDX.get(k); if (!a) PACKIDX.set(k, a = []); a.push(o); }
+  if (o.bq.length >= 2) { BRANDQ.add(o.bq); let b = BRANDFOODS.get(o.bq); if (!b) BRANDFOODS.set(o.bq, b = []); b.push(o); }
+}
+function addPack(pk, sha) {
+  if (!pk || typeof pk.id !== 'string' || PACKS[pk.id] || !Array.isArray(pk.rows)) return 0;
+  const B = pk.brands || [], C = pk.cats || [], added = [], BQ = B.map(b => squash(String(b || '')));
+  try {
+    for (const r of pk.rows) {
+      if (!Array.isArray(r)) continue;
+      const [name, bi, ci, k, p, c, f, ml, sg, sl, gtin, fdc] = r;
+      if (typeof name !== 'string' || typeof k !== 'number' || !(k >= 0) || !gtin || byId['ub-' + gtin]) continue; // kcal is required; a missing protein/carbs/fat stays missing
+      const brand = String(B[bi] || ''), cat = String(C[ci] || ''), per = [k, p, c, f].map(v => typeof v === 'number' ? v : null);
+      const o = { id: 'ub-' + gtin, name, brand, fdc, gtin: String(gtin), per: per.map(v => v == null ? 0 : v), portions: sg > 0 ? [[String(sl || '1 serving'), +sg]] : [], src: brand || 'Packaged', pack: pk.id, al: '', tags: '' };
+      if (ml) o.ml = true;
+      if (per.includes(null)) o.miss = per; // shown as missing on the portion sheet, never as a real 0
+      o.du = o.portions.length ? 0 : -1;
+      const [d, g] = o.du === 0 ? o.portions[0] : [ml ? '100 ml' : '100 g', 100], m = g / 100; // what withUnit(o, du) gives, without copying the object (30k+ products)
+      o.k = o.per[0] * m; o.p = o.per[1] * m; o.c = o.per[2] * m; o.f = o.per[3] * m; o.u = o.du;
+      o.s = o.du === -1 || /\d\s*(g|ml)\b/i.test(d) ? d : `${d} (${g} ${ml ? 'ml' : 'g'})`;
+      FOODS.push(o); byId[o.id] = o;
+      o.qn = (name + ' ' + cat).toLowerCase(); o.q = o.qn + ' ' + brand.toLowerCase(); // the category helps "protein bar" find a bar, but isn't used for typo matching
+      o.bq = BQ[bi] || ''; added.push(o);
+    }
+  } catch (e) { added.forEach(o => { delete byId[o.id]; }); const ids = new Set(added); for (let i = FOODS.length - 1; i >= 0; i--) if (ids.has(FOODS[i])) FOODS.splice(i, 1); throw e; } // all or nothing
+  added.forEach(indexPackFood);
+  PACKS[pk.id] = { version: pk.version, sha: sha || '', count: added.length };
+  return added.length;
+}
+function dropPack(id) { for (let i = FOODS.length - 1; i >= 0; i--) if (FOODS[i].pack === id) { delete byId[FOODS[i].id]; FOODS.splice(i, 1); } delete PACKS[id]; BRANDQ.clear(); BRANDFOODS.clear(); PACKIDX.clear(); FOODS.forEach(f => { if (f.pack) indexPackFood(f); }); }
+function idbReq(mode, fn) {
+  return new Promise((res, rej) => {
+    if (!window.indexedDB) return rej(new Error('This browser has no storage for packs (IndexedDB).'));
+    let done = false; const end = (ok, v) => { if (!done) { done = true; clearTimeout(t); (ok ? res : rej)(v); } };
+    const t = setTimeout(() => end(false, new Error('Storage did not respond. Close other FitPlate tabs and try again.')), 15000); // iOS can leave open() hanging
+    let o; try { o = indexedDB.open('fitplate-packs', 1); } catch (e) { return end(false, e); }
+    o.onupgradeneeded = () => o.result.createObjectStore('packs');
+    o.onerror = () => end(false, o.error || new Error('Storage failed'));
+    o.onblocked = () => end(false, new Error('Storage is busy in another FitPlate tab. Close it and try again.'));
+    o.onsuccess = () => {
+      const db = o.result;
+      try { const tx = db.transaction('packs', mode), r = fn(tx.objectStore('packs')); tx.oncomplete = () => { db.close(); end(true, r && r.result); }; tx.onerror = tx.onabort = () => { db.close(); end(false, tx.error || new Error('Storage failed (the phone may be out of space).')); }; }
+      catch (e) { db.close(); end(false, e); }
+    };
+  });
+}
+const packGet = id => idbReq('readonly', s => s.get(id)), packPut = (id, v) => idbReq('readwrite', s => s.put(v, id)), packDel = id => idbReq('readwrite', s => s.delete(id)), packKeys = () => idbReq('readonly', s => s.getAllKeys());
+// Loads the packs stored on this phone. A pack stored here but missing from S.packs (a backup restored without it) is kept and listed again.
+let PACKS_READY = Promise.resolve();
+function loadPacks() {
+  return PACKS_READY = (async () => {
+    let keys = []; try { keys = await packKeys(); } catch { return; }
+    let changed = false;
+    for (const id of keys) {
+      try { const v = await packGet(id); if (!v || !v.data) continue; addPack(JSON.parse(v.data), v.sha256); if (PACKS[id] && !(S.packs || {})[id]) { (S.packs = S.packs || {})[id] = PACKS[id].version; changed = true; } } catch { }
+    }
+    if (changed) save();
+  })();
+}
 (window.INGREDIENTS || []).forEach(([name, k, p, c, f, ps, al]) => {
   const o = { id: 'ig-' + slug(name), name, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · Ingredients', ingr: true, al: al + ' raw ingredient', tags: '' };
   addFood(Object.assign(o, withUnit(o, 0)));
@@ -52,6 +125,7 @@ S.custom.forEach(c => addFood(Object.assign({}, c, { src: 'My foods', tags: c.ta
 const isPart = f => (f.tags || '').includes('b');
 /* where a food's numbers come from, shown on the portion sheet so estimates never look like lab values */
 function provenance(f) {
+  if (f.pack) return `${f.brand} label, via USDA FoodData Central Branded Foods · FDC ${f.fdc} · per 100 ${f.ml ? 'ml (1 ml counted as 1 g)' : 'g'} · check your package, recipes change`;
   if (f.usda) return `USDA FoodData Central${f.fdc ? ` · FDC ${f.fdc}` : ''} · lab/survey data per 100 g`;
   if (f.ingr && f.fdc) return `USDA SR Legacy · FDC ${f.fdc} · per 100 g raw${f.note ? ` · ${f.note}` : ''}`;
   if (f.ingr) return 'Raw ingredient · typical values per 100 g';
@@ -65,10 +139,10 @@ function provenance(f) {
 }
 /* the recipe behind a documented dish: what it assumes, so the user can judge or rebuild it with their own amounts */
 const docDetails = d => `<details class="doc xs muted"><summary>How this is calculated</summary><div>${esc(d.notes)}</div><div>Whole pot (raw): ${d.ing.map(([n, g]) => `${esc(n)} ${g} g`).join(' · ')}. Cooked weight ${d.y} g. Values per 100 g = ingredients ÷ cooked weight. Your family's amounts will differ: use <b>Build a recipe</b> for your own version.</div></details>`;
-const missingMacros = f => f.per ? ['protein', 'carbs', 'fat'].filter((_, i) => f.per[i + 1] == null) : [];
+const missingMacros = f => f.per ? ['protein', 'carbs', 'fat'].filter((_, i) => (f.miss || f.per)[i + 1] == null) : [];
 
-const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['mine', 'Mine']];
-const srcOk = (f, k) => k === 'indian' ? f.src.startsWith('Indian') : k === 'rest' ? !!f.rest : k === 'usda' ? !!f.usda : k === 'mine' ? f.src === 'My foods' : true;
+const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['brand', 'Brands'], ['mine', 'Mine']];
+const srcOk = (f, k) => k === 'indian' ? f.src.startsWith('Indian') : k === 'rest' ? !!f.rest : k === 'usda' ? !!f.usda : k === 'brand' ? !!f.pack : k === 'mine' ? f.src === 'My foods' : true;
 /* bounded edit distance (Levenshtein with transpositions); returns max+1 when over max */
 function editDist(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -111,10 +185,18 @@ const SYN_GROUPS = [
   'sambar|sambhar|saambar', 'upma|uppittu', 'poha|chivda|aval|chira|chire', 'khichdi|khichri|khichuri|kichadi', 'biryani|biriyani|briyani|biriani',
   'pulao|pulav|pilaf|polao', 'raita|raitha', 'lassi', 'chai|tea', 'makhana|fox nut|lotus seed', 'soya|soy|nutrela|meal maker'
 ];
-const SYN = {};
+const SYN = Object.create(null); // no inherited keys: a search for "constructor" must not find Object
 SYN_GROUPS.forEach(g => { const ws = [...new Set(g.split('|'))]; ws.forEach(w => { SYN[w] = ws.filter(x => x !== w); }); });
 const nameQ = f => f._n || (f._n = (f.name + ' ' + (f.al || '')).toLowerCase());
 const squash = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '');
+// words of everyday foods (not packs): a typed word that is one of these is a food, not the start of a brand name
+let BASEWORDS = null, BASECOUNT = 0;
+function baseWords() {
+  const n = FOODS.length - Object.values(PACKS).reduce((a, p) => a + p.count, 0); // rebuilt when everyday or custom foods change
+  if (BASEWORDS && BASECOUNT === n) return BASEWORDS;
+  BASEWORDS = new Set(); for (const f of FOODS) if (!f.pack) for (const w of f.q.split(/[^a-z0-9]+/)) if (w.length >= 3) BASEWORDS.add(w);
+  BASECOUNT = n; return BASEWORDS;
+}
 function search(q, limit = 60, src = 'all', recipe = false) {
   const ql = q.toLowerCase().trim(), t = ql.split(/\s+/).filter(Boolean); if (!t.length) return [];
   const alts = t.map(w => SYN[w] || (w.length > 3 && w.endsWith('s') && SYN[w.slice(0, -1)]) || []);
@@ -125,8 +207,22 @@ function search(q, limit = 60, src = 'all', recipe = false) {
   const restQ = {}; // restaurant asked for by name ("chick fil a", "chipotle")
   window.RESTAURANTS.forEach(R => { const n = squash(R.name); if ((n.length > 3 && qs.includes(n)) || t.includes(n) || (R.id.length > 1 && t.includes(R.id))) restQ[R.id] = 1; });
   const anyRest = Object.keys(restQ).length > 0;
+  const pref = t.length === 1 && !recipe ? EVERYDAY[t[0]] || EVERYDAY[t[0].replace(/s$/, '')] : null; // a one-word search: the version most people mean first
+  // a packaged brand asked for by name: whole typed words spell it ("trader joes", "chobani"), or a word of 5+ letters starts it ("kirkland" -> Kirkland Signature).
+  // Never a match inside a word: "aloo posto" must not find the brand Post.
+  const brandQ = new Set();
+  if (BRANDQ.size) {
+    const sq = t.map(squash).filter(Boolean);
+    for (const ws of [sq, sq.filter(w => w !== 'and' && w !== 'n')]) // "good and gather" spells Good & Gather
+      for (let i = 0; i < ws.length; i++) for (let j = i, g = ''; j < Math.min(ws.length, i + 4); j++) { g += ws[j]; if (BRANDQ.has(g)) brandQ.add(g); if (BRANDQ.has(g + 's')) brandQ.add(g + 's'); }
+    for (const w of sq) if (w.length >= 5 && !baseWords().has(w)) for (const b of BRANDQ) if (b.length > w.length && b.startsWith(w)) brandQ.add(b);
+  }
+  const packTypos = f => src === 'brand' || brandQ.has(f.bq); // typo matching across thousands of packaged products only in the Brands filter or within a named brand
+  const packHas = f => { const nb = brandQ.has(f.bq), q = nb ? f.q : f.qn; return t.every((w, k) => q.includes(w) || (nb && (f.bq.includes(squash(w)) || ((w === 'and' || w === 'n') && /&/.test(f.brand)))) || (w.length > 3 && w.endsWith('s') && q.includes(w.slice(0, -1))) || alts[k].some(a => q.includes(a))); };
   const score = (f, fuzzy) => {
+    if (f.pack && (fuzzy ? !packTypos(f) : !packHas(f))) return -1; // fast skip: a packaged product must contain every word
     let sc = 0, miss = 0, viaSyn = 0;
+    const nb = f.pack && brandQ.has(f.bq), isBrandWord = w => nb && (f.bq.includes(squash(w)) || ((w === 'and' || w === 'n') && /&/.test(f.brand))); // words that spell the named brand count for the brand, not the product name
     if (anyRest && f.rest && restQ[f.rest]) { if (fuzzy) return -1; // the restaurant itself matched: score the remaining words against the item
       const rn = squash(f.src); const rest = t.filter(w => !rn.includes(squash(w))); let ok = true;
       for (const w of rest) { const m = at(f, w); if (m < 0) { ok = false; break; } sc += m; }
@@ -135,7 +231,7 @@ function search(q, limit = 60, src = 'all', recipe = false) {
     }
     for (let k = 0; k < t.length; k++) {
       const w = t[k];
-      let m = at(f, w);
+      let m = isBrandWord(w) ? 3 : at(f, w);
       if (m < 0 && w.length > 3 && w.endsWith('s')) m = at(f, w.slice(0, -1));
       if (m < 0) { let b = -1; for (const a of alts[k]) { const x = atName(f, a); if (x > b) b = x; } if (b > 0) { m = b - 0.5; viaSyn++; } } // a regional spelling: just below the word itself
       if (m < 0) { const fd = fuzzy ? fuzzyDist(f, w) : -1; if (fd >= 0) { miss++; sc += 3 - fd; continue; } return -1; }
@@ -147,25 +243,43 @@ function search(q, limit = 60, src = 'all', recipe = false) {
     const own = qOne.indexOf(ln); // the typed word scores higher than a regional spelling of it
     if (own >= 0) sc += own < 2 ? 4 : 1.5;
     else if (recipe ? f.ingr : !f.ingr || /\b(dry|raw|uncooked)\b/.test(ql)) { const base = ln.split(/ \(|, | \/ /)[0], ob = qOne.indexOf(base); if (ob >= 0) sc += ob < 2 ? 3 : 1.5; }
-    if (ln.startsWith(t[0])) sc += 2; else if (alts[0].some(a => ln.startsWith(a))) sc += 1.5;
-    if (t.every((w, k) => ln.includes(w) || alts[k].some(a => ln.includes(a)))) sc += 1; // matched the name itself, not just an alias
+    const k0 = nb ? t.findIndex(w => !isBrandWord(w)) : 0; // "blue diamond almonds": the product word is almonds; none when only the brand was typed
+    if (k0 >= 0) { if (ln.startsWith(t[k0])) sc += 2; else if (alts[k0].some(a => ln.startsWith(a))) sc += 1.5; }
+    if (nb && k0 >= 0) { const cw = f.qn.slice(f.name.length + 1).split(/[^a-z0-9]+/); if (t.every(w => isBrandWord(w) || cw.includes(w) || cw.includes(w + 's') || cw.includes(w.replace(/s$/, '')))) sc += 2; } // "great value milk": the Milk shelf before milk chocolate
+    if (t.every((w, k) => isBrandWord(w) || ln.includes(w) || alts[k].some(a => ln.includes(a)))) sc += 1; // matched the name itself, not just an alias
     if (t.length === 1) { const pl = ln.match(/\b(plain|cooked|boiled|steamed|regular|homemade|home)\b/g); if (pl && !recipe && t[0] === ln.split(/[ ,(]/)[0] && (ln.split(',').length <= 2 || /\bboiled\b/.test(ln))) sc += 0.5; } // one-word search: everyday versions first (cooked rice, boiled egg)
-    if (isPart(f)) sc -= 1; if (!f.usda) sc += 1; if (f.ingr) sc += recipe ? 6 : /\b(dry|raw|uncooked|flour)\b/.test(ql) ? 0 : -2; // logging a meal: cooked dishes before raw ingredients
+    if (isPart(f)) sc -= 1; if (!f.usda && !f.pack) sc += 1; if (f.ingr) sc += recipe ? 6 : /\b(dry|raw|uncooked|flour)\b/.test(ql) ? 0 : -2; // logging a meal: cooked dishes before raw ingredients
     if (f.rest && !recipe) sc -= 1.5; // a restaurant's version only when you ask for that restaurant, or nothing else fits
+    if (f.pack && brandQ.has(f.bq)) sc += 6; // a packaged product whose brand was named comes first
+    if (pref) { const i = pref.indexOf(f.id); if (i >= 0) sc += 5.5 - i * 0.5; }
     if (S.recent.includes(f.id)) sc += 2;
     return sc;
   };
-  const pool = src === 'all' ? FOODS : FOODS.filter(f => srcOk(f, src));
+  // packaged products that have a word starting like the most selective typed word (or its regional spellings); none for 1-2 letter searches
+  let cand = null;
+  if (PACKIDX.size) {
+    for (let k = 0; k < t.length; k++) {
+      const forms = [t[k], ...(t[k].length > 3 && t[k].endsWith('s') ? [t[k].slice(0, -1)] : []), ...alts[k]];
+      const keys = forms.map(wordKeys); if (keys.some(ks => !ks.size)) continue; // a 1-2 letter word (or form) can't narrow the search
+      const c = new Set(); for (const ks of keys) for (const key of ks) for (const f of PACKIDX.get(key) || []) c.add(f);
+      if (!cand || c.size < cand.size) cand = c;
+    }
+    if (!cand) cand = new Set();
+    for (const b of brandQ) for (const f of BRANDFOODS.get(b) || []) cand.add(f); // "v8", "m&m's": a named brand's products are always considered
+  }
+  const pool = src === 'all' ? FOODS : FOODS.filter(f => srcOk(f, src) && (!f.pack || !cand || cand.has(f) || src === 'brand'));
   const out = [];
-  for (const f of pool) { const sc = score(f, false); if (sc > 0) out.push([sc, f]); }
-  if (out.length < 3) for (const f of pool) { const sc = score(f, true); if (sc > 0) out.push([sc - 3, f]); } // spelling mistakes: "croisant", "panner", "biriyani"
+  // packaged products whose brand wasn't named still show, but after everyday foods (even one named just "Eggs"); not in the Brands filter
+  const later = f => f.pack && src !== 'brand' && !brandQ.has(f.bq) ? 7 : 0;
+  for (const f of pool) { if (f.pack && cand && !cand.has(f)) continue; const sc = score(f, false); if (sc > 0) out.push([sc - later(f), f]); }
+  if (out.length < 3) for (const f of pool) { const sc = score(f, true); if (sc > 0) out.push([sc - 3 - later(f), f]); } // spelling mistakes: "croisant", "panner", "biriyani"
   return out.sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length).slice(0, limit).map(x => x[1]);
 }
 
 /* ---------- logging ---------- */
 function logFood(f, qty = 1, meal, oil = 0, date) {
   const d = date || U.date;
-  (S.logs[d] = S.logs[d] || []).push({ id: uid(), t: Date.now(), meal: meal || mealNow(), fid: f.id || null, name: f.name, s: f.s || '', src: f.src || '', k: r1(+f.k || 0), p: r1(+f.p || 0), c: r1(+f.c || 0), f: r1(+f.f || 0), qty: +qty || 1, oil: +oil || 0, tags: f.tags || '', ...(f.u !== undefined && f.per ? { u: f.u } : {}) });
+  (S.logs[d] = S.logs[d] || []).push({ id: uid(), t: Date.now(), meal: meal || mealNow(), fid: f.id || null, name: f.pack && f.brand && !f.name.toLowerCase().startsWith(f.brand.toLowerCase()) ? f.brand + ' ' + f.name : f.name, s: f.s || '', src: f.src || '', k: r1(+f.k || 0), p: r1(+f.p || 0), c: r1(+f.c || 0), f: r1(+f.f || 0), qty: +qty || 1, oil: +oil || 0, tags: f.tags || '', ...(f.u !== undefined && f.per ? { u: f.u } : {}) });
   if (f.id) S.recent = [f.id, ...S.recent.filter(x => x !== f.id)].slice(0, 40);
   save();
 }
@@ -174,7 +288,7 @@ function newCustom(o) {
   const c = { id: 'cu-' + uid(), name: o.name, s: o.s || '1 serving', k: +o.k || 0, p: +o.p || 0, c: +o.c || 0, f: +o.f || 0, tags: '', al: '' };
   S.custom.push(c); save(); return addFood(Object.assign({}, c, { src: 'My foods' }));
 }
-const qtyLabel = e => e.u === 'g' ? `${r0(e.qty)} g` : `${r1(e.qty)} × ${esc(e.s)}`;
+const qtyLabel = e => e.u === 'g' ? `${r0(e.qty)} ${e.s === '1 ml' ? 'ml' : 'g'}` : `${r1(e.qty)} × ${esc(e.s)}`;
 const macroLine = x => `${fmt(x.k)} kcal · <span class="p-col">${r0(x.p)}g P</span> · ${r0(x.c)}g C · ${r0(x.f)}g F`;
 function foodItem(f, act = 'pickFood', sub) {
   return `<ion-item button detail="false" data-act="${act}" data-id="${esc(f.id)}"><ion-label><div class="it-t">${esc(f.name)}</div><div class="it-s">${esc(f.s)} · ${esc(sub || f.src)}</div></ion-label><div slot="end" class="it-r">${fmt(f.k)}<div class="p-col">${r0(f.p)}g P</div></div></ion-item>`;
@@ -282,12 +396,12 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       const x = etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil });
       const hasOil = (f.tags || '').includes('oil');
       const pv = provenance(f), mm = missingMacros(f);
-      return `<div class="sheet-pad"><div class="sh-title">${esc(f.name)}</div><div class="muted sm">${grams ? 'by weight' : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not reported by the source: ${mm.join(', ')}. Shown as 0 in totals.</div>` : ''}
+      return `<div class="sheet-pad"><div class="sh-title">${esc(f.name)}</div><div class="muted sm">${grams ? (f.ml ? 'by volume' : 'by weight') : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not reported by the source: ${mm.join(', ')}. Shown as 0 in totals.</div>` : ''}
       <div class="totbox">${totInner(x)}</div>
-      ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)} <span class="muted">${g}g</span></button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 g</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">grams</button></div>` : ''}
+      ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)}${/\d\s*(g|ml)\b/i.test(d) ? '' : ` <span class="muted">${g}${uom(f)}</span>`}</button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 ${uom(f)}</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">${f.ml ? 'ml' : 'grams'}</button></div>` : ''}
       <div class="lbl">${grams ? 'Grams' : 'Servings'}</div>
       <div class="stepper"><button data-act="pq" data-n="${grams ? -10 : -0.5}">−</button><input id="pqIn" type="number" inputmode="decimal" step="${grams ? 1 : 0.25}" value="${st.qty}" data-inp="pqIn"><button data-act="pq" data-n="${grams ? 10 : 0.5}">+</button></div>
-      <div class="chips wrap" style="justify-content:center">${(grams ? [50, 100, 150, 200, 250, 300] : [0.5, 1, 1.5, 2, 3, 4]).map(v => `<button class="chip ${st.qty === v ? 'on' : ''}" data-act="pqs" data-v="${v}">${v}${grams ? 'g' : ''}</button>`).join('')}</div>
+      <div class="chips wrap" style="justify-content:center">${(grams ? [50, 100, 150, 200, 250, 300] : [0.5, 1, 1.5, 2, 3, 4]).map(v => `<button class="chip ${st.qty === v ? 'on' : ''}" data-act="pqs" data-v="${v}">${v}${grams ? uom(f) : ''}</button>`).join('')}</div>
       ${hasOil ? `<div class="lbl">Oil / ghee per serving</div><ion-segment value="${st.oil}" data-chg="poil">${OIL_OPTS.map(([v, l]) => `<ion-segment-button value="${v}"><ion-label>${l}</ion-label></ion-segment-button>`).join('')}</ion-segment>` : ''}
       <div class="lbl">Meal</div><ion-segment value="${st.meal}" data-chg="pmeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment>
       <div class="btn-row">${entry ? `<ion-button class="big" color="danger" fill="outline" data-act="pdel">Delete</ion-button><ion-button class="big" data-act="psave">Save</ion-button>` : `<ion-button class="big" expand="block" data-act="padd">Add · ${fmt(x.k)} kcal</ion-button>`}</div></div>`;
@@ -325,8 +439,9 @@ ACT.openAdd = async el => {
       <ion-toolbar><ion-segment value="${st.meal}" data-chg="addMeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment></ion-toolbar>`,
     render: () => {
       if (st.q.trim()) {
+        if (st.src === 'brand' && !Object.keys(PACKS).length) st.src = 'all'; // the pack was removed
         const r = search(st.q, 60, st.src);
-        return `<div class="chips">${SRC_FILTERS.map(([k, l]) => `<button class="chip ${st.src === k ? 'on' : ''}" data-act="addSrc" data-v="${k}">${l}</button>`).join('')}</div><ion-list inset="true" class="inset">${r.map(f => foodItem(f)).join('')}<ion-item button detail="false" data-act="newFood" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('plusbox', 'sm')} Create “${esc(st.q)}”</ion-label></ion-item><ion-item button detail="false" data-act="newRecipe" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('list', 'sm')} Build it as a recipe</ion-label></ion-item>${isMissing(st.q) ? `<ion-item lines="none"><ion-label class="muted sm">Noted as a missing food. See Profile › Foods not found.</ion-label></ion-item>` : `<ion-item button detail="false" data-act="noteMissing" data-name="${esc(st.q)}"><ion-label class="addrow muted">${ic('bookmark', 'sm')} Not the right food? Note “${esc(st.q)}” as missing</ion-label></ion-item>`}</ion-list>${r.length ? (r.length >= 60 ? '<div class="muted xs center" style="margin-bottom:16px">Top 60 shown. Add another word to narrow it down (e.g. "chicken breast grilled").</div>' : '') : `<div class="empty">No match${st.src !== 'all' ? ' in this filter. Try <b>All</b>' : ''}. Or tap Create above to add it with its label numbers.</div>`}`;
+        return `<div class="chips">${SRC_FILTERS.filter(([k]) => k !== 'brand' || Object.keys(PACKS).length).map(([k, l]) => `<button class="chip ${st.src === k ? 'on' : ''}" data-act="addSrc" data-v="${k}">${l}</button>`).join('')}</div><ion-list inset="true" class="inset">${r.map(f => foodItem(f)).join('')}<ion-item button detail="false" data-act="newFood" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('plusbox', 'sm')} Create “${esc(st.q)}”</ion-label></ion-item><ion-item button detail="false" data-act="newRecipe" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('list', 'sm')} Build it as a recipe</ion-label></ion-item>${isMissing(st.q) ? `<ion-item lines="none"><ion-label class="muted sm">Noted as a missing food. See Profile › Foods not found.</ion-label></ion-item>` : `<ion-item button detail="false" data-act="noteMissing" data-name="${esc(st.q)}"><ion-label class="addrow muted">${ic('bookmark', 'sm')} Not the right food? Note “${esc(st.q)}” as missing</ion-label></ion-item>`}</ion-list>${r.length ? (r.length >= 60 ? '<div class="muted xs center" style="margin-bottom:16px">Top 60 shown. Add another word to narrow it down (e.g. "chicken breast grilled").</div>' : '') : `<div class="empty">No match${st.src !== 'all' ? ' in this filter. Try <b>All</b>' : ''}. Or tap Create above to add it with its label numbers.</div>`}`;
       }
       let h = `<div class="grid2" style="margin-top:12px"><ion-button fill="outline" data-act="quickAdd">${ic('bolt', 'sm')}&nbsp;Quick calories</ion-button><ion-button fill="outline" data-act="newFood">${ic('plusbox', 'sm')}&nbsp;New food</ion-button></div>
       <div class="chips">${[['recent', 'Recent'], ['meals', 'My meals'], ['indian', 'Indian'], ['mine', 'My foods']].map(([k, l]) => `<button class="chip ${st.seg === k ? 'on' : ''}" data-act="addSeg" data-v="${k}">${l}</button>`).join('')}</div>`;
