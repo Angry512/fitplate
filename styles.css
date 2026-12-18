@@ -289,3 +289,6 @@ svg.i.fill { fill: currentColor; }
 ion-item.bon { --background: #16301d; }
 .restq { padding: 4px 12px 0; }
 .rest-list { display: none; }
+.pbar { height: 6px; border-radius: 3px; background: #2c2c2e; margin-top: 8px; overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--ion-color-primary); transition: width .2s; }
+@media (prefers-reduced-motion: reduce) { .pbar i { transition: none; } }

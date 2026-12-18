@@ -209,7 +209,7 @@ ACT.exportMissing = async () => {
   try { await navigator.clipboard.writeText(text); toast('Copied the list'); } catch { toast('Could not share the list', 'danger'); }
 };
 /* ---------- optional food packs ---------- */
-const PACKUI = { man: null, err: '', busy: '' };
+const PACKUI = { man: null, err: '', busy: '', got: 0, total: 0, ctl: null };
 async function fetchManifest() {
   try { const r = await fetch('packs/manifest.json', { cache: 'no-store' }); if (!r.ok) throw 0; const m = await r.json(); if (!m || !Array.isArray(m.packs)) throw 0; PACKUI.man = m; PACKUI.err = ''; }
   catch { PACKUI.err = navigator.onLine === false ? 'You are offline. Connect to the internet to download or update a pack.' : 'Could not reach the pack list. Try again later.'; }
@@ -222,23 +222,40 @@ function packsHtml() {
   return `<ion-list inset="true" class="inset">${ids.map(id => {
     const m = man.find(p => p.id === id), on = (S.packs || {})[id] || PACKS[id], got = PACKS[id], newer = !!(m && got && (m.sha256 !== got.sha || m.version !== got.version));
     const size = m ? `${(m.bytes / 1048576).toFixed(1)} MB download · ${fmt(m.count)} foods` : '';
-    const status = PACKUI.busy === id ? 'Downloading and checking…' : got ? `Added · ${fmt(got.count)} foods${newer ? ` · update available (${size})` : ''}` : on ? `Not downloaded on this phone yet${m ? ` · ${size}` : ''}` : size;
+    const pct = PACKUI.total ? Math.min(100, Math.round(PACKUI.got / PACKUI.total * 100)) : 0;
+    const status = PACKUI.busy === id ? (PACKUI.got && PACKUI.got >= PACKUI.total ? 'Checking and saving…' : `Downloading… ${(PACKUI.got / 1048576).toFixed(1)} of ${(PACKUI.total / 1048576).toFixed(1)} MB`) : got ? `Added · ${fmt(got.count)} foods${newer ? ` · update available (${size})` : ''}` : on ? `Not downloaded on this phone yet${m ? ` · ${size}` : ''}` : size;
     const add = m && (!got || newer) ? `<ion-button slot="end" data-act="packAdd" data-id="${esc(id)}">${got ? 'Update' : on ? 'Download' : 'Add'}</ion-button>` : '';
     const rem = on ? `<ion-button slot="end" fill="clear" color="danger" data-act="packRemove" data-id="${esc(id)}">Remove</ion-button>` : '';
-    return `<ion-item><ion-label class="ion-text-wrap"><div class="it-t">${esc(m ? m.title : id)}</div>${m ? `<div class="it-s">${esc(m.about)}</div>` : ''}<div class="it-s">${status}</div>${m ? `<div class="it-s">Source: ${esc(m.attribution)} · ${esc(m.license)}</div>` : ''}</ion-label>${PACKUI.busy ? '' : add + rem}</ion-item>`;
+    return `<ion-item><ion-label class="ion-text-wrap"><div class="it-t">${esc(m ? m.title : id)}</div>${m ? `<div class="it-s">${esc(m.about)}</div>` : ''}<div class="it-s">${status}</div>${m ? `<div class="it-s">Source: ${esc(m.attribution)} · ${esc(m.license)}</div>` : ''}${PACKUI.busy === id ? `<div class="pbar" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>` : ''}</ion-label>${PACKUI.busy ? (PACKUI.busy === id && PACKUI.ctl ? `<ion-button slot="end" fill="clear" data-act="packCancel">Cancel</ion-button>` : '') : add + rem}</ion-item>`;
   }).join('')}</ion-list>${PACKUI.err ? `<div class="muted xs center pad">${esc(PACKUI.err)}</div>` : ''}
   <div class="muted xs center pad">A pack is downloaded once and kept on this phone, so it works offline. It holds food data only, never your logs, and isn't part of backups. Foods you already logged keep their numbers if you remove a pack. Label values come from manufacturers; check the package when it matters.</div>`;
 }
 ACT.showPacks = () => { fetchManifest(); PACKS_READY.then(refresh); return openModal({ title: 'Food packs', end: `<ion-button data-act="closeTop">Done</ion-button>`, props: { _live: true }, render: packsHtml }); };
+// streams the download so the sheet can show progress; Cancel aborts it and nothing is changed
+async function packFetch(m) {
+  const ctl = PACKUI.ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const r = await fetch('packs/' + encodeURIComponent(m.file), { cache: 'no-store', signal: ctl ? ctl.signal : undefined }); if (!r.ok) throw new Error(`The download failed (${r.status}). Nothing was changed.`);
+  PACKUI.total = +r.headers.get('content-length') || m.bytes || 0;
+  if (!r.body || !r.body.getReader) return r.arrayBuffer();
+  const rd = r.body.getReader(), parts = []; let last = 0;
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    parts.push(value); PACKUI.got += value.length;
+    if (Date.now() - last > 250) { last = Date.now(); refresh(); }
+  }
+  const buf = new Uint8Array(PACKUI.got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  PACKUI.ctl = null; PACKUI.got = PACKUI.total || PACKUI.got; refresh();
+  return buf.buffer;
+}
+ACT.packCancel = () => { if (PACKUI.ctl) PACKUI.ctl.abort(); };
 ACT.packAdd = async el => {
   const id = el.dataset.id, m = PACKUI.man && PACKUI.man.packs.find(p => p.id === id); if (!m || PACKUI.busy) return;
-  PACKUI.busy = id; refresh();
+  PACKUI.busy = id; PACKUI.got = 0; PACKUI.total = m.bytes || 0; refresh(); let retry = false;
   try {
     await PACKS_READY; // the copy on this phone may still be loading
     if (PACKS[id] && PACKS[id].sha === m.sha256) { toast('This pack is already on this phone'); return; }
     if (!(window.crypto && crypto.subtle)) throw new Error('This page can’t check downloads (it needs https). Nothing was changed.');
-    const r = await fetch('packs/' + encodeURIComponent(m.file), { cache: 'no-store' }); if (!r.ok) throw new Error(`The download failed (${r.status}). Nothing was changed.`);
-    const buf = await r.arrayBuffer();
+    const buf = await packFetch(m);
     if (await sha256Bytes(buf) !== m.sha256) throw new Error('The download was incomplete or damaged (checksum mismatch). Nothing was changed.');
     const text = new TextDecoder().decode(buf), pk = JSON.parse(text); if (pk.id !== id || !Array.isArray(pk.rows)) throw new Error('The pack file has unexpected contents. Nothing was changed.');
     await packPut(id, { version: pk.version, sha256: m.sha256, data: text }); // stored first; the foods switch over only after it is safely saved
@@ -246,8 +263,14 @@ ACT.packAdd = async el => {
     if (PACKS[id]) dropPack(id);
     const n = addPack(pk, m.sha256); (S.packs = S.packs || {})[id] = pk.version; save();
     toast(`Added ${fmt(n)} packaged foods`, 'success');
-  } catch (e) { noticeBox('Could not add the pack', (e && e.message) || 'Storage failed. Nothing was changed.'); }
-  finally { PACKUI.busy = ''; refresh(); }
+  } catch (e) {
+    if (e && e.name === 'AbortError') toast('Download cancelled. Nothing was changed.');
+    else {
+      const msg = e && e.name === 'TypeError' ? (navigator.onLine === false ? 'You are offline.' : 'The connection dropped.') + ' Nothing was changed.' : (e && e.message) || 'Storage failed. Nothing was changed.';
+      PACKUI.busy = ''; refresh(); retry = await confirmBox('Could not add the pack', msg, 'Try again');
+    }
+  } finally { PACKUI.busy = ''; PACKUI.ctl = null; PACKUI.got = PACKUI.total = 0; refresh(); }
+  if (retry) ACT.packAdd(el);
 };
 ACT.packRemove = async el => {
   const id = el.dataset.id; if (PACKUI.busy) return;
