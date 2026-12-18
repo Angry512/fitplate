@@ -1,0 +1,351 @@
+{
+  "about": "Documented home-style recipes for FitPlate. Each recipe lists every ingredient for the whole pot as raw grams, the USDA FoodData Central SR Legacy food it is calculated from (fdc id + description, CC0 public domain), and the cooked weight of the finished pot. tools/build_recipes.py adds up the ingredients and divides by the cooked weight to get values per 100 g. The recipes are typical home versions written for FitPlate (not lab measurements and not copied from a cookbook). Salt, water and whole spices used in tiny amounts have no meaningful calories; water is listed so the cooked yield can be checked. Where SR Legacy has no exact match, a close relative is used and the note says so. Correct a dish for your own kitchen with the recipe builder.",
+  "version": 1,
+  "checked": "2026-12-18",
+  "recipes": [
+    {
+      "name": "Shukto",
+      "cat": "Bengali",
+      "al": "sukto shukto bengali mixed vegetable bitter gourd karela uchhe korola milk posto",
+      "yield": 1000,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Bitter gourd, green banana, sweet potato, eggplant, potato, drumstick and radish cooked in mustard oil and ghee with a mustard-poppy paste, finished with milk.",
+      "ing": [
+        ["Bitter gourd (korola)", 100, 168393, "Balsam-pear (bitter gourd), pods, raw"],
+        ["Green banana (kancha kola)", 150, 168215, "Plantains, green, raw"],
+        ["Sweet potato (ranga alu)", 150, 168482, "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)"],
+        ["Eggplant (begun)", 150, 169228, "Eggplant, raw"],
+        ["Potato", 150, 170026, "Potatoes, flesh and skin, raw"],
+        ["Drumstick pods (sajne data)", 80, 168532, "Drumstick pods, cooked, boiled, drained, with salt", "SR Legacy has only boiled drumstick pods; used for raw"],
+        ["Radish (mulo / mooli)", 100, 168451, "Radishes, oriental, raw"],
+        ["Mustard oil", 15, 172337, "Oil, mustard"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Whole milk", 120, 171265, "Milk, whole, 3.25% milkfat, with added vitamin D"],
+        ["Poppy seeds (posto)", 10, 171330, "Spices, poppy seed"],
+        ["Mustard seeds (paste)", 10, 170929, "Spices, mustard seed, ground"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Sugar", 8, 169655, "Sugars, granulated"],
+        ["Panch phoron (as fennel seed)", 3, 171323, "Spices, fennel seed", "5-spice mix counted as fennel seed"],
+        ["Water", 150, null, ""]
+      ]
+    },
+    {
+      "name": "Aloo posto",
+      "cat": "Bengali",
+      "al": "alu posto aloo posta potato poppy seed bengali",
+      "yield": 600,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Potatoes cooked in mustard oil with a poppy-seed paste and green chili.",
+      "ing": [
+        ["Potato", 500, 170026, "Potatoes, flesh and skin, raw"],
+        ["Poppy seeds (posto)", 40, 171330, "Spices, poppy seed"],
+        ["Mustard oil", 25, 172337, "Oil, mustard"],
+        ["Green chili", 10, 170497, "Peppers, hot chili, green, raw"],
+        ["Sugar", 3, 169655, "Sugars, granulated"],
+        ["Water", 100, null, ""]
+      ]
+    },
+    {
+      "name": "Cholar dal",
+      "cat": "Bengali",
+      "al": "cholar dal chana dal bengali coconut narkel cholar dhal",
+      "yield": 950,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Split Bengal gram cooked with coconut, raisins, a little sugar and a ghee tempering of cumin, bay leaf and whole garam masala.",
+      "ing": [
+        ["Chana dal, dry", 200, 173756, "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw", "whole Bengal gram used for split chana dal"],
+        ["Fresh coconut, diced", 30, 170169, "Nuts, coconut meat, raw"],
+        ["Raisins", 15, 168165, "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Mustard oil", 10, 172337, "Oil, mustard"],
+        ["Sugar", 10, 169655, "Sugars, granulated"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Cumin seeds", 3, 170923, "Spices, cumin seed"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Cardamom, cinnamon, clove", 2, 170919, "Spices, cardamom", "whole garam masala counted as cardamom"],
+        ["Water", 800, null, ""]
+      ]
+    },
+    {
+      "name": "Lau ghonto",
+      "cat": "Bengali",
+      "al": "lau ghanto lauki dudhi bottle gourd ghonto bengali",
+      "yield": 650,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Grated bottle gourd cooked down with a little moong dal, milk, mustard oil and ghee.",
+      "ing": [
+        ["Bottle gourd (lau)", 700, 169232, "Gourd, white-flowered (calabash), raw"],
+        ["Moong dal, dry", 30, 174256, "Mung beans, mature seeds, raw", "whole mung used for split moong dal"],
+        ["Whole milk", 50, 171265, "Milk, whole, 3.25% milkfat, with added vitamin D"],
+        ["Mustard oil", 15, 172337, "Oil, mustard"],
+        ["Ghee", 5, 173412, "Butter oil, anhydrous"],
+        ["Sugar", 5, 169655, "Sugars, granulated"],
+        ["Ginger", 5, 169231, "Ginger root, raw"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"]
+      ]
+    },
+    {
+      "name": "Begun bhaja",
+      "cat": "Bengali",
+      "al": "begun bhaja baingan bhaja eggplant fry brinjal fry bengali",
+      "yield": 200,
+      "portions": [["1 slice", 25], ["2 slices", 50]],
+      "notes": "Eggplant slices rubbed with turmeric, chili and a pinch of sugar, shallow-fried in mustard oil. 250 g eggplant makes about 8 slices.",
+      "ing": [
+        ["Eggplant (begun)", 250, 169228, "Eggplant, raw"],
+        ["Mustard oil absorbed", 20, 172337, "Oil, mustard", "about 30 g in the pan, of which about 20 g is assumed absorbed"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Red chili powder", 2, 171319, "Spices, chili powder"],
+        ["Sugar", 2, 169655, "Sugars, granulated"]
+      ]
+    },
+    {
+      "name": "Dhokar dalna",
+      "cat": "Bengali",
+      "al": "dhoka dhokar dalna lentil cake curry chana dal bengali",
+      "yield": 800,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Soaked chana dal ground with ginger and chili, steamed or set and cut into diamonds (dhoka), fried in mustard oil, then simmered with potato in a tomato-ginger gravy finished with ghee.",
+      "ing": [
+        ["Chana dal, dry", 150, 173756, "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw", "whole Bengal gram used for split chana dal"],
+        ["Mustard oil absorbed (frying the dhoka)", 30, 172337, "Oil, mustard", "assumed absorbed"],
+        ["Mustard oil (gravy)", 15, 172337, "Oil, mustard"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Potato", 200, 170026, "Potatoes, flesh and skin, raw"],
+        ["Tomato", 100, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Ginger", 15, 169231, "Ginger root, raw"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Cumin seeds", 3, 170923, "Spices, cumin seed"],
+        ["Coriander powder", 3, 170922, "Spices, coriander seed"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Sugar", 5, 169655, "Sugars, granulated"],
+        ["Water", 400, null, ""]
+      ]
+    },
+    {
+      "name": "Chingri malai curry",
+      "cat": "Bengali",
+      "al": "chingri malaikari malai kari prawn shrimp coconut milk curry bengali",
+      "yield": 750,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Prawns cooked in coconut milk with onion, ginger, garlic, mustard oil, ghee and whole garam masala.",
+      "ing": [
+        ["Prawns, shelled", 500, 174210, "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)"],
+        ["Coconut milk", 250, 170172, "Nuts, coconut milk, raw (liquid expressed from grated meat and water)"],
+        ["Onion", 150, 170000, "Onions, raw"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Ghee", 15, 173412, "Butter oil, anhydrous"],
+        ["Mustard oil", 15, 172337, "Oil, mustard"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Red chili powder", 2, 171319, "Spices, chili powder"],
+        ["Sugar", 5, 169655, "Sugars, granulated"],
+        ["Cardamom, cinnamon, clove", 2, 170919, "Spices, cardamom", "whole garam masala counted as cardamom"]
+      ]
+    },
+    {
+      "name": "Kosha mangsho",
+      "cat": "Bengali",
+      "al": "kosha mangsho mangso mutton kosha goat curry khasir mangsho bengali meat curry",
+      "yield": 950,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Goat (mutton) slow-cooked dry with onion, ginger-garlic, yogurt, potato and mustard oil. USDA's goat meat is very lean; bone-in curry cuts with fat will have more fat and calories than shown.",
+      "ing": [
+        ["Goat meat, edible part (about 750 g bone-in)", 600, 175303, "Game meat, goat, raw", "lean goat meat; fattier cuts give more fat"],
+        ["Mustard oil", 60, 172337, "Oil, mustard"],
+        ["Onion", 300, 170000, "Onions, raw"],
+        ["Yogurt", 100, 171284, "Yogurt, plain, whole milk"],
+        ["Potato", 200, 170026, "Potatoes, flesh and skin, raw"],
+        ["Ginger", 20, 169231, "Ginger root, raw"],
+        ["Garlic", 20, 169230, "Garlic, raw"],
+        ["Red chili powder", 5, 171319, "Spices, chili powder"],
+        ["Turmeric", 3, 172231, "Spices, turmeric, ground"],
+        ["Cumin powder", 3, 170923, "Spices, cumin seed"],
+        ["Coriander powder", 3, 170922, "Spices, coriander seed"],
+        ["Cardamom, cinnamon, clove", 3, 170919, "Spices, cardamom", "whole garam masala counted as cardamom"],
+        ["Sugar", 5, 169655, "Sugars, granulated"]
+      ]
+    },
+    {
+      "name": "Bhapa ilish",
+      "cat": "Bengali",
+      "al": "bhapa ilish hilsa ilish macher bhapa shorshe ilish steamed mustard fish bengali",
+      "yield": 500,
+      "portions": [["1 piece with paste", 125]],
+      "notes": "Hilsa steaks steamed in a mustard-seed paste with green chili and mustard oil. SR Legacy has no hilsa; American shad (same herring family, similarly oily) is used.",
+      "ing": [
+        ["Hilsa steaks, edible part", 400, 173696, "Fish, shad, american, raw", "hilsa (Tenualosa ilisha) is not in SR Legacy; American shad is a close oily relative"],
+        ["Mustard seeds (paste)", 30, 170929, "Spices, mustard seed, ground"],
+        ["Mustard oil", 20, 172337, "Oil, mustard"],
+        ["Green chili", 10, 170497, "Peppers, hot chili, green, raw"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Water (for the paste)", 40, null, ""]
+      ]
+    },
+    {
+      "name": "Bhetki paturi",
+      "cat": "Bengali",
+      "al": "bhetki paturi macher paturi barramundi fish in banana leaf mustard bengali bhekti",
+      "yield": 450,
+      "portions": [["1 piece", 110]],
+      "notes": "Bhetki fillets coated in mustard-coconut paste, wrapped in banana leaf and steamed or pan-cooked. SR Legacy has no barramundi; mixed-species sea bass is used.",
+      "ing": [
+        ["Bhetki fillet", 400, 175142, "Fish, sea bass, mixed species, raw", "bhetki (barramundi) is not in SR Legacy; sea bass is a close lean white fish"],
+        ["Mustard seeds (paste)", 25, 170929, "Spices, mustard seed, ground"],
+        ["Fresh coconut, grated", 30, 170169, "Nuts, coconut meat, raw"],
+        ["Mustard oil", 20, 172337, "Oil, mustard"],
+        ["Green chili", 10, 170497, "Peppers, hot chili, green, raw"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"]
+      ]
+    },
+    {
+      "name": "Bhetki fish fry (Kolkata)",
+      "cat": "Bengali",
+      "al": "bhetki fish fry kolkata fish fry bhekti breaded fried fish cutlet bengali",
+      "yield": 500,
+      "portions": [["1 piece", 85]],
+      "notes": "Bhetki fillets marinated in ginger, garlic, chili and lemon, dipped in egg and breadcrumbs and deep-fried. Makes about 6 pieces. Sea bass is used for bhetki.",
+      "ing": [
+        ["Bhetki fillet", 400, 175142, "Fish, sea bass, mixed species, raw", "bhetki (barramundi) is not in SR Legacy; sea bass is a close lean white fish"],
+        ["Egg", 50, 171287, "Egg, whole, raw, fresh"],
+        ["Breadcrumbs", 60, 174928, "Bread, crumbs, dry, grated, plain"],
+        ["Oil absorbed (deep-frying)", 40, 172370, "Oil, vegetable, soybean, refined", "assumed absorbed"],
+        ["Ginger", 10, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Lemon juice", 15, 167747, "Lemon juice, raw"]
+      ]
+    },
+    {
+      "name": "Rui kalia",
+      "cat": "Bengali",
+      "al": "rui kalia rohu kalia rui macher kalia rohu fish curry rich gravy bengali",
+      "yield": 850,
+      "portions": [["1 piece with gravy", 170], ["1 katori", 150]],
+      "notes": "Rohu pieces fried in mustard oil, then cooked in an onion-tomato-yogurt gravy. SR Legacy has no rohu; common carp (same carp family) is used.",
+      "ing": [
+        ["Rohu pieces, edible part", 500, 171952, "Fish, carp, raw", "rohu (Labeo rohita) is not in SR Legacy; common carp is a close relative"],
+        ["Mustard oil absorbed (frying the fish)", 25, 172337, "Oil, mustard", "assumed absorbed"],
+        ["Mustard oil (gravy)", 20, 172337, "Oil, mustard"],
+        ["Onion", 150, 170000, "Onions, raw"],
+        ["Tomato", 100, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Yogurt", 50, 171284, "Yogurt, plain, whole milk"],
+        ["Ginger", 15, 169231, "Ginger root, raw"],
+        ["Garlic", 10, 169230, "Garlic, raw"],
+        ["Turmeric", 3, 172231, "Spices, turmeric, ground"],
+        ["Red chili powder", 3, 171319, "Spices, chili powder"],
+        ["Cumin powder", 2, 170923, "Spices, cumin seed"],
+        ["Cardamom, cinnamon, clove", 2, 170919, "Spices, cardamom", "whole garam masala counted as cardamom"],
+        ["Sugar", 5, 169655, "Sugars, granulated"],
+        ["Water", 150, null, ""]
+      ]
+    },
+    {
+      "name": "Labra (Bengali mixed vegetables)",
+      "cat": "Bengali",
+      "al": "labra chorchori chachchari mixed vegetable bengali niramish pumpkin kumro",
+      "yield": 850,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Pumpkin, potato, eggplant, radish, green banana, cauliflower and spinach cooked with panch phoron in mustard oil.",
+      "ing": [
+        ["Pumpkin (kumro)", 200, 168448, "Pumpkin, raw"],
+        ["Potato", 150, 170026, "Potatoes, flesh and skin, raw"],
+        ["Eggplant (begun)", 150, 169228, "Eggplant, raw"],
+        ["Radish (mulo / mooli)", 100, 168451, "Radishes, oriental, raw"],
+        ["Green banana (kancha kola)", 100, 168215, "Plantains, green, raw"],
+        ["Cauliflower", 100, 169986, "Cauliflower, raw"],
+        ["Spinach (palong)", 100, 168462, "Spinach, raw"],
+        ["Mustard oil", 20, 172337, "Oil, mustard"],
+        ["Panch phoron (as fennel seed)", 3, 171323, "Spices, fennel seed", "5-spice mix counted as fennel seed"],
+        ["Ginger", 5, 169231, "Ginger root, raw"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Sugar", 5, 169655, "Sugars, granulated"],
+        ["Water", 100, null, ""]
+      ]
+    },
+    {
+      "name": "Bhaja moong dal (Bengali)",
+      "cat": "Bengali",
+      "al": "bhaja moong dal sona moong dal roasted moong dal bengali mung dal motorshuti peas",
+      "yield": 850,
+      "portions": [["1 katori", 150], ["1 small katori", 100]],
+      "notes": "Dry-roasted moong dal cooked with green peas and ginger, tempered with ghee, cumin and bay leaf.",
+      "ing": [
+        ["Moong dal, dry", 150, 174256, "Mung beans, mature seeds, raw", "whole mung used for split moong dal"],
+        ["Green peas", 50, 170419, "Peas, green, raw"],
+        ["Ghee", 10, 173412, "Butter oil, anhydrous"],
+        ["Ginger", 5, 169231, "Ginger root, raw"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Sugar", 5, 169655, "Sugars, granulated"],
+        ["Water", 750, null, ""]
+      ]
+    },
+    {
+      "name": "Puttu",
+      "cat": "Rice & grains",
+      "al": "puttu kerala steamed coconut pittu",
+      "yield": 380,
+      "portions": [["1 piece (cylinder)", 125]],
+      "notes": "Rice flour moistened with water and layered with grated coconut, then steamed. Makes about 3 cylinders.",
+      "ing": [
+        ["Rice flour", 200, 169714, "Rice flour, white, unenriched"],
+        ["Fresh coconut, grated", 60, 170169, "Nuts, coconut meat, raw"],
+        ["Water", 150, null, ""]
+      ]
+    },
+    {
+      "name": "Khichu",
+      "cat": "Snacks & street food",
+      "al": "khichu papdi no lot gujarati khichiyu",
+      "yield": 650,
+      "portions": [["1 bowl", 150]],
+      "notes": "Rice flour cooked into a soft dough in water with cumin and green chili, served with a drizzle of oil.",
+      "ing": [
+        ["Rice flour", 200, 169714, "Rice flour, white, unenriched"],
+        ["Oil (cooking + drizzle)", 20, 172370, "Oil, vegetable, soybean, refined"],
+        ["Green chili", 5, 170497, "Peppers, hot chili, green, raw"],
+        ["Cumin seeds", 2, 170923, "Spices, cumin seed"],
+        ["Water", 500, null, ""]
+      ]
+    },
+    {
+      "name": "Dal dhokli",
+      "cat": "Dal & legumes",
+      "al": "dal dhokli daal dhokli gujarati toor dal wheat dumpling varan phal",
+      "yield": 1300,
+      "portions": [["1 bowl", 300], ["1 katori", 150]],
+      "notes": "Sweet-sour Gujarati toor dal with peanuts, tomato and tamarind, with spiced wheat-flour pieces (dhokli) cooked in it, finished with ghee.",
+      "ing": [
+        ["Toor dal, dry", 150, 172436, "Pigeon peas (red gram), mature seeds, raw"],
+        ["Whole wheat flour", 150, 168893, "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"],
+        ["Chickpea flour (besan)", 20, 174288, "Chickpea flour (besan)"],
+        ["Peanuts", 20, 172430, "Peanuts, all types, raw"],
+        ["Jaggery (as brown sugar)", 20, 168833, "Sugars, brown", "jaggery is not in SR Legacy"],
+        ["Tamarind", 10, 167763, "Tamarinds, raw"],
+        ["Tomato", 100, 170457, "Tomatoes, red, ripe, raw, year round average"],
+        ["Ghee", 15, 173412, "Butter oil, anhydrous"],
+        ["Oil (in the dhokli dough)", 10, 172370, "Oil, vegetable, soybean, refined"],
+        ["Turmeric", 2, 172231, "Spices, turmeric, ground"],
+        ["Red chili powder", 3, 171319, "Spices, chili powder"],
+        ["Water", 900, null, ""]
+      ]
+    }
+  ],
+  "ingredients_about": "Raw ingredients these dishes need that FitPlate's ingredient list lacked, so a family version can be built in the recipe builder. Values per 100 g raw from SR Legacy; portions are SR Legacy household measures.",
+  "ingredients": [
+    ["Mustard oil", 172337, "Oil, mustard", [["1 tsp", 4.5], ["1 tbsp", 14]], "sarson ka tel shorsher tel mustard oil cooking oil"],
+    ["Poppy seeds (posto)", 171330, "Spices, poppy seed", [["1 tsp", 2.8], ["1 tbsp", 8.8]], "posto khus khus khaskhas poppy"],
+    ["Mustard seeds", 170929, "Spices, mustard seed, ground", [["1 tsp", 2], ["1 tbsp", 6.3]], "rai sarson shorshe mustard seed paste"],
+    ["Green banana (raw plantain)", 168215, "Plantains, green, raw", [["1 plantain", 267]], "kancha kola kacha kela raw banana plantain"],
+    ["Bitter gourd (karela), raw", 168393, "Balsam-pear (bitter gourd), pods, raw", [["1 cup pieces", 93], ["1 gourd", 124]], "karela korola uchhe kakarakaya pavakkai"],
+    ["Pumpkin, raw", 168448, "Pumpkin, raw", [["1 cup cubes", 116]], "kaddu kumro kaddoo"],
+    ["Radish (mooli), raw", 168451, "Radishes, oriental, raw", [["1 cup slices", 116], ["1 radish (7 in)", 338]], "mooli mulo daikon white radish"],
+    ["Sweet potato, raw", 168482, "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)", [["1 cup cubes", 133], ["1 medium (5 in)", 130]], "shakarkandi ranga alu sweet potato"],
+    ["Raisins", 168165, "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)", [["50 raisins", 26], ["1 cup", 145]], "kishmish kishmis kismis"],
+    ["Hilsa (ilish), raw", 173696, "Fish, shad, american, raw", [["3 oz", 85], ["1 fillet", 184]], "ilish hilsa hilsha fish raw", "American shad used for hilsa (same herring family)"],
+    ["Bhetki (barramundi), raw", 175142, "Fish, sea bass, mixed species, raw", [["3 oz", 85], ["1 fillet", 129]], "bhetki bhekti barramundi sea bass fish raw", "sea bass used for bhetki"],
+    ["Drumstick pods (sajne)", 168532, "Drumstick pods, cooked, boiled, drained, with salt", [["1 cup slices", 118]], "sajne data moringa drumstick murungakkai", "SR Legacy has only boiled pods"]
+  ]
+}

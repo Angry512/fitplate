@@ -1,8 +1,8 @@
 // Bump VERSION whenever you change app files so phones pick up the update.
-const VERSION = 'fitplate-v2.6.0';
+const VERSION = 'fitplate-v2.6.1';
 const IONIC = 'ionic-8.8.21'; // library cache, kept across app updates (its lazily loaded parts are cached as they are used)
 const CDN = 'https://cdn.jsdelivr.net/npm/@ionic/core@8.8.21/';
-const LOCAL = ['./', 'index.html', 'styles.css', 'core.js', 'food.js', 'lifts.js', 'gym.js', 'main.js', 'data.js', 'foods-usda.js', 'exercises.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const LOCAL = ['./', 'index.html', 'styles.css', 'core.js', 'food.js', 'lifts.js', 'gym.js', 'main.js', 'data.js', 'foods-usda.js', 'foods-recipes.js', 'exercises.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 const LIBS = [CDN + 'css/ionic.bundle.css', CDN + 'css/palettes/dark.always.css', CDN + 'dist/ionic/ionic.esm.js'];
 /* Updates are atomic: a new version downloads every app file into its own cache. If any file fails, the install fails and
    the current version keeps running. The new version then waits, and the page switches to it only at a safe moment

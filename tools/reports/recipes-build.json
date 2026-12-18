@@ -1,0 +1,365 @@
+{
+ "sr_legacy": "sr.zip",
+ "recipes": 17,
+ "ingredients": 12,
+ "sha256": "d70dcdae753144bccf2102c2e8c3fbafbfc06841fe5ae8837e96398a05518fff",
+ "dishes": [
+  {
+   "name": "Shukto",
+   "raw_g": 1216.0,
+   "yield_g": 1000,
+   "per100": [
+    102.0,
+    2.1,
+    15.7,
+    3.8
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     153.0,
+     3.1,
+     23.6,
+     5.7
+    ]
+   ]
+  },
+  {
+   "name": "Aloo posto",
+   "raw_g": 678.0,
+   "yield_g": 600,
+   "per100": [
+    138.6,
+    2.9,
+    17.1,
+    7.0
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     207.9,
+     4.4,
+     25.7,
+     10.5
+    ]
+   ]
+  },
+  {
+   "name": "Cholar dal",
+   "raw_g": 1092.0,
+   "yield_g": 950,
+   "per100": [
+    121.4,
+    4.6,
+    16.7,
+    4.5
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     182.1,
+     6.9,
+     25.0,
+     6.8
+    ]
+   ]
+  },
+  {
+   "name": "Lau ghonto",
+   "raw_g": 814.0,
+   "yield_g": 650,
+   "per100": [
+    68.6,
+    2.1,
+    8.2,
+    3.5
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     102.9,
+     3.2,
+     12.2,
+     5.2
+    ]
+   ]
+  },
+  {
+   "name": "Begun bhaja",
+   "raw_g": 276.0,
+   "yield_g": 200,
+   "per100": [
+    129.5,
+    1.5,
+    9.5,
+    10.4
+   ],
+   "first_portion": [
+    "1 slice",
+    25,
+    [
+     32.4,
+     0.4,
+     2.4,
+     2.6
+    ]
+   ]
+  },
+  {
+   "name": "Dhokar dalna",
+   "raw_g": 938.0,
+   "yield_g": 800,
+   "per100": [
+    160.5,
+    4.7,
+    18.2,
+    8.2
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     240.8,
+     7.0,
+     27.3,
+     12.3
+    ]
+   ]
+  },
+  {
+   "name": "Chingri malai curry",
+   "raw_g": 961.0,
+   "yield_g": 750,
+   "per100": [
+    175.2,
+    10.3,
+    6.2,
+    12.7
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     262.9,
+     15.4,
+     9.2,
+     19.0
+    ]
+   ]
+  },
+  {
+   "name": "Kosha mangsho",
+   "raw_g": 1322.0,
+   "yield_g": 950,
+   "per100": [
+    172.4,
+    14.6,
+    9.7,
+    8.4
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     258.6,
+     21.8,
+     14.6,
+     12.6
+    ]
+   ]
+  },
+  {
+   "name": "Bhapa ilish",
+   "raw_g": 502.0,
+   "yield_g": 500,
+   "per100": [
+    225.5,
+    15.2,
+    2.1,
+    17.2
+   ],
+   "first_portion": [
+    "1 piece with paste",
+    125,
+    [
+     281.9,
+     19.0,
+     2.7,
+     21.5
+    ]
+   ]
+  },
+  {
+   "name": "Bhetki paturi",
+   "raw_g": 487.0,
+   "yield_g": 450,
+   "per100": [
+    179.6,
+    18.1,
+    3.1,
+    10.5
+   ],
+   "first_portion": [
+    "1 piece",
+    110,
+    [
+     197.6,
+     19.9,
+     3.4,
+     11.5
+    ]
+   ]
+  },
+  {
+   "name": "Bhetki fish fry (Kolkata)",
+   "raw_g": 590.0,
+   "yield_g": 500,
+   "per100": [
+    215.7,
+    17.8,
+    10.0,
+    11.2
+   ],
+   "first_portion": [
+    "1 piece",
+    85,
+    [
+     183.3,
+     15.1,
+     8.5,
+     9.5
+    ]
+   ]
+  },
+  {
+   "name": "Rui kalia",
+   "raw_g": 1035.0,
+   "yield_g": 850,
+   "per100": [
+    143.4,
+    11.2,
+    4.3,
+    9.0
+   ],
+   "first_portion": [
+    "1 piece with gravy",
+    170,
+    [
+     243.8,
+     19.1,
+     7.4,
+     15.2
+    ]
+   ]
+  },
+  {
+   "name": "Labra (Bengali mixed vegetables)",
+   "raw_g": 1035.0,
+   "yield_g": 850,
+   "per100": [
+    75.3,
+    1.6,
+    12.5,
+    2.6
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     112.9,
+     2.5,
+     18.8,
+     3.9
+    ]
+   ]
+  },
+  {
+   "name": "Bhaja moong dal (Bengali)",
+   "raw_g": 974.0,
+   "yield_g": 850,
+   "per100": [
+    80.7,
+    4.6,
+    12.8,
+    1.5
+   ],
+   "first_portion": [
+    "1 katori",
+    150,
+    [
+     121.0,
+     6.9,
+     19.3,
+     2.2
+    ]
+   ]
+  },
+  {
+   "name": "Puttu",
+   "raw_g": 410.0,
+   "yield_g": 380,
+   "per100": [
+    248.5,
+    3.7,
+    44.6,
+    6.0
+   ],
+   "first_portion": [
+    "1 piece (cylinder)",
+    125,
+    [
+     310.7,
+     4.6,
+     55.7,
+     7.5
+    ]
+   ]
+  },
+  {
+   "name": "Khichu",
+   "raw_g": 727.0,
+   "yield_g": 650,
+   "per100": [
+    141.3,
+    1.9,
+    24.9,
+    3.6
+   ],
+   "first_portion": [
+    "1 bowl",
+    150,
+    [
+     211.9,
+     2.9,
+     37.3,
+     5.4
+    ]
+   ]
+  },
+  {
+   "name": "Dal dhokli",
+   "raw_g": 1400.0,
+   "yield_g": 1300,
+   "per100": [
+    120.6,
+    4.9,
+    19.2,
+    3.3
+   ],
+   "first_portion": [
+    "1 bowl",
+    300,
+    [
+     361.8,
+     14.7,
+     57.6,
+     9.9
+    ]
+   ]
+  }
+ ]
+}

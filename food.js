@@ -34,6 +34,16 @@ if (window.USDA) {
     addFood(Object.assign(o, withUnit(o, di)));
   });
 }
+/* documented recipes (tools/recipes/regional.json): per 100 g of the cooked dish, calculated from USDA SR Legacy ingredients */
+(window.RECIPES_DOC ? window.RECIPES_DOC.rows : []).forEach(([name, k, p, c, f, cat, ps, al, y, notes, ing]) => {
+  if (!window.INDIAN[cat]) window.INDIAN[cat] = [];
+  const o = { id: 'ir-' + slug(name), name, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · ' + cat, cat, al: al + ' recipe', tags: '', doc: { y, notes, ing } };
+  addFood(Object.assign(o, withUnit(o, 0)));
+});
+(window.RECIPES_DOC ? window.RECIPES_DOC.ingredients : []).forEach(([name, k, p, c, f, ps, al, fdc, note]) => {
+  const o = { id: 'iu-' + slug(name), name, fdc, note, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · Ingredients', ingr: true, al: al + ' raw ingredient', tags: '' };
+  addFood(Object.assign(o, withUnit(o, 0)));
+});
 (window.INGREDIENTS || []).forEach(([name, k, p, c, f, ps, al]) => {
   const o = { id: 'ig-' + slug(name), name, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · Ingredients', ingr: true, al: al + ' raw ingredient', tags: '' };
   addFood(Object.assign(o, withUnit(o, 0)));
@@ -43,7 +53,9 @@ const isPart = f => (f.tags || '').includes('b');
 /* where a food's numbers come from, shown on the portion sheet so estimates never look like lab values */
 function provenance(f) {
   if (f.usda) return `USDA FoodData Central${f.fdc ? ` · FDC ${f.fdc}` : ''} · lab/survey data per 100 g`;
+  if (f.ingr && f.fdc) return `USDA SR Legacy · FDC ${f.fdc} · per 100 g raw${f.note ? ` · ${f.note}` : ''}`;
   if (f.ingr) return 'Raw ingredient · typical values per 100 g';
+  if (f.doc) return `Recipe estimate · ${plural(f.doc.ing.filter(i => i[2]).length, 'USDA ingredient')}, ${f.doc.y} g cooked pot · home versions vary`;
   if (f.rec) return `Your recipe · calculated from ${plural(f.rec.items.length, 'ingredient')}, an estimate`;
   if (f.src === 'My foods' || f.src === 'Quick add') return 'Your own numbers';
   if (f.rest === 'indian') return 'Typical restaurant estimate · varies a lot by kitchen';
@@ -51,6 +63,8 @@ function provenance(f) {
   if ((f.src || '').startsWith('Indian')) return 'Typical home-style estimate · oil and portion change it';
   return '';
 }
+/* the recipe behind a documented dish: what it assumes, so the user can judge or rebuild it with their own amounts */
+const docDetails = d => `<details class="doc xs muted"><summary>How this is calculated</summary><div>${esc(d.notes)}</div><div>Whole pot (raw): ${d.ing.map(([n, g]) => `${esc(n)} ${g} g`).join(' · ')}. Cooked weight ${d.y} g. Values per 100 g = ingredients ÷ cooked weight. Your family's amounts will differ: use <b>Build a recipe</b> for your own version.</div></details>`;
 const missingMacros = f => f.per ? ['protein', 'carbs', 'fat'].filter((_, i) => f.per[i + 1] == null) : [];
 
 const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['mine', 'Mine']];
@@ -268,7 +282,7 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       const x = etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil });
       const hasOil = (f.tags || '').includes('oil');
       const pv = provenance(f), mm = missingMacros(f);
-      return `<div class="sheet-pad"><div class="sh-title">${esc(f.name)}</div><div class="muted sm">${grams ? 'by weight' : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not reported by the source: ${mm.join(', ')}. Shown as 0 in totals.</div>` : ''}
+      return `<div class="sheet-pad"><div class="sh-title">${esc(f.name)}</div><div class="muted sm">${grams ? 'by weight' : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not reported by the source: ${mm.join(', ')}. Shown as 0 in totals.</div>` : ''}
       <div class="totbox">${totInner(x)}</div>
       ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)} <span class="muted">${g}g</span></button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 g</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">grams</button></div>` : ''}
       <div class="lbl">${grams ? 'Grams' : 'Servings'}</div>

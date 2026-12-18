@@ -172,6 +172,34 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(/estimate/i.test(pv(fp.FOODS.find(f => f.src.startsWith('Indian ·') && !f.ingr))), 'Indian dishes are labelled as estimates');
   }
 
+  /* ---------- documented regional recipes (foods-recipes.js) ---------- */
+  {
+    const fp = load(); const rx = fp.FOODS.filter(f => f.doc);
+    ok(rx.length >= 17, 'documented recipe dishes loaded', rx.length);
+    ok(rx.every(f => f.id.startsWith('ir-') && f.src.startsWith('Indian · ') && f.per.every(Number.isFinite) && f.portions.length), 'recipe dishes have stable ids, per-100 g values and portions');
+    ok(rx.every(f => f.doc.ing.every(([n, g, id]) => g > 0 && (id > 0 || /^water/i.test(n)))), 'every recipe ingredient except water has a USDA id');
+    ok(new Set(fp.FOODS.map(f => f.id)).size === fp.FOODS.length, 'no duplicate food ids after adding recipes');
+    ok(/Recipe estimate · \d+ USDA ingredients/.test(fp.ctx.provenance(fp.byId['ir-aloo-posto'])), 'recipe dishes are labelled as recipe estimates');
+    ok(fp.ctx.window.INDIAN.Bengali && fp.FOODS.filter(f => f.cat === 'Bengali').length >= 13, 'Bengali category is browsable');
+    // transliterations and misspellings a user would type (kept separate from the benchmark above)
+    const q = [['shukto', 'Shukto'], ['sukto', 'Shukto'], ['aloo posto', 'Aloo posto'], ['alu posto', 'Aloo posto'], ['potato poppy seed', 'Aloo posto'],
+      ['cholar dal', 'Cholar dal'], ['lau ghonto', 'Lau ghonto'], ['lauki ghonto', 'Lau ghonto'], ['begun bhaja', 'Begun bhaja'], ['baingan bhaja', 'Begun bhaja'],
+      ['dhokar dalna', 'Dhokar dalna'], ['chingri malai curry', 'Chingri malai curry'], ['prawn malai curry', 'Chingri malai curry'], ['kosha mangsho', 'Kosha mangsho'],
+      ['kosha mangso', 'Kosha mangsho'], ['mutton kosha', 'Kosha mangsho'], ['bhapa ilish', 'Bhapa ilish'], ['hilsa', 'Bhapa ilish'], ['bhetki paturi', 'Bhetki paturi'],
+      ['fish fry', 'Bhetki fish fry (Kolkata)'], ['rui kalia', 'Rui kalia'], ['rohu curry', 'Rui kalia'], ['labra', 'Labra (Bengali mixed vegetables)'],
+      ['moong dal bengali', 'Bhaja moong dal (Bengali)'], ['puttu', 'Puttu'], ['khichu', 'Khichu'], ['dal dhokli', 'Dal dhokli']];
+    const miss = q.filter(([s, n]) => !fp.search(s, 10).slice(0, 3).some(f => f.name === n)).map(([s]) => `${s} → ${fp.search(s, 3).map(f => f.name).join(' | ')}`);
+    ok(!miss.length, `regional dish names find the dish in the top 3 (${q.length - miss.length}/${q.length})`, miss);
+    const iu = fp.FOODS.filter(f => f.id.startsWith('iu-'));
+    ok(iu.length >= 12 && iu.every(f => f.ingr && Number.isInteger(f.fdc) && f.per.every(Number.isFinite)), 'new raw ingredients carry USDA SR Legacy ids', iu.length);
+    ok(/USDA SR Legacy · FDC 173696 .*shad/.test(fp.ctx.provenance(fp.byId['iu-hilsa-ilish-raw'])), 'a stand-in ingredient says what it stands in for');
+    ok(['mustard oil', 'poppy', 'green banana'].every(s => fp.search(s, 1, 'all', true)[0].id.startsWith('iu-')), 'recipe builder finds mustard oil, poppy seeds and green banana first');
+    // logs keep their snapshot when a recipe's numbers change in a later release
+    const f = fp.byId['ir-cholar-dal'], fu = fp.ctx.withUnit(f, 0); fp.ctx.logFood(fu, 1, 'Lunch');
+    const e = Object.values(fp.S.logs).flat().find(x => x.fid === 'ir-cholar-dal'), k0 = e.k; f.per[0] *= 2;
+    ok(e.k === k0 && Math.abs(k0 - 182.1) < 0.2, 'a logged recipe dish keeps its snapshot (182.1 kcal per katori) when the recipe changes', [k0, e.k]);
+  }
+
   console.log(`\n${pass} passed, ${fail} failed`);
   if (fail) { console.log('FAILED:\n  ' + failures.join('\n  ')); process.exit(1); }
 })().catch(e => { console.error(e); process.exit(1); });

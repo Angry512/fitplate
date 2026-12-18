@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-18, v2.6.0 live on main; real-iPhone checklist below still to run)
+# FitPlate: handoff (last updated 2026-12-18. v2.6.1 is on branch dev/v2.6-foundation. Deploying it needs a GitHub sign-in as Angry512 on the laptop; the real-iPhone checklist below is still to run)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -77,6 +77,12 @@ The user's master brief (in this session) sets the priorities: food coverage and
   - Updates: re-offered after a workout ends, unsaved Profile edits count as not safe, and no stuck state after the first install.
   - One-button notices.
 - **Not done / next:** see BACKLOG.md. Top items: an iPhone check of v2.6, Bengali and regional dishes as documented recipes from CC0 ingredients, USDA Foundation/SR raw ingredients, calibrated katori, Recipe 2.0 yield, and exercise substitution.
+
+## v2.6.1 (2026-12-18): regional dishes as documented recipes
+- `tools/recipes/regional.json` holds 17 home-style recipes: 14 Bengali (shukto, aloo posto, cholar dal, lau ghonto, begun bhaja, dhokar dalna, chingri malai curry, kosha mangsho, bhapa ilish, bhetki paturi, bhetki fish fry, rui kalia, labra, bhaja moong dal), plus puttu, khichu and dal dhokli. Each recipe gives raw grams for the whole pot, the USDA SR Legacy food for each ingredient (FDC id and description), and the cooked weight. It also adds 12 raw ingredients the recipe builder lacked (mustard oil, poppy seeds, mustard seeds, green banana, bitter gourd, pumpkin, mooli, sweet potato, raisins, hilsa, bhetki, drumstick).
+- `python -I tools/build_recipes.py <SR Legacy JSON zip>` checks every id against SR Legacy and writes `foods-recipes.js` (11 KB) and `tools/reports/recipes-build.json`. The zip (13 MB) is from https://fdc.nal.usda.gov/download-datasets/ and is not kept in the repo.
+- In the app: ids `ir-…` (dishes) and `iu-…` (ingredients), source "Recipe estimate · N USDA ingredients", a "How this is calculated" panel on the portion sheet, and a Bengali chip under Add › Indian. Dishes are per 100 g with katori/piece portions, so grams work too. They have no oil adjuster, because the recipe already counts the oil.
+- The recipe amounts are typical versions written for FitPlate, not a family's real recipe. Stand-in ingredients are named in the data and on screen (shad for hilsa, sea bass for bhetki, carp for rohu).
 
 ### iPhone checklist for v2.6 (needs the user's phone; not testable here)
 1. Open the live app after the deploy. Within a minute (or on the next open) it should switch to 2.6.0 (Profile footer) without losing data.

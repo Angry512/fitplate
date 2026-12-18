@@ -13,11 +13,16 @@ P0 = reliability, safety, accuracy or everyday usability. P1 = high-value work o
 | P1 | Missing-food list (private, exportable), "Build it as a recipe" from a failed search | browser walk-through |
 | P1 | USDA importer: FDC ids, missing ≠ 0, collision report, JSON source; food source labels on the portion sheet | rebuild diff + tests |
 
+## Done in v2.6.1
+| | Item | Verified by |
+|---|---|---|
+| P1 | 17 documented regional dishes (14 Bengali, puttu, khichu, dal dhokli) and 12 USDA raw ingredients (mustard oil, posto, green banana, hilsa…), with a "How this is calculated" panel and a Bengali browse chip | Build checks (ids match SR Legacy descriptions, yield 50-110% of raw weight, 4/4/9 kcal within 15%, reproducible output). `tests/run.js`: 27 transliterated searches ("alu posto", "kosha mangso", "hilsa", "rohu curry"…) all find the dish in the top 3; logged entries keep their snapshot. Browser: search → sheet → add at 390×844 |
+
 ## Next
 | P | Item | Why | Acceptance |
 |---|---|---|---|
 | P0 | **Real-iPhone check of v2.6** (see the checklist in HANDOFF.md) | The service worker and update flow can't be tested in the built-in browser | Update arrives without a reload during a workout. Offline launch works |
-| P1 | **Bengali and regional dishes as documented recipes**: shukto, aloo posto, cholar dal, begun bhaja, chingri malai curry, lau ghonto, dhokar dalna, kosha mangsho, bhapa ilish, rui/bhetki preparations. Then Kerala/Andhra, Gujarati and the rest of §12 | Searches for these find nothing today | Each dish has a recipe (ingredient grams, cooked yield) built from CC0 ingredient data. Labelled as a recipe estimate |
+| P1 | **More regional dishes as documented recipes** (v2.6.1 added 14 Bengali + puttu, khichu, dal dhokli): Kerala/Andhra (fish curry, thoran, pulihora, gongura), Gujarati (dhokla varieties, thepla as recipe), Maharashtrian, Odia, Assamese, Goan; Bengali sweets and chhanar dalna. Also rebuild the 350 undocumented `data.js` dishes the same way, starting with the most logged | Coverage of §12 | Same method as `tools/recipes/regional.json`: every ingredient has an SR Legacy id, cooked weight checked, stand-ins named |
 | P1 | **Raw ingredients from USDA Foundation/SR Legacy** (CC0), with Indian aliases (atta, toor, masoor, rui, ilish) | The 70 current ingredients have no recorded sources | 300+ ingredients with FDC ids. Recipe builder ranks them first |
 | P1 | **Household measures**: user-calibrated katori/bowl/spoon (grams per measure, per food type) | Katori volume ≠ grams across foods | Calibrate once. Every food with a katori portion uses it |
 | P1 | **Recipe 2.0**: cooked yield weight, log by grams / fraction of pot | Family pot cooking | Changing a recipe never alters old logs (snapshot test) |
