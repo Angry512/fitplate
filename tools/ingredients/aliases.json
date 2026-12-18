@@ -1,0 +1,334 @@
+{
+ "about": "Everyday and Indian names for USDA SR Legacy foods (by_fdc), and which SR Legacy food documents each older FitPlate raw ingredient (old_ig: name -> [fdc id, note]). Older ingredients without a match keep their estimated values and are labelled as estimates in the app.",
+ "old_ig": {
+  "Toor dal (arhar), dry": [
+   172436,
+   ""
+  ],
+  "Moong dal (yellow, split), dry": [
+   174256,
+   "SR Legacy lists whole mung beans; split dehulled moong is close"
+  ],
+  "Moong, whole green, dry": [
+   174256,
+   ""
+  ],
+  "Masoor dal (red lentils), dry": [
+   174284,
+   ""
+  ],
+  "Chana dal, dry": [
+   173756,
+   "SR Legacy lists whole chickpeas (bengal gram); split chana dal is close"
+  ],
+  "Urad dal, dry": [
+   174259,
+   "SR Legacy lists whole black gram (mungo beans); split urad is close"
+  ],
+  "Rajma (kidney beans), dry": [
+   173744,
+   ""
+  ],
+  "Kabuli chana (chickpeas), dry": [
+   173756,
+   ""
+  ],
+  "Kala chana, dry": [
+   173756,
+   "SR Legacy groups bengal gram with chickpeas"
+  ],
+  "Whole wheat atta": [
+   168893,
+   ""
+  ],
+  "Maida (all-purpose flour)": [
+   169761,
+   ""
+  ],
+  "Besan (gram flour)": [
+   174288,
+   ""
+  ],
+  "Sooji / rava (semolina)": [
+   168933,
+   ""
+  ],
+  "Jowar flour": [
+   168943,
+   ""
+  ],
+  "Basmati rice, dry": [
+   169756,
+   "SR Legacy has no basmati entry; long-grain white rice is used"
+  ],
+  "Sona masoori rice, dry": [
+   169760,
+   "SR Legacy has no sona masoori entry; medium-grain white rice is used"
+  ],
+  "Sabudana, dry": [
+   169717,
+   ""
+  ],
+  "Rolled oats, dry": [
+   173904,
+   ""
+  ],
+  "Ghee (by the spoon)": [
+   173412,
+   "ghee is clarified butter fat; SR Legacy anhydrous butter oil"
+  ],
+  "Cooking oil (any)": [
+   171025,
+   "sunflower oil shown; all plain cooking oils are about 884 kcal per 100 g"
+  ],
+  "Butter": [
+   173430,
+   ""
+  ],
+  "Fresh cream / malai": [
+   170859,
+   "heavy cream; home malai varies"
+  ],
+  "Tofu, firm": [
+   172475,
+   ""
+  ],
+  "Dahi / curd (whole milk)": [
+   171284,
+   ""
+  ],
+  "Milk, whole": [
+   171265,
+   ""
+  ],
+  "Coconut milk, canned": [
+   170173,
+   ""
+  ],
+  "Coconut, fresh grated": [
+   170169,
+   ""
+  ],
+  "Desiccated coconut": [
+   170170,
+   ""
+  ],
+  "Sugar": [
+   169655,
+   ""
+  ],
+  "Onion, raw": [
+   170000,
+   ""
+  ],
+  "Tomato, raw": [
+   170457,
+   ""
+  ],
+  "Tomato puree": [
+   170460,
+   ""
+  ],
+  "Potato, raw": [
+   170026,
+   ""
+  ],
+  "Cauliflower": [
+   169986,
+   ""
+  ],
+  "Cabbage": [
+   169975,
+   ""
+  ],
+  "Spinach": [
+   168462,
+   ""
+  ],
+  "Green peas": [
+   170419,
+   ""
+  ],
+  "Okra": [
+   169260,
+   ""
+  ],
+  "Brinjal": [
+   169228,
+   ""
+  ],
+  "Capsicum": [
+   170427,
+   ""
+  ],
+  "Carrot": [
+   170393,
+   ""
+  ],
+  "Bottle gourd": [
+   169232,
+   ""
+  ],
+  "French beans": [
+   169961,
+   ""
+  ],
+  "Mushrooms": [
+   169251,
+   ""
+  ],
+  "Sweet corn kernels": [
+   169998,
+   ""
+  ],
+  "Garlic": [
+   169230,
+   ""
+  ],
+  "Green chilli": [
+   170497,
+   ""
+  ],
+  "Tamarind pulp": [
+   167763,
+   ""
+  ],
+  "Cashews": [
+   170162,
+   ""
+  ],
+  "Almonds": [
+   170567,
+   ""
+  ],
+  "Peanuts": [
+   172430,
+   ""
+  ],
+  "Chicken breast, raw, boneless": [
+   171077,
+   ""
+  ],
+  "Chicken thigh, raw, boneless": [
+   173627,
+   ""
+  ],
+  "Mutton / goat, raw": [
+   175303,
+   ""
+  ],
+  "Egg, whole": [
+   171287,
+   ""
+  ],
+  "Egg white": [
+   172183,
+   ""
+  ],
+  "Prawns / shrimp, raw": [
+   175179,
+   ""
+  ]
+ },
+ "by_fdc": {
+  "172437": "toor dal arhar tuvar cooked boiled plain dal",
+  "172421": "masoor dal lentils cooked boiled plain dal",
+  "173757": "chana chole kabuli chickpeas cooked boiled boiled chana kabuli",
+  "175194": "rajma kidney beans cooked boiled",
+  "174257": "moong mung cooked boiled",
+  "172427": "urad black gram cooked boiled",
+  "169757": "chawal bhat plain rice cooked steamed white rice",
+  "169704": "brown rice cooked",
+  "169756": "chawal raw uncooked white rice",
+  "168898": "brown rice flour",
+  "169714": "chawal ka atta rice flour",
+  "172023": "bajra flour stand-in millet atta",
+  "169702": "millet raw bajra",
+  "169716": "jowar grain",
+  "170682": "rajgira amaranth seeds ramdana",
+  "174275": "soya flour",
+  "168393": "karela bitter gourd korola uchhe",
+  "169256": "sarson saag mustard greens",
+  "168385": "chaulai amaranth leaves notey shak",
+  "168451": "mooli radish mula",
+  "170483": "drumstick sahjan moringa sajna",
+  "168416": "moringa leaves sajna saag",
+  "174687": "kathal jackfruit echor",
+  "168215": "kaccha kela raw banana plantain kanch kola",
+  "169308": "arbi taro colocasia kochu",
+  "168448": "kaddu pumpkin kumro",
+  "168482": "shakarkandi sweet potato ranga alu",
+  "170071": "yam suran",
+  "173044": "amrood guava peyara",
+  "169926": "papita papaya",
+  "169910": "aam mango",
+  "169086": "litchi lychee",
+  "171725": "sitaphal custard apple",
+  "169134": "anar pomegranate",
+  "173944": "kela banana kola",
+  "169097": "santra orange",
+  "167765": "tarbooz watermelon",
+  "168191": "khajur dates",
+  "171060": "chicken liver kaleji",
+  "171952": "rui rohu katla carp fish stand-in macch",
+  "173696": "ilish hilsa shad fish stand-in",
+  "175176": "tilapia fish",
+  "174186": "catfish magur singi",
+  "175122": "surmai king mackerel kingfish",
+  "173682": "pomfret stand-in pompano",
+  "175167": "salmon",
+  "174370": "lamb keema minced",
+  "171116": "chicken keema minced",
+  "175304": "mutton goat cooked",
+  "172337": "sarson ka tel shorsher tel mustard oil",
+  "171410": "groundnut oil moongphali tel",
+  "171412": "nariyal tel coconut oil",
+  "171413": "olive oil",
+  "170851": "ricotta chhena stand-in",
+  "172179": "cottage cheese",
+  "171304": "hung curd greek yogurt",
+  "171330": "posto khus khus poppy seeds",
+  "169414": "alsi flaxseed",
+  "172231": "haldi turmeric",
+  "170923": "jeera cumin",
+  "171324": "methi dana fenugreek seeds",
+  "169231": "adrak ginger ada",
+  "170005": "hara pyaz spring onion",
+  "168462": "palak spinach",
+  "169986": "gobi phool kopi cauliflower",
+  "170026": "aloo alu potato",
+  "169228": "baingan begun eggplant",
+  "169260": "bhindi dherosh ladyfinger",
+  "169232": "lauki lau dudhi",
+  "174288": "besan gram flour",
+  "173412": "ghee clarified butter",
+  "173424": "boiled egg ubla anda hard boiled",
+  "171477": "grilled chicken breast roasted",
+  "172388": "chicken thigh cooked roasted",
+  "170894": "greek yogurt nonfat hung curd",
+  "171269": "skim milk toned doodh",
+  "173410": "butter makhan amul",
+  "170187": "akhrot walnuts",
+  "172470": "peanut butter",
+  "171890": "black coffee",
+  "171917": "green tea",
+  "170174": "nariyal pani coconut water daab",
+  "168849": "banana chips kela",
+  "167759": "chikoo chiku sapota",
+  "168150": "jamun kalo jam",
+  "168175": "sitaphal sharifa ata",
+  "174683": "angoor grapes",
+  "169124": "ananas pineapple",
+  "169118": "nashpati pear",
+  "169092": "kharbuja muskmelon",
+  "167762": "strawberry",
+  "171688": "seb apple",
+  "172183": "egg white anda safedi",
+  "171265": "whole milk doodh full cream",
+  "171267": "milk 2%",
+  "172430": "moongphali peanuts groundnut",
+  "170567": "badam almonds",
+  "170162": "kaju cashews",
+  "171025": "cooking oil refined oil sunflower"
+ }
+}

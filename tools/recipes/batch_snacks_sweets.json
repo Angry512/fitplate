@@ -1,0 +1,8416 @@
+{
+ "version": 1,
+ "checked": "2026-12-18",
+ "recipes": [
+  {
+   "name": "Samosa",
+   "cat": "Snacks & street food",
+   "al": "singara samosa aloo punjabi",
+   "yield": 1105,
+   "portions": [
+    [
+     "1 medium",
+     92
+    ],
+    [
+     "1 small (cocktail)",
+     30
+    ]
+   ],
+   "notes": "Spiced potato and pea filling in a maida pastry with oil rubbed in, deep-fried; makes 12. Only the oil absorbed in frying is counted (about 11% of the finished weight).",
+   "ing": [
+    [
+     "Dough: maida",
+     250,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Dough: oil (moyan)",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (dough)",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Filling: potato (boiled)",
+     600,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Filling: green peas",
+     80,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Filling: oil",
+     20,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Coriander powder",
+     5,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Garam masala",
+     2,
+     170919,
+     "Spices, cardamom",
+     "spice mix counted as cardamom"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     120,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Samosa"
+  },
+  {
+   "name": "Pakora / bhajiya (onion)",
+   "cat": "Snacks & street food",
+   "al": "pakoda bhaji bhajji onion pakora kanda pyaz bhajia",
+   "yield": 485,
+   "portions": [
+    [
+     "4 pieces",
+     81
+    ],
+    [
+     "1 piece",
+     20
+    ]
+   ],
+   "notes": "Sliced onion in a thick gram flour batter, deep-fried; makes about 24. Only the oil absorbed in frying is counted (about 17% of the finished weight).",
+   "ing": [
+    [
+     "Onion, sliced",
+     300,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Besan (gram flour)",
+     150,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Rice flour",
+     20,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Water",
+     60,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     80,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Pakora / bhajiya"
+  },
+  {
+   "name": "Kachori (moong dal)",
+   "cat": "Snacks & street food",
+   "al": "khasta kachori moong dal kachauri",
+   "yield": 605,
+   "portions": [
+    [
+     "1 piece",
+     50
+    ]
+   ],
+   "notes": "Flaky maida shells with a spiced moong dal filling, fried slowly; makes 12. Only the oil absorbed in frying is counted (about 15% of the finished weight).",
+   "ing": [
+    [
+     "Dough: maida",
+     250,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Dough: oil (moyan)",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (dough)",
+     90,
+     null,
+     ""
+    ],
+    [
+     "Filling: moong dal, dry",
+     100,
+     174256,
+     "Mung beans, mature seeds, raw",
+     "whole mung used for split moong dal"
+    ],
+    [
+     "Water (soaked dal)",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Filling: besan",
+     15,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Filling: oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Fennel seeds",
+     5,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Coriander powder",
+     5,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     90,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Kachori"
+  },
+  {
+   "name": "Dhokla (khaman)",
+   "cat": "Snacks & street food",
+   "al": "khaman dhokla gujarati steamed besan",
+   "yield": 575,
+   "portions": [
+    [
+     "2 pieces",
+     70
+    ],
+    [
+     "1 piece",
+     35
+    ]
+   ],
+   "notes": "Fermented-style gram flour batter steamed and cut, finished with a mustard seed, sesame and chili tempering in sweetened water.",
+   "ing": [
+    [
+     "Besan (gram flour)",
+     200,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (batter)",
+     200,
+     null,
+     ""
+    ],
+    [
+     "Sugar (batter)",
+     15,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Lemon juice",
+     15,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Oil (batter)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ginger",
+     8,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     7,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Oil (tempering)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     3,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Sesame seeds",
+     5,
+     170150,
+     "Seeds, sesame seeds, whole, dried"
+    ],
+    [
+     "Green chili (tempering)",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Sugar (tempering water)",
+     15,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (tempering)",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Fresh coconut, grated",
+     5,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ]
+   ],
+   "replaces": "Dhokla"
+  },
+  {
+   "name": "Pani puri",
+   "cat": "Snacks & street food",
+   "al": "golgappa puchka gol gappa phuchka paani puri",
+   "yield": 1770,
+   "portions": [
+    [
+     "6 pieces with pani",
+     221
+    ]
+   ],
+   "notes": "About 48 semolina puris with potato-chickpea filling, spiced tamarind-mint water and sweet chutney, served as 8 plates of 6. Only the oil absorbed in frying is counted; a plate includes about 125 ml of pani.",
+   "ing": [
+    [
+     "Puris: semolina",
+     100,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Puris: maida",
+     20.0,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Water (puri dough, evaporates)",
+     50.0,
+     null,
+     ""
+    ],
+    [
+     "Puris: oil absorbed (deep-frying)",
+     30.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Filling: potato (boiled)",
+     250,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Filling: chickpeas, dry",
+     50,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Water (soaked chickpeas)",
+     75,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Water (pani)",
+     1000,
+     null,
+     ""
+    ],
+    [
+     "Pani: mint",
+     20,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Pani: coriander",
+     20,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Pani: green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Pani: tamarind",
+     30,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Pani: jaggery (as brown sugar)",
+     20,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Roasted cumin",
+     5,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Sweet chutney: tamarind",
+     20,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     30.0,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     20,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     50.0,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Pani puri"
+  },
+  {
+   "name": "Bhel puri",
+   "cat": "Snacks & street food",
+   "al": "bhel bhelpuri chaat mumbai",
+   "yield": 695,
+   "portions": [
+    [
+     "1 plate",
+     150
+    ]
+   ],
+   "notes": "Puffed rice tossed with sev, crushed papdi, potato, onion, tomato, peanuts and green and sweet chutneys. Sev and papdi are counted with the oil they absorb in frying.",
+   "ing": [
+    [
+     "Puffed rice (murmura)",
+     120,
+     173912,
+     "Cereals ready-to-eat, rice, puffed, fortified",
+     "plain murmura counted as SR puffed rice cereal"
+    ],
+    [
+     "Sev: besan",
+     40,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     20.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     20.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Papdi: maida",
+     30,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Papdi: oil in dough",
+     2.4,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (papdi dough, evaporates)",
+     12.0,
+     null,
+     ""
+    ],
+    [
+     "Papdi: oil absorbed (deep-frying)",
+     7.5,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Potato (boiled)",
+     120,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     80,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     80,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Peanuts",
+     20,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Lemon juice",
+     10,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Chaat masala",
+     3,
+     170923,
+     "Spices, cumin seed",
+     "spice mix counted as cumin seed"
+    ],
+    [
+     "Green chutney: coriander",
+     25,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     7.5,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     3.8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     3.8,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     10.0,
+     null,
+     ""
+    ],
+    [
+     "Sweet chutney: tamarind",
+     25,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     37.5,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     25,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     62.5,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Bhel puri"
+  },
+  {
+   "name": "Vada pav",
+   "cat": "Snacks & street food",
+   "al": "wada pav vadapav batata vada bombay burger",
+   "yield": 1545,
+   "portions": [
+    [
+     "1 vada pav",
+     129
+    ]
+   ],
+   "notes": "Garlicky potato vada in gram flour batter, deep-fried and served in pav with dry garlic chutney and green chutney; makes 12. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Vada: potato (boiled)",
+     600,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Vada: oil (tempering)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     15,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Batter: besan",
+     130,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Batter: rice flour",
+     10,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Water (batter)",
+     140,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     80,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Pav (12)",
+     480,
+     172793,
+     "Rolls, dinner, plain, commercially prepared (includes brown-and-serve)",
+     "pav counted as plain commercial dinner rolls"
+    ],
+    [
+     "Dry garlic chutney: dry coconut",
+     30,
+     170170,
+     "Nuts, coconut meat, dried (desiccated), not sweetened"
+    ],
+    [
+     "Dry garlic chutney: garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Dry garlic chutney: red chili powder",
+     8,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Dry garlic chutney: peanuts",
+     15,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Dry garlic chutney: oil",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Green chutney: coriander",
+     30,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     9.0,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     4.5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     4.5,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     12.0,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Vada pav"
+  },
+  {
+   "name": "Batata vada",
+   "cat": "Snacks & street food",
+   "al": "aloo bonda batata wada potato vada",
+   "yield": 950,
+   "portions": [
+    [
+     "1 piece",
+     79
+    ]
+   ],
+   "notes": "Mashed potato with garlic, ginger, chili and a mustard seed tempering, dipped in gram flour batter and deep-fried; makes 12. Only the oil absorbed in frying is counted (about 8% of the finished weight).",
+   "ing": [
+    [
+     "Vada: potato (boiled)",
+     600,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Vada: oil (tempering)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     15,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Batter: besan",
+     130,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Batter: rice flour",
+     10,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Water (batter)",
+     140,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     80,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Batata vada"
+  },
+  {
+   "name": "Medu vada",
+   "cat": "Snacks & street food",
+   "al": "vadai uzhunnu vada urad ulundu medu wada",
+   "yield": 565,
+   "portions": [
+    [
+     "1 piece",
+     45
+    ]
+   ],
+   "notes": "Soaked urad dal ground to a fluffy batter with ginger, chili, pepper and coconut bits, shaped into rings and deep-fried. Only the oil absorbed in frying is counted (about 13% of the finished weight).",
+   "ing": [
+    [
+     "Urad dal, dry",
+     250,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "whole black gram (mungo beans) used for split urad dal"
+    ],
+    [
+     "Water (soaking and grinding)",
+     300,
+     null,
+     ""
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Fresh coconut, grated",
+     20,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     75,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Medu vada"
+  },
+  {
+   "name": "Namkeen mixture (home)",
+   "cat": "Snacks & street food",
+   "al": "mixture chivda namkeen bhujia sev farsan",
+   "yield": 600,
+   "portions": [
+    [
+     "30g handful",
+     30
+    ]
+   ],
+   "notes": "Home-style mixture of besan sev, fried peanuts, fried chana dal and fried poha with chili, turmeric and a little sugar. Only the oil absorbed in frying is counted; packaged bhujia is usually similar or higher in fat.",
+   "ing": [
+    [
+     "Sev: besan",
+     200,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     100.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     100.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Peanuts",
+     100,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Peanuts: oil absorbed",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Chana dal, dry (soaked and fried)",
+     80,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Chana dal: oil absorbed",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Thin poha (fried)",
+     60,
+     168877,
+     "Rice, white, long-grain, regular, raw, enriched",
+     "SR Legacy has no flattened rice; raw white rice is used"
+    ],
+    [
+     "Poha: oil absorbed",
+     20,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Powdered sugar",
+     10,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ]
+   ],
+   "replaces": "Namkeen / bhujia"
+  },
+  {
+   "name": "Roasted chana",
+   "cat": "Snacks & street food",
+   "al": "bhuna chana bhune chane roasted gram chickpeas",
+   "yield": 95,
+   "portions": [
+    [
+     "30g",
+     30
+    ]
+   ],
+   "notes": "Dried Bengal gram dry-roasted until crisp, which drives off a little of its moisture.",
+   "ing": [
+    [
+     "Kala chana, dry",
+     100,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ]
+   ],
+   "replaces": "Roasted chana"
+  },
+  {
+   "name": "Makhana (roasted)",
+   "cat": "Snacks & street food",
+   "al": "fox nuts lotus seeds phool makhana roasted",
+   "yield": 105,
+   "portions": [
+    [
+     "30g",
+     30
+    ],
+    [
+     "1 cup",
+     12
+    ]
+   ],
+   "notes": "Fox nuts roasted in a teaspoon of ghee with salt and pepper.",
+   "ing": [
+    [
+     "Makhana (fox nuts)",
+     100,
+     170149,
+     "Seeds, lotus seeds, dried",
+     "makhana (Euryale ferox) is not in SR Legacy; dried lotus seeds are used"
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Black pepper",
+     1,
+     170931,
+     "Spices, pepper, black"
+    ]
+   ],
+   "replaces": "Makhana (roasted)"
+  },
+  {
+   "name": "Misal pav",
+   "cat": "Snacks & street food",
+   "al": "misal usal pav kolhapuri puneri",
+   "yield": 1470,
+   "portions": [
+    [
+     "1 plate, 2 pav",
+     368
+    ]
+   ],
+   "notes": "Sprouted moth bean usal in a spicy coconut tari, topped with farsan, onion and lemon, with 2 pav; serves 4. Farsan is counted with the oil it absorbs in frying.",
+   "ing": [
+    [
+     "Moth beans, dry (sprouted)",
+     150,
+     172425,
+     "Mothbeans, mature seeds, raw"
+    ],
+    [
+     "Water (sprouting)",
+     150,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     100,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     80,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Dry coconut (kopra), grated",
+     20,
+     170170,
+     "Nuts, coconut meat, dried (desiccated), not sweetened"
+    ],
+    [
+     "Oil (usal)",
+     25,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Red chili powder",
+     10,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Coriander powder",
+     5,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Water (tari)",
+     600,
+     null,
+     ""
+    ],
+    [
+     "Oil (kat / tari)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Red chili powder (tari)",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Farsan: besan",
+     60,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     30.0,
+     null,
+     ""
+    ],
+    [
+     "Farsan: oil absorbed (deep-frying)",
+     30.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Onion (topping)",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Lemon juice",
+     10,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Pav (8)",
+     320,
+     172793,
+     "Rolls, dinner, plain, commercially prepared (includes brown-and-serve)",
+     "pav counted as plain commercial dinner rolls"
+    ]
+   ],
+   "replaces": "Misal pav"
+  },
+  {
+   "name": "Dabeli",
+   "cat": "Snacks & street food",
+   "al": "kutchi dabeli kacchi double roti",
+   "yield": 1070,
+   "portions": [
+    [
+     "1 piece",
+     134
+    ]
+   ],
+   "notes": "Pav stuffed with sweet-spicy dabeli potato, chutneys, masala peanuts, pomegranate, onion and sev, toasted in butter; makes 8. Sev and peanuts are counted with the oil they absorb.",
+   "ing": [
+    [
+     "Pav (8)",
+     320,
+     172793,
+     "Rolls, dinner, plain, commercially prepared (includes brown-and-serve)",
+     "pav counted as plain commercial dinner rolls"
+    ],
+    [
+     "Potato (boiled)",
+     400,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Dabeli masala: coriander",
+     5,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Dabeli masala: fennel",
+     3,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cinnamon",
+     1,
+     171320,
+     "Spices, cinnamon, ground"
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Garlic chutney: garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Garlic chutney: red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Water (garlic chutney)",
+     10,
+     null,
+     ""
+    ],
+    [
+     "Masala peanuts: peanuts",
+     40,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Masala peanuts: besan",
+     5,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Masala peanuts: oil absorbed",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Pomegranate seeds",
+     40,
+     169134,
+     "Pomegranates, raw"
+    ],
+    [
+     "Onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Fresh coconut, grated",
+     20,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Butter (toasting)",
+     30,
+     173410,
+     "Butter, salted"
+    ],
+    [
+     "Sweet chutney: tamarind",
+     20,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     30.0,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     20,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     50.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: besan",
+     25,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     12.5,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     12.5,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Dabeli"
+  },
+  {
+   "name": "Sev puri",
+   "cat": "Snacks & street food",
+   "al": "chaat sev batata puri sevpuri",
+   "yield": 490,
+   "portions": [
+    [
+     "6 pieces",
+     122
+    ]
+   ],
+   "notes": "Flat fried papdis topped with potato, onion, tomato, green and sweet chutneys and plenty of sev; serves 4 plates of 6. Papdi and sev are counted with the oil they absorb.",
+   "ing": [
+    [
+     "Papdi: maida",
+     60,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Papdi: oil in dough",
+     4.8,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (papdi dough, evaporates)",
+     24.0,
+     null,
+     ""
+    ],
+    [
+     "Papdi: oil absorbed (deep-frying)",
+     15.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Potato (boiled)",
+     150,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     40,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Chaat masala",
+     3,
+     170923,
+     "Spices, cumin seed",
+     "spice mix counted as cumin seed"
+    ],
+    [
+     "Sev: besan",
+     40,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     20.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     20.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Green chutney: coriander",
+     20,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     6.0,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     3.0,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     3.0,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     8.0,
+     null,
+     ""
+    ],
+    [
+     "Sweet chutney: tamarind",
+     15,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     22.5,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     15,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     37.5,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Sev puri"
+  },
+  {
+   "name": "Dahi puri",
+   "cat": "Snacks & street food",
+   "al": "chaat dahi batata puri dahipuri",
+   "yield": 685,
+   "portions": [
+    [
+     "6 pieces",
+     171
+    ]
+   ],
+   "notes": "Puris filled with potato and chickpeas, covered with sweetened yogurt, chutneys and sev; serves 4 plates of 6. Puris and sev are counted with the oil they absorb.",
+   "ing": [
+    [
+     "Puris: semolina",
+     40,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Puris: maida",
+     8.0,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Water (puri dough, evaporates)",
+     20.0,
+     null,
+     ""
+    ],
+    [
+     "Puris: oil absorbed (deep-frying)",
+     12.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Potato (boiled)",
+     100,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Chickpeas, dry",
+     30,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Water (soaked chickpeas)",
+     45,
+     null,
+     ""
+    ],
+    [
+     "Yogurt (dahi), whole milk",
+     300,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Sugar",
+     20,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Roasted cumin",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: coriander",
+     15,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     4.5,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     2.2,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     2.2,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     6.0,
+     null,
+     ""
+    ],
+    [
+     "Sweet chutney: tamarind",
+     15,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     22.5,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     15,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     37.5,
+     null,
+     ""
+    ],
+    [
+     "Sev: besan",
+     20,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     10.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     10.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Dahi puri"
+  },
+  {
+   "name": "Papdi chaat",
+   "cat": "Snacks & street food",
+   "al": "chaat papri papdi chat delhi",
+   "yield": 1185,
+   "portions": [
+    [
+     "1 plate",
+     237
+    ]
+   ],
+   "notes": "Crisp papdi with potato, chickpeas, sweetened yogurt, green and tamarind chutneys, sev and pomegranate; serves 5. Papdi and sev are counted with the oil they absorb.",
+   "ing": [
+    [
+     "Papdi: maida",
+     120,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Papdi: oil in dough",
+     9.6,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (papdi dough, evaporates)",
+     48.0,
+     null,
+     ""
+    ],
+    [
+     "Papdi: oil absorbed (deep-frying)",
+     30.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Potato (boiled)",
+     200,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Chickpeas, dry",
+     60,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Water (soaked chickpeas)",
+     90,
+     null,
+     ""
+    ],
+    [
+     "Yogurt (dahi), whole milk",
+     400,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Sugar",
+     25,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Pomegranate seeds",
+     40,
+     169134,
+     "Pomegranates, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Roasted cumin",
+     5,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: coriander",
+     25,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     7.5,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     3.8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     3.8,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     10.0,
+     null,
+     ""
+    ],
+    [
+     "Sweet chutney: tamarind",
+     25,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     37.5,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     25,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     62.5,
+     null,
+     ""
+    ],
+    [
+     "Sev: besan",
+     30,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     15.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     15.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Papdi chaat"
+  },
+  {
+   "name": "Aloo tikki",
+   "cat": "Snacks & street food",
+   "al": "potato patty aloo tikiya alu tikki",
+   "yield": 675,
+   "portions": [
+    [
+     "1 piece",
+     68
+    ]
+   ],
+   "notes": "Spiced mashed potato patties bound with breadcrumbs and shallow-fried on a tawa until crusty; makes 10. Only the oil absorbed is counted (about 10% of the finished weight).",
+   "ing": [
+    [
+     "Tikki: potato (boiled)",
+     600,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Tikki: breadcrumbs (binding)",
+     30,
+     174928,
+     "Bread, crumbs, dry, grated, plain"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Oil absorbed (shallow-frying on tawa)",
+     70,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Aloo tikki"
+  },
+  {
+   "name": "Aloo tikki chaat",
+   "cat": "Snacks & street food",
+   "al": "chaat tikki aloo chole",
+   "yield": 1320,
+   "portions": [
+    [
+     "1 plate (2 tikki)",
+     330
+    ]
+   ],
+   "notes": "Two crisp aloo tikkis per plate topped with chole, sweetened yogurt, green and tamarind chutneys, onion and sev; serves 4. Only oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Tikki: potato (boiled)",
+     480.0,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Tikki: breadcrumbs (binding)",
+     24.0,
+     174928,
+     "Bread, crumbs, dry, grated, plain"
+    ],
+    [
+     "Green chili",
+     8.0,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     8.0,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Coriander leaves",
+     8.0,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Cumin seeds",
+     2.4,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Red chili powder",
+     2.4,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Oil absorbed (shallow-frying on tawa)",
+     56.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Chole: chickpeas, dry",
+     80,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Water (chole)",
+     250,
+     null,
+     ""
+    ],
+    [
+     "Chole: onion",
+     40,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Chole: tomato",
+     40,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Chole: oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Coriander powder",
+     3,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Chole: red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Yogurt (dahi), whole milk",
+     200,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Sugar",
+     10,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Onion (topping)",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Pomegranate seeds",
+     30,
+     169134,
+     "Pomegranates, raw"
+    ],
+    [
+     "Chaat masala",
+     3,
+     170923,
+     "Spices, cumin seed",
+     "spice mix counted as cumin seed"
+    ],
+    [
+     "Green chutney: coriander",
+     20,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     6.0,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     3.0,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     3.0,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     8.0,
+     null,
+     ""
+    ],
+    [
+     "Sweet chutney: tamarind",
+     20,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     30.0,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     20,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     50.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: besan",
+     20,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     10.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     10.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Aloo tikki chaat"
+  },
+  {
+   "name": "Ragda pattice",
+   "cat": "Snacks & street food",
+   "al": "chaat ragda patties pattis white peas",
+   "yield": 1675,
+   "portions": [
+    [
+     "1 plate",
+     335
+    ]
+   ],
+   "notes": "Two potato pattice per plate in white pea ragda, topped with chutneys, onion and sev; serves 5. Only oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Dried white peas (vatana), dry",
+     160,
+     172428,
+     "Peas, green, split, mature seeds, raw",
+     "SR Legacy has no dried white peas; dried green split peas are used"
+    ],
+    [
+     "Water (ragda)",
+     650,
+     null,
+     ""
+    ],
+    [
+     "Ragda: onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Ragda: tomato",
+     50,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ragda: oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Coriander powder",
+     3,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Ragda: ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Tikki: potato (boiled)",
+     600,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Tikki: breadcrumbs (binding)",
+     30,
+     174928,
+     "Bread, crumbs, dry, grated, plain"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Oil absorbed (shallow-frying on tawa)",
+     70,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Onion (topping)",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Coriander leaves (topping)",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Sweet chutney: tamarind",
+     20,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     30.0,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     20,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     50.0,
+     null,
+     ""
+    ],
+    [
+     "Green chutney: coriander",
+     20,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     6.0,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     3.0,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     3.0,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     8.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: besan",
+     25,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     12.5,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     12.5,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Ragda pattice"
+  },
+  {
+   "name": "Samosa chaat",
+   "cat": "Snacks & street food",
+   "al": "chaat samosa chole",
+   "yield": 1320,
+   "portions": [
+    [
+     "1 plate",
+     330
+    ]
+   ],
+   "notes": "One crushed samosa per plate with chole, sweetened yogurt, green and tamarind chutneys, onion and sev; serves 4. Only oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Dough: maida",
+     83.3,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Dough: oil (moyan)",
+     13.3,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (dough)",
+     33.3,
+     null,
+     ""
+    ],
+    [
+     "Filling: potato (boiled)",
+     200.0,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Filling: green peas",
+     26.7,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Filling: oil",
+     6.7,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ginger",
+     3.3,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     3.3,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     3.3,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Cumin seeds",
+     1.0,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Coriander powder",
+     1.7,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Red chili powder",
+     1.0,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Garam masala",
+     0.7,
+     170919,
+     "Spices, cardamom",
+     "spice mix counted as cardamom"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     40.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Chole: chickpeas, dry",
+     120,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Water (chole)",
+     400,
+     null,
+     ""
+    ],
+    [
+     "Chole: onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Chole: tomato",
+     80,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Chole: oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Chole: ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Chole: garlic",
+     5,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Chole: coriander powder",
+     5,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Chole: cumin",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Chole: red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Yogurt (dahi), whole milk",
+     200,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Sugar",
+     10,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Onion (topping)",
+     40,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Coriander leaves (topping)",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: coriander",
+     20,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     6.0,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     3.0,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     3.0,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     8.0,
+     null,
+     ""
+    ],
+    [
+     "Sweet chutney: tamarind",
+     20,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Sweet chutney: jaggery (as brown sugar)",
+     30.0,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Sweet chutney: dates",
+     20,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water (sweet chutney, mostly boiled off)",
+     50.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: besan",
+     20,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (sev dough, evaporates)",
+     10.0,
+     null,
+     ""
+    ],
+    [
+     "Sev: oil absorbed (deep-frying)",
+     10.0,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Samosa chaat"
+  },
+  {
+   "name": "Bread pakora",
+   "cat": "Snacks & street food",
+   "al": "pakoda bread bhajji aloo pakora",
+   "yield": 655,
+   "portions": [
+    [
+     "1 piece",
+     109
+    ]
+   ],
+   "notes": "Bread slices stuffed with spiced potato, dipped in gram flour batter and deep-fried; makes 6. Only the oil absorbed in frying is counted (about 11% of the finished weight; bread soaks up a lot).",
+   "ing": [
+    [
+     "White bread (6 slices)",
+     174,
+     174924,
+     "Bread, white, commercially prepared (includes soft bread crumbs)"
+    ],
+    [
+     "Filling: potato (boiled)",
+     200,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Batter: besan",
+     120,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Batter: rice flour",
+     10,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Water (batter)",
+     140,
+     null,
+     ""
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     75,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Bread pakora"
+  },
+  {
+   "name": "Mirchi bajji",
+   "cat": "Snacks & street food",
+   "al": "mirchi bhaji bajji mirapakaya chili pakora",
+   "yield": 545,
+   "portions": [
+    [
+     "2 pieces",
+     136
+    ],
+    [
+     "1 piece",
+     68
+    ]
+   ],
+   "notes": "Long mild chilies slit, dipped in gram flour batter and deep-fried; makes 8. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Large mild green chilies (8)",
+     300,
+     168578,
+     "Peppers, hungarian, raw",
+     "bajji chilies counted as Hungarian wax peppers"
+    ],
+    [
+     "Besan (gram flour)",
+     120,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Rice flour",
+     15,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Water (batter)",
+     130,
+     null,
+     ""
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     65,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Mirchi bajji"
+  },
+  {
+   "name": "Masala vada",
+   "cat": "Snacks & street food",
+   "al": "dal vada parippu paruppu vadai chana aama",
+   "yield": 555,
+   "portions": [
+    [
+     "2 pieces",
+     80
+    ],
+    [
+     "1 piece",
+     40
+    ]
+   ],
+   "notes": "Coarsely ground soaked chana dal with onion, chili, ginger and fennel, shaped into patties and deep-fried. Only the oil absorbed in frying is counted (about 14% of the finished weight).",
+   "ing": [
+    [
+     "Chana dal, dry",
+     250,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Water (soaked dal)",
+     200,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     80,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Fennel seeds",
+     3,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     80,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Masala vada"
+  },
+  {
+   "name": "Sabudana vada",
+   "cat": "Snacks & street food",
+   "al": "sago vada sabudana wada sabu dana",
+   "yield": 795,
+   "portions": [
+    [
+     "2 pieces",
+     99
+    ],
+    [
+     "1 piece",
+     50
+    ]
+   ],
+   "notes": "Soaked sago pearls with mashed potato, crushed peanuts, chili and cumin, shaped and deep-fried; makes 16. Only the oil absorbed in frying is counted (about 11% of the finished weight).",
+   "ing": [
+    [
+     "Sabudana (tapioca pearls)",
+     200,
+     169717,
+     "Tapioca, pearl, dry"
+    ],
+    [
+     "Water (soaked sabudana)",
+     180,
+     null,
+     ""
+    ],
+    [
+     "Potato (boiled)",
+     250,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Peanuts, roasted and crushed",
+     100,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Green chili",
+     15,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Lemon juice",
+     10,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     90,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Sabudana vada"
+  },
+  {
+   "name": "Khandvi",
+   "cat": "Snacks & street food",
+   "al": "suralichi vadi patuli gujarati besan rolls",
+   "yield": 375,
+   "portions": [
+    [
+     "6 pieces",
+     72
+    ],
+    [
+     "1 piece",
+     12
+    ]
+   ],
+   "notes": "Gram flour cooked with thin yogurt until smooth, spread thin, rolled and topped with a mustard seed, sesame and coconut tempering.",
+   "ing": [
+    [
+     "Besan (gram flour)",
+     100,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Yogurt (dahi), whole milk",
+     100,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Water",
+     200,
+     null,
+     ""
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Oil (tempering)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     3,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Sesame seeds",
+     5,
+     170150,
+     "Seeds, sesame seeds, whole, dried"
+    ],
+    [
+     "Fresh coconut, grated",
+     15,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chili (tempering)",
+     3,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ]
+   ],
+   "replaces": "Khandvi"
+  },
+  {
+   "name": "Handvo",
+   "cat": "Snacks & street food",
+   "al": "gujarati handvo mixed dal rice cake",
+   "yield": 795,
+   "portions": [
+    [
+     "1 piece",
+     120
+    ]
+   ],
+   "notes": "Fermented rice and mixed dal batter with grated bottle gourd and carrot, baked in a pan with a mustard seed and sesame tempering.",
+   "ing": [
+    [
+     "Rice, raw",
+     150,
+     168877,
+     "Rice, white, long-grain, regular, raw, enriched"
+    ],
+    [
+     "Toor dal, dry",
+     50,
+     172436,
+     "Pigeon peas (red gram), mature seeds, raw"
+    ],
+    [
+     "Chana dal, dry",
+     30,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Urad dal, dry",
+     20,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "whole black gram (mungo beans) used for split urad dal"
+    ],
+    [
+     "Yogurt (dahi), whole milk",
+     100,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Water (soaking and grinding)",
+     200,
+     null,
+     ""
+    ],
+    [
+     "Bottle gourd (lauki)",
+     250,
+     169232,
+     "Gourd, white-flowered (calabash), raw"
+    ],
+    [
+     "Carrot",
+     50,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Ginger",
+     8,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     7,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Sugar",
+     10,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Oil (batter)",
+     20,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Oil (tempering)",
+     20,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     3,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Sesame seeds",
+     10,
+     170150,
+     "Seeds, sesame seeds, whole, dried"
+    ]
+   ],
+   "replaces": "Handvo"
+  },
+  {
+   "name": "Khakhra",
+   "cat": "Snacks & street food",
+   "al": "khakra gujarati khakhra methi",
+   "yield": 215,
+   "portions": [
+    [
+     "2 pieces",
+     36
+    ],
+    [
+     "1 piece",
+     18
+    ]
+   ],
+   "notes": "Thin whole wheat rotis pressed and roasted on a tawa with a little ghee until completely crisp; makes 12.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     200,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Oil (dough)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (dough)",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Ghee (roasting)",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ]
+   ],
+   "replaces": "Khakhra"
+  },
+  {
+   "name": "Mathri",
+   "cat": "Snacks & street food",
+   "al": "mathi mathiya namak para mathri",
+   "yield": 345,
+   "portions": [
+    [
+     "3 pieces",
+     36
+    ],
+    [
+     "1 piece",
+     12
+    ]
+   ],
+   "notes": "Flaky maida crackers with ghee rubbed in and carom seeds and pepper, fried slowly. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     250,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Ghee (moyan)",
+     60,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Ajwain (as cumin seed)",
+     3,
+     170923,
+     "Spices, cumin seed",
+     "carom seeds counted as cumin seed"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Water (dough)",
+     80,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Mathri"
+  },
+  {
+   "name": "Chakli / murukku",
+   "cat": "Snacks & street food",
+   "al": "murukku chakri chakli muruku rice",
+   "yield": 420,
+   "portions": [
+    [
+     "3 pieces",
+     45
+    ],
+    [
+     "1 piece",
+     15
+    ]
+   ],
+   "notes": "Rice flour and roasted urad flour dough with butter, sesame and cumin, pressed into spirals and deep-fried. Only the oil absorbed in frying is counted (about 18% of the finished weight).",
+   "ing": [
+    [
+     "Rice flour",
+     250,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Urad dal (roasted, ground)",
+     50,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "whole black gram (mungo beans) used for split urad dal"
+    ],
+    [
+     "Butter",
+     30,
+     173410,
+     "Butter, salted"
+    ],
+    [
+     "Sesame seeds",
+     10,
+     170150,
+     "Seeds, sesame seeds, whole, dried"
+    ],
+    [
+     "Cumin seeds",
+     5,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Water (dough)",
+     180,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     75,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Chakli / murukku"
+  },
+  {
+   "name": "Masala popcorn (home)",
+   "cat": "Snacks & street food",
+   "al": "popcorn masala home",
+   "yield": 130,
+   "portions": [
+    [
+     "3 cups",
+     30
+    ],
+    [
+     "1 cup",
+     10
+    ]
+   ],
+   "notes": "Popcorn popped at home in oil and tossed with chili, turmeric and chaat masala.",
+   "ing": [
+    [
+     "Popcorn (popped weight)",
+     100,
+     167959,
+     "Snacks, popcorn, air-popped",
+     "kernels popped at home counted as air-popped popcorn"
+    ],
+    [
+     "Oil",
+     25,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Chaat masala",
+     2,
+     170923,
+     "Spices, cumin seed",
+     "spice mix counted as cumin seed"
+    ]
+   ],
+   "replaces": "Masala popcorn (home)"
+  },
+  {
+   "name": "Chana jor garam",
+   "cat": "Snacks & street food",
+   "al": "chana jor garam zor flattened",
+   "yield": 115,
+   "portions": [
+    [
+     "30g",
+     30
+    ]
+   ],
+   "notes": "Black chickpeas soaked, pressed flat, dried and fried crisp, then tossed with chili, chaat masala and lemon. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Kala chana, dry (soaked, flattened and dried)",
+     100,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Chaat masala",
+     2,
+     170923,
+     "Spices, cumin seed",
+     "spice mix counted as cumin seed"
+    ],
+    [
+     "Lemon juice",
+     5,
+     167747,
+     "Lemon juice, raw"
+    ]
+   ],
+   "replaces": "Chana jor garam"
+  },
+  {
+   "name": "Masala peanuts",
+   "cat": "Snacks & street food",
+   "al": "peanut masala besan peanuts shengdana",
+   "yield": 305,
+   "portions": [
+    [
+     "30g",
+     30
+    ]
+   ],
+   "notes": "Peanuts coated in spiced gram flour and deep-fried. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Peanuts",
+     200,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Besan (gram flour)",
+     60,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Rice flour",
+     15,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Water (coating, evaporates)",
+     40,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Masala peanuts"
+  },
+  {
+   "name": "Veg momos (steamed)",
+   "cat": "Snacks & street food",
+   "al": "dumplings momo veg steamed momos",
+   "yield": 660,
+   "portions": [
+    [
+     "6 pieces",
+     152
+    ],
+    [
+     "1 piece",
+     25
+    ]
+   ],
+   "notes": "Thin maida wrappers filled with stir-fried cabbage, carrot, onion, garlic and ginger, steamed; makes about 26.",
+   "ing": [
+    [
+     "Wrapper: maida",
+     200,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Water (dough)",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Wrapper: oil",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Cabbage",
+     200,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Filling: oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Soy sauce",
+     10,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Black pepper",
+     1,
+     170931,
+     "Spices, pepper, black"
+    ]
+   ],
+   "replaces": "Veg momos (steamed)"
+  },
+  {
+   "name": "Chicken momos (steamed)",
+   "cat": "Snacks & street food",
+   "al": "dumplings momo chicken steamed momos",
+   "yield": 705,
+   "portions": [
+    [
+     "6 pieces",
+     163
+    ],
+    [
+     "1 piece",
+     27
+    ]
+   ],
+   "notes": "Thin maida wrappers filled with seasoned chicken mince, onion, garlic and ginger, steamed; makes about 26.",
+   "ing": [
+    [
+     "Wrapper: maida",
+     200,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Water (dough)",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Wrapper: oil",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Chicken mince",
+     300,
+     171116,
+     "Chicken, ground, raw"
+    ],
+    [
+     "Onion",
+     80,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Filling: oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Soy sauce",
+     10,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ]
+   ],
+   "replaces": "Chicken momos (steamed)"
+  },
+  {
+   "name": "Fried momos (veg)",
+   "cat": "Snacks & street food",
+   "al": "dumplings fried momo veg momos",
+   "yield": 680,
+   "portions": [
+    [
+     "6 pieces",
+     157
+    ],
+    [
+     "1 piece",
+     26
+    ]
+   ],
+   "notes": "Veg momos deep-fried after steaming; makes about 26. Only the oil absorbed in frying is counted (about 10% of the finished weight).",
+   "ing": [
+    [
+     "Wrapper: maida",
+     200,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Water (dough)",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Wrapper: oil",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Cabbage",
+     200,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Filling: oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Soy sauce",
+     10,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Black pepper",
+     1,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     70,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Fried momos"
+  },
+  {
+   "name": "Bombay veg sandwich (grilled)",
+   "cat": "Snacks & street food",
+   "al": "sandwich bombay veg grilled mumbai",
+   "yield": 825,
+   "portions": [
+    [
+     "1 sandwich",
+     206
+    ]
+   ],
+   "notes": "Buttered white bread with green chutney, sliced potato, cucumber, tomato, onion, beetroot and capsicum, grilled; makes 4. No cheese.",
+   "ing": [
+    [
+     "White bread (8 slices)",
+     232,
+     174924,
+     "Bread, white, commercially prepared (includes soft bread crumbs)"
+    ],
+    [
+     "Butter",
+     40,
+     173410,
+     "Butter, salted"
+    ],
+    [
+     "Potato (boiled)",
+     200,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Cucumber",
+     100,
+     168409,
+     "Cucumber, with peel, raw"
+    ],
+    [
+     "Tomato",
+     100,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Beetroot (boiled)",
+     40,
+     169145,
+     "Beets, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     40,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Sandwich masala",
+     4,
+     170923,
+     "Spices, cumin seed",
+     "spice mix counted as cumin seed"
+    ],
+    [
+     "Green chutney: coriander",
+     30,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Green chutney: mint",
+     9.0,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chutney: green chili",
+     4.5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Green chutney: lemon juice",
+     4.5,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Water (green chutney)",
+     12.0,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Bombay veg sandwich (grilled)"
+  },
+  {
+   "name": "Veg puff (bakery)",
+   "cat": "Snacks & street food",
+   "al": "patties veg puff aloo",
+   "yield": 640,
+   "portions": [
+    [
+     "1 puff",
+     80
+    ]
+   ],
+   "notes": "Spiced potato and pea masala baked in puff pastry; makes 8. Bakery puff pastry made with margarine or vanaspati is similar.",
+   "ing": [
+    [
+     "Puff pastry",
+     400,
+     172790,
+     "Puff pastry, frozen, ready-to-bake",
+     "SR frozen puff pastry used for bakery puff pastry"
+    ],
+    [
+     "Potato",
+     200,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Green peas",
+     40,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Onion",
+     40,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Garam masala",
+     2,
+     170919,
+     "Spices, cardamom",
+     "spice mix counted as cardamom"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ]
+   ],
+   "replaces": "Veg puff (bakery)"
+  },
+  {
+   "name": "Chicken puff (bakery)",
+   "cat": "Snacks & street food",
+   "al": "patties chicken puff",
+   "yield": 650,
+   "portions": [
+    [
+     "1 puff",
+     81
+    ]
+   ],
+   "notes": "Dry chicken masala baked in puff pastry; makes 8. Bakery puff pastry made with margarine or vanaspati is similar.",
+   "ing": [
+    [
+     "Puff pastry",
+     400,
+     172790,
+     "Puff pastry, frozen, ready-to-bake",
+     "SR frozen puff pastry used for bakery puff pastry"
+    ],
+    [
+     "Chicken thigh, boneless",
+     200,
+     171067,
+     "Chicken, broilers or fryers, dark meat, meat only, raw"
+    ],
+    [
+     "Onion",
+     80,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     30,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     5,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Garam masala",
+     2,
+     170919,
+     "Spices, cardamom",
+     "spice mix counted as cardamom"
+    ]
+   ],
+   "replaces": "Chicken puff (bakery)"
+  },
+  {
+   "name": "Fruit chaat",
+   "cat": "Snacks & street food",
+   "al": "fruit salad chat",
+   "yield": 719,
+   "portions": [
+    [
+     "1 bowl",
+     200
+    ]
+   ],
+   "notes": "Banana, apple, papaya, guava, orange and pomegranate tossed with chaat masala and lemon; weights are the edible parts.",
+   "ing": [
+    [
+     "Banana",
+     150,
+     173944,
+     "Bananas, raw"
+    ],
+    [
+     "Apple",
+     150,
+     171688,
+     "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Papaya",
+     150,
+     169926,
+     "Papayas, raw"
+    ],
+    [
+     "Guava",
+     100,
+     173044,
+     "Guavas, common, raw"
+    ],
+    [
+     "Orange",
+     100,
+     169097,
+     "Oranges, raw, all commercial varieties"
+    ],
+    [
+     "Pomegranate seeds",
+     50,
+     169134,
+     "Pomegranates, raw"
+    ],
+    [
+     "Chaat masala",
+     4,
+     170923,
+     "Spices, cumin seed",
+     "spice mix counted as cumin seed"
+    ],
+    [
+     "Lemon juice",
+     15,
+     167747,
+     "Lemon juice, raw"
+    ]
+   ],
+   "replaces": "Fruit chaat"
+  },
+  {
+   "name": "Coconut chutney",
+   "cat": "Snacks & street food",
+   "al": "chutney nariyal thengai",
+   "yield": 410,
+   "portions": [
+    [
+     "2 tbsp",
+     30
+    ]
+   ],
+   "notes": "Fresh coconut ground with roasted chana dal, chili and ginger, with a mustard seed and urad dal tempering.",
+   "ing": [
+    [
+     "Fresh coconut, grated",
+     200,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Roasted chana dal",
+     30,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Water",
+     150,
+     null,
+     ""
+    ],
+    [
+     "Oil (tempering)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     3,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Urad dal (tempering)",
+     5,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "whole black gram (mungo beans) used for split urad dal"
+    ]
+   ],
+   "replaces": "Coconut chutney"
+  },
+  {
+   "name": "Green chutney",
+   "cat": "Snacks & street food",
+   "al": "pudina dhania chutney hari mint coriander",
+   "yield": 233,
+   "portions": [
+    [
+     "1 tbsp",
+     15
+    ]
+   ],
+   "notes": "Coriander and mint ground with green chili, ginger, lemon, a little roasted chana dal and sugar.",
+   "ing": [
+    [
+     "Coriander leaves",
+     100,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Mint leaves",
+     40,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Green chili",
+     15,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Lemon juice",
+     15,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Roasted chana dal",
+     15,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Sugar",
+     3,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water",
+     40,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Green chutney"
+  },
+  {
+   "name": "Tamarind chutney",
+   "cat": "Snacks & street food",
+   "al": "imli saunth chutney meethi",
+   "yield": 560,
+   "portions": [
+    [
+     "1 tbsp",
+     20
+    ]
+   ],
+   "notes": "Tamarind, dates and jaggery simmered with dry ginger, cumin and chili and reduced to a thick chutney.",
+   "ing": [
+    [
+     "Tamarind",
+     100,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Jaggery (as brown sugar)",
+     150,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Dates",
+     100,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Water",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Dry ginger powder (sonth)",
+     3,
+     170926,
+     "Spices, ginger, ground"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ]
+   ],
+   "replaces": "Tamarind chutney"
+  },
+  {
+   "name": "Pickle (mango achaar)",
+   "cat": "Snacks & street food",
+   "al": "achar mango lime aam ka pickle",
+   "yield": 720,
+   "portions": [
+    [
+     "1 tbsp",
+     15
+    ]
+   ],
+   "notes": "Raw mango pieces cured with salt and spices in mustard oil, Punjabi style. Lime pickle has less oil.",
+   "ing": [
+    [
+     "Raw mango",
+     500,
+     169910,
+     "Mangos, raw",
+     "SR Legacy has no green mango; ripe mango is used (green mango has less sugar)"
+    ],
+    [
+     "Mustard oil",
+     150,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Salt",
+     60,
+     173468,
+     "Salt, table"
+    ],
+    [
+     "Mustard seeds (split)",
+     25,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Fenugreek seeds",
+     15,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Fennel seeds",
+     15,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Red chili powder",
+     20,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     10,
+     172231,
+     "Spices, turmeric, ground"
+    ]
+   ],
+   "replaces": "Pickle (achaar)"
+  },
+  {
+   "name": "Papad (roasted)",
+   "cat": "Snacks & street food",
+   "al": "papadum papad pappadam appalam roasted",
+   "yield": 200,
+   "portions": [
+    [
+     "1 papad",
+     12
+    ]
+   ],
+   "notes": "Urad dal papad (dough of urad flour, salt and pepper, sun-dried) roasted over a flame without oil.",
+   "ing": [
+    [
+     "Urad dal flour",
+     200,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "whole black gram (mungo beans) used for split urad dal"
+    ],
+    [
+     "Salt",
+     8,
+     173468,
+     "Salt, table"
+    ],
+    [
+     "Black pepper",
+     4,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Oil",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (dough)",
+     60,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Papad (roasted)"
+  },
+  {
+   "name": "Papad (fried)",
+   "cat": "Snacks & street food",
+   "al": "papadum papad pappadam appalam fried",
+   "yield": 255,
+   "portions": [
+    [
+     "1 papad",
+     15
+    ]
+   ],
+   "notes": "Urad dal papad deep-fried. Only the oil absorbed in frying is counted (about 21% of the fried weight).",
+   "ing": [
+    [
+     "Urad dal flour",
+     200,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "whole black gram (mungo beans) used for split urad dal"
+    ],
+    [
+     "Salt",
+     8,
+     173468,
+     "Salt, table"
+    ],
+    [
+     "Black pepper",
+     4,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Oil",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water (dough)",
+     60,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     55,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Papad (fried)"
+  },
+  {
+   "name": "Gulab jamun",
+   "cat": "Sweets",
+   "al": "gulab jamun gulabjamun kala",
+   "yield": 495,
+   "portions": [
+    [
+     "1 piece",
+     41
+    ]
+   ],
+   "notes": "Milk powder and maida dough balls fried slowly in ghee and soaked in cardamom syrup; makes 12. Only the fat and syrup the jamuns absorb are counted.",
+   "ing": [
+    [
+     "Whole milk powder (dough)",
+     150,
+     170876,
+     "Milk, dry, whole, with added vitamin D",
+     "home-style jamuns made with milk powder; khoya jamuns are similar"
+    ],
+    [
+     "Maida (all-purpose flour)",
+     35,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Ghee (dough)",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Whole milk",
+     75,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Ghee absorbed (frying)",
+     25,
+     173412,
+     "Butter oil, anhydrous",
+     "assumed absorbed"
+    ],
+    [
+     "Syrup absorbed: sugar",
+     110,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (syrup absorbed)",
+     110,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Gulab jamun"
+  },
+  {
+   "name": "Rasgulla",
+   "cat": "Sweets",
+   "al": "rasgolla rosogolla roshogolla rasagola rasgulla rasogolla rosgulla sponge rasgulla bengali sweet",
+   "yield": 400,
+   "portions": [
+    [
+     "1 piece",
+     40
+    ]
+   ],
+   "notes": "Kneaded chhena balls cooked in light sugar syrup; makes 10. Only the syrup the balls absorb is counted, not the syrup in the bowl.",
+   "ing": [
+    [
+     "Chhena (from about 1 L milk)",
+     200,
+     172223,
+     "Cheese, fresh, queso fresco",
+     "chhena is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"
+    ],
+    [
+     "Maida (all-purpose flour)",
+     5,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Syrup absorbed: sugar",
+     70,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (syrup absorbed)",
+     130,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Rasgulla"
+  },
+  {
+   "name": "Jalebi",
+   "cat": "Sweets",
+   "al": "jilebi jilapi zalebi imarti",
+   "yield": 630,
+   "portions": [
+    [
+     "1 piece",
+     35
+    ]
+   ],
+   "notes": "Fermented maida batter piped into spirals, deep-fried and soaked in thick sugar syrup. Only the oil and syrup absorbed are counted.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     200,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Yogurt (dahi), whole milk",
+     40,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Water (batter)",
+     130,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     60,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Syrup absorbed: sugar",
+     200,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (syrup absorbed)",
+     100,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Jalebi"
+  },
+  {
+   "name": "Kheer",
+   "cat": "Sweets",
+   "al": "payasam rice kheer chawal ki payesh firni",
+   "yield": 750,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Rice simmered in whole milk until creamy and reduced by about a third, sweetened and finished with cardamom, nuts and raisins.",
+   "ing": [
+    [
+     "Whole milk",
+     1000,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Rice, raw",
+     60,
+     168877,
+     "Rice, white, long-grain, regular, raw, enriched"
+    ],
+    [
+     "Sugar",
+     80,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Almonds",
+     10,
+     170567,
+     "Nuts, almonds"
+    ],
+    [
+     "Cashews",
+     10,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Raisins",
+     10,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ]
+   ],
+   "replaces": "Kheer"
+  },
+  {
+   "name": "Besan ladoo",
+   "cat": "Sweets",
+   "al": "laddu besan laddoo ke",
+   "yield": 585,
+   "portions": [
+    [
+     "1 ladoo",
+     35
+    ]
+   ],
+   "notes": "Gram flour roasted slowly in ghee, mixed with powdered sugar, cardamom and chopped almonds and rolled.",
+   "ing": [
+    [
+     "Besan (gram flour)",
+     250,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Ghee",
+     125,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Powdered sugar",
+     200,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Almonds",
+     20,
+     170567,
+     "Nuts, almonds"
+    ]
+   ],
+   "replaces": "Besan ladoo"
+  },
+  {
+   "name": "Barfi (milk)",
+   "cat": "Sweets",
+   "al": "burfi milk barfi khoya doodh",
+   "yield": 360,
+   "portions": [
+    [
+     "1 piece",
+     28
+    ]
+   ],
+   "notes": "Milk barfi made the common home way: milk powder, milk, ghee and sugar cooked until it leaves the pan, set and cut.",
+   "ing": [
+    [
+     "Whole milk powder",
+     200,
+     170876,
+     "Milk, dry, whole, with added vitamin D",
+     "home-style barfi made with milk powder; khoya barfi is similar"
+    ],
+    [
+     "Whole milk",
+     100,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Ghee",
+     30,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Sugar",
+     100,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Pistachios",
+     10,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ]
+   ],
+   "replaces": "Barfi"
+  },
+  {
+   "name": "Gajar halwa",
+   "cat": "Sweets",
+   "al": "carrot halwa gajar ka gajrela",
+   "yield": 1095,
+   "portions": [
+    [
+     "1 katori",
+     120
+    ]
+   ],
+   "notes": "Grated carrots cooked down in whole milk until dry, then with sugar and ghee, finished with nuts, raisins and cardamom. No khoya.",
+   "ing": [
+    [
+     "Carrot, grated",
+     1000,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Whole milk",
+     750,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     180,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Ghee",
+     60,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cashews",
+     20,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Almonds",
+     15,
+     170567,
+     "Nuts, almonds"
+    ],
+    [
+     "Raisins",
+     20,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ]
+   ],
+   "replaces": "Gajar halwa"
+  },
+  {
+   "name": "Rasmalai",
+   "cat": "Sweets",
+   "al": "ras malai rasmalai roshomalai",
+   "yield": 830,
+   "portions": [
+    [
+     "2 pieces",
+     166
+    ]
+   ],
+   "notes": "Flattened chhena discs cooked in light syrup, squeezed and soaked in whole milk reduced by about half with sugar, cardamom and nuts; makes 10. A serving of 2 includes its share of the milk.",
+   "ing": [
+    [
+     "Chhena (from about 1 L milk)",
+     200,
+     172223,
+     "Cheese, fresh, queso fresco",
+     "chhena is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"
+    ],
+    [
+     "Syrup absorbed: sugar",
+     30,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (syrup absorbed)",
+     50,
+     null,
+     ""
+    ],
+    [
+     "Whole milk (rabri)",
+     1000,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar (rabri)",
+     80,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Pistachios",
+     10,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ],
+    [
+     "Almonds",
+     10,
+     170567,
+     "Nuts, almonds"
+    ]
+   ],
+   "replaces": "Rasmalai"
+  },
+  {
+   "name": "Kaju katli",
+   "cat": "Sweets",
+   "al": "kaju barfi katri cashew",
+   "yield": 375,
+   "portions": [
+    [
+     "2 pieces",
+     20
+    ],
+    [
+     "1 piece",
+     10
+    ]
+   ],
+   "notes": "Ground cashews cooked in sugar syrup to a smooth dough, rolled thin and cut into diamonds.",
+   "ing": [
+    [
+     "Cashews",
+     250,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Sugar",
+     125,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (syrup, boils off)",
+     60,
+     null,
+     ""
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ]
+   ],
+   "replaces": "Kaju katli"
+  },
+  {
+   "name": "Motichoor ladoo",
+   "cat": "Sweets",
+   "al": "laddu boondi motichur ladoo",
+   "yield": 595,
+   "portions": [
+    [
+     "1 ladoo",
+     40
+    ]
+   ],
+   "notes": "Tiny gram flour boondi fried in ghee, soaked in syrup and pressed into balls with cardamom and melon seeds. Only the fat and syrup absorbed are counted.",
+   "ing": [
+    [
+     "Boondi: besan",
+     200,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (batter)",
+     180,
+     null,
+     ""
+    ],
+    [
+     "Boondi: fat absorbed (frying)",
+     70,
+     173412,
+     "Butter oil, anhydrous",
+     "assumed absorbed"
+    ],
+    [
+     "Syrup absorbed: sugar",
+     220,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (syrup absorbed)",
+     110,
+     null,
+     ""
+    ],
+    [
+     "Ghee (binding)",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Melon seeds (magaz)",
+     10,
+     169407,
+     "Seeds, watermelon seed kernels, dried",
+     "melon seed kernels counted as watermelon seed kernels"
+    ]
+   ],
+   "replaces": "Motichoor ladoo"
+  },
+  {
+   "name": "Sooji halwa",
+   "cat": "Sweets",
+   "al": "sheera rava kesari suji halwa",
+   "yield": 540,
+   "portions": [
+    [
+     "1 katori",
+     120
+    ]
+   ],
+   "notes": "Semolina roasted in ghee, cooked with water and sugar until fluffy, with cardamom, cashews and raisins.",
+   "ing": [
+    [
+     "Semolina (rava / sooji)",
+     100,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Ghee",
+     60,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Sugar",
+     100,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water",
+     400,
+     null,
+     ""
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Cashews",
+     10,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Raisins",
+     10,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ]
+   ],
+   "replaces": "Sooji halwa"
+  },
+  {
+   "name": "Moong dal halwa",
+   "cat": "Sweets",
+   "al": "moong dal ka halwa mung",
+   "yield": 730,
+   "portions": [
+    [
+     "1 katori",
+     120
+    ]
+   ],
+   "notes": "Soaked ground moong dal roasted for a long time in ghee, then cooked with milk and sugar and finished with almonds and cardamom.",
+   "ing": [
+    [
+     "Moong dal, dry (soaked, ground)",
+     200,
+     174256,
+     "Mung beans, mature seeds, raw",
+     "whole mung used for split moong dal"
+    ],
+    [
+     "Water (soaked dal)",
+     150,
+     null,
+     ""
+    ],
+    [
+     "Ghee",
+     160,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Sugar",
+     200,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Whole milk",
+     300,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Almonds",
+     20,
+     170567,
+     "Nuts, almonds"
+    ]
+   ],
+   "replaces": "Moong dal halwa"
+  },
+  {
+   "name": "Seviyan kheer",
+   "cat": "Sweets",
+   "al": "vermicelli payasam semiya sheer khurma seviyan",
+   "yield": 800,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Roasted wheat vermicelli simmered in whole milk with sugar, cardamom, nuts and raisins.",
+   "ing": [
+    [
+     "Whole milk",
+     1000,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Vermicelli (seviyan), dry",
+     60,
+     169736,
+     "Pasta, dry, enriched",
+     "wheat vermicelli counted as dry pasta"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Sugar",
+     90,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Almonds",
+     10,
+     170567,
+     "Nuts, almonds"
+    ],
+    [
+     "Cashews",
+     10,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Raisins",
+     10,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ]
+   ],
+   "replaces": "Seviyan kheer"
+  },
+  {
+   "name": "Kulfi",
+   "cat": "Sweets",
+   "al": "malai kulfi matka pista",
+   "yield": 680,
+   "portions": [
+    [
+     "1 stick",
+     70
+    ]
+   ],
+   "notes": "Whole milk reduced with condensed milk, milk powder and sugar, with cardamom and nuts, frozen in moulds.",
+   "ing": [
+    [
+     "Whole milk",
+     1000,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sweetened condensed milk",
+     150,
+     171275,
+     "Milk, canned, condensed, sweetened"
+    ],
+    [
+     "Sugar",
+     30,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Whole milk powder",
+     30,
+     170876,
+     "Milk, dry, whole, with added vitamin D"
+    ],
+    [
+     "Pistachios",
+     15,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ],
+    [
+     "Almonds",
+     15,
+     170567,
+     "Nuts, almonds"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ]
+   ],
+   "replaces": "Kulfi"
+  },
+  {
+   "name": "Shrikhand",
+   "cat": "Sweets",
+   "al": "shrikhand amrakhand kesar",
+   "yield": 702,
+   "portions": [
+    [
+     "1 katori (100g)",
+     100
+    ]
+   ],
+   "notes": "Hung curd whipped with powdered sugar, saffron milk and cardamom, topped with pistachios. Chakka made from buffalo-milk curd is richer.",
+   "ing": [
+    [
+     "Chakka (hung curd)",
+     500,
+     171304,
+     "Yogurt, Greek, plain, whole milk",
+     "whole-milk Greek yogurt used for hung curd"
+    ],
+    [
+     "Powdered sugar",
+     175,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Milk (for saffron)",
+     15,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Pistachios",
+     10,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ]
+   ],
+   "replaces": "Shrikhand"
+  },
+  {
+   "name": "Mishti doi",
+   "cat": "Sweets",
+   "al": "sweet curd mishti dahi misti doi bengali yogurt home-set lal",
+   "yield": 830,
+   "portions": [
+    [
+     "1 cup (100g)",
+     100
+    ]
+   ],
+   "notes": "Whole milk reduced by about a third with sugar and caramel, set overnight with a little curd in clay pots.",
+   "ing": [
+    [
+     "Whole milk",
+     1000,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar (part caramelised)",
+     120,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Yogurt (starter)",
+     30,
+     171284,
+     "Yogurt, plain, whole milk"
+    ]
+   ],
+   "replaces": "Mishti doi"
+  },
+  {
+   "name": "Sandesh",
+   "cat": "Sweets",
+   "al": "sondesh shondesh sandesh bengali sweet norom pak kacha golla chhena",
+   "yield": 285,
+   "portions": [
+    [
+     "2 pieces",
+     50
+    ],
+    [
+     "1 piece",
+     25
+    ]
+   ],
+   "notes": "Fresh chhena kneaded with sugar and cooked briefly on low heat, flavoured with cardamom and shaped.",
+   "ing": [
+    [
+     "Chhena",
+     250,
+     172223,
+     "Cheese, fresh, queso fresco",
+     "chhena is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"
+    ],
+    [
+     "Sugar",
+     60,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Pistachios",
+     5,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ]
+   ],
+   "replaces": "Sandesh"
+  },
+  {
+   "name": "Peda",
+   "cat": "Sweets",
+   "al": "pera doodh peda milk",
+   "yield": 350,
+   "portions": [
+    [
+     "1 (25g)",
+     25
+    ]
+   ],
+   "notes": "Milk peda made the common home way: milk powder, condensed milk and ghee cooked to a soft dough and shaped.",
+   "ing": [
+    [
+     "Whole milk powder",
+     150,
+     170876,
+     "Milk, dry, whole, with added vitamin D",
+     "home-style peda made with milk powder; khoya peda is similar"
+    ],
+    [
+     "Sweetened condensed milk",
+     200,
+     171275,
+     "Milk, canned, condensed, sweetened"
+    ],
+    [
+     "Ghee",
+     25,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Pistachios",
+     5,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ]
+   ],
+   "replaces": "Peda"
+  },
+  {
+   "name": "Soan papdi",
+   "cat": "Sweets",
+   "al": "son papdi patisa sohan",
+   "yield": 670,
+   "portions": [
+    [
+     "2 pieces",
+     30
+    ],
+    [
+     "1 piece",
+     15
+    ]
+   ],
+   "notes": "Gram flour and maida roasted in ghee, folded and pulled into hard sugar syrup until flaky, set and cut.",
+   "ing": [
+    [
+     "Besan (gram flour)",
+     100,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Maida (all-purpose flour)",
+     100,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Ghee",
+     150,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Sugar",
+     300,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (syrup, boils off)",
+     150,
+     null,
+     ""
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Pistachios",
+     8,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ],
+    [
+     "Almonds",
+     7,
+     170567,
+     "Nuts, almonds"
+    ]
+   ],
+   "replaces": "Soan papdi"
+  },
+  {
+   "name": "Mysore pak",
+   "cat": "Sweets",
+   "al": "mysorepak mysore paak besan burfi",
+   "yield": 700,
+   "portions": [
+    [
+     "1 piece",
+     35
+    ]
+   ],
+   "notes": "Gram flour cooked into sugar syrup with plenty of hot ghee until porous, set and cut.",
+   "ing": [
+    [
+     "Besan (gram flour)",
+     150,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Sugar",
+     300,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Ghee",
+     250,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Water (syrup, boils off)",
+     120,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Mysore pak"
+  },
+  {
+   "name": "Rabri",
+   "cat": "Sweets",
+   "al": "rabdi rabadi lachha rabri",
+   "yield": 500,
+   "portions": [
+    [
+     "1 katori",
+     100
+    ]
+   ],
+   "notes": "Milk slowly reduced to about a quarter of its volume with sugar, cardamom and nuts; counted as evaporated milk reduced by a further half.",
+   "ing": [
+    [
+     "Evaporated milk",
+     800,
+     172194,
+     "Milk, canned, evaporated, with added vitamin A",
+     "evaporated milk stands in for the first half of the long reduction of about 1.8 L whole milk"
+    ],
+    [
+     "Sugar",
+     80,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Pistachios",
+     10,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ],
+    [
+     "Almonds",
+     10,
+     170567,
+     "Nuts, almonds"
+    ]
+   ],
+   "replaces": "Rabri"
+  },
+  {
+   "name": "Basundi",
+   "cat": "Sweets",
+   "al": "basundi gujarati maharashtrian",
+   "yield": 900,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Whole milk simmered and reduced by about half with sugar, cardamom and nuts.",
+   "ing": [
+    [
+     "Whole milk",
+     1500,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     120,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Almonds",
+     10,
+     170567,
+     "Nuts, almonds"
+    ],
+    [
+     "Pistachios",
+     10,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ]
+   ],
+   "replaces": "Basundi"
+  },
+  {
+   "name": "Falooda",
+   "cat": "Sweets",
+   "al": "faluda royal falooda rose",
+   "yield": 1550,
+   "portions": [
+    [
+     "1 glass",
+     388
+    ]
+   ],
+   "notes": "Chilled milk with rose syrup, cornflour falooda sev, soaked basil seeds and a scoop of vanilla ice cream; makes 4 glasses.",
+   "ing": [
+    [
+     "Whole milk",
+     800,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Rose syrup (as sugar)",
+     100,
+     169655,
+     "Sugars, granulated",
+     "rose syrup is mostly sugar"
+    ],
+    [
+     "Water (rose syrup)",
+     20,
+     null,
+     ""
+    ],
+    [
+     "Falooda sev: cornflour",
+     40,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Water (falooda sev)",
+     160,
+     null,
+     ""
+    ],
+    [
+     "Sabja (basil) seeds",
+     12,
+     170554,
+     "Seeds, chia seeds, dried",
+     "basil seeds are not in SR Legacy; chia seeds are used"
+    ],
+    [
+     "Water (soaked sabja)",
+     180,
+     null,
+     ""
+    ],
+    [
+     "Vanilla ice cream",
+     240,
+     167575,
+     "Ice creams, vanilla"
+    ],
+    [
+     "Pistachios",
+     10,
+     170184,
+     "Nuts, pistachio nuts, raw"
+    ],
+    [
+     "Almonds",
+     10,
+     170567,
+     "Nuts, almonds"
+    ]
+   ],
+   "replaces": "Falooda"
+  },
+  {
+   "name": "Modak (steamed)",
+   "cat": "Sweets",
+   "al": "ukadiche modak ukdiche kozhukattai modakam",
+   "yield": 610,
+   "portions": [
+    [
+     "2 pieces",
+     76
+    ],
+    [
+     "1 piece",
+     38
+    ]
+   ],
+   "notes": "Rice flour shells filled with fresh coconut and jaggery, steamed; makes 16.",
+   "ing": [
+    [
+     "Rice flour",
+     150,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Water (dough)",
+     180,
+     null,
+     ""
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Fresh coconut, grated",
+     200,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Jaggery (as brown sugar)",
+     120,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Poppy seeds",
+     3,
+     171330,
+     "Spices, poppy seed"
+    ]
+   ],
+   "replaces": "Modak (steamed)"
+  },
+  {
+   "name": "Malpua",
+   "cat": "Sweets",
+   "al": "malpura malpoa pua",
+   "yield": 525,
+   "portions": [
+    [
+     "1 piece",
+     52
+    ]
+   ],
+   "notes": "Milk and maida batter with fennel, fried in ghee as small pancakes and dipped in syrup; makes 10. Only the fat and syrup absorbed are counted.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     150,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Semolina (rava / sooji)",
+     20,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Whole milk",
+     200,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar (batter)",
+     20,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Fennel seeds",
+     3,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Ghee absorbed (frying)",
+     50,
+     173412,
+     "Butter oil, anhydrous",
+     "assumed absorbed"
+    ],
+    [
+     "Syrup absorbed: sugar",
+     100,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (syrup absorbed)",
+     60,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Malpua"
+  },
+  {
+   "name": "Peanut chikki",
+   "cat": "Sweets",
+   "al": "gajak chikki groundnut moongphali",
+   "yield": 550,
+   "portions": [
+    [
+     "1 piece (25g)",
+     25
+    ]
+   ],
+   "notes": "Roasted peanuts set in hard-boiled jaggery with a little ghee, rolled and cut.",
+   "ing": [
+    [
+     "Peanuts, roasted",
+     300,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Jaggery (as brown sugar)",
+     250,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Water (boils off)",
+     30,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Peanut chikki"
+  },
+  {
+   "name": "Dahi / curd (whole milk)",
+   "cat": "Dairy & drinks",
+   "al": "yogurt dahi curd doi thayir mosaru",
+   "yield": 1000,
+   "portions": [
+    [
+     "1 katori (150g)",
+     150
+    ]
+   ],
+   "notes": "Plain set curd from whole milk.",
+   "ing": [
+    [
+     "Yogurt (dahi), whole milk",
+     1000,
+     171284,
+     "Yogurt, plain, whole milk"
+    ]
+   ],
+   "replaces": "Dahi / curd (whole milk)"
+  },
+  {
+   "name": "Raita (cucumber)",
+   "cat": "Dairy & drinks",
+   "al": "raita kheera cucumber",
+   "yield": 589,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Whisked whole milk curd with grated cucumber, onion, roasted cumin and chili.",
+   "ing": [
+    [
+     "Yogurt (dahi), whole milk",
+     400,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Cucumber",
+     150,
+     168409,
+     "Cucumber, with peel, raw"
+    ],
+    [
+     "Onion",
+     30,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Roasted cumin",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Red chili powder",
+     1,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ]
+   ],
+   "replaces": "Raita"
+  },
+  {
+   "name": "Masala chai (milk + sugar)",
+   "cat": "Dairy & drinks",
+   "al": "tea cha chai masala adrak",
+   "yield": 620,
+   "portions": [
+    [
+     "1 cup (150ml)",
+     150
+    ]
+   ],
+   "notes": "Tea leaves boiled in water with ginger and cardamom, then with milk and sugar (about 2 tsp a cup). Grams = ml.",
+   "ing": [
+    [
+     "Tea (brewed black tea)",
+     400,
+     173227,
+     "Beverages, tea, black, brewed, prepared with tap water",
+     "tea leaves boiled in water; grams = ml"
+    ],
+    [
+     "Whole milk",
+     240,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Ginger",
+     8,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Sugar",
+     40,
+     169655,
+     "Sugars, granulated"
+    ]
+   ],
+   "replaces": "Masala chai (milk + sugar)"
+  },
+  {
+   "name": "Chai (no sugar)",
+   "cat": "Dairy & drinks",
+   "al": "tea chai without sugar",
+   "yield": 580,
+   "portions": [
+    [
+     "1 cup (150ml)",
+     150
+    ]
+   ],
+   "notes": "Tea leaves boiled in water with ginger and cardamom, then with milk, no sugar. Grams = ml.",
+   "ing": [
+    [
+     "Tea (brewed black tea)",
+     400,
+     173227,
+     "Beverages, tea, black, brewed, prepared with tap water",
+     "tea leaves boiled in water; grams = ml"
+    ],
+    [
+     "Whole milk",
+     240,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Ginger",
+     8,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ]
+   ],
+   "replaces": "Chai (no sugar)"
+  },
+  {
+   "name": "Coffee with milk + sugar",
+   "cat": "Dairy & drinks",
+   "al": "filter coffee instant milk nescafe",
+   "yield": 620,
+   "portions": [
+    [
+     "1 cup (150ml)",
+     150
+    ]
+   ],
+   "notes": "Instant coffee made with two parts hot milk to one part water and about 2 tsp sugar a cup. Grams = ml.",
+   "ing": [
+    [
+     "Instant coffee powder",
+     8,
+     171893,
+     "Beverages, coffee, instant, regular, powder"
+    ],
+    [
+     "Whole milk",
+     400,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Water",
+     200,
+     null,
+     ""
+    ],
+    [
+     "Sugar",
+     32,
+     169655,
+     "Sugars, granulated"
+    ]
+   ],
+   "replaces": "Coffee with milk + sugar"
+  },
+  {
+   "name": "Sweet lassi",
+   "cat": "Dairy & drinks",
+   "al": "lassi meethi punjabi",
+   "yield": 325,
+   "portions": [
+    [
+     "1 glass (300ml)",
+     325
+    ]
+   ],
+   "notes": "Whole milk curd churned with milk, sugar and ice. Grams are close to ml.",
+   "ing": [
+    [
+     "Yogurt (dahi), whole milk",
+     200,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Whole milk",
+     50,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     25,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water / ice",
+     50,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Sweet lassi"
+  },
+  {
+   "name": "Mango lassi",
+   "cat": "Dairy & drinks",
+   "al": "aam lassi mango",
+   "yield": 395,
+   "portions": [
+    [
+     "1 glass (350ml)",
+     395
+    ]
+   ],
+   "notes": "Whole milk curd blended with ripe mango, milk, a little sugar and ice. Grams are close to ml.",
+   "ing": [
+    [
+     "Yogurt (dahi), whole milk",
+     150,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Ripe mango pulp",
+     150,
+     169910,
+     "Mangos, raw"
+    ],
+    [
+     "Whole milk",
+     50,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     15,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (ice)",
+     30,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Mango lassi"
+  },
+  {
+   "name": "Chaas / buttermilk",
+   "cat": "Dairy & drinks",
+   "al": "chhaas mattha chaach majjige moru buttermilk",
+   "yield": 256,
+   "portions": [
+    [
+     "1 glass (250ml)",
+     256
+    ]
+   ],
+   "notes": "Thin spiced buttermilk: whole milk curd whisked with water, roasted cumin, mint, coriander and ginger. Grams = ml.",
+   "ing": [
+    [
+     "Yogurt (dahi), whole milk",
+     60,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Water",
+     190,
+     null,
+     ""
+    ],
+    [
+     "Roasted cumin",
+     1,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Mint leaves",
+     2,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Coriander leaves",
+     2,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Ginger",
+     1,
+     169231,
+     "Ginger root, raw"
+    ]
+   ],
+   "replaces": "Chaas / buttermilk"
+  },
+  {
+   "name": "Filter coffee",
+   "cat": "Dairy & drinks",
+   "al": "south indian coffee kaapi filter degree",
+   "yield": 640,
+   "portions": [
+    [
+     "1 cup",
+     160
+    ]
+   ],
+   "notes": "Strong coffee-chicory decoction with plenty of hot whole milk and about 2 tsp sugar a cup. Grams = ml.",
+   "ing": [
+    [
+     "Coffee decoction",
+     160,
+     171890,
+     "Beverages, coffee, brewed, prepared with tap water",
+     "grams = ml"
+    ],
+    [
+     "Whole milk",
+     440,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     40,
+     169655,
+     "Sugars, granulated"
+    ]
+   ],
+   "replaces": "Filter coffee"
+  },
+  {
+   "name": "Cold coffee",
+   "cat": "Dairy & drinks",
+   "al": "iced coffee cold shake",
+   "yield": 303,
+   "portions": [
+    [
+     "1 glass",
+     303
+    ]
+   ],
+   "notes": "Whole milk blended with instant coffee, sugar, ice and a small scoop of vanilla ice cream. Grams are close to ml.",
+   "ing": [
+    [
+     "Whole milk",
+     200,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Instant coffee powder",
+     3,
+     171893,
+     "Beverages, coffee, instant, regular, powder"
+    ],
+    [
+     "Sugar",
+     20,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (ice)",
+     50,
+     null,
+     ""
+    ],
+    [
+     "Vanilla ice cream (1 small scoop)",
+     30,
+     167575,
+     "Ice creams, vanilla"
+    ]
+   ],
+   "replaces": "Cold coffee"
+  },
+  {
+   "name": "Badam milk",
+   "cat": "Dairy & drinks",
+   "al": "almond milk badam doodh kheer drink",
+   "yield": 1010,
+   "portions": [
+    [
+     "1 glass (250ml)",
+     250
+    ]
+   ],
+   "notes": "Whole milk simmered with ground soaked almonds, sugar, cardamom and saffron. Grams are close to ml.",
+   "ing": [
+    [
+     "Whole milk",
+     1000,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Almonds, soaked and ground",
+     40,
+     170567,
+     "Nuts, almonds"
+    ],
+    [
+     "Sugar",
+     50,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Saffron",
+     0.2,
+     170934,
+     "Spices, saffron"
+    ]
+   ],
+   "replaces": "Badam milk"
+  },
+  {
+   "name": "Haldi doodh",
+   "cat": "Dairy & drinks",
+   "al": "turmeric milk golden haldi wala doodh",
+   "yield": 1000,
+   "portions": [
+    [
+     "1 glass (250ml)",
+     250
+    ]
+   ],
+   "notes": "Whole milk boiled with turmeric, ginger, a pinch of pepper and a little jaggery. Grams are close to ml.",
+   "ing": [
+    [
+     "Whole milk",
+     1000,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Turmeric",
+     8,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Black pepper",
+     1,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Jaggery (as brown sugar)",
+     20,
+     168833,
+     "Sugars, brown",
+     "jaggery is not in SR Legacy"
+    ]
+   ],
+   "replaces": "Haldi doodh"
+  },
+  {
+   "name": "Rose milk (Rooh Afza type)",
+   "cat": "Dairy & drinks",
+   "al": "rose milk rooh afza sharbat",
+   "yield": 1000,
+   "portions": [
+    [
+     "1 glass (250ml)",
+     250
+    ]
+   ],
+   "notes": "Chilled whole milk with about 2 tbsp rose sharbat syrup a glass, counted as its sugar. Grams are close to ml.",
+   "ing": [
+    [
+     "Whole milk",
+     880,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Rose syrup (as sugar)",
+     80,
+     169655,
+     "Sugars, granulated",
+     "rose sharbat syrup is mostly sugar; check your bottle"
+    ],
+    [
+     "Water (rose syrup)",
+     40,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Rooh Afza milk"
+  },
+  {
+   "name": "Thandai",
+   "cat": "Dairy & drinks",
+   "al": "thandai sardai holi drink",
+   "yield": 1351,
+   "portions": [
+    [
+     "1 glass (250ml)",
+     250
+    ]
+   ],
+   "notes": "Chilled sweet milk with a ground paste of almonds, melon seeds, fennel, poppy seeds, pepper and cardamom. Grams are close to ml.",
+   "ing": [
+    [
+     "Whole milk",
+     1000,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     120,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Almonds",
+     40,
+     170567,
+     "Nuts, almonds"
+    ],
+    [
+     "Melon seeds (magaz)",
+     15,
+     169407,
+     "Seeds, watermelon seed kernels, dried",
+     "melon seed kernels counted as watermelon seed kernels"
+    ],
+    [
+     "Fennel seeds",
+     10,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Poppy seeds",
+     10,
+     171330,
+     "Spices, poppy seed"
+    ],
+    [
+     "Black pepper",
+     3,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Cardamom",
+     3,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Water (soaking and grinding)",
+     150,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Thandai"
+  },
+  {
+   "name": "Salted lassi",
+   "cat": "Dairy & drinks",
+   "al": "namkeen lassi chaas salted",
+   "yield": 303,
+   "portions": [
+    [
+     "1 glass (300ml)",
+     303
+    ]
+   ],
+   "notes": "Whole milk curd churned with cold water, salt, roasted cumin and mint. Grams are close to ml.",
+   "ing": [
+    [
+     "Yogurt (dahi), whole milk",
+     200,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Water / ice",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Roasted cumin",
+     1,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Mint leaves",
+     2,
+     173475,
+     "Spearmint, fresh"
+    ]
+   ],
+   "replaces": "Salted lassi"
+  },
+  {
+   "name": "Nimbu pani (with sugar)",
+   "cat": "Dairy & drinks",
+   "al": "shikanji lemonade nimbu pani sharbat lemon water",
+   "yield": 270,
+   "portions": [
+    [
+     "1 glass (250ml)",
+     270
+    ]
+   ],
+   "notes": "Lemon juice in water with 4 tsp sugar, salt, black salt and roasted cumin. Grams = ml.",
+   "ing": [
+    [
+     "Water",
+     230,
+     null,
+     ""
+    ],
+    [
+     "Lemon juice",
+     20,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Sugar",
+     20,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Roasted cumin",
+     0.5,
+     170923,
+     "Spices, cumin seed"
+    ]
+   ],
+   "replaces": "Nimbu pani (with sugar)"
+  },
+  {
+   "name": "Jaljeera",
+   "cat": "Dairy & drinks",
+   "al": "jal jeera jaljira cumin drink",
+   "yield": 260,
+   "portions": [
+    [
+     "1 glass (250ml)",
+     260
+    ]
+   ],
+   "notes": "Cold water with roasted cumin, mint, dry ginger, pepper, black salt, tamarind, lemon and a little sugar. Grams = ml.",
+   "ing": [
+    [
+     "Water",
+     230,
+     null,
+     ""
+    ],
+    [
+     "Roasted cumin",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Mint leaves",
+     3,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Dry ginger powder (sonth)",
+     1,
+     170926,
+     "Spices, ginger, ground"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Tamarind",
+     8,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Lemon juice",
+     10,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ]
+   ],
+   "replaces": "Jaljeera"
+  },
+  {
+   "name": "Veg hakka noodles",
+   "cat": "Indo-Chinese",
+   "al": "chowmein chow mein hakka noodles veg",
+   "yield": 875,
+   "portions": [
+    [
+     "1 plate",
+     300
+    ]
+   ],
+   "notes": "Boiled wheat noodles tossed on high heat with cabbage, carrot, capsicum, onion and spring onion, soy sauce, vinegar and chili sauce.",
+   "ing": [
+    [
+     "Hakka noodles, dry",
+     200,
+     169736,
+     "Pasta, dry, enriched",
+     "dry wheat noodles counted as dry pasta"
+    ],
+    [
+     "Water absorbed (boiled noodles)",
+     260,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Cabbage",
+     150,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     80,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     40,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ],
+    [
+     "Red chili sauce",
+     15,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ]
+   ],
+   "replaces": "Veg hakka noodles"
+  },
+  {
+   "name": "Chicken hakka noodles",
+   "cat": "Indo-Chinese",
+   "al": "chowmein chow mein chicken noodles",
+   "yield": 1055,
+   "portions": [
+    [
+     "1 plate",
+     320
+    ]
+   ],
+   "notes": "Boiled wheat noodles tossed with shredded chicken, cabbage, carrot, capsicum and spring onion, soy sauce, vinegar and chili sauce.",
+   "ing": [
+    [
+     "Hakka noodles, dry",
+     200,
+     169736,
+     "Pasta, dry, enriched",
+     "dry wheat noodles counted as dry pasta"
+    ],
+    [
+     "Water absorbed (boiled noodles)",
+     260,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Chicken breast, shredded",
+     200,
+     171077,
+     "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+    ],
+    [
+     "Oil (chicken)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Cabbage",
+     150,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     80,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     40,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ],
+    [
+     "Red chili sauce",
+     15,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ]
+   ],
+   "replaces": "Chicken hakka noodles"
+  },
+  {
+   "name": "Veg fried rice",
+   "cat": "Indo-Chinese",
+   "al": "fried rice veg chinese",
+   "yield": 1080,
+   "portions": [
+    [
+     "1 plate",
+     300
+    ]
+   ],
+   "notes": "Cooked cooled rice stir-fried on high heat with carrot, beans, cabbage, capsicum and spring onion, soy sauce and vinegar.",
+   "ing": [
+    [
+     "Rice, raw (cooked, cooled)",
+     300,
+     168877,
+     "Rice, white, long-grain, regular, raw, enriched"
+    ],
+    [
+     "Water absorbed (cooked rice)",
+     450,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green beans",
+     80,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Cabbage",
+     80,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     60,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     40,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ]
+   ],
+   "replaces": "Veg fried rice"
+  },
+  {
+   "name": "Chicken fried rice",
+   "cat": "Indo-Chinese",
+   "al": "fried rice chicken",
+   "yield": 1360,
+   "portions": [
+    [
+     "1 plate",
+     320
+    ]
+   ],
+   "notes": "Cooked cooled rice stir-fried with diced chicken, scrambled egg and mixed vegetables, soy sauce and vinegar.",
+   "ing": [
+    [
+     "Rice, raw (cooked, cooled)",
+     300,
+     168877,
+     "Rice, white, long-grain, regular, raw, enriched"
+    ],
+    [
+     "Water absorbed (cooked rice)",
+     450,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     60,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Chicken breast, diced",
+     200,
+     171077,
+     "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+    ],
+    [
+     "Eggs (2)",
+     100,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green beans",
+     80,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Cabbage",
+     80,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     60,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     40,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ]
+   ],
+   "replaces": "Chicken fried rice"
+  },
+  {
+   "name": "Egg fried rice",
+   "cat": "Indo-Chinese",
+   "al": "fried rice egg anda",
+   "yield": 1270,
+   "portions": [
+    [
+     "1 plate",
+     320
+    ]
+   ],
+   "notes": "Cooked cooled rice stir-fried with scrambled eggs and mixed vegetables, soy sauce and vinegar.",
+   "ing": [
+    [
+     "Rice, raw (cooked, cooled)",
+     300,
+     168877,
+     "Rice, white, long-grain, regular, raw, enriched"
+    ],
+    [
+     "Water absorbed (cooked rice)",
+     450,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Eggs (4)",
+     200,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green beans",
+     80,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Cabbage",
+     80,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     60,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     40,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ]
+   ],
+   "replaces": "Egg fried rice"
+  },
+  {
+   "name": "Schezwan fried rice",
+   "cat": "Indo-Chinese",
+   "al": "szechuan fried rice schezwan sichuan",
+   "yield": 1150,
+   "portions": [
+    [
+     "1 plate",
+     300
+    ]
+   ],
+   "notes": "Veg fried rice tossed with a home schezwan sauce of dried red chilies, garlic, oil and ketchup.",
+   "ing": [
+    [
+     "Rice, raw (cooked, cooled)",
+     300,
+     168877,
+     "Rice, white, long-grain, regular, raw, enriched"
+    ],
+    [
+     "Water absorbed (cooked rice)",
+     450,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     45,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green beans",
+     80,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Cabbage",
+     80,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     60,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     40,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Schezwan sauce: dried red chilies",
+     12,
+     170932,
+     "Spices, pepper, red or cayenne",
+     "dried red chilies counted as cayenne pepper"
+    ],
+    [
+     "Schezwan sauce: garlic",
+     12,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Schezwan sauce: oil",
+     25,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Schezwan sauce: ketchup",
+     15,
+     168556,
+     "Catsup"
+    ],
+    [
+     "Sugar",
+     3,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Schezwan sauce: vinegar",
+     5,
+     172237,
+     "Vinegar, distilled"
+    ]
+   ],
+   "replaces": "Schezwan fried rice"
+  },
+  {
+   "name": "Gobi manchurian (dry)",
+   "cat": "Indo-Chinese",
+   "al": "cauliflower manchurian gobi dry 65 chinese",
+   "yield": 930,
+   "portions": [
+    [
+     "1 cup",
+     150
+    ]
+   ],
+   "notes": "Battered cauliflower florets deep-fried and tossed in a dry garlic, soy, chili and ketchup sauce with onion and capsicum. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Cauliflower florets",
+     500,
+     169986,
+     "Cauliflower, raw"
+    ],
+    [
+     "Batter: maida",
+     50,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Batter: cornflour",
+     50,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Batter: ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Batter: garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Water (batter)",
+     80,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     90,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     60,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Cornflour (sauce)",
+     5,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Water (sauce)",
+     30,
+     null,
+     ""
+    ],
+    [
+     "Oil (sauce)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Red chili sauce",
+     20,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Tomato ketchup",
+     20,
+     168556,
+     "Catsup"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ]
+   ],
+   "replaces": "Gobi manchurian (dry)"
+  },
+  {
+   "name": "Veg manchurian (gravy)",
+   "cat": "Indo-Chinese",
+   "al": "manchurian veg gravy balls",
+   "yield": 995,
+   "portions": [
+    [
+     "1 cup",
+     200
+    ]
+   ],
+   "notes": "Deep-fried shredded vegetable balls simmered in a soy, chili and garlic gravy thickened with cornflour. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Balls: cabbage",
+     200,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Balls: carrot",
+     100,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Balls: capsicum",
+     50,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Balls: spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Balls: maida",
+     40,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Balls: cornflour",
+     30,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Balls: ginger",
+     8,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Balls: garlic",
+     7,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     55,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Capsicum (gravy)",
+     40,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Cornflour (gravy)",
+     15,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Water (gravy)",
+     400,
+     null,
+     ""
+    ],
+    [
+     "Oil (sauce)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Red chili sauce",
+     20,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Tomato ketchup",
+     20,
+     168556,
+     "Catsup"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ]
+   ],
+   "replaces": "Veg manchurian (gravy)"
+  },
+  {
+   "name": "Chilli chicken (dry)",
+   "cat": "Indo-Chinese",
+   "al": "chilli chicken chili dry",
+   "yield": 920,
+   "portions": [
+    [
+     "1 cup",
+     160
+    ]
+   ],
+   "notes": "Boneless chicken in a cornflour and egg coating, deep-fried and tossed with onion, capsicum, garlic, green chili, soy and chili sauce. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Chicken thigh, boneless",
+     500,
+     171067,
+     "Chicken, broilers or fryers, dark meat, meat only, raw"
+    ],
+    [
+     "Egg (marinade)",
+     50,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Coating: cornflour",
+     40,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Coating: maida",
+     20,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Soy sauce (marinade)",
+     10,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     60,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Onion, cubed",
+     100,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Capsicum, cubed",
+     100,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Cornflour (sauce)",
+     5,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Water (sauce)",
+     50,
+     null,
+     ""
+    ],
+    [
+     "Oil (sauce)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Red chili sauce",
+     20,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Tomato ketchup",
+     20,
+     168556,
+     "Catsup"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ]
+   ],
+   "replaces": "Chilli chicken (dry)"
+  },
+  {
+   "name": "Chicken manchurian",
+   "cat": "Indo-Chinese",
+   "al": "chicken manchurian gravy chinese",
+   "yield": 895,
+   "portions": [
+    [
+     "1 cup",
+     200
+    ]
+   ],
+   "notes": "Coated chicken pieces deep-fried and simmered in a garlic, soy and chili gravy thickened with cornflour. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Chicken thigh, boneless",
+     400,
+     171067,
+     "Chicken, broilers or fryers, dark meat, meat only, raw"
+    ],
+    [
+     "Egg (marinade)",
+     50,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Coating: cornflour",
+     30,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Coating: maida",
+     20,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Cornflour (gravy)",
+     15,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Water (gravy)",
+     300,
+     null,
+     ""
+    ],
+    [
+     "Oil (sauce)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Red chili sauce",
+     20,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Tomato ketchup",
+     20,
+     168556,
+     "Catsup"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ]
+   ],
+   "replaces": "Chicken manchurian"
+  },
+  {
+   "name": "Chilli paneer",
+   "cat": "Indo-Chinese",
+   "al": "chili paneer chilli dry",
+   "yield": 775,
+   "portions": [
+    [
+     "1 cup",
+     160
+    ]
+   ],
+   "notes": "Paneer cubes in a light cornflour coating, fried and tossed with onion, capsicum, garlic, green chili, soy and chili sauce. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Paneer",
+     400,
+     172223,
+     "Cheese, fresh, queso fresco",
+     "paneer is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"
+    ],
+    [
+     "Coating: cornflour",
+     30,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Coating: maida",
+     15,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Water (coating)",
+     30,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Onion, cubed",
+     100,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Capsicum, cubed",
+     100,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Oil (sauce)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Soy sauce",
+     20,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Red chili sauce",
+     20,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Tomato ketchup",
+     20,
+     168556,
+     "Catsup"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ]
+   ],
+   "replaces": "Chilli paneer"
+  },
+  {
+   "name": "Veg spring rolls",
+   "cat": "Indo-Chinese",
+   "al": "spring roll veg chinese rolls",
+   "yield": 715,
+   "portions": [
+    [
+     "2 pieces",
+     143
+    ],
+    [
+     "1 piece",
+     72
+    ]
+   ],
+   "notes": "Thin maida crepe wrappers rolled around stir-fried cabbage, carrot, capsicum and glass noodles, deep-fried; makes 10. Only the oil absorbed in frying is counted.",
+   "ing": [
+    [
+     "Wrappers: maida",
+     150,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Wrappers: cornflour",
+     10,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Water (wrapper batter)",
+     200,
+     null,
+     ""
+    ],
+    [
+     "Cabbage",
+     250,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Carrot",
+     100,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     60,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     30,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Glass noodles, dry",
+     20,
+     174258,
+     "Noodles, chinese, cellophane or long rice (mung beans), dehydrated"
+    ],
+    [
+     "Oil (filling)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Soy sauce",
+     10,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Black pepper",
+     1,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     70,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Veg spring rolls"
+  },
+  {
+   "name": "Hot and sour soup (veg)",
+   "cat": "Indo-Chinese",
+   "al": "hot n sour soup chinese",
+   "yield": 1200,
+   "portions": [
+    [
+     "1 bowl",
+     250
+    ]
+   ],
+   "notes": "Vegetable broth with finely chopped vegetables and mushrooms, soured with vinegar, spiced with pepper and chili sauce, thickened with cornflour.",
+   "ing": [
+    [
+     "Water",
+     1000,
+     null,
+     ""
+    ],
+    [
+     "Cabbage",
+     60,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Carrot",
+     50,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green beans",
+     40,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     30,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     20,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Mushrooms",
+     50,
+     169251,
+     "Mushrooms, white, raw"
+    ],
+    [
+     "Soy sauce",
+     30,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Vinegar",
+     30,
+     172237,
+     "Vinegar, distilled"
+    ],
+    [
+     "Red chili sauce",
+     20,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Cornflour (cornstarch)",
+     30,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ]
+   ],
+   "replaces": "Hot and sour soup (veg)"
+  },
+  {
+   "name": "Sweet corn soup (chicken)",
+   "cat": "Indo-Chinese",
+   "al": "chicken sweet corn soup",
+   "yield": 1405,
+   "portions": [
+    [
+     "1 bowl",
+     250
+    ]
+   ],
+   "notes": "Sweet corn and shredded chicken simmered in water with cream-style corn, thickened with cornflour and finished with egg white ribbons.",
+   "ing": [
+    [
+     "Water",
+     1000,
+     null,
+     ""
+    ],
+    [
+     "Sweet corn kernels",
+     200,
+     169998,
+     "Corn, sweet, yellow, raw"
+    ],
+    [
+     "Cream-style sweet corn",
+     150,
+     169215,
+     "Corn, sweet, yellow, canned, cream style, regular pack"
+    ],
+    [
+     "Chicken breast, shredded",
+     150,
+     171077,
+     "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+    ],
+    [
+     "Egg white",
+     60,
+     172183,
+     "Egg, white, raw, fresh"
+    ],
+    [
+     "Cornflour (cornstarch)",
+     30,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Oil",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     5,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Spring onion",
+     15,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Soy sauce",
+     10,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ]
+   ],
+   "replaces": "Sweet corn soup (chicken)"
+  },
+  {
+   "name": "Manchow soup",
+   "cat": "Indo-Chinese",
+   "al": "manchow soup veg chinese fried noodles",
+   "yield": 1190,
+   "portions": [
+    [
+     "1 bowl",
+     250
+    ]
+   ],
+   "notes": "Spicy garlic-ginger vegetable soup with soy and chili, thickened with cornflour and topped with crisp fried noodles.",
+   "ing": [
+    [
+     "Water",
+     1000,
+     null,
+     ""
+    ],
+    [
+     "Cabbage",
+     60,
+     169975,
+     "Cabbage, raw"
+    ],
+    [
+     "Carrot",
+     50,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green beans",
+     40,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Capsicum (green bell pepper)",
+     30,
+     170427,
+     "Peppers, sweet, green, raw"
+    ],
+    [
+     "Spring onion",
+     20,
+     170005,
+     "Onions, spring or scallions (includes tops and bulb), raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Soy sauce",
+     30,
+     174277,
+     "Soy sauce made from soy and wheat (shoyu)"
+    ],
+    [
+     "Red chili sauce",
+     15,
+     171186,
+     "Sauce, hot chile, sriracha",
+     "Indian red chili sauce counted as sriracha"
+    ],
+    [
+     "Vinegar",
+     10,
+     172237,
+     "Vinegar, distilled"
+    ],
+    [
+     "Cornflour (cornstarch)",
+     25,
+     169698,
+     "Cornstarch"
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Fried noodles: noodles, dry",
+     40,
+     169736,
+     "Pasta, dry, enriched",
+     "dry wheat noodles counted as dry pasta"
+    ],
+    [
+     "Fried noodles: oil absorbed",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Manchow soup"
+  }
+ ]
+}

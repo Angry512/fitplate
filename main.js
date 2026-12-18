@@ -68,6 +68,7 @@ function mePage() {
           ${preImport() ? `<ion-item button data-act="undoImport"><span slot="start">${ic('history')}</span><ion-label>Undo last import<div class="it-s">Recovery copy from ${new Date(preImport().at).toLocaleDateString()} · kept ${PRE_DAYS} days or until your next export</div></ion-label></ion-item>` : ''}
           ${unreadableKeys().length ? `<ion-item button data-act="unreadable"><span slot="start" class="danger">${ic('note')}</span><ion-label>Unreadable data copy<div class="it-s">Kept when saved data could not be read · save or delete it</div></ion-label></ion-item>` : ''}
           <ion-item button data-act="showMissing"><span slot="start">${ic('search')}</span><ion-label>Foods not found<div class="it-s">${S.missing.length ? `${plural(S.missing.length, 'search')} you noted · export to request additions` : 'Searches you mark as missing are listed here'}</div></ion-label></ion-item>
+          <ion-item button data-act="setKatori"><span slot="start">${ic('edit')}</span><ion-label>Household measures<div class="it-s">My katori holds ${S.measures.katori || KATORI_STD} g${S.measures.katori ? '' : ' (standard)'}. Changes future logs only</div></ion-label></ion-item>
           <ion-item button data-act="showPacks"><span slot="start">${ic('download')}</span><ion-label>Food packs<div class="it-s">${Object.keys(S.packs || {}).length ? Object.keys(S.packs).map(id => PACKS[id] ? `${fmt(PACKS[id].count)} packaged foods added` : 'Not downloaded on this phone yet').join(' · ') : 'Optional: US grocery brands, downloaded once, works offline'}</div></ion-label></ion-item>
           <ion-item button data-act="showInstall"><span slot="start">${ic('share')}</span><ion-label>Install on home screen</ion-label></ion-item>
           <ion-item button data-act="eraseAll"><span slot="start" class="danger">${ic('trash')}</span><ion-label color="danger">Erase all data</ion-label></ion-item>
@@ -114,10 +115,12 @@ function validateBackup(j) {
     });
   }
   if (d.packs != null) { const ok = typeof d.packs === 'object' && !Array.isArray(d.packs); const clean = {}; if (ok) for (const [k, v] of Object.entries(d.packs)) if (typeof v === 'string' && /^[\w.-]{1,40}$/.test(k)) clean[k] = v; if (!ok || Object.keys(clean).length !== Object.keys(d.packs).length) W.push('The list of food packs was damaged and will be reset. Packs already on this phone stay.'); d.packs = clean; }
-  const arr = ['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'visits', 'health', 'missing'];
+  const arr = ['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'visits', 'health', 'missing', 'fav'];
   arr.forEach(k => { if (d[k] != null && !Array.isArray(d[k])) E.push(`"${k}" is damaged.`); });
   if (Array.isArray(d.weights)) { const n = d.weights.length; d.weights = d.weights.filter(w => w && isDay(w.d) && num(w.lb, 1500)); dropped += n - d.weights.length; }
   if (Array.isArray(d.workouts) && d.workouts.some(w => !w || typeof w.id !== 'string' || !isDay(w.date) || !Array.isArray(w.ex) || w.ex.some(x => !x || typeof x.eid !== 'string' || !Array.isArray(x.sets)))) E.push('A workout is damaged.');
+  if (d.measures != null) { const ok = typeof d.measures === 'object' && !Array.isArray(d.measures), k = ok && +d.measures.katori; d.measures = ok && k >= 50 && k <= 600 ? { katori: k } : {}; if (!ok) W.push('Household measures were damaged and will be reset.'); }
+  if (Array.isArray(d.fav)) d.fav = d.fav.filter(x => typeof x === 'string').slice(0, 300);
   if (Array.isArray(d.custom)) { const n = d.custom.length; d.custom = d.custom.filter(c => c && typeof c.id === 'string' && typeof c.name === 'string' && numLike(c.k)); dropped += n - d.custom.length; }
   if (d.profile != null && (typeof d.profile !== 'object' || !(+d.profile.age > 0))) E.push('The profile is damaged.');
   if (fixed) W.push(`${plural(fixed, 'negative number')} will be set to 0.`);
@@ -181,6 +184,15 @@ ACT.unreadable = async () => {
   const r = await actionSheet(`Unreadable data copy (${kb} KB, ${new Date(+k.split('-').pop()).toLocaleDateString()})`, [{ text: 'Save it as a file', data: 'save' }, { text: 'Delete it', data: 'del', danger: true }]);
   if (r === 'save') { const f = new File([raw], `fitplate-unreadable-${ymd()}.txt`, { type: 'text/plain' }); const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
   if (r === 'del' && await confirmBox('Delete the copy?', 'It cannot be recovered afterwards.', 'Delete', true)) { localStorage.removeItem(k); refresh(); }
+};
+/* the user's own katori: scales every "katori" portion; logged days keep their numbers */
+ACT.setKatori = async () => {
+  const v = await promptBox('My katori', { type: 'number', value: String(S.measures.katori || KATORI_STD), message: `How many grams of dal or sabzi does your usual katori hold? FitPlate's standard katori is ${KATORI_STD} g. Fill it with water and weigh it if you are unsure (1 ml of water is 1 g).`, ok: 'Save' });
+  if (v == null || v === '') return; const k = Math.round(+v);
+  if (!(k >= 50 && k <= 600)) { toast('Enter between 50 and 600 g', 'warning'); return; }
+  if (k === KATORI_STD) delete S.measures.katori; else S.measures.katori = k;
+  FOODS.forEach(f => { if (f.per && f.u !== undefined && !f.pack) Object.assign(f, withUnit(f, f.u)); });
+  save(); toast(`Katori set to ${k} g`); refresh();
 };
 ACT.showMissing = () => openModal({
   title: 'Foods not found', end: `<ion-button data-act="closeTop">Done</ion-button>`, props: { _live: true },

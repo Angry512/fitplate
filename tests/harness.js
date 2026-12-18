@@ -3,7 +3,7 @@
    without a browser. Usage: const fp = require('./harness')({ state }); fp.search('dal') */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
-module.exports = function load({ state, files = ['data.js', 'foods-usda.js', 'foods-recipes.js', 'exercises.js', 'core.js', 'food.js'], extra = '' } = {}) {
+module.exports = function load({ state, files = ['data.js', 'foods-usda.js', 'foods-recipes.js', 'foods-ingredients.js', 'exercises.js', 'core.js', 'food.js'], extra = '' } = {}) {
   const store = new Map(); if (state) store.set('fitplate.v1', typeof state === 'string' ? state : JSON.stringify(state));
   const el = () => ({ style: {}, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, appendChild() {}, addEventListener() {}, remove() {}, querySelector: () => null, querySelectorAll: () => [] });
   const ctx = {

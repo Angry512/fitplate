@@ -1,0 +1,32 @@
+{
+ "source": "sr.zip",
+ "rows": 2582,
+ "counts": {
+  "skip_group": 3189,
+  "kept_Baked Products": 127,
+  "kept_Snacks": 9,
+  "skip_brand": 815,
+  "kept_Sweets": 37,
+  "kept_Vegetables and Vegetable Products": 594,
+  "skip_kind": 1207,
+  "kept_Fats and Oils": 147,
+  "kept_Dairy and Egg Products": 254,
+  "kept_Pork Products": 26,
+  "kept_Legumes and Legume Products": 184,
+  "kept_Finfish and Shellfish Products": 260,
+  "kept_Fruits and Fruit Juices": 315,
+  "kept_Cereal Grains and Pasta": 152,
+  "kept_Nut and Seed Products": 95,
+  "kept_Beef Products": 109,
+  "kept_Beverages": 26,
+  "kept_Spices and Herbs": 61,
+  "kept_Poultry Products": 146,
+  "kept_Soups, Sauces, and Gravies": 18,
+  "kept_Breakfast Cereals": 14,
+  "kept_Lamb, Veal, and Game Products": 4,
+  "kept_Sausages and Luncheon Meats": 4
+ },
+ "with_aliases": 99,
+ "missing_macro": 0,
+ "sha256": "e2c954d193d3effd6c8654b37406216b36395cf8b8e91c35ba8e899a9e8d397a"
+}

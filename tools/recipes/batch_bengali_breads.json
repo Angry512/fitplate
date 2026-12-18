@@ -1,0 +1,7440 @@
+{
+ "version": 1,
+ "checked": "2026-12-18",
+ "recipes": [
+  {
+   "name": "Rui mach bhaja (fried rohu)",
+   "cat": "Bengali",
+   "al": "rui mach bhaja rui bhaja rui macher bhaja rohu fry rohu fish fry macher bhaja mach bhaja fried fish bengali",
+   "yield": 420,
+   "portions": [
+    [
+     "1 piece",
+     52
+    ],
+    [
+     "2 pieces",
+     104
+    ]
+   ],
+   "notes": "Rohu steaks rubbed with turmeric, salt and chili and fried in mustard oil; only the oil absorbed is counted. Makes 8 pieces. Common carp stands in for rohu.",
+   "ing": [
+    [
+     "Rohu pieces, edible part",
+     500,
+     171952,
+     "Fish, carp, raw",
+     "rohu (Labeo rohita) is not in SR Legacy; common carp is a close relative"
+    ],
+    [
+     "Turmeric",
+     4,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Mustard oil absorbed (frying)",
+     30,
+     172337,
+     "Oil, mustard",
+     "assumed absorbed"
+    ]
+   ]
+  },
+  {
+   "name": "Shorshe rui (rohu in mustard gravy)",
+   "cat": "Bengali",
+   "al": "shorshe rui sorshe rui shorshe mach sorshe maach shorshe bata mach mustard fish rohu in mustard sarson machli bengali",
+   "yield": 720,
+   "portions": [
+    [
+     "1 piece with gravy",
+     150
+    ]
+   ],
+   "notes": "Fried rohu simmered in a mustard-seed paste with green chili, nigella and turmeric, finished with raw mustard oil. Common carp stands in for rohu; bhetki or other firm fish can be used the same way.",
+   "ing": [
+    [
+     "Rohu pieces, edible part",
+     500,
+     171952,
+     "Fish, carp, raw",
+     "rohu (Labeo rohita) is not in SR Legacy; common carp is a close relative"
+    ],
+    [
+     "Mustard oil absorbed (frying the fish)",
+     20,
+     172337,
+     "Oil, mustard",
+     "assumed absorbed"
+    ],
+    [
+     "Mustard oil (gravy and finish)",
+     25,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Mustard seeds (paste)",
+     30,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Turmeric",
+     3,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Nigella seeds (kalo jeere)",
+     1,
+     170923,
+     "Spices, cumin seed",
+     "nigella is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Water",
+     250,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Chingri bhapa",
+   "cat": "Bengali",
+   "al": "chingri bhapa bhapa chingri steamed prawn mustard chingri macher bhapa shorshe chingri prawn bhapa bengali",
+   "yield": 490,
+   "portions": [
+    [
+     "1 katori",
+     120
+    ]
+   ],
+   "notes": "Prawns steamed in a closed tiffin box with a paste of mustard seed, poppy seed and coconut, yogurt, green chili and mustard oil.",
+   "ing": [
+    [
+     "Prawns, peeled",
+     400,
+     174210,
+     "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)"
+    ],
+    [
+     "Mustard seeds (paste)",
+     25,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Fresh coconut, grated",
+     50,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Poppy seeds (posto)",
+     10,
+     171330,
+     "Spices, poppy seed"
+    ],
+    [
+     "Yogurt (dahi)",
+     30,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Mustard oil",
+     25,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Water",
+     30,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Pabda macher jhal",
+   "cat": "Bengali",
+   "al": "pabda jhal pabda macher jhal pabda maach pabda fish curry pabda macher jhol butter catfish bengali",
+   "yield": 720,
+   "portions": [
+    [
+     "1 fish with gravy",
+     120
+    ]
+   ],
+   "notes": "Five whole pabda cooked in a hot jhal of mustard paste, tomato, chili and nigella in mustard oil. Wild channel catfish stands in for pabda, a small catfish.",
+   "ing": [
+    [
+     "Pabda fish, edible part",
+     500,
+     174186,
+     "Fish, catfish, channel, wild, raw",
+     "pabda (Ompok pabda) is a small catfish not in SR Legacy; wild channel catfish is used"
+    ],
+    [
+     "Mustard oil",
+     30,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Mustard seeds (paste)",
+     10,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Tomato",
+     60,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Turmeric",
+     3,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Nigella seeds (kalo jeere)",
+     1,
+     170923,
+     "Spices, cumin seed",
+     "nigella is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Water",
+     250,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Muri ghonto",
+   "cat": "Bengali",
+   "al": "muri ghonto murighonto macher muro diye dal fish head moong dal rui macher muri ghanto bengali",
+   "yield": 1350,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Fried rohu head broken into roasted moong dal and a little gobindobhog rice with potato, onion, tomato, ginger, raisins and a ghee finish. Common carp stands in for rohu; fish heads are fattier than fillet, so real fat may be higher.",
+   "ing": [
+    [
+     "Rohu head, edible part",
+     300,
+     171952,
+     "Fish, carp, raw",
+     "rohu (Labeo rohita) is not in SR Legacy; common carp is a close relative"
+    ],
+    [
+     "Moong dal (roasted)",
+     150,
+     174256,
+     "Mung beans, mature seeds, raw",
+     "whole mung beans used for split moong dal"
+    ],
+    [
+     "Gobindobhog rice, raw",
+     40,
+     168931,
+     "Rice, white, short-grain, raw, unenriched",
+     "gobindobhog is a short-grain aromatic rice; SR Legacy short-grain white rice is used"
+    ],
+    [
+     "Potato",
+     150,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     100,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     80,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Mustard oil (frying the head and cooking)",
+     30,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Ghee",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Raisins",
+     10,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Turmeric",
+     3,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     2,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     900,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Mangshor jhol (Bengali mutton curry)",
+   "cat": "Bengali",
+   "al": "mangshor jhol mangsher jhol mangsho jhol mutton curry bengali mutton curry khasir mangsho jhol sunday mutton curry aloo mutton patha mangsho",
+   "yield": 1550,
+   "portions": [
+    [
+     "1 katori",
+     175
+    ]
+   ],
+   "notes": "Goat meat and potatoes in a thinner Sunday-style mutton curry of onion, ginger-garlic, yogurt and mustard oil. USDA goat meat is very lean; fattier bone-in cuts will have more fat.",
+   "ing": [
+    [
+     "Goat meat (mutton), edible part",
+     600,
+     175303,
+     "Game meat, goat, raw",
+     "lean goat meat; fattier cuts give more fat"
+    ],
+    [
+     "Potato",
+     300,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     200,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Yogurt (dahi)",
+     80,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Ginger",
+     20,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     20,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Mustard oil",
+     50,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     3,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Coriander powder",
+     3,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     3,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water",
+     700,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Murgir jhol (chicken jhol)",
+   "cat": "Bengali",
+   "al": "murgir jhol murgir jhol chicken jhol chicken curry bengali murgi jhol murgir mangsho aloo chicken curry",
+   "yield": 1450,
+   "portions": [
+    [
+     "1 katori",
+     175
+    ]
+   ],
+   "notes": "Chicken and potatoes in a light onion-tomato-ginger jhol cooked in mustard oil.",
+   "ing": [
+    [
+     "Chicken, curry cut, edible part",
+     600,
+     171052,
+     "Chicken, broilers or fryers, meat only, raw",
+     "skinless chicken meat; bone weight not counted"
+    ],
+    [
+     "Potato",
+     250,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     150,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     100,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Mustard oil",
+     35,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     3,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     2,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     600,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Chicken kosha",
+   "cat": "Bengali",
+   "al": "chicken kosha murgir kosha kosha chicken chicken kasha bengali dry chicken curry",
+   "yield": 1000,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Chicken slow-cooked dry with plenty of onion, ginger-garlic, yogurt, tomato and mustard oil until the masala darkens.",
+   "ing": [
+    [
+     "Chicken, curry cut, edible part",
+     700,
+     171052,
+     "Chicken, broilers or fryers, meat only, raw",
+     "skinless chicken meat; bone weight not counted"
+    ],
+    [
+     "Onion",
+     300,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Yogurt (dahi)",
+     100,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Tomato",
+     60,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     20,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     20,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Mustard oil",
+     50,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     3,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     3,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water",
+     100,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Dimer dalna (Bengali egg curry)",
+   "cat": "Bengali",
+   "al": "dimer dalna dimer curry dim curry anda curry egg curry bengali egg curry dimer jhol aloo dim",
+   "yield": 1050,
+   "portions": [
+    [
+     "1 egg with gravy and potato",
+     175
+    ]
+   ],
+   "notes": "Boiled eggs and potato pieces fried in mustard oil and simmered in an onion-tomato-ginger gravy. Makes 6 portions of one egg each.",
+   "ing": [
+    [
+     "Eggs (6, boiled)",
+     300,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Potato",
+     300,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     150,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     100,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Mustard oil",
+     40,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     3,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     2,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water",
+     350,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Posto bora",
+   "cat": "Bengali",
+   "al": "posto bora posto vada posto r bora poppy seed fritter khus khus bora bengali",
+   "yield": 185,
+   "portions": [
+    [
+     "2 bora",
+     37
+    ],
+    [
+     "1 bora",
+     18.5
+    ]
+   ],
+   "notes": "Ground soaked poppy seeds with onion, green chili and a little rice flour, shaped into small cakes and shallow-fried in mustard oil; only the oil absorbed is counted. Makes 10.",
+   "ing": [
+    [
+     "Poppy seeds (posto)",
+     100,
+     171330,
+     "Spices, poppy seed"
+    ],
+    [
+     "Water (soaking and grinding)",
+     30,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     40,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Rice flour",
+     10,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Mustard oil absorbed (frying)",
+     30,
+     172337,
+     "Oil, mustard",
+     "assumed absorbed"
+    ]
+   ]
+  },
+  {
+   "name": "Aloo bhaja (Bengali)",
+   "cat": "Bengali",
+   "al": "aloo bhaja alu bhaja jhuri aloo bhaja jhiri jhiri aloo bhaja potato fry potato bhaja bengali",
+   "yield": 205,
+   "portions": [
+    [
+     "1 serving",
+     50
+    ]
+   ],
+   "notes": "Potato cut into thin matchsticks and deep-fried in mustard oil with a pinch of turmeric until crisp at the edges; only the oil absorbed is counted.",
+   "ing": [
+    [
+     "Potato",
+     300,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Mustard oil absorbed (deep-frying)",
+     45,
+     172337,
+     "Oil, mustard",
+     "assumed absorbed"
+    ]
+   ]
+  },
+  {
+   "name": "Beguni",
+   "cat": "Bengali",
+   "al": "beguni begun bhaja besan eggplant fritter baingan pakora brinjal bhaji telebhaja bengali",
+   "yield": 380,
+   "portions": [
+    [
+     "1 beguni",
+     32
+    ],
+    [
+     "2 beguni",
+     64
+    ]
+   ],
+   "notes": "Eggplant slices dipped in a gram flour and rice flour batter with nigella and chili, deep-fried; only the oil absorbed is counted. Makes 12.",
+   "ing": [
+    [
+     "Eggplant (begun)",
+     250,
+     169228,
+     "Eggplant, raw"
+    ],
+    [
+     "Besan (gram flour)",
+     80,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Rice flour",
+     15,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Nigella seeds (kalo jeere)",
+     1,
+     170923,
+     "Spices, cumin seed",
+     "nigella is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Baking soda",
+     1,
+     175040,
+     "Leavening agents, baking soda"
+    ],
+    [
+     "Water",
+     90,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     45,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ]
+  },
+  {
+   "name": "Peyaji",
+   "cat": "Bengali",
+   "al": "peyaji piyaji peyaju onion pakora onion bhaji piyaju telebhaja bengali",
+   "yield": 380,
+   "portions": [
+    [
+     "4 pieces",
+     76
+    ],
+    [
+     "1 piece",
+     19
+    ]
+   ],
+   "notes": "Sliced onion bound with gram flour, a little rice flour, green chili and nigella, deep-fried in small clusters; only the oil absorbed is counted. Makes 20.",
+   "ing": [
+    [
+     "Onion",
+     300,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Besan (gram flour)",
+     100,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Rice flour",
+     20,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Nigella seeds (kalo jeere)",
+     1,
+     170923,
+     "Spices, cumin seed",
+     "nigella is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Water",
+     30,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ]
+  },
+  {
+   "name": "Alur dom (Bengali)",
+   "cat": "Bengali",
+   "al": "alur dom aloor dom alur dum aloo dum bengali niramish alur dom dum aloo kolkata",
+   "yield": 950,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Small boiled potatoes fried in mustard oil and cooked in a tomato-ginger-yogurt gravy with a little sugar and ghee, no onion or garlic.",
+   "ing": [
+    [
+     "Baby potatoes",
+     600,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Tomato",
+     150,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Yogurt (dahi)",
+     60,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Mustard oil",
+     35,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Sugar",
+     8,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Coriander powder",
+     3,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Red chili powder",
+     4,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     3,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     250,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Phulkopi dalna",
+   "cat": "Bengali",
+   "al": "phulkopir dalna phulkopi dalna fulkopir dalna cauliflower curry aloo phulkopi bengali gobi aloo",
+   "yield": 1050,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Cauliflower, potato and peas fried in mustard oil and simmered in a tomato-ginger gravy with cumin, a little sugar and a ghee finish.",
+   "ing": [
+    [
+     "Cauliflower",
+     500,
+     169986,
+     "Cauliflower, raw"
+    ],
+    [
+     "Potato",
+     250,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Green peas",
+     100,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Tomato",
+     120,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Mustard oil",
+     30,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cumin seeds",
+     4,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     2,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     200,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Jhinge posto",
+   "cat": "Bengali",
+   "al": "jhinge posto jhinge aloo posto ridge gourd poppy seed turai posto torai khus khus bengali",
+   "yield": 600,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Ridge gourd and a little potato cooked in mustard oil with nigella and green chili, finished with poppy-seed paste. Dishcloth gourd (same genus) stands in for ridge gourd.",
+   "ing": [
+    [
+     "Ridge gourd (jhinge)",
+     500,
+     168414,
+     "Gourd, dishcloth (towelgourd), raw",
+     "SR Legacy dishcloth gourd (Luffa) is the same genus as ridge gourd"
+    ],
+    [
+     "Potato",
+     100,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Poppy seeds (posto)",
+     40,
+     171330,
+     "Spices, poppy seed"
+    ],
+    [
+     "Mustard oil",
+     20,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Nigella seeds (kalo jeere)",
+     1,
+     170923,
+     "Spices, cumin seed",
+     "nigella is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Water",
+     30,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Kumror chhokka",
+   "cat": "Bengali",
+   "al": "kumror chhokka kumror chokka kumro chakka pumpkin chhokka pumpkin chana potato bengali",
+   "yield": 950,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Pumpkin, potato and soaked black chickpeas cooked with panch phoron in mustard oil with ginger, a little sugar and ghee.",
+   "ing": [
+    [
+     "Pumpkin (kumro)",
+     500,
+     168448,
+     "Pumpkin, raw"
+    ],
+    [
+     "Potato",
+     200,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Kala chana, dry",
+     50,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Mustard oil",
+     25,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Panch phoron (as fennel seed)",
+     3,
+     171323,
+     "Spices, fennel seed",
+     "5-spice mix counted as fennel seed"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Sugar",
+     8,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Water",
+     300,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Motorshutir kochuri",
+   "cat": "Bengali",
+   "al": "motorshutir kochuri koraishutir kochuri koraishuti kochuri matar kachori peas kachori kochuri bengali",
+   "yield": 700,
+   "portions": [
+    [
+     "2 kochuri",
+     70
+    ],
+    [
+     "1 kochuri",
+     35
+    ]
+   ],
+   "notes": "Luchi dough of maida and ghee stuffed with a spiced green-pea paste and deep-fried; only the oil absorbed is counted. Makes 20.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     300,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Ghee (moyan)",
+     25,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Water",
+     140,
+     null,
+     ""
+    ],
+    [
+     "Green peas",
+     300,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Fennel seeds (mouri)",
+     4,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Oil (cooking the filling)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     90,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ]
+  },
+  {
+   "name": "Radhaballavi (dal kochuri)",
+   "cat": "Bengali",
+   "al": "radhaballavi radhaballabhi radhaballobi dal kochuri daal kochuri urad dal kachori bengali",
+   "yield": 640,
+   "portions": [
+    [
+     "2 pieces",
+     64
+    ],
+    [
+     "1 piece",
+     32
+    ]
+   ],
+   "notes": "Maida dough stuffed with a fennel-spiced ground urad dal filling, rolled and deep-fried; only the oil absorbed is counted. Makes 20.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     300,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Ghee (moyan)",
+     30,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Water (dough)",
+     140,
+     null,
+     ""
+    ],
+    [
+     "Urad dal",
+     120,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Water (soaking and grinding)",
+     60,
+     null,
+     ""
+    ],
+    [
+     "Fennel seeds (mouri)",
+     4,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     100,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ]
+  },
+  {
+   "name": "Bhoger khichuri",
+   "cat": "Bengali",
+   "al": "bhoger khichuri khichuri bhuni khichuri khichudi bengali khichdi pujo khichuri moong dal khichuri",
+   "yield": 2100,
+   "portions": [
+    [
+     "1 katori",
+     200
+    ],
+    [
+     "1 plate",
+     300
+    ]
+   ],
+   "notes": "Gobindobhog rice and roasted moong dal cooked with cauliflower, potato, peas and tomato, finished with ghee, ginger and a little sugar.",
+   "ing": [
+    [
+     "Gobindobhog rice, raw",
+     200,
+     168931,
+     "Rice, white, short-grain, raw, unenriched",
+     "gobindobhog is a short-grain aromatic rice; SR Legacy short-grain white rice is used"
+    ],
+    [
+     "Moong dal (roasted)",
+     200,
+     174256,
+     "Mung beans, mature seeds, raw",
+     "whole mung beans used for split moong dal"
+    ],
+    [
+     "Potato",
+     150,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Cauliflower",
+     200,
+     169986,
+     "Cauliflower, raw"
+    ],
+    [
+     "Green peas",
+     80,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Tomato",
+     80,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Ghee",
+     30,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Sugar",
+     10,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Turmeric",
+     3,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     3,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     1400,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Basanti pulao",
+   "cat": "Bengali",
+   "al": "basanti pulao mishti pulao misti polao basanti polao bengali sweet pulao holud pulao",
+   "yield": 850,
+   "portions": [
+    [
+     "1 cup",
+     170
+    ]
+   ],
+   "notes": "Gobindobhog rice cooked in ghee with turmeric, sugar, whole spices, cashews and raisins.",
+   "ing": [
+    [
+     "Gobindobhog rice, raw",
+     300,
+     168931,
+     "Rice, white, short-grain, raw, unenriched",
+     "gobindobhog is a short-grain aromatic rice; SR Legacy short-grain white rice is used"
+    ],
+    [
+     "Ghee",
+     50,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Sugar",
+     40,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cashews",
+     25,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Raisins",
+     25,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     5,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     550,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Bhapa doi",
+   "cat": "Bengali",
+   "al": "bhapa doi steamed yogurt baked yogurt bhapa doi bengali sweet",
+   "yield": 430,
+   "portions": [
+    [
+     "1 katori (100 g)",
+     100
+    ]
+   ],
+   "notes": "Hung curd whisked with condensed milk, a little milk and cardamom, then steamed until set. Greek yogurt stands in for hung curd.",
+   "ing": [
+    [
+     "Hung curd",
+     200,
+     171304,
+     "Yogurt, Greek, plain, whole milk",
+     "strained whole-milk yogurt counted as Greek yogurt"
+    ],
+    [
+     "Sweetened condensed milk",
+     200,
+     171275,
+     "Milk, canned, condensed, sweetened"
+    ],
+    [
+     "Whole milk",
+     50,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ]
+   ]
+  },
+  {
+   "name": "Pantua",
+   "cat": "Bengali",
+   "al": "pantua pantoa ledikeni lady kenny bengali gulab jamun chhena jamun",
+   "yield": 540,
+   "portions": [
+    [
+     "1 piece",
+     39
+    ]
+   ],
+   "notes": "Chhena kneaded with khoya and a little maida, fried in ghee and soaked in sugar syrup; only the ghee and syrup absorbed are counted. Makes 14. Queso fresco stands in for chhena and milk powder for khoya.",
+   "ing": [
+    [
+     "Chhena",
+     200,
+     172223,
+     "Cheese, fresh, queso fresco",
+     "chhena is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"
+    ],
+    [
+     "Khoya",
+     40,
+     170876,
+     "Milk, dry, whole, with added vitamin D",
+     "khoya is not in SR Legacy; whole milk powder is used (khoya is about 70% milk solids)"
+    ],
+    [
+     "Maida (all-purpose flour)",
+     25,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Sugar",
+     3,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Ghee absorbed (frying)",
+     40,
+     173412,
+     "Butter oil, anhydrous",
+     "assumed absorbed"
+    ],
+    [
+     "Sugar (absorbed syrup)",
+     120,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (absorbed syrup)",
+     150,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Payesh",
+   "cat": "Bengali",
+   "al": "payesh payes paayesh chaler payesh rice kheer bengali kheer nolen gurer payesh",
+   "yield": 1000,
+   "portions": [
+    [
+     "1 katori",
+     150
+    ]
+   ],
+   "notes": "Gobindobhog rice simmered in whole milk reduced by about a third, sweetened with sugar and finished with ghee, cashews, raisins and cardamom.",
+   "ing": [
+    [
+     "Gobindobhog rice, raw",
+     60,
+     168931,
+     "Rice, white, short-grain, raw, unenriched",
+     "gobindobhog is a short-grain aromatic rice; SR Legacy short-grain white rice is used"
+    ],
+    [
+     "Whole milk",
+     1500,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     100,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Raisins",
+     15,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Cashews",
+     15,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ]
+   ]
+  },
+  {
+   "name": "Patisapta",
+   "cat": "Bengali",
+   "al": "patisapta patishapta pati sapta pithe poush parbon pitha coconut crepe bengali",
+   "yield": 650,
+   "portions": [
+    [
+     "1 patisapta",
+     65
+    ]
+   ],
+   "notes": "Thin crepes of maida, rice flour and semolina in milk, rolled around a coconut-jaggery filling and cooked with ghee. Makes 10. Brown sugar stands in for jaggery.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     100,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Rice flour",
+     50,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Semolina (suji / rava)",
+     30,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Whole milk",
+     300,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     20,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Fresh coconut, grated",
+     200,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Jaggery",
+     120,
+     168833,
+     "Sugars, brown",
+     "jaggery (gur) is not in SR Legacy; brown sugar is used"
+    ],
+    [
+     "Cardamom",
+     1,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Ghee",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ]
+   ]
+  },
+  {
+   "name": "Malpua (Bengali)",
+   "cat": "Bengali",
+   "al": "malpua malpoa malpowa bengali malpua fennel pancake syrup sweet",
+   "yield": 520,
+   "portions": [
+    [
+     "1 malpua",
+     35
+    ],
+    [
+     "2 malpua",
+     70
+    ]
+   ],
+   "notes": "Batter of maida, semolina, milk and fennel fried in small rounds and dipped in sugar syrup; only the oil and syrup absorbed are counted. Makes 15.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     150,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Semolina (suji / rava)",
+     30,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Whole milk",
+     250,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar (batter)",
+     20,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Fennel seeds (mouri)",
+     2,
+     171323,
+     "Spices, fennel seed"
+    ],
+    [
+     "Oil or ghee absorbed (frying)",
+     60,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Sugar (absorbed syrup)",
+     90,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (absorbed syrup)",
+     60,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Chanar jilipi",
+   "cat": "Bengali",
+   "al": "chanar jilipi chhanar jilipi chhena jalebi chenar jilipi bengali jalebi",
+   "yield": 450,
+   "portions": [
+    [
+     "1 piece",
+     37
+    ]
+   ],
+   "notes": "Chhena kneaded with a little maida, semolina and soda, shaped into rings, fried and soaked in syrup; only the oil and syrup absorbed are counted. Makes 12. Queso fresco stands in for chhena.",
+   "ing": [
+    [
+     "Chhena",
+     200,
+     172223,
+     "Cheese, fresh, queso fresco",
+     "chhena is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"
+    ],
+    [
+     "Maida (all-purpose flour)",
+     25,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Semolina (suji / rava)",
+     10,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Baking soda",
+     1,
+     175040,
+     "Leavening agents, baking soda"
+    ],
+    [
+     "Oil absorbed (frying)",
+     45,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Sugar (absorbed syrup)",
+     120,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water (absorbed syrup)",
+     100,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Tomato khejur chutney",
+   "cat": "Bengali",
+   "al": "tomato chutney tomato khejur chutney tomato khejurer chutney khejur aamsotto chutney bengali sweet chutney",
+   "yield": 520,
+   "portions": [
+    [
+     "2 tbsp",
+     35
+    ]
+   ],
+   "notes": "Tomatoes cooked down with dates, raisins, sugar and ginger in a little mustard oil with panch phoron, the Bengali end-of-meal chutney.",
+   "ing": [
+    [
+     "Tomato",
+     500,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Dates (khejur)",
+     50,
+     171726,
+     "Dates, deglet noor"
+    ],
+    [
+     "Raisins",
+     20,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Sugar",
+     80,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Mustard oil",
+     10,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Panch phoron (as fennel seed)",
+     2,
+     171323,
+     "Spices, fennel seed",
+     "5-spice mix counted as fennel seed"
+    ],
+    [
+     "Water",
+     100,
+     null,
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Lal shak bhaja",
+   "cat": "Bengali",
+   "al": "lal shak bhaja lal shaak lal saag laal shak red amaranth greens stir fry chaulai bengali shak bhaja",
+   "yield": 320,
+   "portions": [
+    [
+     "1 katori",
+     100
+    ]
+   ],
+   "notes": "Red amaranth leaves and stems stir-fried in mustard oil with garlic, nigella and a dry red chili until wilted.",
+   "ing": [
+    [
+     "Red amaranth leaves (lal shak)",
+     500,
+     168385,
+     "Amaranth leaves, raw"
+    ],
+    [
+     "Mustard oil",
+     15,
+     172337,
+     "Oil, mustard"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Nigella seeds (kalo jeere)",
+     1,
+     170923,
+     "Spices, cumin seed",
+     "nigella is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Red chili powder",
+     1,
+     171319,
+     "Spices, chili powder"
+    ]
+   ]
+  },
+  {
+   "name": "Kolkata chicken biryani",
+   "cat": "Bengali",
+   "al": "kolkata biryani calcutta biryani kolkata chicken biryani aloo biryani biriyani bengali biryani dim biryani",
+   "yield": 2150,
+   "portions": [
+    [
+     "1 plate",
+     430
+    ]
+   ],
+   "notes": "Lightly spiced dum biryani of long-grain rice, chicken, a potato and an egg per plate, with yogurt, fried onion, ghee and saffron milk. Makes 5 plates.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     400,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (absorbed by the rice)",
+     750,
+     null,
+     ""
+    ],
+    [
+     "Chicken, curry cut, edible part",
+     600,
+     171052,
+     "Chicken, broilers or fryers, meat only, raw",
+     "skinless chicken meat; bone weight not counted"
+    ],
+    [
+     "Potato (5 halves)",
+     300,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Eggs (5, boiled)",
+     250,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Yogurt (dahi)",
+     150,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Onion (fried)",
+     250,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Ghee",
+     40,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Oil",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ginger",
+     20,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     6,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Milk (saffron milk)",
+     60,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ]
+   ]
+  },
+  {
+   "name": "Mughlai paratha",
+   "cat": "Bengali",
+   "al": "mughlai paratha moglai porota moghlai parota mughlai porota egg mughlai kolkata street food",
+   "yield": 720,
+   "portions": [
+    [
+     "1 paratha",
+     180
+    ]
+   ],
+   "notes": "Thin maida dough folded around beaten eggs, onion, chili and coriander, then shallow-fried in oil; only the oil absorbed is counted. Makes 4.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     250,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Water",
+     130,
+     null,
+     ""
+    ],
+    [
+     "Oil (dough)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Eggs (6)",
+     300,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Onion",
+     100,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Oil absorbed (frying)",
+     70,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ]
+  },
+  {
+   "name": "Roti / phulka (no ghee)",
+   "cat": "Breads",
+   "al": "roti chapati phulka rotli fulka chapathi chapatti atta roti wheat roti",
+   "yield": 330,
+   "portions": [
+    [
+     "1 medium roti",
+     41
+    ],
+    [
+     "2 rotis",
+     82
+    ]
+   ],
+   "notes": "Whole wheat dough rolled thin and puffed on a griddle and open flame, no fat. Makes 8 rotis of 30 g atta each, plus a little dusting flour.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     240,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Whole wheat flour (dusting)",
+     10,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     160,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Roti / phulka (no ghee)"
+  },
+  {
+   "name": "Roti with ghee",
+   "cat": "Breads",
+   "al": "chapati ghee roti ghee wali roti chapati with ghee phulka ghee chopadi roti tup poli",
+   "yield": 350,
+   "portions": [
+    [
+     "1 medium roti",
+     44
+    ],
+    [
+     "2 rotis",
+     88
+    ]
+   ],
+   "notes": "Phulkas of 30 g atta each, brushed with half a teaspoon of ghee each. Makes 8.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     240,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Whole wheat flour (dusting)",
+     10,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     160,
+     null,
+     ""
+    ],
+    [
+     "Ghee",
+     20,
+     173412,
+     "Butter oil, anhydrous"
+    ]
+   ],
+   "replaces": "Roti with ghee"
+  },
+  {
+   "name": "Plain paratha",
+   "cat": "Breads",
+   "al": "parantha paratha plain paratha tawa paratha sada paratha layered paratha",
+   "yield": 340,
+   "portions": [
+    [
+     "1 paratha",
+     57
+    ]
+   ],
+   "notes": "Whole wheat dough folded with ghee into layers and cooked on a griddle with oil. Makes 6 parathas of 40 g atta each.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     240,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     150,
+     null,
+     ""
+    ],
+    [
+     "Ghee (layers)",
+     18,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Oil (griddle)",
+     24,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Plain paratha"
+  },
+  {
+   "name": "Aloo paratha",
+   "cat": "Breads",
+   "al": "parantha potato aloo paratha alu paratha aloo ka paratha alu parotta stuffed paratha",
+   "yield": 690,
+   "portions": [
+    [
+     "1 medium paratha",
+     138
+    ]
+   ],
+   "notes": "Whole wheat dough stuffed with spiced mashed potato and cooked on a griddle with oil and a little ghee. Makes 5.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     250,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     160,
+     null,
+     ""
+    ],
+    [
+     "Potato (boiled, mashed)",
+     350,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Oil (griddle)",
+     35,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ]
+   ],
+   "replaces": "Aloo paratha"
+  },
+  {
+   "name": "Paneer paratha",
+   "cat": "Breads",
+   "al": "parantha paneer paratha paneer ka paratha cottage cheese paratha stuffed paratha",
+   "yield": 600,
+   "portions": [
+    [
+     "1 medium paratha",
+     120
+    ]
+   ],
+   "notes": "Whole wheat dough stuffed with grated paneer, onion, chili and coriander, cooked on a griddle with oil and ghee. Makes 5. Queso fresco is used for paneer.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     250,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     160,
+     null,
+     ""
+    ],
+    [
+     "Paneer",
+     200,
+     172223,
+     "Cheese, fresh, queso fresco",
+     "paneer is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"
+    ],
+    [
+     "Onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Oil (griddle)",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ]
+   ],
+   "replaces": "Paneer paratha"
+  },
+  {
+   "name": "Gobi / mooli paratha",
+   "cat": "Breads",
+   "al": "parantha cauliflower radish gobi paratha gobhi paratha mooli paratha muli paratha stuffed paratha",
+   "yield": 560,
+   "portions": [
+    [
+     "1 medium paratha",
+     112
+    ]
+   ],
+   "notes": "Whole wheat dough stuffed with grated, squeezed cauliflower, chili and coriander, cooked on a griddle with oil. Makes 5; mooli (radish) paratha comes out almost the same.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     250,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     140,
+     null,
+     ""
+    ],
+    [
+     "Cauliflower (or radish), grated",
+     300,
+     169986,
+     "Cauliflower, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Ajwain",
+     2,
+     170923,
+     "Spices, cumin seed",
+     "ajwain is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Oil (griddle)",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Gobi / mooli paratha"
+  },
+  {
+   "name": "Thepla",
+   "cat": "Breads",
+   "al": "methi thepla thepla gujarati thepla methi na thepla",
+   "yield": 360,
+   "portions": [
+    [
+     "1 thepla",
+     36
+    ],
+    [
+     "2 theplas",
+     72
+    ]
+   ],
+   "notes": "Whole wheat and gram flour dough with fenugreek leaves, yogurt, spices and oil, rolled thin and cooked on a griddle with oil. Makes 10. Spinach stands in for fresh fenugreek leaves.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     200,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Besan (gram flour)",
+     30,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Fenugreek leaves (methi)",
+     60,
+     168462,
+     "Spinach, raw",
+     "fresh fenugreek leaves are not in SR Legacy; spinach is used"
+    ],
+    [
+     "Yogurt (dahi)",
+     40,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Oil (dough)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Oil (griddle)",
+     25,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Ajwain",
+     2,
+     170923,
+     "Spices, cumin seed",
+     "ajwain is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Water",
+     70,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Thepla"
+  },
+  {
+   "name": "Puri",
+   "cat": "Breads",
+   "al": "poori puri atta puri wheat poori pooris",
+   "yield": 310,
+   "portions": [
+    [
+     "1 puri",
+     26
+    ],
+    [
+     "2 puris",
+     52
+    ]
+   ],
+   "notes": "Small whole wheat puris deep-fried in oil; only the oil absorbed is counted. Makes 12.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     200,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Oil (dough)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     55,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Puri"
+  },
+  {
+   "name": "Bhatura",
+   "cat": "Breads",
+   "al": "bhature bhatura bhatoora chole bhature bread",
+   "yield": 430,
+   "portions": [
+    [
+     "1 bhatura",
+     86
+    ]
+   ],
+   "notes": "Maida dough leavened with yogurt and a pinch of soda, rolled and deep-fried; only the oil absorbed is counted. Makes 5.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     250,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Semolina (suji / rava)",
+     20,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Yogurt (dahi)",
+     60,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Oil (dough)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Baking soda",
+     2,
+     175040,
+     "Leavening agents, baking soda"
+    ],
+    [
+     "Water",
+     70,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Bhatura"
+  },
+  {
+   "name": "Naan (plain, restaurant)",
+   "cat": "Breads",
+   "al": "nan naan plain naan tandoori naan",
+   "yield": 440,
+   "portions": [
+    [
+     "1 piece",
+     88
+    ]
+   ],
+   "notes": "Restaurant-style naan: maida dough with yogurt, milk and yeast, baked in a tandoor. Makes 5. Restaurant naans vary in size.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     300,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Yogurt (dahi)",
+     60,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Whole milk",
+     60,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Sugar",
+     6,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Dry yeast",
+     4,
+     175043,
+     "Leavening agents, yeast, baker's, active dry"
+    ],
+    [
+     "Water",
+     90,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Naan (plain, restaurant)"
+  },
+  {
+   "name": "Garlic butter naan",
+   "cat": "Breads",
+   "al": "nan garlic garlic naan garlic butter naan lehsun naan",
+   "yield": 480,
+   "portions": [
+    [
+     "1 piece",
+     96
+    ]
+   ],
+   "notes": "Restaurant-style naan topped with chopped garlic and coriander, brushed with butter after baking. Makes 5.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     300,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Yogurt (dahi)",
+     60,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Whole milk",
+     60,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Sugar",
+     6,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Dry yeast",
+     4,
+     175043,
+     "Leavening agents, yeast, baker's, active dry"
+    ],
+    [
+     "Water",
+     90,
+     null,
+     ""
+    ],
+    [
+     "Garlic",
+     20,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Butter",
+     40,
+     173410,
+     "Butter, salted"
+    ]
+   ],
+   "replaces": "Garlic butter naan"
+  },
+  {
+   "name": "Butter naan",
+   "cat": "Breads",
+   "al": "naan butter butter naan makhani naan nan",
+   "yield": 475,
+   "portions": [
+    [
+     "1 piece",
+     95
+    ]
+   ],
+   "notes": "Restaurant-style naan brushed with 8 g of butter after baking. Makes 5.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     300,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Yogurt (dahi)",
+     60,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Whole milk",
+     60,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Sugar",
+     6,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Dry yeast",
+     4,
+     175043,
+     "Leavening agents, yeast, baker's, active dry"
+    ],
+    [
+     "Water",
+     90,
+     null,
+     ""
+    ],
+    [
+     "Butter",
+     40,
+     173410,
+     "Butter, salted"
+    ]
+   ],
+   "replaces": "Butter naan"
+  },
+  {
+   "name": "Tandoori roti",
+   "cat": "Breads",
+   "al": "tandoori roti tandoor roti tandoori chapati",
+   "yield": 395,
+   "portions": [
+    [
+     "1 roti",
+     56
+    ]
+   ],
+   "notes": "Whole wheat dough slapped on the wall of a tandoor and baked, no fat. Makes 7 of about 43 g atta.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     300,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     190,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Tandoori roti"
+  },
+  {
+   "name": "Plain dosa",
+   "cat": "Breads",
+   "al": "dosai dosa plain dosa sada dosa dose dosai thosai",
+   "yield": 650,
+   "portions": [
+    [
+     "1 dosa",
+     65
+    ],
+    [
+     "2 dosas",
+     130
+    ]
+   ],
+   "notes": "Fermented rice and urad dal batter spread thin on a griddle with a little oil. Makes 10 home-size dosas.",
+   "ing": [
+    [
+     "Rice (dosa rice), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Urad dal",
+     100,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Fenugreek seeds (methi dana)",
+     5,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Water (soaking and grinding)",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Oil (griddle)",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Plain dosa"
+  },
+  {
+   "name": "Masala dosa (restaurant)",
+   "cat": "Breads",
+   "al": "dosai masala dosa masale dose aloo dosa",
+   "yield": 1450,
+   "portions": [
+    [
+     "1 large",
+     242
+    ]
+   ],
+   "notes": "Large crisp dosa cooked with ghee and filled with potato-onion masala, restaurant style. Makes 6. Sambar and chutney are not included.",
+   "ing": [
+    [
+     "Rice (dosa rice), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Urad dal",
+     100,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Fenugreek seeds (methi dana)",
+     5,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Water (soaking and grinding)",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Ghee or oil (griddle)",
+     60,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Potato (masala)",
+     600,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     150,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil (masala)",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     3,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Chana dal",
+     10,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Water (masala)",
+     50,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Masala dosa (restaurant)"
+  },
+  {
+   "name": "Mysore masala dosa",
+   "cat": "Breads",
+   "al": "dosa mysore masala dosa mysore masale dose red chutney dosa",
+   "yield": 1530,
+   "portions": [
+    [
+     "1 (restaurant)",
+     255
+    ]
+   ],
+   "notes": "Large dosa spread with a red chili-garlic chutney and butter, filled with potato masala, restaurant style. Makes 6. Sambar and chutney on the side are not included.",
+   "ing": [
+    [
+     "Rice (dosa rice), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Urad dal",
+     100,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Fenugreek seeds (methi dana)",
+     5,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Water (soaking and grinding)",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Ghee or oil (griddle)",
+     50,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Potato (masala)",
+     600,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     150,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil (masala)",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     3,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Chana dal",
+     10,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Water (masala)",
+     50,
+     null,
+     ""
+    ],
+    [
+     "Dry red chilies (chutney)",
+     10,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Chana dal (chutney)",
+     20,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Onion (chutney)",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil (chutney)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Butter",
+     30,
+     173410,
+     "Butter, salted"
+    ]
+   ],
+   "replaces": "Mysore masala dosa"
+  },
+  {
+   "name": "Idli",
+   "cat": "Breads",
+   "al": "idly idli idlis iddli steamed rice cake",
+   "yield": 980,
+   "portions": [
+    [
+     "1 idli",
+     39
+    ],
+    [
+     "2 idlis",
+     78
+    ]
+   ],
+   "notes": "Fermented batter of parboiled rice and urad dal (3:1), steamed. Makes about 25.",
+   "ing": [
+    [
+     "Idli rice (parboiled), raw",
+     300,
+     169758,
+     "Rice, white, long-grain, parboiled, unenriched, dry"
+    ],
+    [
+     "Urad dal",
+     100,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Water (soaking and grinding)",
+     600,
+     null,
+     ""
+    ],
+    [
+     "Oil (greasing)",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Idli"
+  },
+  {
+   "name": "Uttapam",
+   "cat": "Breads",
+   "al": "uthappam uttapam oothappam uttappa onion uttapam",
+   "yield": 950,
+   "portions": [
+    [
+     "1 uttapam",
+     119
+    ]
+   ],
+   "notes": "Thick fermented rice-urad dosa topped with onion, tomato, chili and coriander, cooked with oil. Makes 8.",
+   "ing": [
+    [
+     "Rice (dosa rice), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Urad dal",
+     100,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Fenugreek seeds (methi dana)",
+     3,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Water (soaking and grinding)",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     150,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     100,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Oil (griddle)",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Uttapam"
+  },
+  {
+   "name": "Missi roti",
+   "cat": "Breads",
+   "al": "besan roti missi roti missi rotti gram flour roti punjabi",
+   "yield": 390,
+   "portions": [
+    [
+     "1 roti",
+     65
+    ]
+   ],
+   "notes": "Half whole wheat, half gram flour dough with onion, chili, coriander and ajwain, cooked on a griddle and brushed with ghee. Makes 6 of 45 g flour.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     135,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Besan (gram flour)",
+     135,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Onion",
+     40,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Ajwain",
+     2,
+     170923,
+     "Spices, cumin seed",
+     "ajwain is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Oil (dough)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     12,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Water",
+     150,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Missi roti"
+  },
+  {
+   "name": "Makki di roti",
+   "cat": "Breads",
+   "al": "makki ki roti maize corn makki di roti makki roti makai roti corn roti",
+   "yield": 400,
+   "portions": [
+    [
+     "1 roti",
+     67
+    ]
+   ],
+   "notes": "Maize flour kneaded with hot water, patted by hand, cooked on a griddle and topped with ghee. Makes 6 of 45 g flour.",
+   "ing": [
+    [
+     "Makki atta (maize flour)",
+     270,
+     169697,
+     "Cornmeal, whole-grain, yellow",
+     "whole-grain yellow cornmeal"
+    ],
+    [
+     "Water",
+     220,
+     null,
+     ""
+    ],
+    [
+     "Ghee",
+     30,
+     173412,
+     "Butter oil, anhydrous"
+    ]
+   ],
+   "replaces": "Makki di roti"
+  },
+  {
+   "name": "Bajra roti",
+   "cat": "Breads",
+   "al": "bajre ki roti bhakri millet bajra roti bajra bhakri bajri no rotlo bajra rotla pearl millet",
+   "yield": 320,
+   "portions": [
+    [
+     "1 roti",
+     53
+    ]
+   ],
+   "notes": "Pearl millet flour kneaded with warm water, patted by hand and cooked on a griddle, no fat. Makes 6 of 40 g flour.",
+   "ing": [
+    [
+     "Bajra flour (pearl millet)",
+     240,
+     172023,
+     "Millet flour"
+    ],
+    [
+     "Water",
+     170,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Bajra roti"
+  },
+  {
+   "name": "Jowar roti / bhakri",
+   "cat": "Breads",
+   "al": "jowar bhakri sorghum millet jowar roti jolada rotti jonna rotte jowar bhakar",
+   "yield": 320,
+   "portions": [
+    [
+     "1 roti",
+     53
+    ]
+   ],
+   "notes": "Sorghum flour kneaded with hot water, patted by hand and cooked on a griddle, no fat. Makes 6 of 40 g flour.",
+   "ing": [
+    [
+     "Jowar flour",
+     240,
+     168943,
+     "Sorghum flour, whole-grain"
+    ],
+    [
+     "Water",
+     180,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Jowar roti / bhakri"
+  },
+  {
+   "name": "Ragi roti",
+   "cat": "Breads",
+   "al": "nachni finger millet ragi roti ragi rotti nachni bhakri mandua roti",
+   "yield": 400,
+   "portions": [
+    [
+     "1 roti",
+     67
+    ]
+   ],
+   "notes": "Ragi flour with onion, chili and coriander, patted thin and cooked on a griddle with a little oil. Makes 6 of 40 g flour. Millet flour stands in for ragi.",
+   "ing": [
+    [
+     "Ragi flour",
+     240,
+     172023,
+     "Millet flour",
+     "SR Legacy has no finger millet; millet flour is used, which reads about 15% higher in calories than ragi"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Oil",
+     12,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water",
+     200,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Ragi roti"
+  },
+  {
+   "name": "Methi paratha",
+   "cat": "Breads",
+   "al": "parantha fenugreek methi paratha methi parantha",
+   "yield": 370,
+   "portions": [
+    [
+     "1 paratha",
+     62
+    ]
+   ],
+   "notes": "Whole wheat dough with chopped fenugreek leaves and spices, cooked on a griddle with oil. Makes 6. Spinach stands in for fresh fenugreek leaves.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     240,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Fenugreek leaves (methi)",
+     80,
+     168462,
+     "Spinach, raw",
+     "fresh fenugreek leaves are not in SR Legacy; spinach is used"
+    ],
+    [
+     "Oil (dough)",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Oil (griddle)",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ajwain",
+     2,
+     170923,
+     "Spices, cumin seed",
+     "ajwain is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Red chili powder",
+     2,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Water",
+     120,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Methi paratha"
+  },
+  {
+   "name": "Egg paratha",
+   "cat": "Breads",
+   "al": "anda parantha egg paratha anda paratha egg parotta dimer paratha",
+   "yield": 640,
+   "portions": [
+    [
+     "1 paratha",
+     128
+    ]
+   ],
+   "notes": "Whole wheat paratha cooked on a griddle with a beaten egg, onion and chili spread inside. Makes 5, one egg each.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     250,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     155,
+     null,
+     ""
+    ],
+    [
+     "Eggs",
+     250,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Oil (griddle)",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Egg paratha"
+  },
+  {
+   "name": "Laccha paratha (restaurant)",
+   "cat": "Breads",
+   "al": "lachha parantha laccha paratha lachha paratha lachedar paratha",
+   "yield": 380,
+   "portions": [
+    [
+     "1 paratha",
+     76
+    ]
+   ],
+   "notes": "Restaurant-style layered paratha of wheat and maida, pleated with ghee and cooked with ghee. Makes 5.",
+   "ing": [
+    [
+     "Whole wheat flour (atta)",
+     150,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Maida (all-purpose flour)",
+     100,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Ghee (layers)",
+     40,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Ghee (griddle)",
+     20,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Water",
+     150,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Laccha paratha (restaurant)"
+  },
+  {
+   "name": "Kerala parotta",
+   "cat": "Breads",
+   "al": "malabar paratha porotta kerala parotta barotta parotta malabar parotta",
+   "yield": 760,
+   "portions": [
+    [
+     "1 parotta",
+     84
+    ]
+   ],
+   "notes": "Maida dough with milk, sugar and plenty of oil, stretched thin, coiled and cooked on a griddle with oil. Makes 9.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     500,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Whole milk",
+     50,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     10,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Oil (dough and coiling)",
+     60,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Oil (griddle)",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water",
+     230,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Kerala parotta"
+  },
+  {
+   "name": "Kulcha (plain)",
+   "cat": "Breads",
+   "al": "kulcha plain kulcha matar kulcha bread",
+   "yield": 470,
+   "portions": [
+    [
+     "1 kulcha",
+     78
+    ]
+   ],
+   "notes": "Soft maida bread leavened with yogurt and baking powder, cooked on a griddle or in a tandoor and brushed with butter. Makes 6.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     300,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Yogurt (dahi)",
+     80,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Whole milk",
+     60,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Baking powder",
+     4,
+     172803,
+     "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
+    ],
+    [
+     "Baking soda",
+     1,
+     175040,
+     "Leavening agents, baking soda"
+    ],
+    [
+     "Sugar",
+     6,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Water",
+     60,
+     null,
+     ""
+    ],
+    [
+     "Butter",
+     15,
+     173410,
+     "Butter, salted"
+    ]
+   ],
+   "replaces": "Kulcha (plain)"
+  },
+  {
+   "name": "Amritsari kulcha (stuffed)",
+   "cat": "Breads",
+   "al": "aloo kulcha amritsari kulcha amritsari aloo kulcha stuffed kulcha",
+   "yield": 820,
+   "portions": [
+    [
+     "1 kulcha",
+     164
+    ]
+   ],
+   "notes": "Maida dough stuffed with spiced potato and onion, baked in a tandoor and finished with butter. Makes 5.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     300,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Yogurt (dahi)",
+     60,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Water",
+     90,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Baking powder",
+     3,
+     172803,
+     "Leavening agents, baking powder, double-acting, sodium aluminum sulfate"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Potato (boiled)",
+     400,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     10,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Butter",
+     40,
+     173410,
+     "Butter, salted"
+    ]
+   ],
+   "replaces": "Amritsari kulcha (stuffed)"
+  },
+  {
+   "name": "Rumali roti",
+   "cat": "Breads",
+   "al": "roomali rumali roti roomali roti handkerchief roti",
+   "yield": 290,
+   "portions": [
+    [
+     "1 roti",
+     48
+    ]
+   ],
+   "notes": "Very thin roti of maida and a little atta with milk and oil, cooked on an upturned kadai. Makes 6.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     150,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Whole wheat flour (atta)",
+     50,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Whole milk",
+     30,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Water",
+     110,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Rumali roti"
+  },
+  {
+   "name": "Luchi",
+   "cat": "Breads",
+   "al": "poori bengali luchi loochi lucchi maida puri bengali puri",
+   "yield": 370,
+   "portions": [
+    [
+     "2 luchis",
+     37
+    ],
+    [
+     "1 luchi",
+     18.5
+    ]
+   ],
+   "notes": "Bengali maida puris made with a ghee shortening and deep-fried in oil; only the oil absorbed is counted. Makes 20 small luchis.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     250,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Ghee (moyan)",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Water",
+     120,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying)",
+     70,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Luchi"
+  },
+  {
+   "name": "Puran poli",
+   "cat": "Breads",
+   "al": "holige obbattu puran poli puranpoli bobbatlu bakshalu holige sweet flatbread",
+   "yield": 880,
+   "portions": [
+    [
+     "1 poli",
+     110
+    ]
+   ],
+   "notes": "Thin maida and wheat dough stuffed with cooked chana dal and jaggery, cooked on a griddle and served with ghee. Makes 8. Brown sugar stands in for jaggery.",
+   "ing": [
+    [
+     "Maida (all-purpose flour)",
+     150,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Whole wheat flour (atta)",
+     50,
+     168893,
+     "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Oil (dough)",
+     20,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Water (dough)",
+     110,
+     null,
+     ""
+    ],
+    [
+     "Chana dal",
+     200,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Water (cooking the dal, mostly evaporated or drained)",
+     400,
+     null,
+     ""
+    ],
+    [
+     "Jaggery",
+     200,
+     168833,
+     "Sugars, brown",
+     "jaggery (gur) is not in SR Legacy; brown sugar is used"
+    ],
+    [
+     "Cardamom",
+     2,
+     170919,
+     "Spices, cardamom"
+    ],
+    [
+     "Ghee",
+     40,
+     173412,
+     "Butter oil, anhydrous"
+    ]
+   ],
+   "replaces": "Puran poli"
+  },
+  {
+   "name": "Rava dosa",
+   "cat": "Breads",
+   "al": "rawa sooji dosa rava dosa rava dosai onion rava dosa suji dosa",
+   "yield": 430,
+   "portions": [
+    [
+     "1 dosa",
+     72
+    ]
+   ],
+   "notes": "Thin batter of semolina, rice flour and a little maida with onion, chili, ginger and pepper, poured on a hot griddle and crisped with oil. Makes 6.",
+   "ing": [
+    [
+     "Semolina (suji / rava)",
+     100,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Rice flour",
+     100,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Maida (all-purpose flour)",
+     30,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Water",
+     400,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Black pepper",
+     2,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Oil (griddle)",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Rava dosa"
+  },
+  {
+   "name": "Set dosa",
+   "cat": "Breads",
+   "al": "dosa set dosa set dose sponge dosa",
+   "yield": 820,
+   "portions": [
+    [
+     "2 pieces",
+     109
+    ],
+    [
+     "1 piece",
+     55
+    ]
+   ],
+   "notes": "Thick, spongy dosas from a fermented batter of rice, urad dal, poha and fenugreek, cooked on one side with a little oil. Makes 15.",
+   "ing": [
+    [
+     "Rice (dosa rice), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Urad dal",
+     75,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Poha (flattened rice)",
+     50,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "flattened rice is not in SR Legacy; raw long-grain rice has nearly the same composition"
+    ],
+    [
+     "Fenugreek seeds (methi dana)",
+     3,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Water (soaking and grinding)",
+     550,
+     null,
+     ""
+    ],
+    [
+     "Oil (griddle)",
+     25,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Set dosa"
+  },
+  {
+   "name": "Neer dosa",
+   "cat": "Breads",
+   "al": "dosa neer dosa neer dose neer dosai mangalorean rice crepe",
+   "yield": 480,
+   "portions": [
+    [
+     "2 pieces",
+     64
+    ],
+    [
+     "1 piece",
+     32
+    ]
+   ],
+   "notes": "Thin, unfermented batter of soaked rice and coconut, poured on an oiled griddle. Makes 15.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Fresh coconut, grated",
+     50,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Water (soaking and batter)",
+     600,
+     null,
+     ""
+    ],
+    [
+     "Oil (griddle)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Neer dosa"
+  },
+  {
+   "name": "Pesarattu",
+   "cat": "Breads",
+   "al": "moong dosa green gram pesarattu pesarattu dosa pesara dosa andhra",
+   "yield": 490,
+   "portions": [
+    [
+     "1 pesarattu",
+     82
+    ]
+   ],
+   "notes": "Batter of soaked whole green moong with a little rice, ginger, chili and cumin, spread thin, topped with onion and cooked with oil. Makes 6.",
+   "ing": [
+    [
+     "Whole green moong",
+     200,
+     174256,
+     "Mung beans, mature seeds, raw",
+     "whole mung beans used for split moong dal"
+    ],
+    [
+     "Rice, raw (basmati or other long-grain)",
+     30,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Onion",
+     80,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Water",
+     300,
+     null,
+     ""
+    ],
+    [
+     "Oil (griddle)",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Pesarattu"
+  },
+  {
+   "name": "Rava idli",
+   "cat": "Breads",
+   "al": "sooji idli rava idli rawa idli suji idli semolina idli",
+   "yield": 540,
+   "portions": [
+    [
+     "2 pieces",
+     90
+    ],
+    [
+     "1 piece",
+     45
+    ]
+   ],
+   "notes": "Semolina roasted in ghee and oil with mustard, chana dal, cashews and carrot, mixed with yogurt and a pinch of soda, then steamed. Makes 12.",
+   "ing": [
+    [
+     "Semolina (suji / rava)",
+     200,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Yogurt (dahi)",
+     200,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Water",
+     80,
+     null,
+     ""
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Chana dal",
+     10,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Cashews",
+     10,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Carrot",
+     40,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Baking soda",
+     2,
+     175040,
+     "Leavening agents, baking soda"
+    ]
+   ],
+   "replaces": "Rava idli"
+  },
+  {
+   "name": "Appam",
+   "cat": "Breads",
+   "al": "hoppers appam palappam vellayappam kerala appam",
+   "yield": 600,
+   "portions": [
+    [
+     "1 appam",
+     50
+    ]
+   ],
+   "notes": "Fermented batter of rice, coconut and a little cooked rice with sugar and yeast, cooked in a curved appam pan. Makes 12.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     250,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Fresh coconut, grated",
+     80,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Cooked rice",
+     40,
+     168878,
+     "Rice, white, long-grain, regular, enriched, cooked"
+    ],
+    [
+     "Sugar",
+     15,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Dry yeast",
+     2,
+     175043,
+     "Leavening agents, yeast, baker's, active dry"
+    ],
+    [
+     "Water",
+     330,
+     null,
+     ""
+    ],
+    [
+     "Oil (pan)",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Appam"
+  },
+  {
+   "name": "Idiyappam",
+   "cat": "Breads",
+   "al": "string hoppers sevai idiyappam idiappam nool puttu noolappam",
+   "yield": 460,
+   "portions": [
+    [
+     "3 pieces",
+     115
+    ],
+    [
+     "1 piece",
+     38
+    ]
+   ],
+   "notes": "Rice flour dough made with boiling water, pressed into thin strings and steamed. Makes 12.",
+   "ing": [
+    [
+     "Rice flour",
+     200,
+     169714,
+     "Rice flour, white, unenriched"
+    ],
+    [
+     "Water",
+     280,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     5,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Idiyappam"
+  },
+  {
+   "name": "Paniyaram",
+   "cat": "Breads",
+   "al": "paddu appe kuzhi paniyaram kuzhi paniyaram guliyappa gunta ponganalu",
+   "yield": 640,
+   "portions": [
+    [
+     "6 pieces",
+     107
+    ],
+    [
+     "1 piece",
+     18
+    ]
+   ],
+   "notes": "Fermented idli batter with onion, chili and a mustard-chana dal tempering, cooked in a paniyaram pan with oil. Makes 36.",
+   "ing": [
+    [
+     "Idli rice (parboiled), raw",
+     200,
+     169758,
+     "Rice, white, long-grain, parboiled, unenriched, dry"
+    ],
+    [
+     "Urad dal",
+     65,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Fenugreek seeds (methi dana)",
+     2,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Water (soaking and grinding)",
+     350,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Chana dal",
+     5,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Oil",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Paniyaram"
+  },
+  {
+   "name": "Moong dal cheela",
+   "cat": "Breads",
+   "al": "chilla pudla moong moong dal cheela moong dal chilla moong chilla",
+   "yield": 440,
+   "portions": [
+    [
+     "2 pieces",
+     110
+    ],
+    [
+     "1 piece",
+     55
+    ]
+   ],
+   "notes": "Batter of soaked yellow moong dal with ginger and chili, topped with onion and coriander and cooked on a griddle with oil. Makes 8.",
+   "ing": [
+    [
+     "Moong dal",
+     160,
+     174256,
+     "Mung beans, mature seeds, raw",
+     "whole mung beans used for split moong dal"
+    ],
+    [
+     "Water",
+     250,
+     null,
+     ""
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Onion",
+     50,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Oil",
+     28,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Moong dal cheela"
+  },
+  {
+   "name": "Besan cheela",
+   "cat": "Breads",
+   "al": "chilla pudla gram flour besan cheela besan chilla besan pudla tomato omelette",
+   "yield": 450,
+   "portions": [
+    [
+     "2 pieces",
+     112
+    ],
+    [
+     "1 piece",
+     56
+    ]
+   ],
+   "notes": "Gram flour batter with onion, tomato, chili, coriander and ajwain, cooked on a griddle with oil. Makes 8.",
+   "ing": [
+    [
+     "Besan (gram flour)",
+     160,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water",
+     220,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     50,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Ajwain",
+     1,
+     170923,
+     "Spices, cumin seed",
+     "ajwain is not in SR Legacy; counted as cumin seed"
+    ],
+    [
+     "Turmeric",
+     1,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Oil",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ]
+   ],
+   "replaces": "Besan cheela"
+  },
+  {
+   "name": "White basmati rice",
+   "cat": "Rice & grains",
+   "al": "chawal rice plain basmati rice steamed rice bhat bhaat sadam annam plain rice white rice",
+   "yield": 560,
+   "portions": [
+    [
+     "1 cup cooked",
+     160
+    ],
+    [
+     "1 katori",
+     120
+    ]
+   ],
+   "notes": "Long-grain rice cooked by the absorption method, no fat. 200 g raw rice gives about 560 g cooked.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water",
+     520,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "White basmati rice"
+  },
+  {
+   "name": "Brown rice",
+   "cat": "Rice & grains",
+   "al": "chawal brown rice brown chawal",
+   "yield": 600,
+   "portions": [
+    [
+     "1 cup cooked",
+     195
+    ]
+   ],
+   "notes": "Long-grain brown rice cooked by the absorption method, no fat. 200 g raw gives about 600 g cooked.",
+   "ing": [
+    [
+     "Brown rice, raw",
+     200,
+     169703,
+     "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Water",
+     600,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Brown rice"
+  },
+  {
+   "name": "Jeera rice",
+   "cat": "Rice & grains",
+   "al": "cumin jeera rice zeera rice jira rice",
+   "yield": 570,
+   "portions": [
+    [
+     "1 cup",
+     160
+    ]
+   ],
+   "notes": "Long-grain rice cooked with cumin seeds and whole spices tempered in ghee.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Ghee",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cumin seeds",
+     5,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     2,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     500,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Jeera rice"
+  },
+  {
+   "name": "Veg pulao",
+   "cat": "Rice & grains",
+   "al": "pulav pilaf veg pulao vegetable pulao veg pulav tarkari pulao",
+   "yield": 860,
+   "portions": [
+    [
+     "1 cup",
+     170
+    ]
+   ],
+   "notes": "Long-grain rice cooked with carrot, beans, peas and onion in oil and ghee with whole spices.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Carrot",
+     60,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "French beans",
+     60,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Green peas",
+     60,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     3,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     480,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Veg pulao"
+  },
+  {
+   "name": "Chicken biryani (home)",
+   "cat": "Rice & grains",
+   "al": "biriyani chicken biryani murgh biryani home biryani dum biryani",
+   "yield": 1850,
+   "portions": [
+    [
+     "1 plate",
+     300
+    ]
+   ],
+   "notes": "Layered dum biryani: parboiled long-grain rice over chicken marinated in yogurt and spices, with fried onion, mint, saffron milk, oil and ghee. Makes about 6 plates.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     400,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (absorbed by the rice)",
+     750,
+     null,
+     ""
+    ],
+    [
+     "Chicken, curry cut, edible part",
+     600,
+     171052,
+     "Chicken, broilers or fryers, meat only, raw",
+     "skinless chicken meat; bone weight not counted"
+    ],
+    [
+     "Yogurt (dahi)",
+     150,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Onion (fried)",
+     300,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil",
+     60,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     30,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Ginger",
+     20,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     20,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     5,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Mint leaves",
+     10,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Lemon juice",
+     15,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Milk (saffron milk)",
+     50,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ]
+   ],
+   "replaces": "Chicken biryani (home)"
+  },
+  {
+   "name": "Veg biryani",
+   "cat": "Rice & grains",
+   "al": "biriyani veg biryani vegetable biryani subz biryani tarkari biryani",
+   "yield": 1350,
+   "portions": [
+    [
+     "1 cup",
+     180
+    ]
+   ],
+   "notes": "Dum biryani of long-grain rice layered over mixed vegetables cooked in a yogurt-onion masala, with mint, oil and ghee.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (absorbed by the rice)",
+     550,
+     null,
+     ""
+    ],
+    [
+     "Potato",
+     100,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Carrot",
+     80,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "French beans",
+     80,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Green peas",
+     80,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Cauliflower",
+     60,
+     169986,
+     "Cauliflower, raw"
+    ],
+    [
+     "Yogurt (dahi)",
+     100,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Onion (fried)",
+     200,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil",
+     40,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     20,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Red chili powder",
+     4,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     4,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Mint leaves",
+     10,
+     173475,
+     "Spearmint, fresh"
+    ]
+   ],
+   "replaces": "Veg biryani"
+  },
+  {
+   "name": "Rajma chawal",
+   "cat": "Rice & grains",
+   "al": "rajma chawal rajma rice rajma chaawal kidney beans rice",
+   "yield": 1990,
+   "portions": [
+    [
+     "1 plate",
+     398
+    ],
+    [
+     "1 small plate",
+     300
+    ]
+   ],
+   "notes": "Punjabi rajma (kidney beans in onion-tomato masala) served with plain rice. Makes 5 plates of about 230 g rajma and 170 g rice.",
+   "ing": [
+    [
+     "Rajma (red kidney beans), dry",
+     200,
+     173744,
+     "Beans, kidney, red, mature seeds, raw"
+    ],
+    [
+     "Water (rajma)",
+     900,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     150,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     200,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Oil",
+     30,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Coriander powder",
+     3,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     2,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Rice (for the plates), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (rice)",
+     780,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Rajma chawal"
+  },
+  {
+   "name": "Dal chawal",
+   "cat": "Rice & grains",
+   "al": "dal chawal dal rice dal bhat daal chawal arhar dal rice",
+   "yield": 2000,
+   "portions": [
+    [
+     "1 plate",
+     400
+    ],
+    [
+     "1 small plate",
+     300
+    ]
+   ],
+   "notes": "Toor dal with a ghee-cumin tempering, onion and tomato, served with plain rice. Makes 5 plates of about 230 g dal and 170 g rice.",
+   "ing": [
+    [
+     "Toor dal",
+     200,
+     172436,
+     "Pigeon peas (red gram), mature seeds, raw",
+     "whole pigeon peas used for split toor dal"
+    ],
+    [
+     "Water (dal)",
+     950,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     80,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ghee",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Garlic",
+     5,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Rice (for the plates), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (rice)",
+     780,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Dal chawal"
+  },
+  {
+   "name": "Chole bhature",
+   "cat": "Rice & grains",
+   "al": "chole bhature chole bhatura chana bhatura chhole bhature",
+   "yield": 1530,
+   "portions": [
+    [
+     "1 plate (2 bhature)",
+     382
+    ]
+   ],
+   "notes": "Punjabi chole (chickpeas in onion-tomato masala) with deep-fried maida bhature; only the oil absorbed is counted. Makes 4 plates of about 210 g chole and 2 bhature.",
+   "ing": [
+    [
+     "Chickpeas (kabuli chana), dry",
+     200,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Water (chole)",
+     700,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     120,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     160,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Oil (chole)",
+     35,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Coriander powder",
+     3,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     2,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Maida (bhature)",
+     400,
+     168894,
+     "Wheat flour, white, all-purpose, enriched, bleached"
+    ],
+    [
+     "Yogurt (dahi)",
+     100,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Semolina (suji / rava)",
+     30,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Oil (bhatura dough)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Sugar",
+     8,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Baking soda",
+     3,
+     175040,
+     "Leavening agents, baking soda"
+    ],
+    [
+     "Water (bhatura dough)",
+     110,
+     null,
+     ""
+    ],
+    [
+     "Oil absorbed (deep-frying bhature)",
+     80,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ]
+   ],
+   "replaces": "Chole bhature"
+  },
+  {
+   "name": "Khichdi",
+   "cat": "Rice & grains",
+   "al": "khichri khichdi khichadi moong dal khichdi dal khichdi",
+   "yield": 1050,
+   "portions": [
+    [
+     "1 cup",
+     220
+    ]
+   ],
+   "notes": "Rice and yellow moong dal cooked soft with turmeric and a ghee-cumin tempering.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     150,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Moong dal",
+     100,
+     174256,
+     "Mung beans, mature seeds, raw",
+     "whole mung beans used for split moong dal"
+    ],
+    [
+     "Ghee",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Water",
+     900,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Khichdi"
+  },
+  {
+   "name": "Curd rice",
+   "cat": "Rice & grains",
+   "al": "thayir sadam dahi curd rice dahi chawal mosaranna perugu annam thayir sadham",
+   "yield": 1000,
+   "portions": [
+    [
+     "1 cup",
+     220
+    ]
+   ],
+   "notes": "Soft-cooked rice mashed with yogurt and a little milk, tempered with mustard, urad dal, ginger and chili in oil.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     150,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Yogurt (dahi)",
+     300,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Whole milk",
+     100,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Urad dal",
+     5,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ]
+   ],
+   "replaces": "Curd rice"
+  },
+  {
+   "name": "Lemon rice",
+   "cat": "Rice & grains",
+   "al": "chitranna lemon rice nimmakaya pulihora elumichai sadam",
+   "yield": 660,
+   "portions": [
+    [
+     "1 cup",
+     160
+    ]
+   ],
+   "notes": "Cooked rice tossed with lemon juice and a tempering of mustard, peanuts, chana and urad dal, chili and turmeric in oil.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Oil",
+     25,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Peanuts",
+     30,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Chana dal",
+     10,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Urad dal",
+     5,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Lemon juice",
+     40,
+     167747,
+     "Lemon juice, raw"
+    ]
+   ],
+   "replaces": "Lemon rice"
+  },
+  {
+   "name": "Poha",
+   "cat": "Rice & grains",
+   "al": "pohe poha kanda poha batata poha aloo poha chivda poha avalakki",
+   "yield": 500,
+   "portions": [
+    [
+     "1 cup",
+     130
+    ],
+    [
+     "1 plate",
+     250
+    ]
+   ],
+   "notes": "Rinsed flattened rice cooked with onion, potato, peanuts, mustard, turmeric and chili in oil, finished with lemon and coriander. Raw rice stands in for poha.",
+   "ing": [
+    [
+     "Poha (flattened rice)",
+     150,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "flattened rice is not in SR Legacy; raw long-grain rice has nearly the same composition"
+    ],
+    [
+     "Water (absorbed when rinsing)",
+     150,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     100,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Potato",
+     100,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Peanuts",
+     25,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Oil",
+     20,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Lemon juice",
+     15,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ]
+   ],
+   "replaces": "Poha"
+  },
+  {
+   "name": "Upma",
+   "cat": "Rice & grains",
+   "al": "uppit upma rava upma uppittu sooji upma suji upma",
+   "yield": 700,
+   "portions": [
+    [
+     "1 cup",
+     200
+    ]
+   ],
+   "notes": "Roasted semolina cooked in water with onion, carrot, peas and a mustard, urad and chana dal tempering in oil and a little ghee.",
+   "ing": [
+    [
+     "Semolina (suji / rava)",
+     150,
+     168933,
+     "Semolina, unenriched"
+    ],
+    [
+     "Water",
+     450,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     80,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Carrot",
+     25,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green peas",
+     25,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Oil",
+     20,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Urad dal",
+     5,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Chana dal",
+     5,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ]
+   ],
+   "replaces": "Upma"
+  },
+  {
+   "name": "Oats (cooked with water)",
+   "cat": "Rice & grains",
+   "al": "oatmeal oats porridge oats cooked with water dalia oats",
+   "yield": 234,
+   "portions": [
+    [
+     "1 cup",
+     234
+    ]
+   ],
+   "notes": "Rolled oats simmered in water, no milk or sugar. 40 g of oats makes one cup.",
+   "ing": [
+    [
+     "Rolled oats",
+     40,
+     173904,
+     "Cereals, oats, regular and quick, not fortified, dry"
+    ],
+    [
+     "Water",
+     250,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Oats (cooked with water)"
+  },
+  {
+   "name": "Daliya (broken wheat)",
+   "cat": "Rice & grains",
+   "al": "dalia daliya broken wheat namkeen daliya lapsi wheat porridge",
+   "yield": 460,
+   "portions": [
+    [
+     "1 cup cooked",
+     200
+    ]
+   ],
+   "notes": "Broken wheat cooked in water with onion and peas and a teaspoon of ghee with cumin. Bulgur is used for broken wheat.",
+   "ing": [
+    [
+     "Broken wheat (daliya)",
+     100,
+     170688,
+     "Bulgur, dry",
+     "bulgur is used for broken wheat"
+    ],
+    [
+     "Water",
+     420,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     40,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Green peas",
+     30,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cumin seeds",
+     1,
+     170923,
+     "Spices, cumin seed"
+    ]
+   ],
+   "replaces": "Daliya (broken wheat)"
+  },
+  {
+   "name": "Egg biryani",
+   "cat": "Rice & grains",
+   "al": "anda biryani egg biryani muttai biryani egg biriyani",
+   "yield": 1800,
+   "portions": [
+    [
+     "1 plate",
+     360
+    ]
+   ],
+   "notes": "Long-grain rice layered with boiled eggs in an onion-tomato-yogurt masala, cooked on dum with oil and ghee. Makes 5 plates, about 1.5 eggs each.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     400,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (absorbed by the rice)",
+     750,
+     null,
+     ""
+    ],
+    [
+     "Eggs (8, boiled)",
+     400,
+     171287,
+     "Egg, whole, raw, fresh"
+    ],
+    [
+     "Onion (fried)",
+     300,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Yogurt (dahi)",
+     100,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Tomato",
+     100,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Oil",
+     60,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     20,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     5,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Mint leaves",
+     10,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ]
+   ],
+   "replaces": "Egg biryani"
+  },
+  {
+   "name": "Paneer biryani",
+   "cat": "Rice & grains",
+   "al": "paneer biryani paneer biriyani cottage cheese biryani",
+   "yield": 1850,
+   "portions": [
+    [
+     "1 plate",
+     370
+    ]
+   ],
+   "notes": "Long-grain rice layered over paneer in a yogurt-onion-tomato masala with cashews, cooked on dum with oil and ghee. Makes 5 plates. Queso fresco is used for paneer.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     400,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (absorbed by the rice)",
+     750,
+     null,
+     ""
+    ],
+    [
+     "Paneer",
+     300,
+     172223,
+     "Cheese, fresh, queso fresco",
+     "paneer is not in SR Legacy; queso fresco is a similar fresh, pressed milk cheese"
+    ],
+    [
+     "Onion (fried)",
+     250,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Yogurt (dahi)",
+     150,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Tomato",
+     100,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Oil",
+     50,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     25,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cashews",
+     20,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     5,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Mint leaves",
+     10,
+     173475,
+     "Spearmint, fresh"
+    ]
+   ],
+   "replaces": "Paneer biryani"
+  },
+  {
+   "name": "Prawn biryani",
+   "cat": "Rice & grains",
+   "al": "shrimp jhinga prawn biryani chingri biryani royyala biryani eral biryani",
+   "yield": 1850,
+   "portions": [
+    [
+     "1 plate",
+     370
+    ]
+   ],
+   "notes": "Long-grain rice layered over prawns cooked in an onion-tomato-yogurt masala, finished on dum with oil and ghee. Makes 5 plates.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     400,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (absorbed by the rice)",
+     750,
+     null,
+     ""
+    ],
+    [
+     "Prawns, peeled",
+     500,
+     174210,
+     "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)"
+    ],
+    [
+     "Onion (fried)",
+     250,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Yogurt (dahi)",
+     100,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Tomato",
+     150,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Oil",
+     60,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     20,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Ginger",
+     15,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     15,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     5,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Mint leaves",
+     10,
+     173475,
+     "Spearmint, fresh"
+    ],
+    [
+     "Coriander leaves",
+     10,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ],
+    [
+     "Lemon juice",
+     15,
+     167747,
+     "Lemon juice, raw"
+    ]
+   ],
+   "replaces": "Prawn biryani"
+  },
+  {
+   "name": "Tamarind rice / puliyogare",
+   "cat": "Rice & grains",
+   "al": "pulihora puliyodarai tamarind rice puliyogare puli sadam puliyogre",
+   "yield": 700,
+   "portions": [
+    [
+     "1 cup",
+     160
+    ]
+   ],
+   "notes": "Cooked rice mixed with a tamarind paste cooked down in sesame oil with peanuts, chana and urad dal, mustard, fenugreek, sesame, chili and a little jaggery. Brown sugar stands in for jaggery.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (rice)",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Tamarind",
+     40,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Water (tamarind extract)",
+     100,
+     null,
+     ""
+    ],
+    [
+     "Sesame oil (gingelly)",
+     30,
+     171016,
+     "Oil, sesame, salad or cooking"
+    ],
+    [
+     "Peanuts",
+     30,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Chana dal",
+     10,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Urad dal",
+     10,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Mustard seeds",
+     3,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Fenugreek seeds (methi dana)",
+     2,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Sesame seeds",
+     5,
+     170150,
+     "Seeds, sesame seeds, whole, dried"
+    ],
+    [
+     "Red chili powder",
+     4,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Jaggery",
+     10,
+     168833,
+     "Sugars, brown",
+     "jaggery (gur) is not in SR Legacy; brown sugar is used"
+    ]
+   ],
+   "replaces": "Tamarind rice / puliyogare"
+  },
+  {
+   "name": "Tomato rice",
+   "cat": "Rice & grains",
+   "al": "tomato rice thakkali sadam tomato bath tomato pulao",
+   "yield": 850,
+   "portions": [
+    [
+     "1 cup",
+     170
+    ]
+   ],
+   "notes": "Long-grain rice cooked with a tomato-onion masala in oil and a little ghee with whole spices and chili.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water",
+     480,
+     null,
+     ""
+    ],
+    [
+     "Tomato",
+     250,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Onion",
+     100,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil",
+     25,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     5,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     5,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Green chili",
+     5,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     3,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ]
+   ],
+   "replaces": "Tomato rice"
+  },
+  {
+   "name": "Coconut rice",
+   "cat": "Rice & grains",
+   "al": "coconut rice thengai sadam kobbari annam kayi anna narikel bhat",
+   "yield": 690,
+   "portions": [
+    [
+     "1 cup",
+     160
+    ]
+   ],
+   "notes": "Cooked rice tossed with fresh grated coconut and a tempering of mustard, chana and urad dal, cashews and chili in coconut oil.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water",
+     500,
+     null,
+     ""
+    ],
+    [
+     "Fresh coconut, grated",
+     100,
+     170169,
+     "Nuts, coconut meat, raw"
+    ],
+    [
+     "Coconut oil",
+     20,
+     171412,
+     "Oil, coconut"
+    ],
+    [
+     "Cashews",
+     15,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Chana dal",
+     10,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Urad dal",
+     5,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Green chili",
+     6,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ]
+   ],
+   "replaces": "Coconut rice"
+  },
+  {
+   "name": "Ghee rice",
+   "cat": "Rice & grains",
+   "al": "neychoru ghee rice nei choru ghee bhat ghee pulao",
+   "yield": 600,
+   "portions": [
+    [
+     "1 cup",
+     160
+    ]
+   ],
+   "notes": "Long-grain rice cooked in ghee with fried onion, cashews, raisins and whole spices.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Ghee",
+     35,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Cashews",
+     15,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Raisins",
+     10,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     4,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     480,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Ghee rice"
+  },
+  {
+   "name": "Matar pulao",
+   "cat": "Rice & grains",
+   "al": "peas pulao matar pulao matar chawal green peas pulao motorshutir pulao",
+   "yield": 820,
+   "portions": [
+    [
+     "1 cup",
+     170
+    ]
+   ],
+   "notes": "Long-grain rice cooked with green peas and onion in ghee and oil with cumin and whole spices.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Green peas",
+     150,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Ghee",
+     15,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     3,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     470,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Matar pulao"
+  },
+  {
+   "name": "Kashmiri pulao",
+   "cat": "Rice & grains",
+   "al": "sweet pulao kashmiri pulao kashmiri pulav fruit pulao dry fruit pulao",
+   "yield": 780,
+   "portions": [
+    [
+     "1 cup",
+     170
+    ]
+   ],
+   "notes": "Long-grain rice cooked in ghee and milk with a little sugar, whole spices, cashews, almonds, raisins and apple.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     200,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Ghee",
+     30,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Whole milk",
+     100,
+     171265,
+     "Milk, whole, 3.25% milkfat, with added vitamin D"
+    ],
+    [
+     "Sugar",
+     20,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Cashews",
+     20,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Almonds",
+     15,
+     170567,
+     "Nuts, almonds"
+    ],
+    [
+     "Raisins",
+     25,
+     168165,
+     "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Apple",
+     80,
+     171688,
+     "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     4,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Water",
+     380,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Kashmiri pulao"
+  },
+  {
+   "name": "Bisi bele bath",
+   "cat": "Rice & grains",
+   "al": "bisibelebath bisi bele bath bisi bele huli anna bisibele bhath karnataka",
+   "yield": 1500,
+   "portions": [
+    [
+     "1 cup",
+     220
+    ]
+   ],
+   "notes": "Rice and toor dal cooked with vegetables, tamarind and a roasted spice-coconut powder, finished with a ghee tempering and cashews.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     150,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Toor dal",
+     100,
+     172436,
+     "Pigeon peas (red gram), mature seeds, raw",
+     "whole pigeon peas used for split toor dal"
+    ],
+    [
+     "Carrot",
+     60,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "French beans",
+     60,
+     169961,
+     "Beans, snap, green, raw"
+    ],
+    [
+     "Green peas",
+     50,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Potato",
+     60,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Onion",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tamarind",
+     20,
+     167763,
+     "Tamarinds, raw"
+    ],
+    [
+     "Coriander powder",
+     8,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Chana dal",
+     8,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Urad dal",
+     5,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Red chili powder",
+     5,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Dried coconut",
+     10,
+     170170,
+     "Nuts, coconut meat, dried (desiccated), not sweetened"
+    ],
+    [
+     "Ghee",
+     25,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Oil",
+     10,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Cashews",
+     10,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Water",
+     1100,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Bisi bele bath"
+  },
+  {
+   "name": "Ven pongal",
+   "cat": "Rice & grains",
+   "al": "khara pongal ven pongal ven pongal pongal ghee pongal huggi",
+   "yield": 1050,
+   "portions": [
+    [
+     "1 cup",
+     220
+    ]
+   ],
+   "notes": "Rice and yellow moong dal cooked soft, finished with a ghee tempering of black pepper, cumin, ginger and cashews.",
+   "ing": [
+    [
+     "Rice, raw (basmati or other long-grain)",
+     150,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Moong dal",
+     75,
+     174256,
+     "Mung beans, mature seeds, raw",
+     "whole mung beans used for split moong dal"
+    ],
+    [
+     "Ghee",
+     40,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cashews",
+     15,
+     170162,
+     "Nuts, cashew nuts, raw"
+    ],
+    [
+     "Black pepper",
+     3,
+     170931,
+     "Spices, pepper, black"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Water",
+     900,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Ven pongal"
+  },
+  {
+   "name": "Sabudana khichdi",
+   "cat": "Rice & grains",
+   "al": "sago tapioca sabudana khichdi sabudana khichadi sabu dana vrat fasting",
+   "yield": 520,
+   "portions": [
+    [
+     "1 cup",
+     150
+    ]
+   ],
+   "notes": "Soaked sago pearls stir-fried in ghee with cumin, potato, crushed peanuts, chili, a pinch of sugar and lemon.",
+   "ing": [
+    [
+     "Sabudana (sago pearls)",
+     200,
+     169717,
+     "Tapioca, pearl, dry",
+     "tapioca pearls"
+    ],
+    [
+     "Water (absorbed when soaking)",
+     150,
+     null,
+     ""
+    ],
+    [
+     "Peanuts",
+     60,
+     172430,
+     "Peanuts, all types, raw"
+    ],
+    [
+     "Potato",
+     100,
+     170026,
+     "Potatoes, flesh and skin, raw"
+    ],
+    [
+     "Ghee",
+     25,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Cumin seeds",
+     3,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Green chili",
+     8,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Lemon juice",
+     10,
+     167747,
+     "Lemon juice, raw"
+    ],
+    [
+     "Sugar",
+     5,
+     169655,
+     "Sugars, granulated"
+    ],
+    [
+     "Coriander leaves",
+     5,
+     169997,
+     "Coriander (cilantro) leaves, raw"
+    ]
+   ],
+   "replaces": "Sabudana khichdi"
+  },
+  {
+   "name": "Semiya upma",
+   "cat": "Rice & grains",
+   "al": "vermicelli upma seviyan semiya upma semiya uppittu shavige bath sevai upma",
+   "yield": 640,
+   "portions": [
+    [
+     "1 cup",
+     180
+    ]
+   ],
+   "notes": "Roasted wheat vermicelli cooked in water with onion, carrot, peas and a mustard-urad-chana dal tempering in oil.",
+   "ing": [
+    [
+     "Vermicelli (semiya)",
+     150,
+     168927,
+     "Pasta, dry, unenriched",
+     "wheat vermicelli counted as dry pasta"
+    ],
+    [
+     "Water",
+     350,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     80,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Carrot",
+     50,
+     170393,
+     "Carrots, raw"
+    ],
+    [
+     "Green peas",
+     40,
+     170419,
+     "Peas, green, raw"
+    ],
+    [
+     "Oil",
+     20,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Mustard seeds",
+     2,
+     170929,
+     "Spices, mustard seed, ground"
+    ],
+    [
+     "Urad dal",
+     5,
+     174259,
+     "Mungo beans, mature seeds, raw",
+     "urad (black gram) is listed as mungo beans"
+    ],
+    [
+     "Chana dal",
+     5,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "whole Bengal gram used for split chana dal"
+    ],
+    [
+     "Green chili",
+     6,
+     170497,
+     "Peppers, hot chili, green, raw"
+    ],
+    [
+     "Ginger",
+     5,
+     169231,
+     "Ginger root, raw"
+    ]
+   ],
+   "replaces": "Semiya upma"
+  },
+  {
+   "name": "Kadhi chawal",
+   "cat": "Rice & grains",
+   "al": "kadhi rice kadhi chawal kadi chawal kadhi pakora rice",
+   "yield": 1900,
+   "portions": [
+    [
+     "1 plate",
+     380
+    ]
+   ],
+   "notes": "Punjabi yogurt-gram flour kadhi with a few onion pakoras, served with plain rice. Makes 5 plates; only the oil absorbed by the pakoras is counted.",
+   "ing": [
+    [
+     "Yogurt (dahi)",
+     400,
+     171284,
+     "Yogurt, plain, whole milk"
+    ],
+    [
+     "Besan (kadhi)",
+     60,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Water (kadhi)",
+     600,
+     null,
+     ""
+    ],
+    [
+     "Oil (tempering)",
+     15,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Ghee",
+     10,
+     173412,
+     "Butter oil, anhydrous"
+    ],
+    [
+     "Turmeric",
+     2,
+     172231,
+     "Spices, turmeric, ground"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Fenugreek seeds (methi dana)",
+     2,
+     171324,
+     "Spices, fenugreek seed"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Besan (pakoras)",
+     80,
+     174288,
+     "Chickpea flour (besan)"
+    ],
+    [
+     "Onion (pakoras)",
+     60,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Oil absorbed (pakoras)",
+     25,
+     172370,
+     "Oil, vegetable, soybean, refined",
+     "assumed absorbed"
+    ],
+    [
+     "Rice (for the plates), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (rice)",
+     780,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Kadhi chawal"
+  },
+  {
+   "name": "Chole chawal",
+   "cat": "Rice & grains",
+   "al": "chana rice chole chawal chole rice chana chawal chhole chawal",
+   "yield": 1690,
+   "portions": [
+    [
+     "1 plate",
+     338
+    ]
+   ],
+   "notes": "Punjabi chole (chickpeas in onion-tomato masala) served with plain rice. Makes 5 plates of about 170 g chole and 170 g rice.",
+   "ing": [
+    [
+     "Chickpeas (kabuli chana), dry",
+     200,
+     173756,
+     "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    ],
+    [
+     "Water (chole)",
+     700,
+     null,
+     ""
+    ],
+    [
+     "Onion",
+     120,
+     170000,
+     "Onions, raw"
+    ],
+    [
+     "Tomato",
+     160,
+     170457,
+     "Tomatoes, red, ripe, raw, year round average"
+    ],
+    [
+     "Ginger",
+     10,
+     169231,
+     "Ginger root, raw"
+    ],
+    [
+     "Garlic",
+     10,
+     169230,
+     "Garlic, raw"
+    ],
+    [
+     "Oil (chole)",
+     35,
+     172370,
+     "Oil, vegetable, soybean, refined"
+    ],
+    [
+     "Red chili powder",
+     3,
+     171319,
+     "Spices, chili powder"
+    ],
+    [
+     "Coriander powder",
+     3,
+     170922,
+     "Spices, coriander seed"
+    ],
+    [
+     "Cumin seeds",
+     2,
+     170923,
+     "Spices, cumin seed"
+    ],
+    [
+     "Cardamom, cinnamon, clove",
+     2,
+     170919,
+     "Spices, cardamom",
+     "whole garam masala counted as cardamom"
+    ],
+    [
+     "Rice (for the plates), raw",
+     300,
+     169756,
+     "Rice, white, long-grain, regular, raw, unenriched",
+     "long-grain white rice; basmati is not listed separately"
+    ],
+    [
+     "Water (rice)",
+     780,
+     null,
+     ""
+    ]
+   ],
+   "replaces": "Chole chawal"
+  }
+ ]
+}

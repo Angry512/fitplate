@@ -8,7 +8,15 @@ const OIL_OPTS = [[-1, 'Less'], [0, 'Normal'], [1, '+1 tsp'], [2, '+2 tsp']];
 /* ---------- database ---------- */
 const FOODS = [], byId = {};
 function addFood(o) { o.q = (o.name + ' ' + (o.al || '') + ' ' + o.src).toLowerCase(); FOODS.push(o); byId[o.id] = o; return o; }
-for (const [cat, rows] of Object.entries(window.INDIAN)) rows.forEach(r => addFood({ id: 'in-' + slug(r[0]), name: r[0], k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', al: r[7] || '', src: 'Indian · ' + cat, cat }));
+/* older Indian dishes (data.js, typical estimates). A dish rebuilt as a documented recipe, or pointed at a USDA food, is served by
+   that record under the old id, so diary history, favorites, recents and saved meals keep working (tools/recipes/replacements.json). */
+const DOC = window.RECIPES_DOC || { rows: [], ingredients: [], point: {} }, OLDROW = new Map();
+DOC.rows.forEach(r => (r[11] || []).forEach(o => OLDROW.set(o, null))); Object.keys(DOC.point || {}).forEach(o => OLDROW.set(o, null));
+for (const [cat, rows] of Object.entries(window.INDIAN)) rows.forEach(r => {
+  if (OLDROW.has(r[0])) { OLDROW.set(r[0], { r, cat }); return; }
+  addFood({ id: 'in-' + slug(r[0]), name: r[0], k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', al: r[7] || '', src: 'Indian · ' + cat, cat, est: true });
+});
+const oldWords = o => { const x = OLDROW.get(o); return x ? ' ' + (o + ' ' + (x.r[7] || '')).toLowerCase() : ''; };
 window.RESTAURANTS.forEach(R => {
   R.foods = [];
   R.items.forEach(r => R.foods.push(addFood({ id: R.id + '-' + slug(r[0]), name: r[0], k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', src: R.name, rest: R.id })));
@@ -21,7 +29,9 @@ window.RESTAURANTS.forEach(R => {
 });
 /* USDA generic foods: values per 100 g plus household portions. Unit u = portion index, -1 = 100 g, 'g' = grams. */
 const uom = f => f.ml ? 'ml' : 'g'; // packaged drinks are per 100 ml (1 ml counted as 1 g)
-function unitOf(f, u) { if (u === 'g') return [uom(f), 1]; return (u >= 0 && f.portions[u]) || ['100 ' + uom(f), 100]; }
+const KATORI_STD = 150; // grams in FitPlate's "1 katori" portions; Profile › Household measures sets the size of yours
+const portionG = (d, g) => { const k = +(S.measures && S.measures.katori); return k > 0 && k !== KATORI_STD && /\bkatori\b/i.test(d) && !/\b(small|big|large|mini)\b/i.test(d) ? Math.round(g * k / KATORI_STD) : g; };
+function unitOf(f, u) { if (u === 'g') return [uom(f), 1]; const p = u >= 0 && f.portions[u]; return p ? [p[0], portionG(p[0], p[1])] : ['100 ' + uom(f), 100]; }
 function withUnit(f, u) {
   if (!f.per) return f;
   const [d, g] = unitOf(f, u), m = g / 100;
@@ -36,20 +46,23 @@ if (window.USDA) {
   });
 }
 /* documented recipes (tools/recipes/regional.json): per 100 g of the cooked dish, calculated from USDA SR Legacy ingredients */
-(window.RECIPES_DOC ? window.RECIPES_DOC.rows : []).forEach(([name, k, p, c, f, cat, ps, al, y, notes, ing]) => {
+DOC.rows.forEach(([name, k, p, c, f, cat, ps, al, y, notes, ing, rp]) => {
   if (!window.INDIAN[cat]) window.INDIAN[cat] = [];
-  const o = { id: 'ir-' + slug(name), name, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · ' + cat, cat, al: al + ' recipe', tags: '', doc: { y, notes, ing } };
+  rp = (rp || []).filter(x => OLDROW.get(x));
+  const old = rp.length ? OLDROW.get(rp[0]).r : null;
+  const o = { id: old ? 'in-' + slug(rp[0]) : 'ir-' + slug(name), name, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · ' + cat, cat, al: al + ' recipe' + rp.map(oldWords).join(''), tags: old ? old[6] || '' : '', doc: { y, notes, ing } };
   addFood(Object.assign(o, withUnit(o, 0)));
+  rp.slice(1).forEach(x => { byId['in-' + slug(x)] = o; });
 });
-(window.RECIPES_DOC ? window.RECIPES_DOC.ingredients : []).forEach(([name, k, p, c, f, ps, al, fdc, note]) => {
+DOC.ingredients.forEach(([name, k, p, c, f, ps, al, fdc, note]) => {
   const o = { id: 'iu-' + slug(name), name, fdc, note, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · Ingredients', ingr: true, al: al + ' raw ingredient', tags: '' };
   addFood(Object.assign(o, withUnit(o, 0)));
 });
 // One-word searches whose plain reading is clear but whose alphabetical USDA match is not ("chicken" -> chicken back).
 // Only ids that exist are boosted (tests check them); more specific searches are unaffected.
 const EVERYDAY = Object.assign(Object.create(null), {
-  egg: ['us-egg-whole-boiled-or-poached'], tea: ['in-chai-no-sugar', 'us-tea-hot-leaf-black'], chai: ['in-chai-no-sugar'], coffee: ['us-coffee-brewed'],
-  chicken: ['us-chicken-breast-baked-broiled-or-roasted-skin-not-eaten-from-raw'], pea: ['us-green-peas-fresh-cooked-no-added-fat'],
+  egg: ['us-egg-whole-boiled-or-poached', 'in-boiled-egg', 'in-plain-omelette-2-eggs', 'us-egg-whole-fried-no-added-fat'], tea: ['in-chai-no-sugar', 'us-tea-hot-leaf-black'], chai: ['in-chai-no-sugar'], coffee: ['us-coffee-brewed'],
+  chicken: ['us-chicken-breast-baked-broiled-or-roasted-skin-not-eaten-from-raw', 'ig-chicken-breast-raw-boneless'], pea: ['us-green-peas-fresh-cooked-no-added-fat'],
   bread: ['us-bread-white', 'us-bread-whole-wheat'], salmon: ['us-fish-salmon-baked-or-broiled'], tuna: ['us-fish-tuna-canned'],
   juice: ['us-orange-juice-100'], corn: ['us-corn-canned-cooked-no-added-fat'], lettuce: ['us-lettuce-raw'], salad: ['us-lettuce-salad-with-assorted-vegetables-excluding-tomatoes-and-carrots-no-dressing']
 });
@@ -117,18 +130,39 @@ function loadPacks() {
     if (changed) save();
   })();
 }
+/* raw and cooked ingredients from USDA SR Legacy (foods-ingredients.js). Older FitPlate ingredients keep their ids and names;
+   where SR Legacy has the same food its values replace the old estimate (past diary entries keep the values they were logged with). */
+const SRI = window.SR_INGREDIENTS || { rows: [], groups: [], old: {} }, SRROW = new Map(SRI.rows.map(r => [r[0], r]));
+const srPortions = s => s ? s.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }) : [];
+const srCovered = new Set(FOODS.filter(f => f.ingr && f.fdc).map(f => f.fdc));
 (window.INGREDIENTS || []).forEach(([name, k, p, c, f, ps, al]) => {
+  const m = SRI.old[name], r = m && SRROW.get(m[0]);
   const o = { id: 'ig-' + slug(name), name, per: [k, p, c, f], portions: ps.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }), du: 0, src: 'Indian · Ingredients', ingr: true, al: al + ' raw ingredient', tags: '' };
+  if (r) { o.per = r.slice(2, 6); o.fdc = r[0]; o.note = m[1] ? m[1] + ' (' + r[1] + ')' : r[1]; if (!srCovered.has(r[0])) o.al += ' ' + r[1].toLowerCase() + ' ' + (r[8] || ''); srCovered.add(r[0]); }
+  else o.est = true;
   addFood(Object.assign(o, withUnit(o, 0)));
 });
-S.custom.forEach(c => addFood(Object.assign({}, c, { src: 'My foods', tags: c.tags || '' })));
+SRI.rows.forEach(r => {
+  if (srCovered.has(r[0])) return;
+  const o = { id: 'sr-' + r[0], name: r[1], fdc: r[0], per: r.slice(2, 6), portions: srPortions(r[7]), du: 0, src: 'Ingredients · ' + SRI.groups[r[6]].replace(/ Products| and Vegetable| and Fruit Juices| and Legume| and Egg| and Shellfish| and Seed| and Pasta/g, ''), ingr: true, sr: true, al: (r[8] || '') + (/\braw\b/i.test(r[1]) ? ' raw ingredient' : ''), tags: '' };
+  addFood(Object.assign(o, withUnit(o, o.portions.length ? 0 : -1)));
+});
+for (const [old, tgt] of Object.entries(DOC.point || {})) {
+  const x = OLDROW.get(old); if (!x) continue;
+  const f = tgt.startsWith('sr:') ? FOODS.find(z => z.ingr && z.fdc === +tgt.slice(3)) : FOODS.find(z => z.doc && z.name === tgt);
+  if (!f) { const r = x.r; addFood({ id: 'in-' + slug(old), name: old, k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', al: r[7] || '', src: 'Indian · ' + x.cat, cat: x.cat, est: true }); continue; }
+  byId['in-' + slug(old)] = f; f.al = (f.al || '') + oldWords(old); f.q = (f.name + ' ' + f.al + ' ' + f.src).toLowerCase(); delete f._w; delete f._n;
+  if (!f.cat) f.cat2 = x.cat; // still listed under its old category when browsing Indian foods
+}
+const mineFood = c => { const o = Object.assign({}, c, { src: 'My foods', tags: c.tags || '' }); return c.per ? Object.assign(o, withUnit(o, 0)) : o; };
+S.custom.forEach(c => addFood(mineFood(c)));
 const isPart = f => (f.tags || '').includes('b');
 /* where a food's numbers come from, shown on the portion sheet so estimates never look like lab values */
 function provenance(f) {
   if (f.pack) return `${f.brand} label, via USDA FoodData Central Branded Foods · FDC ${f.fdc} · per 100 ${f.ml ? 'ml (1 ml counted as 1 g)' : 'g'} · check your package, recipes change`;
   if (f.usda) return `USDA FoodData Central${f.fdc ? ` · FDC ${f.fdc}` : ''} · lab/survey data per 100 g`;
-  if (f.ingr && f.fdc) return `USDA SR Legacy · FDC ${f.fdc} · per 100 g raw${f.note ? ` · ${f.note}` : ''}`;
-  if (f.ingr) return 'Raw ingredient · typical values per 100 g';
+  if (f.ingr && f.fdc) return `USDA SR Legacy · FDC ${f.fdc} · per 100 g as described${f.note ? ` · ${f.note}` : ''}`;
+  if (f.ingr) return 'Raw ingredient · estimated typical values per 100 g (no matching USDA entry)';
   if (f.doc) return `Recipe estimate · ${plural(f.doc.ing.filter(i => i[2]).length, 'USDA ingredient')}, ${f.doc.y} g cooked pot · home versions vary`;
   if (f.rec) return `Your recipe · calculated from ${plural(f.rec.items.length, 'ingredient')}, an estimate`;
   if (f.src === 'My foods' || f.src === 'Quick add') return 'Your own numbers';
@@ -141,8 +175,8 @@ function provenance(f) {
 const docDetails = d => `<details class="doc xs muted"><summary>How this is calculated</summary><div>${esc(d.notes)}</div><div>Whole pot (raw): ${d.ing.map(([n, g]) => `${esc(n)} ${g} g`).join(' · ')}. Cooked weight ${d.y} g. Values per 100 g = ingredients ÷ cooked weight. Your family's amounts will differ: use <b>Build a recipe</b> for your own version.</div></details>`;
 const missingMacros = f => f.per ? ['protein', 'carbs', 'fat'].filter((_, i) => (f.miss || f.per)[i + 1] == null) : [];
 
-const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['brand', 'Brands'], ['mine', 'Mine']];
-const srcOk = (f, k) => k === 'indian' ? f.src.startsWith('Indian') : k === 'rest' ? !!f.rest : k === 'usda' ? !!f.usda : k === 'brand' ? !!f.pack : k === 'mine' ? f.src === 'My foods' : true;
+const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['brand', 'Brands'], ['ingr', 'Ingredients'], ['mine', 'Mine']];
+const srcOk = (f, k) => k === 'indian' ? f.src.startsWith('Indian') : k === 'rest' ? !!f.rest : k === 'usda' ? !!f.usda : k === 'brand' ? !!f.pack : k === 'ingr' ? !!f.ingr : k === 'mine' ? f.src === 'My foods' : true;
 /* bounded edit distance (Levenshtein with transpositions); returns max+1 when over max */
 function editDist(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -161,12 +195,13 @@ function editDist(a, b, max) {
 }
 // fuzzy words come from the food's name and aliases only (not its category), and must start with the same letter
 const wordsOf = f => f._w || (f._w = [...new Set((f.name + ' ' + (f.al || '')).toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2))]);
-function fuzzyDist(f, w) {
+function fuzzyDist(f, w, cache) { // cache: word -> distance for this typed word, so a word shared by many foods is compared once
   if (w.length < 4) return -1;
   const max = w.length >= 7 ? 2 : 1; let best = max + 1;
   for (const x of wordsOf(f)) {
     if (x[0] !== w[0] || Math.abs(x.length - w.length) > max + 4) continue;
-    let d = editDist(w, x, max); if (x.length > w.length) d = Math.min(d, editDist(w, x.slice(0, w.length), max));
+    let d = cache && cache.get(x);
+    if (d === undefined) { d = editDist(w, x, max); if (x.length > w.length) d = Math.min(d, editDist(w, x.slice(0, w.length), max)); if (cache) cache.set(x, d); }
     if (d < best) best = d; if (best === 0) break;
   }
   return best <= max ? best : -1;
@@ -207,7 +242,8 @@ function search(q, limit = 60, src = 'all', recipe = false) {
   const restQ = {}; // restaurant asked for by name ("chick fil a", "chipotle")
   window.RESTAURANTS.forEach(R => { const n = squash(R.name); if ((n.length > 3 && qs.includes(n)) || t.includes(n) || (R.id.length > 1 && t.includes(R.id))) restQ[R.id] = 1; });
   const anyRest = Object.keys(restQ).length > 0;
-  const pref = t.length === 1 && !recipe ? EVERYDAY[t[0]] || EVERYDAY[t[0].replace(/s$/, '')] : null; // a one-word search: the version most people mean first
+  const FAV = new Set(S.fav), fzc = t.map(() => new Map());
+  const pref = t.length === 1 && !recipe ? (EVERYDAY[t[0]] || EVERYDAY[t[0].replace(/s$/, '')] || null) : null; const prefF = pref && pref.map(id => byId[id]); // a one-word search: the version most people mean first
   // a packaged brand asked for by name: whole typed words spell it ("trader joes", "chobani"), or a word of 5+ letters starts it ("kirkland" -> Kirkland Signature).
   // Never a match inside a word: "aloo posto" must not find the brand Post.
   const brandQ = new Set();
@@ -234,7 +270,7 @@ function search(q, limit = 60, src = 'all', recipe = false) {
       let m = isBrandWord(w) ? 3 : at(f, w);
       if (m < 0 && w.length > 3 && w.endsWith('s')) m = at(f, w.slice(0, -1));
       if (m < 0) { let b = -1; for (const a of alts[k]) { const x = atName(f, a); if (x > b) b = x; } if (b > 0) { m = b - 0.5; viaSyn++; } } // a regional spelling: just below the word itself
-      if (m < 0) { const fd = fuzzy ? fuzzyDist(f, w) : -1; if (fd >= 0) { miss++; sc += 3 - fd; continue; } return -1; }
+      if (m < 0) { const fd = fuzzy ? fuzzyDist(f, w, fzc[k]) : -1; if (fd >= 0) { miss++; sc += 3 - fd; continue; } return -1; }
       sc += m;
     }
     if (fuzzy && !miss) return -1; // already found by the exact pass
@@ -248,11 +284,12 @@ function search(q, limit = 60, src = 'all', recipe = false) {
     if (nb && k0 >= 0) { const cw = f.qn.slice(f.name.length + 1).split(/[^a-z0-9]+/); if (t.every(w => isBrandWord(w) || cw.includes(w) || cw.includes(w + 's') || cw.includes(w.replace(/s$/, '')))) sc += 2; } // "great value milk": the Milk shelf before milk chocolate
     if (t.every((w, k) => isBrandWord(w) || ln.includes(w) || alts[k].some(a => ln.includes(a)))) sc += 1; // matched the name itself, not just an alias
     if (t.length === 1) { const pl = ln.match(/\b(plain|cooked|boiled|steamed|regular|homemade|home)\b/g); if (pl && !recipe && t[0] === ln.split(/[ ,(]/)[0] && (ln.split(',').length <= 2 || /\bboiled\b/.test(ln))) sc += 0.5; } // one-word search: everyday versions first (cooked rice, boiled egg)
-    if (isPart(f)) sc -= 1; if (!f.usda && !f.pack) sc += 1; if (f.ingr) sc += recipe ? 6 : /\b(dry|raw|uncooked|flour)\b/.test(ql) ? 0 : -2; // logging a meal: cooked dishes before raw ingredients
+    if (isPart(f)) sc -= 1; if (!f.usda && !f.pack && !f.sr) sc += 1; if (f.ingr) sc += recipe ? 6 : /\b(dry|raw|uncooked|flour)\b/.test(ql) ? 0 : -2; // logging a meal: cooked dishes before raw ingredients
     if (f.rest && !recipe) sc -= 1.5; // a restaurant's version only when you ask for that restaurant, or nothing else fits
     if (f.pack && brandQ.has(f.bq)) sc += 6; // a packaged product whose brand was named comes first
-    if (pref) { const i = pref.indexOf(f.id); if (i >= 0) sc += 5.5 - i * 0.5; }
+    if (prefF) { const i = prefF.indexOf(f); if (i >= 0) sc += 5.5 - i * 0.5; }
     if (S.recent.includes(f.id)) sc += 2;
+    if (FAV.has(f.id)) sc += 2.5; // starred foods
     return sc;
   };
   // packaged products that have a word starting like the most selective typed word (or its regional spellings); none for 1-2 letter searches
@@ -381,14 +418,16 @@ ACT.saveMeal = async el => {
   if (!name) return;
   S.meals.unshift({ id: uid(), name, items: es.map(e => ({ ...e, id: undefined })) }); save(); toast('Saved to My meals');
 };
-ACT.editEntry = el => { const fe = findEntry(el.dataset.id); if (!fe) return; const base = byId[fe.e.fid]; if (base && base.per) { portionSheet(base, { entry: fe.e }); return; } portionSheet({ name: fe.e.name, s: fe.e.s, src: fe.e.src, k: fe.e.k, p: fe.e.p, c: fe.e.c, f: fe.e.f, tags: fe.e.tags || byId[fe.e.fid]?.tags || '' }, { entry: fe.e }); };
+// editing starts from the numbers the entry was logged with: a food changed since (a recipe edited, an ingredient documented) never rewrites past days
+function entryFood(base, e) { const g = e.u === 'g' ? 1 : unitOf(base, e.u)[1], m = 100 / g; return { ...base, per: [e.k * m, e.p * m, e.c * m, e.f * m], miss: base.miss || base.per }; }
+ACT.editEntry = el => { const fe = findEntry(el.dataset.id); if (!fe) return; const base = byId[fe.e.fid]; if (base && base.per && fe.e.u !== undefined) { portionSheet(entryFood(base, fe.e), { entry: fe.e, date: fe.d }); return; } portionSheet({ id: fe.e.fid, name: fe.e.name, s: fe.e.s, src: fe.e.src, k: fe.e.k, p: fe.e.p, c: fe.e.c, f: fe.e.f, tags: fe.e.tags || byId[fe.e.fid]?.tags || '' }, { entry: fe.e, date: fe.d }); };
 
 /* ---------- portion sheet ---------- */
 const totInner = x => `<div><div class="v">${fmt(x.k)}</div><div class="l">kcal</div></div><div><div class="v p-col">${r0(x.p)}g</div><div class="l">protein</div></div><div><div class="v c-col">${r0(x.c)}g</div><div class="l">carbs</div></div><div><div class="v f-col">${r0(x.f)}g</div><div class="l">fat</div></div>`;
 const pTot = m => { const st = m._st, fu = withUnit(m._f, st.u); return etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil }); };
 function pSync(m) { const i = $('#pqIn', m); if (i && +i.value > 0) m._st.qty = +i.value; }
 async function portionSheet(f, { entry, meal, date, onDone } = {}) {
-  const st = { qty: entry ? entry.qty : 1, oil: entry ? entry.oil || 0 : 0, meal: entry ? entry.meal : meal || mealNow(), u: f.per ? (entry && entry.u !== undefined ? entry.u : f.du) : undefined };
+  const st = { date: date || U.date, qty: entry ? entry.qty : 1, oil: entry ? entry.oil || 0 : 0, meal: entry ? entry.meal : meal || mealNow(), u: f.per ? (entry && entry.u !== undefined ? entry.u : f.du) : undefined };
   const m = await openModal({
     sheet: true, bp: [0, 0.82, 1], init: 0.82, noHeader: true, props: { _st: st, _f: f, _entry: entry, _date: date, _done: onDone },
     render: () => {
@@ -396,14 +435,16 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       const x = etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil });
       const hasOil = (f.tags || '').includes('oil');
       const pv = provenance(f), mm = missingMacros(f);
-      return `<div class="sheet-pad"><div class="sh-title">${esc(f.name)}</div><div class="muted sm">${grams ? (f.ml ? 'by volume' : 'by weight') : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not reported by the source: ${mm.join(', ')}. Shown as 0 in totals.</div>` : ''}
+      const canFav = f.id && byId[f.id], fav = canFav && S.fav.includes(f.id);
+      return `<div class="sheet-pad"><div class="sh-row"><div class="sh-title" style="flex:1;min-width:0">${esc(f.name)}</div>${canFav ? `<button class="xbtn favbtn" data-act="pfav" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${fav}">${ic('star', fav ? 'fill' : '')}</button>` : ''}</div><div class="muted sm">${grams ? (f.ml ? 'by volume' : 'by weight') : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not reported by the source: ${mm.join(', ')}. Shown as 0 in totals.</div>` : ''}
       <div class="totbox">${totInner(x)}</div>
-      ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)}${/\d\s*(g|ml)\b/i.test(d) ? '' : ` <span class="muted">${g}${uom(f)}</span>`}</button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 ${uom(f)}</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">${f.ml ? 'ml' : 'grams'}</button></div>` : ''}
+      ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)}${/\d\s*(g|ml)\b/i.test(d) ? '' : ` <span class="muted">${portionG(d, g)}${uom(f)}</span>`}</button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 ${uom(f)}</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">${f.ml ? 'ml' : 'grams'}</button></div>` : ''}
       <div class="lbl">${grams ? 'Grams' : 'Servings'}</div>
       <div class="stepper"><button data-act="pq" data-n="${grams ? -10 : -0.5}">−</button><input id="pqIn" type="number" inputmode="decimal" step="${grams ? 1 : 0.25}" value="${st.qty}" data-inp="pqIn"><button data-act="pq" data-n="${grams ? 10 : 0.5}">+</button></div>
       <div class="chips wrap" style="justify-content:center">${(grams ? [50, 100, 150, 200, 250, 300] : [0.5, 1, 1.5, 2, 3, 4]).map(v => `<button class="chip ${st.qty === v ? 'on' : ''}" data-act="pqs" data-v="${v}">${v}${grams ? uom(f) : ''}</button>`).join('')}</div>
       ${hasOil ? `<div class="lbl">Oil / ghee per serving</div><ion-segment value="${st.oil}" data-chg="poil">${OIL_OPTS.map(([v, l]) => `<ion-segment-button value="${v}"><ion-label>${l}</ion-label></ion-segment-button>`).join('')}</ion-segment>` : ''}
       <div class="lbl">Meal</div><ion-segment value="${st.meal}" data-chg="pmeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment>
+      <div class="lbl">Date</div><input type="date" class="datein" data-chg="pdate" max="${ymd()}" value="${st.date}" aria-label="Date">${entry && st.date !== date ? `<div class="muted xs">Moves this entry to ${esc(relDay(st.date))}.</div>` : ''}
       <div class="btn-row">${entry ? `<ion-button class="big" color="danger" fill="outline" data-act="pdel">Delete</ion-button><ion-button class="big" data-act="psave">Save</ion-button>` : `<ion-button class="big" expand="block" data-act="padd">Add · ${fmt(x.k)} kcal</ion-button>`}</div></div>`;
     }
   });
@@ -426,8 +467,15 @@ INP.pqIn = el => {
 };
 CHG.poil = el => { const m = PM(el); m._st.oil = +el.value; m._render(); };
 CHG.pmeal = el => { const m = PM(el); m._st.meal = el.value; m._render(); };
-ACT.padd = el => { const m = PM(el); pSync(m); haptic(); const st = m._st, fu = withUnit(m._f, st.u); logFood(fu, st.qty, st.meal, st.oil, m._date); toast(`Added ${m._f.name} · ${fmt(etot({ ...fu, qty: st.qty, oil: st.oil }).k)} kcal`, 'success'); m.dismiss(); refresh(); m._done && m._done(); };
-ACT.psave = el => { const m = PM(el); pSync(m); const st = m._st; Object.assign(m._entry, { qty: st.qty, oil: st.oil, meal: st.meal }); if (m._f.per) { const fu = withUnit(m._f, st.u); Object.assign(m._entry, { k: r1(fu.k), p: r1(fu.p), c: r1(fu.c), f: r1(fu.f), s: fu.s, u: st.u }); } save(); m.dismiss(); refresh(); };
+CHG.pdate = el => { const m = PM(el); if (/^\d{4}-\d{2}-\d{2}$/.test(el.value) && el.value <= ymd()) m._st.date = el.value; else el.value = m._st.date; m._render(); };
+ACT.pfav = el => { const m = PM(el), id = m._f.id; pSync(m); S.fav = S.fav.includes(id) ? S.fav.filter(x => x !== id) : [id, ...S.fav]; save(); haptic(); m._render(); refresh(); };
+ACT.padd = el => { const m = PM(el); pSync(m); haptic(); const st = m._st, fu = withUnit(m._f, st.u); logFood(fu, st.qty, st.meal, st.oil, st.date); toast(`Added ${m._f.name} · ${fmt(etot({ ...fu, qty: st.qty, oil: st.oil }).k)} kcal${st.date !== ymd() ? ` to ${relDay(st.date)}` : ''}`, 'success'); m.dismiss(); refresh(); m._done && m._done(); };
+ACT.psave = el => {
+  const m = PM(el); pSync(m); const st = m._st, e = m._entry; Object.assign(e, { qty: st.qty, oil: st.oil, meal: st.meal });
+  if (m._f.per) { const fu = withUnit(m._f, st.u); Object.assign(e, { k: r1(fu.k), p: r1(fu.p), c: r1(fu.c), f: r1(fu.f), s: fu.s, u: st.u }); }
+  const fe = findEntry(e.id); if (fe && fe.d !== st.date) { S.logs[fe.d].splice(fe.i, 1); if (!S.logs[fe.d].length) delete S.logs[fe.d]; (S.logs[st.date] = S.logs[st.date] || []).push(e); toast(`Moved to ${relDay(st.date)}`); }
+  save(); m.dismiss(); refresh();
+};
 ACT.pdel = el => { const m = PM(el); removeEntry(m._entry.id); m.dismiss(); refresh(); };
 
 /* ---------- Add food sheet ---------- */
@@ -440,23 +488,29 @@ ACT.openAdd = async el => {
     render: () => {
       if (st.q.trim()) {
         if (st.src === 'brand' && !Object.keys(PACKS).length) st.src = 'all'; // the pack was removed
-        const r = search(st.q, 60, st.src);
-        return `<div class="chips">${SRC_FILTERS.filter(([k]) => k !== 'brand' || Object.keys(PACKS).length).map(([k, l]) => `<button class="chip ${st.src === k ? 'on' : ''}" data-act="addSrc" data-v="${k}">${l}</button>`).join('')}</div><ion-list inset="true" class="inset">${r.map(f => foodItem(f)).join('')}<ion-item button detail="false" data-act="newFood" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('plusbox', 'sm')} Create “${esc(st.q)}”</ion-label></ion-item><ion-item button detail="false" data-act="newRecipe" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('list', 'sm')} Build it as a recipe</ion-label></ion-item>${isMissing(st.q) ? `<ion-item lines="none"><ion-label class="muted sm">Noted as a missing food. See Profile › Foods not found.</ion-label></ion-item>` : `<ion-item button detail="false" data-act="noteMissing" data-name="${esc(st.q)}"><ion-label class="addrow muted">${ic('bookmark', 'sm')} Not the right food? Note “${esc(st.q)}” as missing</ion-label></ion-item>`}</ion-list>${r.length ? (r.length >= 60 ? '<div class="muted xs center" style="margin-bottom:16px">Top 60 shown. Add another word to narrow it down (e.g. "chicken breast grilled").</div>' : '') : `<div class="empty">No match${st.src !== 'all' ? ' in this filter. Try <b>All</b>' : ''}. Or tap Create above to add it with its label numbers.</div>`}`;
+        const r = search(st.q, 60, st.src), ql = st.q.trim().toLowerCase(), mls = st.src === 'all' || st.src === 'mine' ? S.meals.filter(ml => ml.name.toLowerCase().includes(ql)).slice(0, 5) : [];
+        return `<div class="chips">${SRC_FILTERS.filter(([k]) => k !== 'brand' || Object.keys(PACKS).length).map(([k, l]) => `<button class="chip ${st.src === k ? 'on' : ''}" data-act="addSrc" data-v="${k}">${l}</button>`).join('')}</div><ion-list inset="true" class="inset">${mls.map(ml => { const t = ml.items.reduce((a, e) => a + etot(e).k, 0); return `<ion-item button detail="false" data-act="logMeal" data-id="${ml.id}"><ion-label><div class="it-t">${esc(ml.name)}</div><div class="it-s">saved meal · ${plural(ml.items.length, 'item')}</div></ion-label><div slot="end" class="it-r">${fmt(t)}</div></ion-item>`; }).join('')}${r.map(f => foodItem(f)).join('')}<ion-item button detail="false" data-act="newFood" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('plusbox', 'sm')} Create “${esc(st.q)}”</ion-label></ion-item><ion-item button detail="false" data-act="newRecipe" data-name="${esc(st.q)}"><ion-label class="addrow">${ic('list', 'sm')} Build it as a recipe</ion-label></ion-item>${isMissing(st.q) ? `<ion-item lines="none"><ion-label class="muted sm">Noted as a missing food. See Profile › Foods not found.</ion-label></ion-item>` : `<ion-item button detail="false" data-act="noteMissing" data-name="${esc(st.q)}"><ion-label class="addrow muted">${ic('bookmark', 'sm')} Not the right food? Note “${esc(st.q)}” as missing</ion-label></ion-item>`}</ion-list>${r.length ? (r.length >= 60 ? '<div class="muted xs center" style="margin-bottom:16px">Top 60 shown. Add another word to narrow it down (e.g. "chicken breast grilled").</div>' : '') : `<div class="empty">No match${st.src !== 'all' ? ' in this filter. Try <b>All</b>' : ''}. Or tap Create above to add it with its label numbers.</div>`}`;
       }
       let h = `<div class="grid2" style="margin-top:12px"><ion-button fill="outline" data-act="quickAdd">${ic('bolt', 'sm')}&nbsp;Quick calories</ion-button><ion-button fill="outline" data-act="newFood">${ic('plusbox', 'sm')}&nbsp;New food</ion-button></div>
-      <div class="chips">${[['recent', 'Recent'], ['meals', 'My meals'], ['indian', 'Indian'], ['mine', 'My foods']].map(([k, l]) => `<button class="chip ${st.seg === k ? 'on' : ''}" data-act="addSeg" data-v="${k}">${l}</button>`).join('')}</div>`;
+      <div class="chips">${[['recent', 'Recent'], ['fav', 'Favorites'], ['freq', 'Frequent'], ['meals', 'My meals'], ['indian', 'Indian'], ['mine', 'My foods']].map(([k, l]) => `<button class="chip ${st.seg === k ? 'on' : ''}" data-act="addSeg" data-v="${k}">${l}</button>`).join('')}</div>`;
       if (st.seg === 'recent') {
         const r = S.recent.map(id => byId[id]).filter(Boolean), lu = lastUses();
         h += r.length ? `<ion-list inset="true" class="inset">${r.map(f => recentItem(f, lu[f.id])).join('')}</ion-list><div class="muted xs center">Tap <b>+</b> to add the same amount as last time, or tap the name to change it.</div>` : `<div class="empty">${ic('history')}<br>Foods you log show up here for one-tap re-adding.</div>`;
+      } else if (st.seg === 'fav') {
+        const r = S.fav.map(id => byId[id]).filter(Boolean), lu = lastUses();
+        h += r.length ? `<ion-list inset="true" class="inset">${r.map(f => recentItem(f, lu[f.id])).join('')}</ion-list>` : `<div class="empty">${ic('star')}<br>Tap the star on any food to keep it here.</div>`;
+      } else if (st.seg === 'freq') {
+        const r = frequentFoods(), lu = lastUses();
+        h += r.length ? `<ion-list inset="true" class="inset">${r.map(([f]) => recentItem(f, lu[f.id])).join('')}</ion-list><div class="muted xs center">Foods you logged most in the last 60 days.</div>` : `<div class="empty">${ic('history')}<br>Foods you log often in the last 60 days show up here.</div>`;
       } else if (st.seg === 'meals') {
-        h += S.meals.length ? `<ion-list inset="true" class="inset">${S.meals.map(ml => { const t = ml.items.reduce((a, e) => { const x = etot(e); a.k += x.k; a.p += x.p; return a; }, { k: 0, p: 0 }); return `<ion-item-sliding><ion-item button detail="false" data-act="logMeal" data-id="${ml.id}"><ion-label><div class="it-t">${esc(ml.name)}</div><div class="it-s">${ml.items.map(e => esc(e.name)).join(', ')}</div></ion-label><div slot="end" class="it-r">${fmt(t.k)}<div class="p-col">${r0(t.p)}g P</div></div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delMeal" data-id="${ml.id}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list><div class="muted xs center">Tap to add the whole meal. Swipe left to delete.</div>` : `<div class="empty">${ic('bookmark')}<br>On Today, tap <b>Save</b> under a meal (for example your usual dal-roti-sabzi). It then shows up here.</div>`;
+        h += S.meals.length ? `<ion-list inset="true" class="inset">${[...S.meals].sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0)).map(ml => { const t = ml.items.reduce((a, e) => { const x = etot(e); a.k += x.k; a.p += x.p; return a; }, { k: 0, p: 0 }); return `<ion-item-sliding><ion-item button detail="false" data-act="logMeal" data-id="${ml.id}"><ion-label><div class="it-t">${ml.fav ? ic('star', 'sm fill') + ' ' : ''}${esc(ml.name)}</div><div class="it-s">${ml.items.map(e => esc(e.name)).join(', ')}</div></ion-label><div slot="end" class="it-r">${fmt(t.k)}<div class="p-col">${r0(t.p)}g P</div></div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delMeal" data-id="${ml.id}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list><div class="muted xs center">Tap a meal to check the items, amounts, meal and date before adding it.</div>` : `<div class="empty">${ic('bookmark')}<br>On Today, tap <b>Save</b> under a meal (for example your usual dal-roti-sabzi). It then shows up here.</div>`;
       } else if (st.seg === 'indian') {
         const cats = Object.keys(window.INDIAN), cat = cats.includes(st.cat) ? st.cat : cats[0];
-        h += `<div class="chips">${cats.map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-act="addCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div><ion-list inset="true" class="inset">${FOODS.filter(f => f.cat === cat).map(f => foodItem(f)).join('')}</ion-list>`;
+        h += `<div class="chips">${cats.map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-act="addCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div><ion-list inset="true" class="inset">${FOODS.filter(f => f.cat === cat || f.cat2 === cat).map(f => foodItem(f)).join('')}</ion-list>`;
       } else {
         const mine = FOODS.filter(f => f.src === 'My foods');
         h += `<ion-button class="rc-new" expand="block" fill="outline" data-act="newRecipe">${ic('plusbox', 'sm')}&nbsp;Build a recipe (home-cooked dish)</ion-button>`;
-        h += mine.length ? `<ion-list inset="true" class="inset">${mine.map(f => `<ion-item-sliding>${foodItem(f, 'pickFood', f.rec ? `recipe · ${f.rec.n} servings` : 'My foods')}<ion-item-options side="end"><ion-item-option data-act="editMine" data-id="${esc(f.id)}">Edit</ion-item-option><ion-item-option color="danger" data-act="delMine" data-id="${esc(f.id)}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`).join('')}</ion-list><div class="muted xs center">Swipe left on a food to edit or delete it.</div>` : `<div class="empty">Foods you create are saved here.<br>A <b>recipe</b> adds up the ingredients of a dish you cook (dal, sabzi, curry) and splits it into servings.</div>`;
+        h += mine.length ? `<ion-list inset="true" class="inset">${mine.map(f => `<ion-item-sliding>${foodItem(f, 'pickFood', f.rec ? `recipe · ${f.rec.n} servings` : 'My foods')}<ion-item-options side="end"><ion-item-option color="medium" data-act="dupMine" data-id="${esc(f.id)}">Copy</ion-item-option><ion-item-option data-act="editMine" data-id="${esc(f.id)}">Edit</ion-item-option><ion-item-option color="danger" data-act="delMine" data-id="${esc(f.id)}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`).join('')}</ion-list><div class="muted xs center">Swipe left on a food to copy, edit or delete it.</div>` : `<div class="empty">Foods you create are saved here.<br>A <b>recipe</b> adds up the ingredients of a dish you cook (dal, sabzi, curry) and splits it into servings.</div>`;
       }
       return h;
     }
@@ -469,7 +523,49 @@ ACT.addSrc = el => { const m = PM(el); m._st.src = el.dataset.v; m._render(); };
 ACT.addCat = el => { const m = PM(el); m._st.cat = el.dataset.v; m._render(); const c = $('.mbody .chips + .chips .chip.on', m); c && c.scrollIntoView({ inline: 'center', block: 'nearest' }); };
 ACT.addSeg = el => { const m = PM(el); m._st.seg = el.dataset.v; m._render(); };
 ACT.pickFood = el => { const f = byId[el.dataset.id], am = PM(el); if (am && am._st) portionSheet(f, { meal: am._st.meal, date: U.date }); else portionSheet(f, { date: el.closest('.fp-eat') ? ymd() : U.date }); };
-ACT.logMeal = el => { const m = PM(el), ml = S.meals.find(x => x.id === el.dataset.id); const meal = m._st.meal; ml.items.forEach(e => (S.logs[U.date] = S.logs[U.date] || []).push({ ...e, id: uid(), t: Date.now(), meal })); save(); toast(`Added ${ml.name}`, 'success'); refresh(); };
+function frequentFoods(n = 20) {
+  const c = {}, from = addDays(ymd(), -60);
+  for (const d in S.logs) if (d >= from) for (const e of S.logs[d]) if (e.fid && byId[e.fid]) c[e.fid] = (c[e.fid] || 0) + 1;
+  return Object.entries(c).filter(([, v]) => v >= 2).sort((a, b) => b[1] - a[1]).slice(0, n).map(([id, v]) => [byId[id], v]);
+}
+/* saved meals: check the items and amounts, pick the meal and date, then add; rename, duplicate, star or delete from the same sheet */
+const mlItems = st => st.ml.items.map((e, i) => st.on[i] && +st.q[i] > 0 ? { ...e, qty: +st.q[i] } : null).filter(Boolean);
+const mlTot = st => mlItems(st).reduce((a, e) => { const x = etot(e); a.k += x.k; a.p += x.p; a.c += x.c; a.f += x.f; return a; }, { k: 0, p: 0, c: 0, f: 0 });
+async function mealSheet(ml, meal) {
+  const st = { ml, meal: meal || mealNow(), date: U.date, on: ml.items.map(() => true), q: ml.items.map(e => e.qty || 1) };
+  await openModal({
+    sheet: true, bp: [0, 0.92, 1], init: 0.92, noHeader: true, props: { _st: st },
+    render: () => {
+      const t = mlTot(st);
+      return `<div class="sheet-pad mlsheet"><div class="sh-row"><div class="sh-title" style="flex:1;min-width:0">${esc(ml.name)}</div><button class="xbtn favbtn" data-act="mlFav" aria-label="${ml.fav ? 'Unstar this meal' : 'Star this meal'}" aria-pressed="${!!ml.fav}">${ic('star', ml.fav ? 'fill' : '')}</button></div>
+      <div class="totbox">${totInner(t)}</div>
+      ${ml.items.map((e, i) => `<div class="ml-row ${st.on[i] ? '' : 'off'}"><input type="checkbox" data-chg="mlOn" data-i="${i}" ${st.on[i] ? 'checked' : ''} aria-label="Include ${esc(e.name)}"><div style="flex:1;min-width:0"><div class="it-t">${esc(e.name)}</div><div class="it-s">${e.u === 'g' ? (e.s === '1 ml' ? 'ml' : 'grams') : '× ' + esc(e.s)}</div></div><input class="field ml-q" type="number" inputmode="decimal" min="0" step="any" data-inp="mlQ" data-i="${i}" value="${esc(String(st.q[i]))}" aria-label="Amount of ${esc(e.name)}"></div>`).join('')}
+      <div class="lbl">Meal</div><ion-segment value="${st.meal}" data-chg="mlMeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment>
+      <div class="lbl">Date</div><input type="date" class="datein" data-chg="mlDate" max="${ymd()}" value="${st.date}" aria-label="Date">
+      <ion-button class="big" expand="block" data-act="mlLog">Add to ${st.meal}${st.date !== ymd() ? ', ' + esc(relDay(st.date)) : ''} · ${fmt(t.k)} kcal</ion-button>
+      <div class="grid2"><ion-button fill="outline" data-act="mlKeep">Keep these amounts</ion-button><ion-button fill="outline" data-act="mlRename">Rename</ion-button></div>
+      <div class="grid2"><ion-button fill="outline" data-act="mlCopy">Duplicate</ion-button><ion-button fill="outline" color="danger" data-act="mlDel">Delete</ion-button></div></div>`;
+    }
+  });
+}
+ACT.logMeal = el => { const m = PM(el), ml = S.meals.find(x => x.id === el.dataset.id); if (ml) mealSheet(ml, m && m._st && m._st.meal); };
+CHG.mlOn = el => { const m = PM(el); m._st.on[+el.dataset.i] = el.checked; m._render(); };
+INP.mlQ = el => { const m = PM(el), st = m._st; st.q[+el.dataset.i] = el.value; const t = mlTot(st), tb = $('.totbox', m); if (tb) tb.innerHTML = totInner(t); const b = $('[data-act=mlLog]', m); if (b) b.textContent = `Add to ${st.meal}${st.date !== ymd() ? ', ' + relDay(st.date) : ''} · ${fmt(t.k)} kcal`; };
+CHG.mlMeal = el => { const m = PM(el); m._st.meal = el.value; m._render(); };
+CHG.mlDate = el => { const m = PM(el); if (/^\d{4}-\d{2}-\d{2}$/.test(el.value) && el.value <= ymd()) m._st.date = el.value; else el.value = m._st.date; m._render(); };
+ACT.mlLog = el => {
+  const m = PM(el), st = m._st, d = st.date, add = mlItems(st).map(e => ({ ...e, id: uid(), t: Date.now(), meal: st.meal }));
+  if (!add.length) { toast('Pick at least one item', 'warning'); return; }
+  (S.logs[d] = S.logs[d] || []).push(...add); add.forEach(e => { if (e.fid) S.recent = [e.fid, ...S.recent.filter(x => x !== e.fid)].slice(0, 40); });
+  haptic(); save(); m.dismiss(); refresh();
+  const ids = new Set(add.map(e => e.id));
+  undoToast(`Added ${st.ml.name} to ${st.meal}${d !== ymd() ? ', ' + relDay(d) : ''}`, () => { S.logs[d] = (S.logs[d] || []).filter(e => !ids.has(e.id)); });
+};
+ACT.mlKeep = el => { const m = PM(el), st = m._st, it = mlItems(st); if (!it.length) { toast('Pick at least one item', 'warning'); return; } st.ml.items = it; st.on = it.map(() => true); st.q = it.map(e => e.qty); save(); toast('Saved meal updated'); m._render(); refresh(); };
+ACT.mlRename = async el => { const m = PM(el), ml = m._st.ml, v = await promptBox('Rename meal', { value: ml.name }); if (v && v.trim()) { ml.name = v.trim().slice(0, 80); save(); m._render(); refresh(); } };
+ACT.mlCopy = el => { const m = PM(el), ml = m._st.ml, c = { ...JSON.parse(JSON.stringify(ml)), id: uid(), name: ml.name + ' (copy)', fav: false }; S.meals.splice(S.meals.indexOf(ml) + 1, 0, c); save(); toast(`Made ${c.name}`); m.dismiss(); refresh(); };
+ACT.mlFav = el => { const m = PM(el); m._st.ml.fav = !m._st.ml.fav; save(); haptic(); m._render(); refresh(); };
+ACT.mlDel = async el => { const m = PM(el), ml = m._st.ml; if (!(await confirmBox('Delete saved meal?', 'Days you already logged keep their entries.', 'Delete', true))) return; const i = S.meals.indexOf(ml); S.meals.splice(i, 1); save(); m.dismiss(); refresh(); undoToast(`Deleted ${ml.name}`, () => { if (!S.meals.includes(ml)) S.meals.splice(i, 0, ml); }); };
 ACT.delMeal = async el => { if (await confirmBox('Delete saved meal?', '', 'Delete', true)) { S.meals = S.meals.filter(x => x.id !== el.dataset.id); save(); refresh(); } };
 
 /* quick add / new food form */
@@ -513,7 +609,8 @@ ACT.nfSaveEdit = el => {
 function updateCustom(id, o) {
   const c = S.custom.find(x => x.id === id); if (!c) return;
   Object.assign(c, o); save();
-  const f = byId[id]; if (f) { Object.assign(f, o); f.q = (f.name + ' ' + (f.al || '') + ' ' + f.src).toLowerCase(); delete f._w; delete f._n; }
+  if (!o.per) ['per', 'portions', 'du'].forEach(k => delete c[k]);
+  const f = byId[id]; if (f) { if (!o.per) ['per', 'portions', 'du', 'u'].forEach(k => delete f[k]); Object.assign(f, o); if (f.per) Object.assign(f, withUnit(f, 0)); f.q = (f.name + ' ' + (f.al || '') + ' ' + f.src).toLowerCase(); delete f._w; delete f._n; }
 }
 ACT.editMine = el => { const c = S.custom.find(x => x.id === el.dataset.id); if (!c) return; closeSliding(el); if (c.rec) openRecipe(c); else foodForm({ title: 'Edit food', edit: c }); };
 ACT.delMine = async el => {
@@ -523,6 +620,7 @@ ACT.delMine = async el => {
   save(); refresh();
   undoToast(`Deleted ${c.name}`, () => { if (S.custom.some(x => x.id === id)) return; S.custom.splice(i, 0, c); if (f) { FOODS.push(f); byId[id] = f; } });
 };
+ACT.dupMine = el => { const c = S.custom.find(x => x.id === el.dataset.id); if (!c) return; closeSliding(el); const n = { ...JSON.parse(JSON.stringify(c)), id: 'cu-' + uid(), name: c.name + ' (copy)' }; S.custom.push(n); addFood(mineFood(n)); save(); toast(`Made ${n.name}. Swipe it to edit.`); refresh(); };
 const closeSliding = el => { const s = el.closest('ion-item-sliding'); if (s) s.close(); };
 
 /* ---------- recipe builder: add ingredients, split into servings, save as one of My foods ---------- */
@@ -532,10 +630,10 @@ function rcSnap(f, u) { const fu = withUnit(f, u); return { fid: f.id, name: f.n
 async function openRecipe(edit) {
   let rm = null;
   const draft = edit && edit.draftName; if (draft) edit = undefined;
-  const st = edit ? { name: edit.name, n: edit.rec.n, serv: edit.s, items: edit.rec.items.map(x => ({ ...x })), q: '' } : { name: draft ? draft.replace(/^./, c => c.toUpperCase()) : '', n: 4, serv: '1 katori (bowl)', items: [], q: '' };
+  const st = edit ? { name: edit.name, n: edit.rec.n, serv: edit.rec.serv || edit.s, y: edit.rec.y || '', items: edit.rec.items.map(x => ({ ...x })), q: '' } : { name: draft ? draft.replace(/^./, c => c.toUpperCase()) : '', n: 4, serv: '1 katori (bowl)', y: '', items: [], q: '' };
   await openModal({
     title: edit ? 'Edit recipe' : 'New recipe', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, end: `<ion-button strong="true" data-act="rcSave">Save</ion-button>`, props: { _rc: st, _edit: edit, _saved: false },
-    onCreate: x => { rm = x; }, canDismiss: async () => { const m = rm; if (!m || m._saved || !(st.items.length || st.name.trim())) return true; if (edit && JSON.stringify(st.items) === JSON.stringify(edit.rec.items) && st.name === edit.name && +st.n === edit.rec.n && st.serv === edit.s) return true; return confirmBox('Discard this recipe?', 'Your ingredients and amounts will be lost.', 'Discard', true); },
+    onCreate: x => { rm = x; }, canDismiss: async () => { const m = rm; if (!m || m._saved || !(st.items.length || st.name.trim())) return true; if (edit && JSON.stringify(st.items) === JSON.stringify(edit.rec.items) && st.name === edit.name && +st.n === edit.rec.n && st.serv === (edit.rec.serv || edit.s) && +st.y === +(edit.rec.y || 0)) return true; return confirmBox('Discard this recipe?', 'Your ingredients and amounts will be lost.', 'Discard', true); },
     search: `<ion-toolbar><ion-searchbar data-inp="rcQ" placeholder="Add an ingredient (atta, toor dal, ghee…)" debounce="120" show-clear-button="always"></ion-searchbar></ion-toolbar>`,
     render: m => {
       if (st.q.trim()) {
@@ -545,8 +643,10 @@ async function openRecipe(edit) {
       const t = rcSum(st.items), n = Math.max(1, +st.n || 1);
       return `<div class="formgrid" style="margin:14px 16px 0"><label class="span2">Dish name<input class="field" data-inp="rcName" value="${esc(st.name)}" placeholder="e.g. Mom's rajma"></label>
         <label>Makes (servings)<input class="field" data-inp="rcN" type="number" inputmode="numeric" min="1" value="${esc(String(st.n))}"></label>
-        <label>One serving is<input class="field" data-inp="rcServ" value="${esc(st.serv)}"></label></div>
-        <div class="rc-tot">${rcTotHtml(t, n)}</div>
+        <label>One serving is<input class="field" data-inp="rcServ" value="${esc(st.serv)}"></label>
+        <label class="span2">Cooked weight of the whole pot, grams (optional)<input class="field" data-inp="rcY" type="number" inputmode="decimal" min="0" value="${esc(String(st.y || ''))}" placeholder="weigh the food, not the pot"></label></div>
+        <div class="muted xs" style="margin:4px 20px 0">With the cooked weight you can log this dish by grams or as a share of the pot, which is more exact than servings.</div>
+        <div class="rc-tot">${rcTotHtml(t, n, +st.y)}</div>${rcMissing(st.items)}
         <div class="lbl" style="margin:14px 20px 6px">Ingredients (${st.items.length})</div>
         ${st.items.length ? `<ion-list inset="true" class="inset">${st.items.map((it, i) => {
           const f = byId[it.fid], x = rcLine(it);
@@ -557,11 +657,14 @@ async function openRecipe(edit) {
     }
   });
 }
-function rcTotHtml(t, n) { return `<div class="rc-big">${fmt(t.k / n)} <span>kcal per serving</span></div><div class="muted sm">${r0(t.p / n)}g protein · ${r0(t.c / n)}g carbs · ${r0(t.f / n)}g fat &nbsp;·&nbsp; whole pot ${fmt(t.k)} kcal</div>`; }
-function rcRetotal(m) { const st = m._rc, b = $('.rc-tot', m); if (b) b.innerHTML = rcTotHtml(rcSum(st.items), Math.max(1, +st.n || 1)); st.items.forEach((it, i) => { const k = $(`[data-k="${i}"]`, m); if (k) k.textContent = fmt(rcLine(it).k); }); }
+function rcTotHtml(t, n, y) { return `<div class="rc-big">${fmt(t.k / n)} <span>kcal per serving</span></div><div class="muted sm">${r0(t.p / n)}g protein · ${r0(t.c / n)}g carbs · ${r0(t.f / n)}g fat &nbsp;·&nbsp; whole pot ${fmt(t.k)} kcal${y > 0 ? ` · ${fmt(t.k / y * 100)} kcal per 100 g, ${fmt(y / n)} g per serving` : ''}</div>`; }
+// an ingredient whose source has no value for a nutrient: say so, so a recipe total is never mistaken for a complete one
+function rcMissing(items) { const ms = new Set(); items.forEach(it => { const f = byId[it.fid]; if (f) missingMacros(f).forEach(x => ms.add(x)); }); return ms.size ? `<div class="xs" style="color:#ffd60a;margin:6px 20px 0">Some ingredients have no ${[...ms].join(' or ')} value from their source, so those totals may be low.</div>` : ''; }
+function rcRetotal(m) { const st = m._rc, b = $('.rc-tot', m); if (b) b.innerHTML = rcTotHtml(rcSum(st.items), Math.max(1, +st.n || 1), +st.y); st.items.forEach((it, i) => { const k = $(`[data-k="${i}"]`, m); if (k) k.textContent = fmt(rcLine(it).k); }); }
 INP.rcQ = el => { const m = PM(el); m._rc.q = el.value || ''; m._render(); };
 INP.rcName = el => { PM(el)._rc.name = el.value; };
 INP.rcServ = el => { PM(el)._rc.serv = el.value; };
+INP.rcY = el => { const m = PM(el); m._rc.y = el.value; rcRetotal(m); };
 INP.rcN = el => { const m = PM(el); m._rc.n = el.value; rcRetotal(m); };
 INP.rcQty = el => { const m = PM(el); m._rc.items[+el.dataset.i].qty = el.value; rcRetotal(m); };
 CHG.rcU = el => { const m = PM(el), it = m._rc.items[+el.dataset.i], f = byId[it.fid]; if (!f) return; const u = el.value === 'g' ? 'g' : +el.value; const grams = unitOf(f, it.u)[1] * (+it.qty || 0); const qty = grams > 0 ? (u === 'g' ? Math.round(grams) : Math.max(0.25, Math.round(grams / unitOf(f, u)[1] * 4) / 4)) : (u === 'g' ? 100 : 1); Object.assign(it, rcSnap(f, u), { qty }); m._render(); }; // keeps the same amount: 2 cups → 240 g
@@ -578,9 +681,11 @@ ACT.rcSave = el => {
   if (!(+st.n >= 1)) { toast('Enter how many servings it makes', 'warning'); return; }
   const t = rcSum(st.items), r1x = v => Math.round(v * 10) / 10;
   if (!(t.k > 0)) { toast('Enter the amount of each ingredient', 'warning'); return; }
-  const o = { name: st.name.trim(), s: st.serv.trim() || '1 serving', k: Math.round(t.k / n), p: r1x(t.p / n), c: r1x(t.c / n), f: r1x(t.f / n), rec: { n, items: st.items.map(it => ({ ...it, qty: +it.qty || 0 })) } };
+  const y = +st.y > 0 ? Math.round(+st.y) : 0, serv = st.serv.trim() || '1 serving';
+  const o = { name: st.name.trim(), s: serv, k: Math.round(t.k / n), p: r1x(t.p / n), c: r1x(t.c / n), f: r1x(t.f / n), rec: { n, serv, y: y || undefined, items: st.items.map(it => ({ ...it, qty: +it.qty || 0 })) } };
+  if (y) { const g = v => Math.round(v * 10) / 10; Object.assign(o, { per: [t.k / y * 100, t.p / y * 100, t.c / y * 100, t.f / y * 100].map(v => Math.round(v * 100) / 100), portions: [[serv, g(y / n)], ['whole pot', y], ['½ of the pot', g(y / 2)], ['⅓ of the pot', g(y / 3)], ['¼ of the pot', g(y / 4)]], du: 0 }); }
   if (m._edit) { updateCustom(m._edit.id, o); toast('Recipe updated', 'success'); }
-  else { const c = { id: 'cu-' + uid(), ...o, tags: '', al: '' }; S.custom.push(c); save(); addFood(Object.assign({}, c, { src: 'My foods' })); toast(`Saved ${o.name}: ${o.k} kcal per serving`, 'success'); }
+  else { const c = { id: 'cu-' + uid(), ...o, tags: '', al: '' }; S.custom.push(c); save(); addFood(mineFood(c)); toast(`Saved ${o.name}: ${o.k} kcal per serving`, 'success'); }
   haptic(); m._saved = true; m.dismiss(); refresh();
 };
 ACT.newRecipe = el => { if (el && el.dataset && el.dataset.name) noteMissing(el.dataset.name, true); openRecipe(el && el.dataset && el.dataset.name ? { draftName: el.dataset.name } : undefined); };

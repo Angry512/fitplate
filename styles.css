@@ -274,3 +274,11 @@ body.flash::after { content: ''; position: fixed; inset: 0; background: rgba(48,
 details.doc { margin: 4px 0 2px; line-height: 1.35; }
 details.doc summary { color: var(--ion-color-primary); cursor: pointer; padding: 6px 0; }
 details.doc div { margin-top: 4px; }
+svg.i.fill { fill: currentColor; }
+.favbtn { color: #ffd60a; min-width: 44px; min-height: 44px; }
+.mlsheet .ml-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--fp-line, #2c2c2e); }
+.mlsheet .ml-row.off { opacity: .45; }
+.mlsheet .ml-row input[type=checkbox] { width: 24px; height: 24px; flex: none; accent-color: var(--ion-color-primary); }
+.mlsheet .ml-q { width: 64px; }
+.datein { background: transparent; color: inherit; border: 1px solid var(--fp-line, #3a3a3c); border-radius: 10px; padding: 8px 10px; min-height: 44px; font: inherit; }
+.sh-row { display: flex; align-items: center; gap: 8px; }

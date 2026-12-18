@@ -155,7 +155,7 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(fp.search('chick', 5).some(f => !f.rest), '"chick" (typing "chicken") is not taken over by Chick-fil-A');
     ok(fp.search('burger', 5).some(f => !f.rest), '"burger" is not only Burger King');
     ok(fp.search('kfc', 3).every(f => f.rest === 'kfc'), '"kfc" finds KFC');
-    ok(!fp.search('peas', 3).some(f => /matar (paneer|mushroom)/i.test(f.name)), '"peas": dishes matched only through "matar" no longer lead', fp.search('peas', 3).map(f => f.name));
+    ok(/^Green peas/.test(fp.search('peas', 1)[0].name) && !fp.search('peas', 3).some(f => /matar mushroom/i.test(f.name)), '"peas": peas themselves lead; dishes matched only through "matar" do not', fp.search('peas', 3).map(f => f.name));
     const dup = fp.search('mcdonalds fries', 10).map(f => f.id); ok(new Set(dup).size === dup.length, 'no duplicate results for restaurant searches', dup);
     ok(fp.search('raw rice', 3, 'all', true)[0].ingr, 'recipe builder: "raw rice" ranks a raw ingredient first');
   }
@@ -176,7 +176,7 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
   {
     const fp = load(); const rx = fp.FOODS.filter(f => f.doc);
     ok(rx.length >= 64, 'documented recipe dishes loaded', rx.length);
-    ok(rx.every(f => f.id.startsWith('ir-') && f.src.startsWith('Indian · ') && f.per.every(Number.isFinite) && f.portions.length), 'recipe dishes have stable ids, per-100 g values and portions');
+    ok(rx.every(f => /^(ir|in)-/.test(f.id) && f.src.startsWith('Indian · ') && f.per.every(Number.isFinite) && f.portions.length), 'recipe dishes have stable ids, per-100 g values and portions');
     ok(rx.every(f => f.doc.ing.every(([n, g, id]) => g > 0 && (id > 0 || /^water/i.test(n)))), 'every recipe ingredient except water has a USDA id');
     ok(new Set(fp.FOODS.map(f => f.id)).size === fp.FOODS.length, 'no duplicate food ids after adding recipes');
     ok(/Recipe estimate · \d+ USDA ingredients/.test(fp.ctx.provenance(fp.byId['ir-aloo-posto'])), 'recipe dishes are labelled as recipe estimates');
