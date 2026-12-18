@@ -63,6 +63,27 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(fp.store.get('fitplate.v1').startsWith('{"v":2,"logs"'), 'corrupt original left in place');
   }
 
+  /* ---------- merge import and CSV export ---------- */
+  {
+    const fp = load({ state: { v: 2, profile: prof({}), logs: { '2026-12-01': [{ id: 'a', name: 'Dal', k: 150, p: 9, c: 20, f: 4, qty: 1, meal: 'Lunch' }] }, weights: [{ d: '2026-12-01', lb: 150 }], workouts: [{ id: 'w1', date: '2026-12-01', name: 'Push', start: 1, ex: [] }], custom: [], fav: ['x'] }, files: ALL });
+    const c = fp.ctx;
+    const inc = { logs: { '2026-12-01': [{ id: 'a', name: 'Dal', k: 150, p: 9, c: 20, f: 4, qty: 1, meal: 'Lunch' }, { id: 'z', name: 'Roti', k: 120, p: 3, c: 20, f: 3, qty: 2, meal: 'Lunch' }], '2026-12-03': [{ id: 'q', name: 'Egg', k: 70, p: 6, c: 0, f: 5, qty: 1, meal: 'Breakfast' }] },
+      weights: [{ d: '2026-12-01', lb: 999 }, { d: '2026-12-02', lb: 149 }], workouts: [{ id: 'w1', date: '2026-12-01', name: 'Changed', start: 1, ex: [] }, { id: 'w2', date: '2026-11-30', name: 'Legs', start: 0, ex: [] }], custom: [{ id: 'cu-1', name: 'Mine', k: 1 }], fav: ['y'] };
+    const m = c.mergeState(fp.S, inc), st = m.state;
+    ok(st.logs['2026-12-01'].length === 2 && st.logs['2026-12-03'].length === 1, 'merge adds missing entries and days, no duplicates', st.logs);
+    ok(st.weights.find(w => w.d === '2026-12-01').lb === 150 && st.weights.length === 2, 'merge keeps this phone\'s weigh-in when both have the same day');
+    ok(st.workouts.length === 2 && st.workouts.find(w => w.id === 'w1').name === 'Push' && st.workouts[0].id === 'w2', 'merge adds new workouts, keeps existing ones as they are, in date order');
+    ok(st.custom.length === 1 && st.fav.join() === 'x,y', 'merge adds custom foods and favorites');
+    ok(m.added.entries === 2 && m.added.days === 1 && m.added.workouts === 1 && m.added.weights === 1, 'merge counts what it adds', m.added);
+    ok(fp.S.logs['2026-12-01'].length === 1, 'merge does not touch the live state until confirmed');
+    // CSV
+    const csv = c.csvText([['a', '=HYPERLINK("http://x")', '+1', '-2', '@SUM(A1)', 'x,y', 'q"t', 3, -4]]);
+    ok(csv === `a,"'=HYPERLINK(""http://x"")",'+1,'-2,'@SUM(A1),"x,y","q""t",3,-4\r\n`, 'CSV text cells cannot run as formulas; numbers stay numbers', csv);
+    fp.S.logs['2026-12-01'].push({ id: 'e', name: '=cmd|calc', k: 10, p: 0, c: 0, f: 0, qty: 1, meal: 'Snacks' });
+    const rows = c.csvRows('food');
+    ok(rows[0][0] === 'date' && rows.length === 3 && c.csvText(rows).includes("'=cmd|calc"), 'food log CSV has a header and escapes food names', rows.length);
+  }
+
   /* ---------- backups ---------- */
   {
     const state = { v: 2, profile: prof({}), logs: { '2026-12-01': [{ id: 'a', name: 'Dal', k: 150, p: 9, c: 20, f: 4, qty: 1, meal: 'Lunch' }], '2026-12-02': [{ id: 'b', name: 'Rice', k: 200, p: 4, c: 44, f: 0.4, qty: 1.5, meal: 'Lunch' }] }, workouts: [{ id: 'w1', date: '2026-12-02', name: 'Push', ex: [{ eid: 'bench-press-barbell', sets: [{ w: 135, r: 8, done: true, kind: 'n' }] }] }], weights: [{ d: '2026-12-01', lb: 180 }], custom: [{ id: 'cu-1', name: 'Mom dal', k: 210, p: 11, c: 25, f: 7, s: '1 katori' }] };
@@ -90,7 +111,7 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(rp.warnings.some(w => /set to 0/.test(w)) && rp.warnings.some(w => /left out/.test(w)), 'repairs are listed in the preview', rp.warnings);
 
     // export then import round trip, with checksum
-    c.confirmBox = async () => true; c.noticeBox = async () => {}; c.toast = () => {};
+    c.confirmBox = async () => true; c.noticeBox = async () => {}; c.toast = () => {}; c.actionSheet = async () => c._pick || 'replace';
     const data = JSON.parse(JSON.stringify(fp.S)); delete data._meta;
     const body = JSON.stringify(data), sha = await c.sha256(body);
     ok(sha.length === 64, 'sha256 works');
@@ -109,6 +130,10 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(fp.store.get('fitplate.v1.preimport') === before && fp.store.has('fitplate.v1.preimport.at'), 'recovery copy of the previous data was kept (raw, not re-encoded)');
     // undo import
     await fp.ACT.undoImport();
+    // the merge choice adds the backup's new day and keeps everything here
+    c._pick = 'merge'; ok(await c.importBackupText(JSON.stringify(other)) === true, 'a backup can be added (merged) instead of replacing');
+    const mm = JSON.parse(fp.store.get('fitplate.v1')); ok(mm.logs['2026-12-03'] && JSON.stringify(mm.logs['2026-12-01']) === JSON.stringify(JSON.parse(before).logs['2026-12-01']), 'merged import: new day added, existing days unchanged');
+    await fp.ACT.undoImport(); c._pick = null;
     ok(fp.store.get('fitplate.v1') === before && !fp.store.has('fitplate.v1.preimport') && !fp.store.has('fitplate.v1.preimport.at'), 'Undo last import restores the previous data exactly');
     // recovery copies expire after 14 days
     fp.store.set('fitplate.v1.preimport', before); fp.store.set('fitplate.v1.preimport.at', new Date(Date.now() - 15 * 864e5).toISOString());

@@ -1,0 +1,1824 @@
+{
+ "id": "jerseymikes",
+ "name": "Jersey Mike's",
+ "market": "US",
+ "source": {
+  "url": "https://www.jerseymikes.com/menu/nutrition",
+  "title": "Jersey Mike's Subs - Nutrition Information",
+  "published": null,
+  "checked": "2026-12-18"
+ },
+ "notes": "Totals as shown on the official Jersey Mike's nutrition calculator for each item's default Mike's Way build (calories as the page's rounded total, protein, carbs and fat as displayed), plus add-on records copied from the calculator's per-ingredient rows using the standard portion shown on most subs of that size; Teriyaki items with no published values, limited-time and Halal-market subs are not included. Add-on values were left out because the page prints them only inside each sub, not as one published value.",
+ "items": [
+  {
+   "name": "#2 Jersey Shore's Favorite, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 480,
+   "p": 22.41,
+   "c": 44.78,
+   "f": 23.96,
+   "tags": "m"
+  },
+  {
+   "name": "#2 Jersey Shore's Favorite, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 820,
+   "p": 39.24,
+   "c": 68.59,
+   "f": 44.35,
+   "tags": "m"
+  },
+  {
+   "name": "#2 Jersey Shore's Favorite, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1550,
+   "p": 68.43,
+   "c": 134.02,
+   "f": 84.02,
+   "tags": "m"
+  },
+  {
+   "name": "#2 Jersey Shore's Favorite, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 800,
+   "p": 35.63,
+   "c": 57.92,
+   "f": 49.43,
+   "tags": "m"
+  },
+  {
+   "name": "#2 Jersey Shore's Favorite, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 510,
+   "p": 27.63,
+   "c": 9.92,
+   "f": 41.43,
+   "tags": "m"
+  },
+  {
+   "name": "#3 Ham and Provolone, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 480,
+   "p": 22.75,
+   "c": 44.43,
+   "f": 24.21,
+   "tags": "m"
+  },
+  {
+   "name": "#3 Ham and Provolone, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 820,
+   "p": 38.23,
+   "c": 67.86,
+   "f": 44.36,
+   "tags": "m"
+  },
+  {
+   "name": "#3 Ham and Provolone, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1550,
+   "p": 67.75,
+   "c": 132.94,
+   "f": 84.29,
+   "tags": "m"
+  },
+  {
+   "name": "#3 Ham and Provolone, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 800,
+   "p": 34.62,
+   "c": 57.19,
+   "f": 49.44,
+   "tags": "m"
+  },
+  {
+   "name": "#3 Ham and Provolone, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 510,
+   "p": 26.62,
+   "c": 9.19,
+   "f": 41.44,
+   "tags": "m"
+  },
+  {
+   "name": "#14 The Veggie, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 570,
+   "p": 24.42,
+   "c": 45.2,
+   "f": 32.54,
+   "tags": "m"
+  },
+  {
+   "name": "#14 The Veggie, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 950,
+   "p": 39.35,
+   "c": 68.74,
+   "f": 58.57,
+   "tags": "m"
+  },
+  {
+   "name": "#14 The Veggie, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1900,
+   "p": 78.14,
+   "c": 135.12,
+   "f": 117.04,
+   "tags": "m"
+  },
+  {
+   "name": "#14 The Veggie, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 930,
+   "p": 35.74,
+   "c": 58.07,
+   "f": 63.65,
+   "tags": "m"
+  },
+  {
+   "name": "#14 The Veggie, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 640,
+   "p": 27.74,
+   "c": 10.07,
+   "f": 55.65,
+   "tags": "m"
+  },
+  {
+   "name": "#5 The Super Sub, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 510,
+   "p": 26.34,
+   "c": 45.83,
+   "f": 24.55,
+   "tags": "m"
+  },
+  {
+   "name": "#5 The Super Sub, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 840,
+   "p": 41.71,
+   "c": 70.03,
+   "f": 44.17,
+   "tags": "m"
+  },
+  {
+   "name": "#5 The Super Sub, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1590,
+   "p": 73.74,
+   "c": 136.66,
+   "f": 83.95,
+   "tags": "m"
+  },
+  {
+   "name": "#5 The Super Sub, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 820,
+   "p": 38.1,
+   "c": 59.36,
+   "f": 49.25,
+   "tags": "m"
+  },
+  {
+   "name": "#5 The Super Sub, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 530,
+   "p": 30.1,
+   "c": 11.36,
+   "f": 41.25,
+   "tags": "m"
+  },
+  {
+   "name": "#7 Turkey and Provolone, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 480,
+   "p": 26.2,
+   "c": 43.72,
+   "f": 22.7,
+   "tags": "m"
+  },
+  {
+   "name": "#7 Turkey and Provolone, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 820,
+   "p": 45.37,
+   "c": 66.48,
+   "f": 41.38,
+   "tags": "m"
+  },
+  {
+   "name": "#7 Turkey and Provolone, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1550,
+   "p": 79.68,
+   "c": 130.62,
+   "f": 79.29,
+   "tags": "m"
+  },
+  {
+   "name": "#7 Turkey and Provolone, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 780,
+   "p": 37.88,
+   "c": 55.7,
+   "f": 46.26,
+   "tags": "m"
+  },
+  {
+   "name": "#7 Turkey and Provolone, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 490,
+   "p": 29.88,
+   "c": 7.7,
+   "f": 38.26,
+   "tags": "m"
+  },
+  {
+   "name": "#10 Tuna Fish, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 630,
+   "p": 20.47,
+   "c": 44.01,
+   "f": 41.84,
+   "tags": "m"
+  },
+  {
+   "name": "#10 Tuna Fish, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 1060,
+   "p": 33.1,
+   "c": 66.96,
+   "f": 74.74,
+   "tags": "m"
+  },
+  {
+   "name": "#10 Tuna Fish, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 2030,
+   "p": 62.09,
+   "c": 131.7,
+   "f": 141.49,
+   "tags": "m"
+  },
+  {
+   "name": "#10 Tuna Fish, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 1040,
+   "p": 29.49,
+   "c": 56.29,
+   "f": 79.82,
+   "tags": "m"
+  },
+  {
+   "name": "#10 Tuna Fish, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 750,
+   "p": 21.49,
+   "c": 8.29,
+   "f": 71.82,
+   "tags": "m"
+  },
+  {
+   "name": "#6 Roast Beef and Provolone, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 560,
+   "p": 37.59,
+   "c": 43.4,
+   "f": 26.09,
+   "tags": "m"
+  },
+  {
+   "name": "#6 Roast Beef and Provolone, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 910,
+   "p": 56.93,
+   "c": 65.83,
+   "f": 46.25,
+   "tags": "m"
+  },
+  {
+   "name": "#6 Roast Beef and Provolone, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1780,
+   "p": 110.12,
+   "c": 129.54,
+   "f": 89.35,
+   "tags": "m"
+  },
+  {
+   "name": "#6 Roast Beef and Provolone, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 890,
+   "p": 53.32,
+   "c": 55.16,
+   "f": 51.33,
+   "tags": "m"
+  },
+  {
+   "name": "#6 Roast Beef and Provolone, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 600,
+   "p": 45.32,
+   "c": 7.16,
+   "f": 43.33,
+   "tags": "m"
+  },
+  {
+   "name": "#13 The Original Italian, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 570,
+   "p": 29.28,
+   "c": 46.43,
+   "f": 30.49,
+   "tags": "m"
+  },
+  {
+   "name": "#13 The Original Italian, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 960,
+   "p": 46.78,
+   "c": 71.09,
+   "f": 54.52,
+   "tags": "m"
+  },
+  {
+   "name": "#13 The Original Italian, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1820,
+   "p": 83.62,
+   "c": 138.72,
+   "f": 104.06,
+   "tags": "m"
+  },
+  {
+   "name": "#13 The Original Italian, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 940,
+   "p": 43.17,
+   "c": 60.42,
+   "f": 59.6,
+   "tags": "m"
+  },
+  {
+   "name": "#13 The Original Italian, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 650,
+   "p": 35.17,
+   "c": 12.42,
+   "f": 51.6,
+   "tags": "m"
+  },
+  {
+   "name": "#8 Club Sub, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 660,
+   "p": 30.67,
+   "c": 44.69,
+   "f": 41.03,
+   "tags": "m"
+  },
+  {
+   "name": "#8 Club Sub, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 1160,
+   "p": 50.15,
+   "c": 68.31,
+   "f": 77.83,
+   "tags": "m"
+  },
+  {
+   "name": "#8 Club Sub, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 2220,
+   "p": 87.25,
+   "c": 133.68,
+   "f": 150.9,
+   "tags": "m"
+  },
+  {
+   "name": "#8 Club Sub, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 1130,
+   "p": 43.72,
+   "c": 57.3,
+   "f": 82.19,
+   "tags": "m"
+  },
+  {
+   "name": "#8 Club Sub, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 840,
+   "p": 35.72,
+   "c": 9.3,
+   "f": 74.19,
+   "tags": "m"
+  },
+  {
+   "name": "#9 Club Supreme, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 680,
+   "p": 36.05,
+   "c": 43.88,
+   "f": 40.72,
+   "tags": "m"
+  },
+  {
+   "name": "#9 Club Supreme, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 1190,
+   "p": 59.31,
+   "c": 66.88,
+   "f": 76.74,
+   "tags": "m"
+  },
+  {
+   "name": "#9 Club Supreme, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 2270,
+   "p": 101.43,
+   "c": 131.46,
+   "f": 149.43,
+   "tags": "m"
+  },
+  {
+   "name": "#9 Club Supreme, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 1170,
+   "p": 55.7,
+   "c": 56.21,
+   "f": 81.82,
+   "tags": "m"
+  },
+  {
+   "name": "#9 Club Supreme, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 880,
+   "p": 47.7,
+   "c": 8.21,
+   "f": 73.82,
+   "tags": "m"
+  },
+  {
+   "name": "#1 BLT, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 480,
+   "p": 18.94,
+   "c": 42.39,
+   "f": 27.11,
+   "tags": "m"
+  },
+  {
+   "name": "#1 BLT, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 790,
+   "p": 28.6,
+   "c": 64.35,
+   "f": 47.77,
+   "tags": "m"
+  },
+  {
+   "name": "#1 BLT, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1570,
+   "p": 56.76,
+   "c": 127.1,
+   "f": 95.47,
+   "tags": "m"
+  },
+  {
+   "name": "#1 BLT, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 780,
+   "p": 25.33,
+   "c": 55.18,
+   "f": 52.93,
+   "tags": "m"
+  },
+  {
+   "name": "#1 BLT, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 480,
+   "p": 16.9,
+   "c": 5.3,
+   "f": 44.83,
+   "tags": "m"
+  },
+  {
+   "name": "#4 The Number Four, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 480,
+   "p": 22.67,
+   "c": 45.67,
+   "f": 23.42,
+   "tags": "m"
+  },
+  {
+   "name": "#4 The Number Four, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 810,
+   "p": 37.19,
+   "c": 70.05,
+   "f": 42.62,
+   "tags": "m"
+  },
+  {
+   "name": "#4 The Number Four, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1530,
+   "p": 65.78,
+   "c": 136.55,
+   "f": 81.33,
+   "tags": "m"
+  },
+  {
+   "name": "#4 The Number Four, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 790,
+   "p": 33.58,
+   "c": 59.38,
+   "f": 47.7,
+   "tags": "m"
+  },
+  {
+   "name": "#4 The Number Four, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 500,
+   "p": 25.58,
+   "c": 11.38,
+   "f": 39.7,
+   "tags": "m"
+  },
+  {
+   "name": "#11 Stickball Special, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 510,
+   "p": 21.8,
+   "c": 44.44,
+   "f": 27.08,
+   "tags": "m"
+  },
+  {
+   "name": "#11 Stickball Special, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 890,
+   "p": 39.43,
+   "c": 68.29,
+   "f": 51.32,
+   "tags": "m"
+  },
+  {
+   "name": "#11 Stickball Special, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1670,
+   "p": 69.08,
+   "c": 133.59,
+   "f": 96.16,
+   "tags": "m"
+  },
+  {
+   "name": "#11 Stickball Special, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 870,
+   "p": 35.82,
+   "c": 57.62,
+   "f": 56.4,
+   "tags": "m"
+  },
+  {
+   "name": "#11 Stickball Special, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 580,
+   "p": 27.82,
+   "c": 9.62,
+   "f": 48.4,
+   "tags": "m"
+  },
+  {
+   "name": "#12 Cancro Special, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 560,
+   "p": 33.04,
+   "c": 43.65,
+   "f": 27.49,
+   "tags": "m"
+  },
+  {
+   "name": "#12 Cancro Special, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 970,
+   "p": 59.05,
+   "c": 66.33,
+   "f": 50.97,
+   "tags": "m"
+  },
+  {
+   "name": "#12 Cancro Special, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1810,
+   "p": 102.46,
+   "c": 130.47,
+   "f": 96.19,
+   "tags": "m"
+  },
+  {
+   "name": "#12 Cancro Special, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 950,
+   "p": 55.44,
+   "c": 55.66,
+   "f": 56.05,
+   "tags": "m"
+  },
+  {
+   "name": "#12 Cancro Special, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 660,
+   "p": 47.44,
+   "c": 7.66,
+   "f": 48.05,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Turkey Sub, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 630,
+   "p": 26.43,
+   "c": 44.56,
+   "f": 38.56,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Turkey Sub, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 1090,
+   "p": 41.96,
+   "c": 68.05,
+   "f": 72.91,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Turkey Sub, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 2130,
+   "p": 80.61,
+   "c": 133.98,
+   "f": 142.74,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Turkey Sub, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 1070,
+   "p": 38.15,
+   "c": 57.4,
+   "f": 78.33,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Turkey Sub, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 780,
+   "p": 30.15,
+   "c": 9.4,
+   "f": 70.33,
+   "tags": "m"
+  },
+  {
+   "name": "Pepperoni & Cheese, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 610,
+   "p": 21.4,
+   "c": 45.11,
+   "f": 38.3,
+   "tags": "m"
+  },
+  {
+   "name": "Pepperoni & Cheese, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 1000,
+   "p": 33.49,
+   "c": 68.62,
+   "f": 66.7,
+   "tags": "m"
+  },
+  {
+   "name": "Pepperoni & Cheese, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1860,
+   "p": 59.69,
+   "c": 134.19,
+   "f": 121.47,
+   "tags": "m"
+  },
+  {
+   "name": "Pepperoni & Cheese, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 990,
+   "p": 30.23,
+   "c": 57.98,
+   "f": 72.15,
+   "tags": "m"
+  },
+  {
+   "name": "Pepperoni & Cheese, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 700,
+   "p": 22.23,
+   "c": 9.98,
+   "f": 64.15,
+   "tags": "m"
+  },
+  {
+   "name": "Salami and Cheese, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 650,
+   "p": 24.24,
+   "c": 45.31,
+   "f": 41.07,
+   "tags": "m"
+  },
+  {
+   "name": "Salami and Cheese, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 1040,
+   "p": 36.48,
+   "c": 68.7,
+   "f": 68.63,
+   "tags": "m"
+  },
+  {
+   "name": "Salami and Cheese, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1980,
+   "p": 67.66,
+   "c": 134.9,
+   "f": 130.4,
+   "tags": "m"
+  },
+  {
+   "name": "California Club Sub, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 560,
+   "p": 28.98,
+   "c": 46.14,
+   "f": 29.07,
+   "tags": "m"
+  },
+  {
+   "name": "California Club Sub, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 980,
+   "p": 52.0,
+   "c": 71.41,
+   "f": 55.26,
+   "tags": "m"
+  },
+  {
+   "name": "California Club Sub, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 1860,
+   "p": 92.24,
+   "c": 140.42,
+   "f": 106.29,
+   "tags": "m"
+  },
+  {
+   "name": "California Club Sub, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 960,
+   "p": 48.39,
+   "c": 60.74,
+   "f": 60.34,
+   "tags": "m"
+  },
+  {
+   "name": "California Club Sub, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 670,
+   "p": 40.39,
+   "c": 12.74,
+   "f": 52.34,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey Club Sub, Mini",
+   "cat": "Cold Subs",
+   "serving": "Mini",
+   "kcal": 650,
+   "p": 28.91,
+   "c": 44.12,
+   "f": 39.8,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey Club Sub, Regular",
+   "cat": "Cold Subs",
+   "serving": "Regular",
+   "kcal": 1130,
+   "p": 46.71,
+   "c": 67.17,
+   "f": 75.74,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey Club Sub, Giant",
+   "cat": "Cold Subs",
+   "serving": "Giant",
+   "kcal": 2200,
+   "p": 89.4,
+   "c": 132.16,
+   "f": 147.66,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey Club Sub, Wrap",
+   "cat": "Cold Subs",
+   "serving": "Wrap",
+   "kcal": 1110,
+   "p": 43.1,
+   "c": 56.5,
+   "f": 80.82,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey Club Sub, Bowl",
+   "cat": "Cold Subs",
+   "serving": "Bowl",
+   "kcal": 820,
+   "p": 35.1,
+   "c": 8.5,
+   "f": 72.82,
+   "tags": "m"
+  },
+  {
+   "name": "Mike's Hot Italian, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 720,
+   "p": 42.6,
+   "c": 71.46,
+   "f": 29.28,
+   "tags": "m"
+  },
+  {
+   "name": "Mike's Hot Italian, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1430,
+   "p": 85.21,
+   "c": 142.92,
+   "f": 58.55,
+   "tags": "m"
+  },
+  {
+   "name": "Mike's Hot Italian, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 410,
+   "p": 30.99,
+   "c": 12.79,
+   "f": 26.36,
+   "tags": "m"
+  },
+  {
+   "name": "#16 Mike's Chicken Philly, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 680,
+   "p": 48.34,
+   "c": 72.98,
+   "f": 21.67,
+   "tags": "m"
+  },
+  {
+   "name": "#16 Mike's Chicken Philly, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1370,
+   "p": 96.68,
+   "c": 145.95,
+   "f": 43.34,
+   "tags": "m"
+  },
+  {
+   "name": "#16 Mike's Chicken Philly, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 670,
+   "p": 44.73,
+   "c": 62.31,
+   "f": 26.75,
+   "tags": "m"
+  },
+  {
+   "name": "#16 Mike's Chicken Philly, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 380,
+   "p": 36.73,
+   "c": 14.31,
+   "f": 18.75,
+   "tags": "m"
+  },
+  {
+   "name": "#42 Chipotle Chicken Cheese Steak, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 970,
+   "p": 48.8,
+   "c": 74.66,
+   "f": 53.39,
+   "tags": "m"
+  },
+  {
+   "name": "#42 Chipotle Chicken Cheese Steak, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1950,
+   "p": 97.61,
+   "c": 149.31,
+   "f": 106.79,
+   "tags": "m"
+  },
+  {
+   "name": "#42 Chipotle Chicken Cheese Steak, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 950,
+   "p": 45.19,
+   "c": 63.99,
+   "f": 58.47,
+   "tags": "m"
+  },
+  {
+   "name": "#42 Chipotle Chicken Cheese Steak, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 660,
+   "p": 37.19,
+   "c": 15.99,
+   "f": 50.47,
+   "tags": "m"
+  },
+  {
+   "name": "#55 Big Kahuna Chicken Cheese Steak, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 740,
+   "p": 51.12,
+   "c": 75.22,
+   "f": 26.1,
+   "tags": "m"
+  },
+  {
+   "name": "#55 Big Kahuna Chicken Cheese Steak, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1480,
+   "p": 102.25,
+   "c": 150.45,
+   "f": 52.2,
+   "tags": "m"
+  },
+  {
+   "name": "#55 Big Kahuna Chicken Cheese Steak, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 720,
+   "p": 47.44,
+   "c": 63.89,
+   "f": 31.17,
+   "tags": "m"
+  },
+  {
+   "name": "#55 Big Kahuna Chicken Cheese Steak, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 430,
+   "p": 39.44,
+   "c": 15.89,
+   "f": 23.17,
+   "tags": "m"
+  },
+  {
+   "name": "#26 Bacon Ranch Chicken Cheese Steak, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 940,
+   "p": 54.06,
+   "c": 72.31,
+   "f": 49.0,
+   "tags": "m"
+  },
+  {
+   "name": "#26 Bacon Ranch Chicken Cheese Steak, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1880,
+   "p": 107.95,
+   "c": 143.87,
+   "f": 97.97,
+   "tags": "m"
+  },
+  {
+   "name": "#26 Bacon Ranch Chicken Cheese Steak, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 920,
+   "p": 50.45,
+   "c": 61.64,
+   "f": 54.08,
+   "tags": "m"
+  },
+  {
+   "name": "#26 Bacon Ranch Chicken Cheese Steak, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 630,
+   "p": 42.45,
+   "c": 13.64,
+   "f": 46.08,
+   "tags": "m"
+  },
+  {
+   "name": "#31 California Chicken Cheese Steak, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 930,
+   "p": 49.2,
+   "c": 70.04,
+   "f": 50.83,
+   "tags": "m"
+  },
+  {
+   "name": "#31 California Chicken Cheese Steak, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1860,
+   "p": 98.22,
+   "c": 139.32,
+   "f": 101.62,
+   "tags": "m"
+  },
+  {
+   "name": "#31 California Chicken Cheese Steak, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 910,
+   "p": 45.59,
+   "c": 59.37,
+   "f": 55.91,
+   "tags": "m"
+  },
+  {
+   "name": "#31 California Chicken Cheese Steak, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 620,
+   "p": 37.59,
+   "c": 11.37,
+   "f": 47.91,
+   "tags": "m"
+  },
+  {
+   "name": "#44 Buffalo Chicken Cheese Steak, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 890,
+   "p": 50.31,
+   "c": 72.95,
+   "f": 44.46,
+   "tags": "m"
+  },
+  {
+   "name": "#44 Buffalo Chicken Cheese Steak, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1790,
+   "p": 100.45,
+   "c": 145.14,
+   "f": 88.88,
+   "tags": "m"
+  },
+  {
+   "name": "#44 Buffalo Chicken Cheese Steak, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 880,
+   "p": 46.7,
+   "c": 62.28,
+   "f": 49.54,
+   "tags": "m"
+  },
+  {
+   "name": "#44 Buffalo Chicken Cheese Steak, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 590,
+   "p": 38.7,
+   "c": 14.28,
+   "f": 41.54,
+   "tags": "m"
+  },
+  {
+   "name": "#17 Mike's Famous Philly, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 750,
+   "p": 45.95,
+   "c": 74.01,
+   "f": 30.32,
+   "tags": "m"
+  },
+  {
+   "name": "#17 Mike's Famous Philly, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1500,
+   "p": 91.9,
+   "c": 148.01,
+   "f": 60.64,
+   "tags": "m"
+  },
+  {
+   "name": "#17 Mike's Famous Philly, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 730,
+   "p": 42.34,
+   "c": 63.34,
+   "f": 35.4,
+   "tags": "m"
+  },
+  {
+   "name": "#17 Mike's Famous Philly, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 440,
+   "p": 34.34,
+   "c": 15.34,
+   "f": 27.4,
+   "tags": "m"
+  },
+  {
+   "name": "#43 Chipotle Cheese Steak, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 1040,
+   "p": 46.41,
+   "c": 75.69,
+   "f": 62.04,
+   "tags": "m"
+  },
+  {
+   "name": "#43 Chipotle Cheese Steak, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 2080,
+   "p": 92.83,
+   "c": 151.37,
+   "f": 124.09,
+   "tags": "m"
+  },
+  {
+   "name": "#43 Chipotle Cheese Steak, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 1020,
+   "p": 42.8,
+   "c": 65.02,
+   "f": 67.12,
+   "tags": "m"
+  },
+  {
+   "name": "#43 Chipotle Cheese Steak, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 730,
+   "p": 34.8,
+   "c": 17.02,
+   "f": 59.12,
+   "tags": "m"
+  },
+  {
+   "name": "#56 Big Kahuna Cheese Steak, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 800,
+   "p": 48.66,
+   "c": 75.59,
+   "f": 34.74,
+   "tags": "m"
+  },
+  {
+   "name": "#56 Big Kahuna Cheese Steak, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1610,
+   "p": 97.39,
+   "c": 151.84,
+   "f": 69.49,
+   "tags": "m"
+  },
+  {
+   "name": "#56 Big Kahuna Cheese Steak, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 780,
+   "p": 45.05,
+   "c": 64.92,
+   "f": 39.82,
+   "tags": "m"
+  },
+  {
+   "name": "#56 Big Kahuna Cheese Steak, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 490,
+   "p": 37.05,
+   "c": 16.92,
+   "f": 31.82,
+   "tags": "m"
+  },
+  {
+   "name": "#20 Grilled Pastrami Reuben, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 720,
+   "p": 41.68,
+   "c": 74.24,
+   "f": 29.77,
+   "tags": "m"
+  },
+  {
+   "name": "#20 Grilled Pastrami Reuben, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1380,
+   "p": 83.36,
+   "c": 146.59,
+   "f": 53.39,
+   "tags": "m"
+  },
+  {
+   "name": "#20 Grilled Pastrami Reuben, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 410,
+   "p": 30.07,
+   "c": 15.57,
+   "f": 26.85,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chipotle Veggie, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 820,
+   "p": 26.78,
+   "c": 74.55,
+   "f": 47.48,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chipotle Veggie, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1640,
+   "p": 53.39,
+   "c": 148.34,
+   "f": 94.92,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chipotle Veggie, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 510,
+   "p": 15.17,
+   "c": 15.88,
+   "f": 44.56,
+   "tags": "m"
+  },
+  {
+   "name": "#19 BBQ Beef, Regular",
+   "cat": "Hot Subs",
+   "serving": "Regular",
+   "kcal": 710,
+   "p": 60.08,
+   "c": 87.37,
+   "f": 11.37,
+   "tags": "m"
+  },
+  {
+   "name": "#19 BBQ Beef, Giant",
+   "cat": "Hot Subs",
+   "serving": "Giant",
+   "kcal": 1290,
+   "p": 106.8,
+   "c": 163.26,
+   "f": 20.4,
+   "tags": "m"
+  },
+  {
+   "name": "#19 BBQ Beef, Wrap",
+   "cat": "Hot Subs",
+   "serving": "Wrap",
+   "kcal": 690,
+   "p": 56.47,
+   "c": 76.7,
+   "f": 16.45,
+   "tags": "m"
+  },
+  {
+   "name": "#19 BBQ Beef, Bowl",
+   "cat": "Hot Subs",
+   "serving": "Bowl",
+   "kcal": 400,
+   "p": 48.47,
+   "c": 28.7,
+   "f": 8.45,
+   "tags": "m"
+  },
+  {
+   "name": "Chips, Regular",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Regular",
+   "kcal": 240,
+   "p": 3,
+   "c": 23,
+   "f": 16,
+   "tags": "s"
+  },
+  {
+   "name": "Fountain Drink, Regular",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Regular",
+   "kcal": 280,
+   "p": 0,
+   "c": 75.9,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fountain Drink, Giant",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Giant",
+   "kcal": 410,
+   "p": 0,
+   "c": 110.4,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Bottled Water, 20 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "20 oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Soda Bottle, 20 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "20 oz",
+   "kcal": 250,
+   "p": 0,
+   "c": 69,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Celsius, 12 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "12 oz",
+   "kcal": 10,
+   "p": null,
+   "c": null,
+   "f": null,
+   "tags": "d"
+  },
+  {
+   "name": "Gatorade, 20 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "20 oz",
+   "kcal": 140,
+   "p": 0,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sobe Drink, 20 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "20 oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "AMP Energy Drink",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "1 each",
+   "kcal": 220,
+   "p": 0,
+   "c": 58,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Stubborn Soda, 12 oz Can",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "12 oz Can",
+   "kcal": 150,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Life WTR, 20 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "20 oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pure Leaf Tea, 18.5 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "18.5 oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 38,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Juice, Regular",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Regular",
+   "kcal": 210,
+   "p": 3,
+   "c": 51,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cookie, Regular",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Regular",
+   "kcal": 280,
+   "p": 3,
+   "c": 37,
+   "f": 14,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie, Three Pack",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Three Pack",
+   "kcal": 840,
+   "p": 9,
+   "c": 111,
+   "f": 42,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie, Mini Pack",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Mini Pack",
+   "kcal": 770,
+   "p": 8.25,
+   "c": 101.75,
+   "f": 38.5,
+   "tags": "t"
+  },
+  {
+   "name": "GF Snickerdoodle, Regular",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Regular",
+   "kcal": 210,
+   "p": 1,
+   "c": 34,
+   "f": 8,
+   "tags": "t"
+  },
+  {
+   "name": "Brownie, Regular",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Regular",
+   "kcal": 500,
+   "p": 5.42,
+   "c": 62.3,
+   "f": 27.75,
+   "tags": "t"
+  },
+  {
+   "name": "Tastykake, Regular",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "Regular",
+   "kcal": 220,
+   "p": 2,
+   "c": 39,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "French Fries, 6 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "6 oz",
+   "kcal": 370,
+   "p": 3.66,
+   "c": 40.5,
+   "f": 22.8,
+   "tags": "s"
+  },
+  {
+   "name": "French Fries, 5 oz",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "5 oz",
+   "kcal": 310,
+   "p": 3.05,
+   "c": 33.75,
+   "f": 19,
+   "tags": "s"
+  },
+  {
+   "name": "Bubly, 16 oz Can",
+   "cat": "Sides, Drinks, & Desserts",
+   "serving": "16 oz Can",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "#1 Porkroll, Egg and Cheese, Mini",
+   "cat": "Breakfast",
+   "serving": "Mini",
+   "kcal": 610,
+   "p": 30.23,
+   "c": 42.63,
+   "f": 36.19,
+   "tags": "b"
+  },
+  {
+   "name": "#1 Porkroll, Egg and Cheese, Regular",
+   "cat": "Breakfast",
+   "serving": "Regular",
+   "kcal": 840,
+   "p": 39.91,
+   "c": 63.81,
+   "f": 47.6,
+   "tags": "b"
+  },
+  {
+   "name": "#2 Bacon, Egg and Cheese, Mini",
+   "cat": "Breakfast",
+   "serving": "Mini",
+   "kcal": 480,
+   "p": 26.54,
+   "c": 41.44,
+   "f": 23.74,
+   "tags": "b"
+  },
+  {
+   "name": "#2 Bacon, Egg and Cheese, Regular",
+   "cat": "Breakfast",
+   "serving": "Regular",
+   "kcal": 670,
+   "p": 35.37,
+   "c": 62.27,
+   "f": 31.67,
+   "tags": "b"
+  },
+  {
+   "name": "#3 Sausage, Egg and Cheese, Mini",
+   "cat": "Breakfast",
+   "serving": "Mini",
+   "kcal": 850,
+   "p": 33.01,
+   "c": 41.35,
+   "f": 60.48,
+   "tags": "b"
+  },
+  {
+   "name": "#3 Sausage, Egg and Cheese, Regular",
+   "cat": "Breakfast",
+   "serving": "Regular",
+   "kcal": 1120,
+   "p": 42.82,
+   "c": 62.15,
+   "f": 76.95,
+   "tags": "b"
+  },
+  {
+   "name": "#4 Ham, Egg and Cheese, Mini",
+   "cat": "Breakfast",
+   "serving": "Mini",
+   "kcal": 460,
+   "p": 29.88,
+   "c": 42.69,
+   "f": 18.74,
+   "tags": "b"
+  },
+  {
+   "name": "#4 Ham, Egg and Cheese, Regular",
+   "cat": "Breakfast",
+   "serving": "Regular",
+   "kcal": 640,
+   "p": 39.19,
+   "c": 63.86,
+   "f": 24.84,
+   "tags": "b"
+  },
+  {
+   "name": "#5 Steak, Egg and Cheese, Mini",
+   "cat": "Breakfast",
+   "serving": "Mini",
+   "kcal": 510,
+   "p": 40.41,
+   "c": 41.35,
+   "f": 19.67,
+   "tags": "b"
+  },
+  {
+   "name": "#5 Steak, Egg and Cheese, Regular",
+   "cat": "Breakfast",
+   "serving": "Regular",
+   "kcal": 710,
+   "p": 53.14,
+   "c": 62.15,
+   "f": 26.11,
+   "tags": "b"
+  },
+  {
+   "name": "Egg and Cheese, Mini",
+   "cat": "Breakfast",
+   "serving": "Mini",
+   "kcal": 450,
+   "p": 23.23,
+   "c": 42.06,
+   "f": 20.77,
+   "tags": "b"
+  },
+  {
+   "name": "Egg and Cheese, Regular",
+   "cat": "Breakfast",
+   "serving": "Regular",
+   "kcal": 670,
+   "p": 33.89,
+   "c": 63.57,
+   "f": 30.93,
+   "tags": "b"
+  },
+  {
+   "name": "#54 Big Kahuna Hot Veggie, Regular",
+   "cat": "Miscellaneous",
+   "serving": "Regular",
+   "kcal": 720,
+   "p": 39.44,
+   "c": 67.28,
+   "f": 32.57,
+   "tags": "m"
+  },
+  {
+   "name": "Kid's Drink, 12 oz",
+   "cat": "Kid's Items",
+   "serving": "12 oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 41.4,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Sub Ham, Kids",
+   "cat": "Kid's Items",
+   "serving": "Kids",
+   "kcal": 240,
+   "p": 14.08,
+   "c": 32.77,
+   "f": 5.76,
+   "tags": "m"
+  },
+  {
+   "name": "Kid's Sub Turkey, Kids",
+   "cat": "Kid's Items",
+   "serving": "Kids",
+   "kcal": 240,
+   "p": 16.8,
+   "c": 32.4,
+   "f": 4.96,
+   "tags": "m"
+  },
+  {
+   "name": "Kid's Sub Salami, Kids",
+   "cat": "Kid's Items",
+   "serving": "Kids",
+   "kcal": 270,
+   "p": 12.06,
+   "c": 32.72,
+   "f": 9.69,
+   "tags": "m"
+  }
+ ]
+}

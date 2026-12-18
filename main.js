@@ -64,7 +64,8 @@ function mePage() {
         <div class="sec-title">Your data</div>
         <ion-list inset="true" class="inset">
           <ion-item button data-act="exportData"><span slot="start">${ic('download')}</span><ion-label>Export backup<div class="it-s">${S.lastBackup ? `Last backup ${relDay(S.lastBackup).replace(/^(Today|Yesterday)$/, x => x.toLowerCase())} · ` : 'Never backed up · '}save to Files or iCloud Drive</div></ion-label></ion-item>
-          <ion-item button data-act="importData"><span slot="start">${ic('upload')}</span><ion-label>Import backup<div class="it-s">Checked first · shows what it contains before replacing anything</div></ion-label></ion-item>
+          <ion-item button data-act="importData"><span slot="start">${ic('upload')}</span><ion-label>Import backup<div class="it-s">Checked first · add it to what is here, or replace everything</div></ion-label></ion-item>
+          <ion-item button data-act="exportCsv"><span slot="start">${ic('share')}</span><ion-label>Export as spreadsheet (CSV)<div class="it-s">Food log, weigh-ins or workouts, to open in Numbers, Excel or Sheets</div></ion-label></ion-item>
           ${preImport() ? `<ion-item button data-act="undoImport"><span slot="start">${ic('history')}</span><ion-label>Undo last import<div class="it-s">Recovery copy from ${new Date(preImport().at).toLocaleDateString()} · kept ${PRE_DAYS} days or until your next export</div></ion-label></ion-item>` : ''}
           ${unreadableKeys().length ? `<ion-item button data-act="unreadable"><span slot="start" class="danger">${ic('note')}</span><ion-label>Unreadable data copy<div class="it-s">Kept when saved data could not be read · save or delete it</div></ion-label></ion-item>` : ''}
           <ion-item button data-act="showMissing"><span slot="start">${ic('search')}</span><ion-label>Foods not found<div class="it-s">${S.missing.length ? `${plural(S.missing.length, 'search')} you noted · export to request additions` : 'Searches you mark as missing are listed here'}</div></ion-label></ion-item>
@@ -148,18 +149,64 @@ async function importBackupText(text) {
   if (v.errors.length) { await noticeBox('Backup not imported', v.errors.slice(0, 3).join(' ') + ' Nothing on this phone was changed.'); return false; }
   if (v.meta && v.meta.sha256) { const h = await sha256(JSON.stringify(v.raw)); if (h && h !== v.meta.sha256) { await noticeBox('Backup not imported', 'The file was changed or damaged after it was exported (checksum mismatch). Nothing on this phone was changed.'); return false; } }
   const when = v.meta && v.meta.created ? ` Exported ${new Date(v.meta.created).toLocaleDateString()}${v.meta.appVersion ? ` from FitPlate ${v.meta.appVersion}` : ''}.` : '';
-  const cur = dataCounts(S);
-  const msg = `The backup has ${countsLine(v.counts)}.${when}${v.warnings.length ? ' ' + v.warnings.join(' ') : ''} It replaces what is on this phone now (${countsLine(cur)}). A recovery copy of the current data is kept for ${PRE_DAYS} days (or until your next export), so you can undo this from Profile.`;
-  if (!(await confirmBox('Replace data with this backup?', msg, 'Import', true))) return false;
+  const cur = dataCounts(S), empty = !cur.days && !cur.workouts && !cur.weights && !cur.custom;
+  const how = empty ? 'replace' : await actionSheet(`The backup has ${countsLine(v.counts)}.${when}`, [{ text: 'Add to what is on this phone', data: 'merge' }, { text: 'Replace everything on this phone', data: 'replace', danger: true }]);
+  if (!how) return false;
+  const merged = how === 'merge' ? mergeState(S, v.data) : null;
+  const msg = merged
+    ? `Adds ${countsLine(merged.added) || 'nothing new'} from the backup. Nothing on this phone is changed or removed; where both have the same day's weigh-in or the same item, this phone's copy is kept.${v.warnings.length ? ' ' + v.warnings.join(' ') : ''} A recovery copy of the current data is kept for ${PRE_DAYS} days (or until your next export), so you can undo this from Profile.`
+    : `The backup has ${countsLine(v.counts)}.${when}${v.warnings.length ? ' ' + v.warnings.join(' ') : ''} It replaces what is on this phone now (${countsLine(cur)}). A recovery copy of the current data is kept for ${PRE_DAYS} days (or until your next export), so you can undo this from Profile.`;
+  if (!(await confirmBox(merged ? 'Add this backup to your data?' : 'Replace data with this backup?', msg, merged ? 'Add' : 'Import', !merged))) return false;
   const now = localStorage.getItem(KEY);
   try { clearRecovery(); if (now) { localStorage.setItem(PRE_KEY, now); localStorage.setItem(PRE_KEY + '.at', new Date().toISOString()); } }
   catch { clearRecovery(); if (!(await confirmBox('No room for a recovery copy', 'This phone has no space to keep a copy of the current data. Export a backup first if you might need it. Import anyway?', 'Import anyway', true))) return false; }
-  const next = Object.assign(blank(), v.data); delete next._meta; delete next.active;
-  if (v.data.active && typeof v.data.active === 'object' && Array.isArray(v.data.active.ex)) next.active = v.data.active;
+  let next;
+  if (merged) next = merged.state;
+  else {
+    next = Object.assign(blank(), v.data); delete next._meta; delete next.active;
+    if (v.data.active && typeof v.data.active === 'object' && Array.isArray(v.data.active.ex)) next.active = v.data.active;
+  }
   try { replaceAllAndReload(JSON.stringify(next)); }
   catch (e) { if (now) try { localStorage.setItem(KEY, now); } catch { } toast(/quota/i.test(e && e.name + e.message) ? 'Not enough storage on this phone for that backup. Nothing was changed.' : 'Import failed: ' + (e && e.message || e), 'danger'); return false; }
   return true;
 }
+/* merge: everything on this phone stays as it is; the backup only adds what is not here yet.
+   Food entries match by id (or by the same food, amount and meal on that day), workouts and foods by id, weigh-ins by day. */
+function mergeState(cur, inc) {
+  const out = JSON.parse(JSON.stringify(cur)), added = { days: 0, entries: 0, workouts: 0, weights: 0, custom: 0 };
+  delete out._meta;
+  const sig = e => [e.fid || '', e.name, e.qty, e.meal, e.k].join('|');
+  for (const d of Object.keys(inc.logs || {})) {
+    const have = out.logs[d] || [], ids = new Set(have.map(e => e.id).filter(Boolean)), sigs = new Set(have.map(sig));
+    const add = (inc.logs[d] || []).filter(e => !(e.id && ids.has(e.id)) && !sigs.has(sig(e)));
+    if (add.length) { if (!have.length) added.days++; out.logs[d] = [...have, ...add]; added.entries += add.length; }
+  }
+  const byKey = (k, key, cnt) => { const have = new Set((out[k] || []).map(key)); const add = (inc[k] || []).filter(x => x && !have.has(key(x))); if (add.length) { out[k] = [...(out[k] || []), ...add]; if (cnt) added[cnt] += add.length; } };
+  byKey('workouts', w => w.id, 'workouts'); byKey('weights', w => w.d, 'weights'); byKey('custom', c => c.id, 'custom');
+  byKey('routines', r => r.id); byKey('meals', m => m.id); byKey('customEx', x => x.id); byKey('visits', JSON.stringify); byKey('health', JSON.stringify);
+  if (!out.gym && inc.gym) out.gym = inc.gym;
+  out.weights.sort((a, b) => a.d.localeCompare(b.d)); out.workouts.sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+  ['fav', 'favRest'].forEach(k => { out[k] = [...new Set([...(out[k] || []), ...(inc[k] || [])])].slice(0, 300); });
+  if (!out.profile && inc.profile) out.profile = inc.profile;
+  return { state: out, added };
+}
+/* CSV: every text cell that a spreadsheet could read as a formula (= + - @, tab, return) is prefixed with ' so it stays text */
+function csvCell(v) { if (v == null) return ''; let t = String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+function csvText(rows) { return rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
+function csvRows(kind) {
+  if (kind === 'food') return [['date', 'meal', 'food', 'amount', 'servings', 'kcal', 'protein_g', 'carbs_g', 'fat_g', 'source'],
+    ...Object.keys(S.logs).sort().flatMap(d => S.logs[d].map(e => { const t = etot(e); return [d, e.meal, e.name, e.s || '', e.qty || 1, r1(t.k), r1(t.p), r1(t.c), r1(t.f), e.src || '']; }))];
+  if (kind === 'weight') return [['date', 'weight_lb'], ...S.weights.map(w => [w.d, w.lb])];
+  return [['date', 'workout', 'exercise', 'set', 'kind', 'weight_lb', 'reps', 'seconds', 'distance', 'note'],
+    ...S.workouts.flatMap(w => w.ex.flatMap(x => x.sets.filter(q => q.done).map((q, j) => [w.date, w.name, exFull(x.eid), j + 1, q.kind === 'w' ? 'warm-up' : q.kind === 'd' ? 'drop' : q.kind === 'f' ? 'failure' : 'working', q.w, q.r, q.t, q.d, x.note || ''])))];
+}
+ACT.exportCsv = async () => {
+  const k = await actionSheet('Export as CSV', [{ text: 'Food log', data: 'food' }, { text: 'Weigh-ins', data: 'weight' }, { text: 'Workouts (done sets)', data: 'lifts' }]); if (!k) return;
+  const rows = csvRows(k); if (rows.length < 2) { toast('Nothing to export yet'); return; }
+  const name = `fitplate-${k === 'food' ? 'food-log' : k === 'weight' ? 'weigh-ins' : 'workouts'}-${ymd()}.csv`, file = new File([csvText(rows)], name, { type: 'text/csv' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+};
 ACT.importData = () => {
   const i = document.createElement('input'); i.type = 'file'; i.accept = 'application/json,.json';
   i.onchange = async () => { const f = i.files && i.files[0]; if (!f) return; if (f.size > 50e6) { toast('That file is too large to be a FitPlate backup', 'danger'); return; } importBackupText(await f.text()); };

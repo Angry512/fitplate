@@ -72,6 +72,15 @@
    "published": "January 2026",
    "checked": "2026-12-18"
   },
+  "jerseymikes": {
+   "items": 181,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 3,
+   "source": "https://www.jerseymikes.com/menu/nutrition",
+   "published": null,
+   "checked": "2026-12-18"
+  },
   "kfc": {
    "items": 132,
    "dropped": 0,
@@ -172,10 +181,10 @@
    "checked": "2026-12-18"
   }
  },
- "items": 2580,
+ "items": 2761,
  "builder_components": 273,
  "warnings": [
   "sweetgreen: \"OLIPOP Lemon Lime Soda\" 50 kcal vs 4/4/9 64"
  ],
- "sha256": "f4286f4381e8f388d3b0a242a2f39734938df66dd998adf7e3e97a718e0fe0e4"
+ "sha256": "e96c6faac28bdb683f5a7cd1a0de3b19838eb02df86a8b4f9e48a949f1d540f8"
 }
