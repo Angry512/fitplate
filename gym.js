@@ -316,7 +316,7 @@ async function plateCalc(start) {
         <div class="stepper"><button data-act="pcStep" data-n="-5">−</button><input type="number" inputmode="decimal" value="${st.w}" data-inp="pcW"><button data-act="pcStep" data-n="5">+</button></div>
         <div class="center muted sm">lb total, including the bar</div>
         <div class="barviz"><span class="shaft"></span>${(() => { const pl = p => `<i style="background:${PLATE_COL[p] || '#aaa'};height:${30 + p * 1.6}px"><small>${p}</small></i>`; return `<div class="side">${[...out].reverse().map(pl).join('')}</div><span class="hub"></span><div class="side">${out.map(pl).join('')}</div>`; })()}</div>
-        <div class="center" style="font-size:20px;font-weight:700;margin:6px 0">${out.length ? `Each side: ${out.join(' + ')}` : '—'}</div>
+        <div class="center" style="font-size:20px;font-weight:700;margin:6px 0">${out.length ? `Each side: ${out.join(' + ')}` : '–'}</div>
         ${Math.abs(off) > 0.01 ? `<div class="center sm danger">Can't make ${st.w} exactly. Closest: ${made} lb</div>` : ''}
         <div class="lbl">Bar weight (Olympic 45 · women's 35 · EZ/fixed 25 · Smith ~15)</div><ion-segment value="${S.plates.bar}" data-chg="pcBar">${[[45, '45'], [35, '35'], [25, '25'], [15, '15'], [0, 'None']].map(([v, l]) => `<ion-segment-button value="${v}"><ion-label>${l}</ion-label></ion-segment-button>`).join('')}</ion-segment>
         <div class="lbl">Plates at your gym</div><div class="chips wrap">${[45, 35, 25, 10, 5, 2.5].map(p => `<button class="chip ${S.plates.have.includes(p) ? 'on' : ''}" data-act="pcHave" data-v="${p}">${p}</button>`).join('')}</div></div>`;
