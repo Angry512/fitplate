@@ -1,0 +1,2437 @@
+{
+ "id": "subway",
+ "name": "Subway",
+ "market": "US",
+ "source": {
+  "url": "https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf",
+  "title": "U.S. Nutrition Information",
+  "published": "October 2026",
+  "checked": "2026-12-18"
+ },
+ "notes": "Subway US nutrition PDF covering 6 inch subs, Fresh Fit and kids subs, wraps, protein pockets, salads, protein bowls, breakfast, pizza, sliders, breads, sauces, cheeses, proteins, cookies, sides and soups; footlong values are not printed (the document says to double the 6 inch values), so no footlong records are included, and items marked ** are at participating locations only.",
+ "items": [
+  {
+   "name": "Steak Philly, 6 inch",
+   "cat": "6 inch subs: Cheesesteaks",
+   "serving": "6 inch, standard build (192 g)",
+   "kcal": 510,
+   "p": 28,
+   "c": 43,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Philly, 6 inch",
+   "cat": "6 inch subs: Cheesesteaks",
+   "serving": "6 inch, standard build (198 g)",
+   "kcal": 490,
+   "p": 30,
+   "c": 44,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Steak & Bacon, 6 inch",
+   "cat": "6 inch subs: Cheesesteaks",
+   "serving": "6 inch, standard build (213 g)",
+   "kcal": 590,
+   "p": 36,
+   "c": 44,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken, 6 inch",
+   "cat": "6 inch subs: Chicken",
+   "serving": "6 inch, standard build (247 g)",
+   "kcal": 510,
+   "p": 31,
+   "c": 43,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken & Bacon Ranch, 6 inch",
+   "cat": "6 inch subs: Chicken",
+   "serving": "6 inch, standard build (262 g)",
+   "kcal": 580,
+   "p": 35,
+   "c": 44,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Mustard Chicken, 6 inch",
+   "cat": "6 inch subs: Chicken",
+   "serving": "6 inch, standard build (259 g)",
+   "kcal": 480,
+   "p": 30,
+   "c": 47,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Sweet Onion Chicken Teriyaki, 6 inch",
+   "cat": "6 inch subs: Chicken",
+   "serving": "6 inch, standard build (256 g)",
+   "kcal": 430,
+   "p": 29,
+   "c": 55,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "B.M.T., 6 inch",
+   "cat": "6 inch subs: Italians",
+   "serving": "6 inch, standard build (237 g)",
+   "kcal": 590,
+   "p": 26,
+   "c": 44,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Italian, 6 inch",
+   "cat": "6 inch subs: Italians",
+   "serving": "6 inch, standard build (236 g)",
+   "kcal": 660,
+   "p": 26,
+   "c": 44,
+   "f": 43,
+   "tags": "m"
+  },
+  {
+   "name": "5 Meat Italian, 6 inch",
+   "cat": "6 inch subs: Italians",
+   "serving": "6 inch, standard build (300 g)",
+   "kcal": 660,
+   "p": 39,
+   "c": 46,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Marinara, 6 inch",
+   "cat": "6 inch subs: Italians",
+   "serving": "6 inch, standard build (233 g)",
+   "kcal": 550,
+   "p": 26,
+   "c": 52,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Pepperoni, 6 inch",
+   "cat": "6 inch subs: Italians",
+   "serving": "6 inch, standard build (262 g)",
+   "kcal": 670,
+   "p": 32,
+   "c": 56,
+   "f": 37,
+   "tags": "m"
+  },
+  {
+   "name": "Oven-Roasted Turkey, 6 inch",
+   "cat": "6 inch subs: Deli Classics",
+   "serving": "6 inch, standard build (229 g)",
+   "kcal": 470,
+   "p": 25,
+   "c": 42,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Black Forest Ham, 6 inch",
+   "cat": "6 inch subs: Deli Classics",
+   "serving": "6 inch, standard build (229 g)",
+   "kcal": 480,
+   "p": 25,
+   "c": 44,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Roast Beef, 6 inch",
+   "cat": "6 inch subs: Deli Classics",
+   "serving": "6 inch, standard build (244 g)",
+   "kcal": 490,
+   "p": 30,
+   "c": 44,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Cold Cut Combo, 6 inch",
+   "cat": "6 inch subs: Deli Classics",
+   "serving": "6 inch, standard build (237 g)",
+   "kcal": 520,
+   "p": 24,
+   "c": 43,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Tuna, 6 inch",
+   "cat": "6 inch subs: Deli Classics",
+   "serving": "6 inch, standard build (233 g)",
+   "kcal": 560,
+   "p": 27,
+   "c": 42,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Delite, 6 inch",
+   "cat": "6 inch subs: Deli Classics",
+   "serving": "6 inch, standard build (188 g)",
+   "kcal": 310,
+   "p": 16,
+   "c": 40,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "All American Club, 6 inch",
+   "cat": "6 inch subs: Clubs",
+   "serving": "6 inch, standard build (242 g)",
+   "kcal": 540,
+   "p": 28,
+   "c": 45,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Subway Club, 6 inch",
+   "cat": "6 inch subs: Clubs",
+   "serving": "6 inch, standard build (263 g)",
+   "kcal": 500,
+   "p": 31,
+   "c": 43,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Big Hot Pastrami, 6 inch",
+   "cat": "6 inch subs: Local Favorites",
+   "serving": "6 inch, standard build (232 g)",
+   "kcal": 620,
+   "p": 27,
+   "c": 43,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "B.L.T., 6 inch",
+   "cat": "6 inch subs: Local Favorites",
+   "serving": "6 inch, standard build (171 g)",
+   "kcal": 480,
+   "p": 18,
+   "c": 42,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo Chicken, 6 inch",
+   "cat": "6 inch subs: Local Favorites",
+   "serving": "6 inch, standard build (265 g)",
+   "kcal": 460,
+   "p": 29,
+   "c": 45,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Oven-Roasted Turkey & Ham, 6 inch",
+   "cat": "6 inch subs: Local Favorites",
+   "serving": "6 inch, standard build (230 g)",
+   "kcal": 460,
+   "p": 26,
+   "c": 41,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Pizza Sub, 6 inch",
+   "cat": "6 inch subs: Local Favorites",
+   "serving": "6 inch, standard build (173 g)",
+   "kcal": 480,
+   "p": 21,
+   "c": 45,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Patty, 6 inch",
+   "cat": "6 inch subs: Local Favorites",
+   "serving": "6 inch, standard build (263 g)",
+   "kcal": 470,
+   "p": 19,
+   "c": 58,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Black Forest Ham, Fresh Fit 6 inch",
+   "cat": "Fresh Fit",
+   "serving": "6 inch on multigrain bread with all fresh vegetables (219 g)",
+   "kcal": 280,
+   "p": 19,
+   "c": 42,
+   "f": 5,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken, Fresh Fit 6 inch",
+   "cat": "Fresh Fit",
+   "serving": "6 inch on multigrain bread with all fresh vegetables (233 g)",
+   "kcal": 300,
+   "p": 26,
+   "c": 40,
+   "f": 5,
+   "tags": "m"
+  },
+  {
+   "name": "Oven Roasted Turkey, Fresh Fit 6 inch",
+   "cat": "Fresh Fit",
+   "serving": "6 inch on multigrain bread with all fresh vegetables (219 g)",
+   "kcal": 270,
+   "p": 20,
+   "c": 40,
+   "f": 4,
+   "tags": "m"
+  },
+  {
+   "name": "Roast Beef, Fresh Fit 6 inch",
+   "cat": "Fresh Fit",
+   "serving": "6 inch on multigrain bread with all fresh vegetables (233 g)",
+   "kcal": 300,
+   "p": 25,
+   "c": 42,
+   "f": 4,
+   "tags": "m"
+  },
+  {
+   "name": "Rotisserie-Style Chicken, Fresh Fit 6 inch",
+   "cat": "Fresh Fit",
+   "serving": "6 inch on multigrain bread with all fresh vegetables (233 g)",
+   "kcal": 310,
+   "p": 24,
+   "c": 40,
+   "f": 6,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Delite, Fresh Fit 6 inch",
+   "cat": "Fresh Fit",
+   "serving": "6 inch on multigrain bread with all fresh vegetables (162 g)",
+   "kcal": 220,
+   "p": 10,
+   "c": 40,
+   "f": 3,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Patty, Fresh Fit 6 inch",
+   "cat": "Fresh Fit",
+   "serving": "6 inch on multigrain bread with all fresh vegetables (247 g)",
+   "kcal": 390,
+   "p": 16,
+   "c": 57,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Delite, Kids' Mini Sub",
+   "cat": "Kids",
+   "serving": "mini sub on mini multigrain bread with all fresh vegetables (108 g)",
+   "kcal": 140,
+   "p": 6,
+   "c": 27,
+   "f": 2,
+   "tags": "m"
+  },
+  {
+   "name": "Black Forest Ham, Kids' Mini Sub",
+   "cat": "Kids",
+   "serving": "mini sub on mini multigrain bread with all fresh vegetables (137 g)",
+   "kcal": 180,
+   "p": 11,
+   "c": 28,
+   "f": 3,
+   "tags": "m"
+  },
+  {
+   "name": "Oven Roasted Turkey, Kids' Mini Sub",
+   "cat": "Kids",
+   "serving": "mini sub on mini multigrain bread with all fresh vegetables (137 g)",
+   "kcal": 170,
+   "p": 12,
+   "c": 27,
+   "f": 2,
+   "tags": "m"
+  },
+  {
+   "name": "Steak Philly Wrap",
+   "cat": "Wraps: Cheesesteaks",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (295 g)",
+   "kcal": 710,
+   "p": 46,
+   "c": 56,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Philly Wrap",
+   "cat": "Wraps: Cheesesteaks",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (300 g)",
+   "kcal": 700,
+   "p": 47,
+   "c": 56,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Steak & Bacon Wrap",
+   "cat": "Wraps: Cheesesteaks",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (330 g)",
+   "kcal": 880,
+   "p": 58,
+   "c": 58,
+   "f": 46,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Wrap",
+   "cat": "Wraps: Chicken",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (349 g)",
+   "kcal": 680,
+   "p": 48,
+   "c": 55,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken & Bacon Ranch Wrap",
+   "cat": "Wraps: Chicken",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (379 g)",
+   "kcal": 840,
+   "p": 55,
+   "c": 57,
+   "f": 45,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Mustard Chicken Wrap",
+   "cat": "Wraps: Chicken",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (361 g)",
+   "kcal": 670,
+   "p": 45,
+   "c": 58,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Sweet Onion Chicken Teriyaki Wrap",
+   "cat": "Wraps: Chicken",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (372 g)",
+   "kcal": 630,
+   "p": 44,
+   "c": 77,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "B.M.T. Wrap",
+   "cat": "Wraps: Italians",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (332 g)",
+   "kcal": 870,
+   "p": 38,
+   "c": 58,
+   "f": 54,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Italian Wrap",
+   "cat": "Wraps: Italians",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (326 g)",
+   "kcal": 1010,
+   "p": 37,
+   "c": 58,
+   "f": 70,
+   "tags": "m"
+  },
+  {
+   "name": "5 Meat Italian Wrap",
+   "cat": "Wraps: Italians",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (459 g)",
+   "kcal": 1000,
+   "p": 65,
+   "c": 61,
+   "f": 56,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Marinara Wrap",
+   "cat": "Wraps: Italians",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (401 g)",
+   "kcal": 890,
+   "p": 39,
+   "c": 76,
+   "f": 50,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Pepperoni Wrap",
+   "cat": "Wraps: Italians",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (436 g)",
+   "kcal": 1050,
+   "p": 45,
+   "c": 77,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "Oven-Roasted Turkey Wrap",
+   "cat": "Wraps: Deli Classics",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (318 g)",
+   "kcal": 610,
+   "p": 37,
+   "c": 54,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Black Forest Ham Wrap",
+   "cat": "Wraps: Deli Classics",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (318 g)",
+   "kcal": 630,
+   "p": 35,
+   "c": 58,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Roast Beef Wrap",
+   "cat": "Wraps: Deli Classics",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (346 g)",
+   "kcal": 670,
+   "p": 46,
+   "c": 58,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Cold Cut Combo Wrap",
+   "cat": "Wraps: Deli Classics",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (332 g)",
+   "kcal": 720,
+   "p": 33,
+   "c": 55,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Tuna Wrap",
+   "cat": "Wraps: Deli Classics",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (339 g)",
+   "kcal": 910,
+   "p": 39,
+   "c": 53,
+   "f": 61,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Delite Wrap",
+   "cat": "Wraps: Deli Classics",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (219 g)",
+   "kcal": 400,
+   "p": 15,
+   "c": 54,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "All American Club Wrap",
+   "cat": "Wraps: Clubs",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (345 g)",
+   "kcal": 770,
+   "p": 43,
+   "c": 58,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "Subway Club Wrap",
+   "cat": "Wraps: Clubs",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (386 g)",
+   "kcal": 700,
+   "p": 48,
+   "c": 59,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Big Hot Pastrami Wrap",
+   "cat": "Wraps: Local Favorites",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (377 g)",
+   "kcal": 1030,
+   "p": 42,
+   "c": 55,
+   "f": 72,
+   "tags": "m"
+  },
+  {
+   "name": "B.L.T. Wrap",
+   "cat": "Wraps: Local Favorites",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (232 g)",
+   "kcal": 730,
+   "p": 29,
+   "c": 54,
+   "f": 44,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo Chicken Wrap",
+   "cat": "Wraps: Local Favorites",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (385 g)",
+   "kcal": 640,
+   "p": 45,
+   "c": 58,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey & Ham Wrap",
+   "cat": "Wraps: Local Favorites",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (318 g)",
+   "kcal": 620,
+   "p": 36,
+   "c": 56,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Pizza Sub Wrap",
+   "cat": "Wraps: Local Favorites",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (240 g)",
+   "kcal": 730,
+   "p": 28,
+   "c": 57,
+   "f": 43,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Patty Wrap",
+   "cat": "Wraps: Local Favorites",
+   "serving": "12 inch wrap with cheese, select vegetables and footlong meat portion (379 g)",
+   "kcal": 740,
+   "p": 25,
+   "c": 88,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Baja Chicken Protein Pocket",
+   "cat": "Protein Pockets",
+   "serving": "9 inch wrap (pocket) with cheese, select vegetables and suggested sauce (184 g)",
+   "kcal": 330,
+   "p": 24,
+   "c": 30,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Italian Trio Protein Pocket",
+   "cat": "Protein Pockets",
+   "serving": "9 inch wrap (pocket) with cheese, select vegetables and suggested sauce (192 g)",
+   "kcal": 480,
+   "p": 22,
+   "c": 32,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Peppercorn Ranch Chicken Protein Pocket",
+   "cat": "Protein Pockets",
+   "serving": "9 inch wrap (pocket) with cheese, select vegetables and suggested sauce (190 g)",
+   "kcal": 330,
+   "p": 24,
+   "c": 30,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey & Ham Protein Pocket",
+   "cat": "Protein Pockets",
+   "serving": "9 inch wrap (pocket) with cheese, select vegetables and suggested sauce (193 g)",
+   "kcal": 320,
+   "p": 21,
+   "c": 32,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Steak Philly Salad",
+   "cat": "Salads: Cheesesteaks",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (409 g)",
+   "kcal": 450,
+   "p": 24,
+   "c": 13,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Philly Salad",
+   "cat": "Salads: Cheesesteaks",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (415 g)",
+   "kcal": 400,
+   "p": 25,
+   "c": 14,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Steak & Bacon Salad",
+   "cat": "Salads: Cheesesteaks",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (430 g)",
+   "kcal": 510,
+   "p": 32,
+   "c": 15,
+   "f": 37,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Salad",
+   "cat": "Salads: Chicken",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (415 g)",
+   "kcal": 450,
+   "p": 26,
+   "c": 12,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken & Bacon Ranch Salad",
+   "cat": "Salads: Chicken",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (430 g)",
+   "kcal": 490,
+   "p": 30,
+   "c": 14,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Mustard Chicken Salad",
+   "cat": "Salads: Chicken",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (426 g)",
+   "kcal": 370,
+   "p": 25,
+   "c": 18,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Sweet Onion Chicken Teriyaki Salad",
+   "cat": "Salads: Chicken",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (423 g)",
+   "kcal": 300,
+   "p": 23,
+   "c": 33,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "B.M.T. Salad",
+   "cat": "Salads: Italians",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (404 g)",
+   "kcal": 530,
+   "p": 21,
+   "c": 13,
+   "f": 45,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Italian Salad",
+   "cat": "Salads: Italians",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (404 g)",
+   "kcal": 600,
+   "p": 21,
+   "c": 13,
+   "f": 53,
+   "tags": "m"
+  },
+  {
+   "name": "5 Meat Italian Salad",
+   "cat": "Salads: Italians",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (468 g)",
+   "kcal": 600,
+   "p": 34,
+   "c": 14,
+   "f": 46,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Marinara Salad with MVP Parmesan Vinaigrette",
+   "cat": "Salads: Italians",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (478 g)",
+   "kcal": 520,
+   "p": 22,
+   "c": 25,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Pepperoni Salad with MVP Parmesan Vinaigrette",
+   "cat": "Salads: Italians",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (496 g)",
+   "kcal": 600,
+   "p": 25,
+   "c": 25,
+   "f": 46,
+   "tags": "m"
+  },
+  {
+   "name": "Oven-Roasted Turkey Salad",
+   "cat": "Salads: Deli Classics",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (397 g)",
+   "kcal": 400,
+   "p": 20,
+   "c": 11,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Black Forest Ham Salad",
+   "cat": "Salads: Deli Classics",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (397 g)",
+   "kcal": 410,
+   "p": 20,
+   "c": 13,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Roast Beef Salad",
+   "cat": "Salads: Deli Classics",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (411 g)",
+   "kcal": 430,
+   "p": 25,
+   "c": 13,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Cold Cut Combo Salad",
+   "cat": "Salads: Deli Classics",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (404 g)",
+   "kcal": 460,
+   "p": 19,
+   "c": 11,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Tuna Salad",
+   "cat": "Salads: Deli Classics",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (387 g)",
+   "kcal": 400,
+   "p": 21,
+   "c": 10,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Delite Salad",
+   "cat": "Salads: Deli Classics",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (313 g)",
+   "kcal": 140,
+   "p": 9,
+   "c": 10,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "All American Club Salad",
+   "cat": "Salads: Clubs",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (410 g)",
+   "kcal": 470,
+   "p": 23,
+   "c": 13,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Subway Club Salad",
+   "cat": "Salads: Clubs",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (430 g)",
+   "kcal": 440,
+   "p": 25,
+   "c": 14,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Big Hot Pastrami Salad",
+   "cat": "Salads: Local Favorites",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (463 g)",
+   "kcal": 470,
+   "p": 23,
+   "c": 14,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "B.L.T. Salad",
+   "cat": "Salads: Local Favorites",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (345 g)",
+   "kcal": 420,
+   "p": 13,
+   "c": 11,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo Chicken Salad",
+   "cat": "Salads: Local Favorites",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (536 g)",
+   "kcal": 540,
+   "p": 44,
+   "c": 18,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey & Ham Salad",
+   "cat": "Salads: Local Favorites",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (397 g)",
+   "kcal": 400,
+   "p": 20,
+   "c": 12,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Pizza Sub Salad",
+   "cat": "Salads: Local Favorites",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (376 g)",
+   "kcal": 320,
+   "p": 17,
+   "c": 14,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Patty Salad",
+   "cat": "Salads: Local Favorites",
+   "serving": "salad with footlong meat portion, no dressing or cheese unless noted (395 g)",
+   "kcal": 300,
+   "p": 13,
+   "c": 28,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Steak Philly Protein Bowl",
+   "cat": "Protein Bowls: Cheesesteaks",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (403 g)",
+   "kcal": 630,
+   "p": 43,
+   "c": 14,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Philly Protein Bowl",
+   "cat": "Protein Bowls: Cheesesteaks",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (415 g)",
+   "kcal": 600,
+   "p": 46,
+   "c": 15,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "Steak & Bacon Protein Bowl",
+   "cat": "Protein Bowls: Cheesesteaks",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (430 g)",
+   "kcal": 720,
+   "p": 54,
+   "c": 16,
+   "f": 50,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Protein Bowl",
+   "cat": "Protein Bowls: Chicken",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (415 g)",
+   "kcal": 620,
+   "p": 48,
+   "c": 11,
+   "f": 44,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken & Bacon Ranch Protein Bowl",
+   "cat": "Protein Bowls: Chicken",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (445 g)",
+   "kcal": 760,
+   "p": 55,
+   "c": 14,
+   "f": 55,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Mustard Chicken Protein Bowl",
+   "cat": "Protein Bowls: Chicken",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (438 g)",
+   "kcal": 570,
+   "p": 45,
+   "c": 18,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Sweet Onion Chicken Teriyaki Protein Bowl",
+   "cat": "Protein Bowls: Chicken",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (432 g)",
+   "kcal": 470,
+   "p": 42,
+   "c": 40,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "B.M.T. Protein Bowl",
+   "cat": "Protein Bowls: Italians",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (394 g)",
+   "kcal": 800,
+   "p": 38,
+   "c": 14,
+   "f": 66,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Italian Protein Bowl",
+   "cat": "Protein Bowls: Italians",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (389 g)",
+   "kcal": 930,
+   "p": 37,
+   "c": 13,
+   "f": 82,
+   "tags": "m"
+  },
+  {
+   "name": "5 Meat Italian Protein Bowl",
+   "cat": "Protein Bowls: Italians",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (521 g)",
+   "kcal": 930,
+   "p": 65,
+   "c": 17,
+   "f": 68,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Marinara Protein Bowl with MVP Parmesan Vinaigrette",
+   "cat": "Protein Bowls: Italians",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (541 g)",
+   "kcal": 850,
+   "p": 40,
+   "c": 36,
+   "f": 63,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Pepperoni Protein Bowl with MVP Parmesan Vinaigrette",
+   "cat": "Protein Bowls: Italians",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (577 g)",
+   "kcal": 1010,
+   "p": 46,
+   "c": 38,
+   "f": 77,
+   "tags": "m"
+  },
+  {
+   "name": "Oven-Roasted Turkey Protein Bowl",
+   "cat": "Protein Bowls: Deli Classics",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (380 g)",
+   "kcal": 540,
+   "p": 37,
+   "c": 10,
+   "f": 40,
+   "tags": "m"
+  },
+  {
+   "name": "Black Forest Ham Protein Bowl",
+   "cat": "Protein Bowls: Deli Classics",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (380 g)",
+   "kcal": 560,
+   "p": 35,
+   "c": 13,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "Roast Beef Protein Bowl",
+   "cat": "Protein Bowls: Deli Classics",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (408 g)",
+   "kcal": 590,
+   "p": 46,
+   "c": 14,
+   "f": 40,
+   "tags": "m"
+  },
+  {
+   "name": "Cold Cut Combo Protein Bowl",
+   "cat": "Protein Bowls: Deli Classics",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (394 g)",
+   "kcal": 650,
+   "p": 33,
+   "c": 11,
+   "f": 53,
+   "tags": "m"
+  },
+  {
+   "name": "Tuna Protein Bowl",
+   "cat": "Protein Bowls: Deli Classics",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (387 g)",
+   "kcal": 730,
+   "p": 39,
+   "c": 9,
+   "f": 61,
+   "tags": "m"
+  },
+  {
+   "name": "All American Club Protein Bowl",
+   "cat": "Protein Bowls: Clubs",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (405 g)",
+   "kcal": 680,
+   "p": 41,
+   "c": 15,
+   "f": 52,
+   "tags": "m"
+  },
+  {
+   "name": "Subway Club Protein Bowl",
+   "cat": "Protein Bowls: Clubs",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (418 g)",
+   "kcal": 410,
+   "p": 45,
+   "c": 16,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Big Hot Pastrami Protein Bowl",
+   "cat": "Protein Bowls: Local Favorites",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (512 g)",
+   "kcal": 870,
+   "p": 40,
+   "c": 15,
+   "f": 73,
+   "tags": "m"
+  },
+  {
+   "name": "B.L.T. Protein Bowl",
+   "cat": "Protein Bowls: Local Favorites",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (276 g)",
+   "kcal": 560,
+   "p": 22,
+   "c": 10,
+   "f": 49,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo Chicken Protein Bowl",
+   "cat": "Protein Bowls: Local Favorites",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (414 g)",
+   "kcal": 380,
+   "p": 35,
+   "c": 14,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey & Ham Protein Bowl",
+   "cat": "Protein Bowls: Local Favorites",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (380 g)",
+   "kcal": 540,
+   "p": 36,
+   "c": 12,
+   "f": 40,
+   "tags": "m"
+  },
+  {
+   "name": "Pizza Sub Protein Bowl",
+   "cat": "Protein Bowls: Local Favorites",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (366 g)",
+   "kcal": 580,
+   "p": 29,
+   "c": 17,
+   "f": 44,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Patty Protein Bowl",
+   "cat": "Protein Bowls: Local Favorites",
+   "serving": "bowl with vegetables, protein and cheese, no dressing unless noted (404 g)",
+   "kcal": 540,
+   "p": 22,
+   "c": 44,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon, Egg & Cheese, 6 inch on Artisan Italian",
+   "cat": "Breakfast",
+   "serving": "6 inch Artisan Italian with egg and American cheese (193 g)",
+   "kcal": 550,
+   "p": 26,
+   "c": 43,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Black Forest Ham, Egg & Cheese, 6 inch on Artisan Italian",
+   "cat": "Breakfast",
+   "serving": "6 inch Artisan Italian with egg and American cheese (214 g)",
+   "kcal": 510,
+   "p": 27,
+   "c": 44,
+   "f": 25,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Cheese, 6 inch on Artisan Italian",
+   "cat": "Breakfast",
+   "serving": "6 inch Artisan Italian with egg and American cheese (178 g)",
+   "kcal": 470,
+   "p": 21,
+   "c": 42,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Steak, Egg & Cheese, 6 inch on Artisan Italian",
+   "cat": "Breakfast",
+   "serving": "6 inch Artisan Italian with egg and American cheese (214 g)",
+   "kcal": 530,
+   "p": 30,
+   "c": 43,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Cheese, 6 inch on Artisan Flatbread",
+   "cat": "Breakfast",
+   "serving": "6 inch Artisan Flatbread with egg and American cheese (189 g)",
+   "kcal": 520,
+   "p": 23,
+   "c": 43,
+   "f": 28,
+   "tags": "b"
+  },
+  {
+   "name": "Black Forest Ham, Egg & Cheese, 6 inch on Artisan Flatbread",
+   "cat": "Breakfast",
+   "serving": "6 inch Artisan Flatbread with egg and American cheese (210 g)",
+   "kcal": 490,
+   "p": 24,
+   "c": 44,
+   "f": 23,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Cheese, 6 inch on Artisan Flatbread",
+   "cat": "Breakfast",
+   "serving": "6 inch Artisan Flatbread with egg and American cheese (174 g)",
+   "kcal": 440,
+   "p": 18,
+   "c": 42,
+   "f": 22,
+   "tags": "b"
+  },
+  {
+   "name": "Steak, Egg & Cheese, 6 inch on Artisan Flatbread",
+   "cat": "Breakfast",
+   "serving": "6 inch Artisan Flatbread with egg and American cheese (210 g)",
+   "kcal": 500,
+   "p": 27,
+   "c": 43,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Cheese Wrap",
+   "cat": "Breakfast",
+   "serving": "12 inch wrap with egg and American cheese (325 g)",
+   "kcal": 900,
+   "p": 42,
+   "c": 57,
+   "f": 56,
+   "tags": "b"
+  },
+  {
+   "name": "Black Forest Ham, Egg & Cheese Wrap",
+   "cat": "Breakfast",
+   "serving": "12 inch wrap with egg and American cheese (366 g)",
+   "kcal": 820,
+   "p": 44,
+   "c": 58,
+   "f": 46,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Cheese Wrap",
+   "cat": "Breakfast",
+   "serving": "12 inch wrap with egg and American cheese (295 g)",
+   "kcal": 740,
+   "p": 32,
+   "c": 55,
+   "f": 44,
+   "tags": "b"
+  },
+  {
+   "name": "Steak, Egg & Cheese Wrap",
+   "cat": "Breakfast",
+   "serving": "12 inch wrap with egg and American cheese (366 g)",
+   "kcal": 860,
+   "p": 48,
+   "c": 57,
+   "f": 48,
+   "tags": "b"
+  },
+  {
+   "name": "Cheese Pizza, 8 inch",
+   "cat": "Pizza",
+   "serving": "8 inch pizza (293 g)",
+   "kcal": 700,
+   "p": 29,
+   "c": 95,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Pizza, 8 inch",
+   "cat": "Pizza",
+   "serving": "8 inch pizza (308 g)",
+   "kcal": 780,
+   "p": 34,
+   "c": 96,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Meatball Pizza, 8 inch",
+   "cat": "Pizza",
+   "serving": "8 inch pizza (330 g)",
+   "kcal": 810,
+   "p": 35,
+   "c": 98,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Pepperoni Pizza, 8 inch",
+   "cat": "Pizza",
+   "serving": "8 inch pizza (311 g)",
+   "kcal": 780,
+   "p": 33,
+   "c": 96,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Ham & Jack Slider",
+   "cat": "Sliders",
+   "serving": "1 slider, includes Pepper Jack Cheese (71 g)",
+   "kcal": 160,
+   "p": 10,
+   "c": 21,
+   "f": 4,
+   "tags": "m"
+  },
+  {
+   "name": "Italian Spice Slider",
+   "cat": "Sliders",
+   "serving": "1 slider, includes American Cheese and MVP Parmesan Vinaigrette (72 g)",
+   "kcal": 250,
+   "p": 9,
+   "c": 21,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Little Cheesesteak Slider",
+   "cat": "Sliders",
+   "serving": "1 slider, includes American Cheese and Baja Chipotle Sauce (71 g)",
+   "kcal": 180,
+   "p": 8,
+   "c": 21,
+   "f": 7,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey Slider",
+   "cat": "Sliders",
+   "serving": "1 slider, includes Pepper Jack Cheese and Mayonnaise (88 g)",
+   "kcal": 230,
+   "p": 12,
+   "c": 20,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "6 inch Artisan Italian Bread",
+   "cat": "Breads",
+   "serving": "71 g",
+   "kcal": 210,
+   "p": 8,
+   "c": 39,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "6 inch Hearty Multigrain Bread",
+   "cat": "Breads",
+   "serving": "71 g",
+   "kcal": 200,
+   "p": 9,
+   "c": 36,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "6 inch Italian Herbs & Cheese Bread",
+   "cat": "Breads",
+   "serving": "82 g",
+   "kcal": 250,
+   "p": 10,
+   "c": 42,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "6 inch Jalapeño Cheddar Bread",
+   "cat": "Breads",
+   "serving": "82 g",
+   "kcal": 240,
+   "p": 9,
+   "c": 39,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "6 inch Artisan Flatbread",
+   "cat": "Breads",
+   "serving": "78 g",
+   "kcal": 220,
+   "p": 6,
+   "c": 39,
+   "f": 4,
+   "tags": "x"
+  },
+  {
+   "name": "12 inch Wrap",
+   "cat": "Breads",
+   "serving": "102 g",
+   "kcal": 300,
+   "p": 8,
+   "c": 50,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "9 inch Wrap (Pocket)",
+   "cat": "Breads",
+   "serving": "52 g",
+   "kcal": 150,
+   "p": 4,
+   "c": 26,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "Mini Artisan Italian Bread",
+   "cat": "Breads",
+   "serving": "57 g",
+   "kcal": 160,
+   "p": 6,
+   "c": 30,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Mini Hearty Multigrain Bread",
+   "cat": "Breads",
+   "serving": "47 g",
+   "kcal": 130,
+   "p": 6,
+   "c": 24,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Baja Chipotle",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 70,
+   "p": 0,
+   "c": 1,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "BBQ Sauce",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 25,
+   "p": 0,
+   "c": 6,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Frank's RedHot Buffalo Sauce",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 0,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Giardiniera",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (28 g)",
+   "kcal": 80,
+   "p": 0,
+   "c": 1,
+   "f": 9,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Mustard",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 60,
+   "p": 0,
+   "c": 3,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "Hot Honey Sauce",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 30,
+   "p": 0,
+   "c": 8,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Mayonnaise",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 100,
+   "p": 0,
+   "c": 0,
+   "f": 11,
+   "tags": "x"
+  },
+  {
+   "name": "Mustard, Yellow",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 10,
+   "p": 0,
+   "c": 1,
+   "f": 1,
+   "tags": "x"
+  },
+  {
+   "name": "Olive Oil Blend",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (5 g)",
+   "kcal": 45,
+   "p": 0,
+   "c": 0,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "Olive Oil Blend & Vinegar",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (9 g)",
+   "kcal": 45,
+   "p": 0,
+   "c": 0,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "MVP Parmesan Vinaigrette",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 60,
+   "p": 0,
+   "c": 1,
+   "f": 6,
+   "tags": "x"
+  },
+  {
+   "name": "Peppercorn Ranch",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 80,
+   "p": 0,
+   "c": 1,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "Red Wine Vinegar",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (4 g)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Roasted Garlic Aioli",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 80,
+   "p": 0,
+   "c": 1,
+   "f": 9,
+   "tags": "x"
+  },
+  {
+   "name": "Sweet Onion Teriyaki",
+   "cat": "Sauces and condiments",
+   "serving": "amount on 6 inch sandwich or wrap (14 g)",
+   "kcal": 30,
+   "p": 0,
+   "c": 7,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "American Cheese",
+   "cat": "Cheese",
+   "serving": "amount on 6 inch sandwich, salad or wrap (23 g)",
+   "kcal": 80,
+   "p": 4,
+   "c": 1,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Monterey Cheddar, Shredded Cheese",
+   "cat": "Cheese",
+   "serving": "amount on 6 inch sandwich, salad or wrap (28 g)",
+   "kcal": 110,
+   "p": 7,
+   "c": 1,
+   "f": 9,
+   "tags": "x"
+  },
+  {
+   "name": "Parmesan Grated Cheese",
+   "cat": "Cheese",
+   "serving": "amount on 6 inch sandwich, salad or wrap (1 g)",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Pepperjack Cheese",
+   "cat": "Cheese",
+   "serving": "amount on 6 inch sandwich, salad or wrap (28 g)",
+   "kcal": 100,
+   "p": 5,
+   "c": 1,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "Provolone Cheese",
+   "cat": "Cheese",
+   "serving": "amount on 6 inch sandwich, salad or wrap (25 g)",
+   "kcal": 90,
+   "p": 6,
+   "c": 1,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "All-American Club Meats (Ham, Turkey, Bacon), 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (72 g)",
+   "kcal": 140,
+   "p": 15,
+   "c": 2,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Bacon (2 strips), 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (15 g)",
+   "kcal": 80,
+   "p": 5,
+   "c": 1,
+   "f": 6,
+   "tags": "x"
+  },
+  {
+   "name": "Black Forest Ham, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (57 g)",
+   "kcal": 70,
+   "p": 10,
+   "c": 2,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Cold Cut Combo Meats, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (64 g)",
+   "kcal": 110,
+   "p": 9,
+   "c": 1,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "Egg Patty, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (85 g)",
+   "kcal": 180,
+   "p": 10,
+   "c": 2,
+   "f": 15,
+   "tags": "x"
+  },
+  {
+   "name": "Genoa Salami (3 slices), 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (18 g)",
+   "kcal": 70,
+   "p": 3,
+   "c": 1,
+   "f": 6,
+   "tags": "x"
+  },
+  {
+   "name": "Grilled Chicken, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (71 g)",
+   "kcal": 80,
+   "p": 16,
+   "c": 1,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Grilled Chicken, Sweet Onion Teriyaki Glazed, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (85 g)",
+   "kcal": 110,
+   "p": 16,
+   "c": 9,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Meatballs, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (136 g)",
+   "kcal": 250,
+   "p": 12,
+   "c": 13,
+   "f": 17,
+   "tags": "x"
+  },
+  {
+   "name": "Oven-Roasted Turkey, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (57 g)",
+   "kcal": 50,
+   "p": 11,
+   "c": 1,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Pastrami, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (113 g)",
+   "kcal": 320,
+   "p": 15,
+   "c": 2,
+   "f": 29,
+   "tags": "x"
+  },
+  {
+   "name": "Pepperoni (3 slices), 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (18 g)",
+   "kcal": 80,
+   "p": 3,
+   "c": 1,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Roast Beef, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (71 g)",
+   "kcal": 80,
+   "p": 15,
+   "c": 2,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Rotisserie-Style Chicken, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (71 g)",
+   "kcal": 90,
+   "p": 15,
+   "c": 0,
+   "f": 4,
+   "tags": "x"
+  },
+  {
+   "name": "Steak (no cheese), 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (71 g)",
+   "kcal": 110,
+   "p": 17,
+   "c": 2,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "Subway Club Meats (Turkey, Ham, Roast Beef), 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (92 g)",
+   "kcal": 100,
+   "p": 17,
+   "c": 3,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "Tuna, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (74 g)",
+   "kcal": 250,
+   "p": 12,
+   "c": 0,
+   "f": 23,
+   "tags": "x"
+  },
+  {
+   "name": "Veggie Patty, 6 inch portion",
+   "cat": "Proteins",
+   "serving": "amount on 6 inch sub or salad (85 g)",
+   "kcal": 170,
+   "p": 6,
+   "c": 17,
+   "f": 9,
+   "tags": "x"
+  },
+  {
+   "name": "Chocolate Chip Cookie",
+   "cat": "Cookies and sides",
+   "serving": "45 g",
+   "kcal": 210,
+   "p": 2,
+   "c": 30,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Double Chocolate Cookie",
+   "cat": "Cookies and sides",
+   "serving": "45 g",
+   "kcal": 210,
+   "p": 2,
+   "c": 29,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "Oatmeal Raisin Cookie",
+   "cat": "Cookies and sides",
+   "serving": "45 g",
+   "kcal": 200,
+   "p": 3,
+   "c": 30,
+   "f": 8,
+   "tags": "t"
+  },
+  {
+   "name": "Naturally Flavored Raspberry Cheesecake Cookie",
+   "cat": "Cookies and sides",
+   "serving": "45 g",
+   "kcal": 210,
+   "p": 2,
+   "c": 29,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "White Chip Macadamia Nut Cookie",
+   "cat": "Cookies and sides",
+   "serving": "45 g",
+   "kcal": 210,
+   "p": 2,
+   "c": 28,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Applesauce",
+   "cat": "Cookies and sides",
+   "serving": "90 g",
+   "kcal": 70,
+   "p": 0,
+   "c": 16,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Hash Browns",
+   "cat": "Cookies and sides",
+   "serving": "108 g",
+   "kcal": 190,
+   "p": 3,
+   "c": 24,
+   "f": 9,
+   "tags": "s"
+  },
+  {
+   "name": "Broccoli Cheddar Soup",
+   "cat": "Soup",
+   "serving": "8 oz bowl (227 g)",
+   "kcal": 200,
+   "p": 9,
+   "c": 16,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Chicken Noodle Soup",
+   "cat": "Soup",
+   "serving": "8 oz bowl (227 g)",
+   "kcal": 70,
+   "p": 7,
+   "c": 6,
+   "f": 3,
+   "tags": "s"
+  },
+  {
+   "name": "Loaded Baked Potato with Bacon Soup",
+   "cat": "Soup",
+   "serving": "8 oz bowl (227 g)",
+   "kcal": 200,
+   "p": 9,
+   "c": 17,
+   "f": 14,
+   "tags": "s"
+  }
+ ],
+ "builder": {
+  "name": "Build a 6 inch sub",
+  "steps": [
+   {
+    "name": "Bread",
+    "pick": "one",
+    "items": [
+     {
+      "name": "6 inch Artisan Italian Bread",
+      "serving": "71 g",
+      "kcal": 210,
+      "p": 8,
+      "c": 39,
+      "f": 2
+     },
+     {
+      "name": "6 inch Hearty Multigrain Bread",
+      "serving": "71 g",
+      "kcal": 200,
+      "p": 9,
+      "c": 36,
+      "f": 3
+     },
+     {
+      "name": "6 inch Italian Herbs & Cheese Bread",
+      "serving": "82 g",
+      "kcal": 250,
+      "p": 10,
+      "c": 42,
+      "f": 5
+     },
+     {
+      "name": "6 inch Jalapeño Cheddar Bread",
+      "serving": "82 g",
+      "kcal": 240,
+      "p": 9,
+      "c": 39,
+      "f": 5
+     },
+     {
+      "name": "6 inch Artisan Flatbread",
+      "serving": "78 g",
+      "kcal": 220,
+      "p": 6,
+      "c": 39,
+      "f": 4
+     }
+    ]
+   },
+   {
+    "name": "Protein",
+    "pick": "many",
+    "items": [
+     {
+      "name": "All-American Club Meats (Ham, Turkey, Bacon)",
+      "serving": "amount on 6 inch sub (72 g)",
+      "kcal": 140,
+      "p": 15,
+      "c": 2,
+      "f": 7
+     },
+     {
+      "name": "Bacon (2 strips)",
+      "serving": "amount on 6 inch sub (15 g)",
+      "kcal": 80,
+      "p": 5,
+      "c": 1,
+      "f": 6
+     },
+     {
+      "name": "Black Forest Ham",
+      "serving": "amount on 6 inch sub (57 g)",
+      "kcal": 70,
+      "p": 10,
+      "c": 2,
+      "f": 2
+     },
+     {
+      "name": "Cold Cut Combo Meats",
+      "serving": "amount on 6 inch sub (64 g)",
+      "kcal": 110,
+      "p": 9,
+      "c": 1,
+      "f": 8
+     },
+     {
+      "name": "Egg Patty",
+      "serving": "amount on 6 inch sub (85 g)",
+      "kcal": 180,
+      "p": 10,
+      "c": 2,
+      "f": 15
+     },
+     {
+      "name": "Genoa Salami (3 slices)",
+      "serving": "amount on 6 inch sub (18 g)",
+      "kcal": 70,
+      "p": 3,
+      "c": 1,
+      "f": 6
+     },
+     {
+      "name": "Grilled Chicken",
+      "serving": "amount on 6 inch sub (71 g)",
+      "kcal": 80,
+      "p": 16,
+      "c": 1,
+      "f": 2
+     },
+     {
+      "name": "Grilled Chicken, Sweet Onion Teriyaki Glazed",
+      "serving": "amount on 6 inch sub (85 g)",
+      "kcal": 110,
+      "p": 16,
+      "c": 9,
+      "f": 2
+     },
+     {
+      "name": "Meatballs",
+      "serving": "amount on 6 inch sub (136 g)",
+      "kcal": 250,
+      "p": 12,
+      "c": 13,
+      "f": 17
+     },
+     {
+      "name": "Oven-Roasted Turkey",
+      "serving": "amount on 6 inch sub (57 g)",
+      "kcal": 50,
+      "p": 11,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Pastrami",
+      "serving": "amount on 6 inch sub (113 g)",
+      "kcal": 320,
+      "p": 15,
+      "c": 2,
+      "f": 29
+     },
+     {
+      "name": "Pepperoni (3 slices)",
+      "serving": "amount on 6 inch sub (18 g)",
+      "kcal": 80,
+      "p": 3,
+      "c": 1,
+      "f": 7
+     },
+     {
+      "name": "Roast Beef",
+      "serving": "amount on 6 inch sub (71 g)",
+      "kcal": 80,
+      "p": 15,
+      "c": 2,
+      "f": 2
+     },
+     {
+      "name": "Rotisserie-Style Chicken",
+      "serving": "amount on 6 inch sub (71 g)",
+      "kcal": 90,
+      "p": 15,
+      "c": 0,
+      "f": 4
+     },
+     {
+      "name": "Steak (no cheese)",
+      "serving": "amount on 6 inch sub (71 g)",
+      "kcal": 110,
+      "p": 17,
+      "c": 2,
+      "f": 5
+     },
+     {
+      "name": "Subway Club Meats (Turkey, Ham, Roast Beef)",
+      "serving": "amount on 6 inch sub (92 g)",
+      "kcal": 100,
+      "p": 17,
+      "c": 3,
+      "f": 3
+     },
+     {
+      "name": "Tuna",
+      "serving": "amount on 6 inch sub (74 g)",
+      "kcal": 250,
+      "p": 12,
+      "c": 0,
+      "f": 23
+     },
+     {
+      "name": "Veggie Patty",
+      "serving": "amount on 6 inch sub (85 g)",
+      "kcal": 170,
+      "p": 6,
+      "c": 17,
+      "f": 9
+     }
+    ]
+   },
+   {
+    "name": "Cheese",
+    "pick": "one",
+    "items": [
+     {
+      "name": "American",
+      "serving": "amount on 6 inch sandwich (23 g)",
+      "kcal": 80,
+      "p": 4,
+      "c": 1,
+      "f": 7
+     },
+     {
+      "name": "Monterey Cheddar, Shredded",
+      "serving": "amount on 6 inch sandwich (28 g)",
+      "kcal": 110,
+      "p": 7,
+      "c": 1,
+      "f": 9
+     },
+     {
+      "name": "Parmesan Grated",
+      "serving": "amount on 6 inch sandwich (1 g)",
+      "kcal": 5,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Pepperjack",
+      "serving": "amount on 6 inch sandwich (28 g)",
+      "kcal": 100,
+      "p": 5,
+      "c": 1,
+      "f": 8
+     },
+     {
+      "name": "Provolone",
+      "serving": "amount on 6 inch sandwich (25 g)",
+      "kcal": 90,
+      "p": 6,
+      "c": 1,
+      "f": 7
+     }
+    ]
+   },
+   {
+    "name": "Vegetables",
+    "pick": "many",
+    "items": [
+     {
+      "name": "Avocado, Sliced",
+      "serving": "amount on 6 inch sandwich (28 g)",
+      "kcal": 45,
+      "p": 1,
+      "c": 2,
+      "f": 4
+     },
+     {
+      "name": "Avocado, Smashed",
+      "serving": "amount on 6 inch sandwich (35 g)",
+      "kcal": 70,
+      "p": 1,
+      "c": 3,
+      "f": 6
+     },
+     {
+      "name": "Banana Peppers (3 rings)",
+      "serving": "amount on 6 inch sandwich (4 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Cucumbers (3 slices)",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Green Chiles",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 5,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Green Peppers (3 strips)",
+      "serving": "amount on 6 inch sandwich (7 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Jalapeno Peppers (3 rings)",
+      "serving": "amount on 6 inch sandwich (4 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Lettuce",
+      "serving": "amount on 6 inch sandwich (21 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Olives, Black (3 rings)",
+      "serving": "amount on 6 inch sandwich (3 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Onions",
+      "serving": "amount on 6 inch sandwich (7 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Pickles, Crinkle (3 chips)",
+      "serving": "amount on 6 inch sandwich (12 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Spinach, Baby",
+      "serving": "amount on 6 inch sandwich (7 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Tomatoes (3 wheels)",
+      "serving": "amount on 6 inch sandwich (35 g)",
+      "kcal": 5,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     }
+    ]
+   },
+   {
+    "name": "Sauces",
+    "pick": "many",
+    "items": [
+     {
+      "name": "Baja Chipotle",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 70,
+      "p": 0,
+      "c": 1,
+      "f": 7
+     },
+     {
+      "name": "BBQ Sauce",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 25,
+      "p": 0,
+      "c": 6,
+      "f": 0
+     },
+     {
+      "name": "Frank's RedHot Buffalo Sauce",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Giardiniera",
+      "serving": "amount on 6 inch sandwich (28 g)",
+      "kcal": 80,
+      "p": 0,
+      "c": 1,
+      "f": 9
+     },
+     {
+      "name": "Honey Mustard",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 60,
+      "p": 0,
+      "c": 3,
+      "f": 5
+     },
+     {
+      "name": "Hot Honey Sauce",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 30,
+      "p": 0,
+      "c": 8,
+      "f": 0
+     },
+     {
+      "name": "Mayonnaise",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 100,
+      "p": 0,
+      "c": 0,
+      "f": 11
+     },
+     {
+      "name": "Mustard, Yellow",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 10,
+      "p": 0,
+      "c": 1,
+      "f": 1
+     },
+     {
+      "name": "Olive Oil Blend",
+      "serving": "amount on 6 inch sandwich (5 g)",
+      "kcal": 45,
+      "p": 0,
+      "c": 0,
+      "f": 5
+     },
+     {
+      "name": "Olive Oil Blend & Vinegar",
+      "serving": "amount on 6 inch sandwich (9 g)",
+      "kcal": 45,
+      "p": 0,
+      "c": 0,
+      "f": 5
+     },
+     {
+      "name": "MVP Parmesan Vinaigrette",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 60,
+      "p": 0,
+      "c": 1,
+      "f": 6
+     },
+     {
+      "name": "Peppercorn Ranch",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 80,
+      "p": 0,
+      "c": 1,
+      "f": 8
+     },
+     {
+      "name": "Red Wine Vinegar",
+      "serving": "amount on 6 inch sandwich (4 g)",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Roasted Garlic Aioli",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 80,
+      "p": 0,
+      "c": 1,
+      "f": 9
+     },
+     {
+      "name": "Sweet Onion Teriyaki",
+      "serving": "amount on 6 inch sandwich (14 g)",
+      "kcal": 30,
+      "p": 0,
+      "c": 7,
+      "f": 0
+     }
+    ]
+   }
+  ]
+ }
+}

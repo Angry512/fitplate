@@ -1,0 +1,1409 @@
+{
+ "id": "dominos",
+ "name": "Domino's",
+ "market": "US",
+ "source": {
+  "url": "https://cache.dominos.com/olo/6_164_0/assets/build/market/US/_en/pdf/DominosNutritionGuide.pdf",
+  "title": "Domino's Nutrition Guide",
+  "published": "September 2025 (Includes Breads update)",
+  "checked": "2026-12-18"
+ },
+ "notes": "Official US nutrition guide: specialty pizzas are published per serving for Hand Tossed crust only (S 1/4, M 1/5, L and XL 1/8 pizza), build-your-own pizzas only per ingredient per 1/8 slice (builder uses the 14 inch Large Hand Tossed and Crunchy Thin page), and drinks are not covered.",
+ "items": [
+  {
+   "name": "Buffalo Chicken Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (131 g)",
+   "kcal": 370,
+   "p": 16,
+   "c": 37,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo Chicken Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (142 g)",
+   "kcal": 410,
+   "p": 18,
+   "c": 38,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo Chicken Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (121 g)",
+   "kcal": 340,
+   "p": 15,
+   "c": 34,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo Chicken Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (158 g)",
+   "kcal": 450,
+   "p": 20,
+   "c": 44,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Cali Chicken Bacon Ranch Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (138 g)",
+   "kcal": 420,
+   "p": 17,
+   "c": 36,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Cali Chicken Bacon Ranch Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (155 g)",
+   "kcal": 480,
+   "p": 19,
+   "c": 37,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "Cali Chicken Bacon Ranch Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (134 g)",
+   "kcal": 410,
+   "p": 16,
+   "c": 33,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Cali Chicken Bacon Ranch Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (174 g)",
+   "kcal": 530,
+   "p": 22,
+   "c": 44,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Deluxe Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (142 g)",
+   "kcal": 360,
+   "p": 14,
+   "c": 38,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Deluxe Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (153 g)",
+   "kcal": 390,
+   "p": 15,
+   "c": 39,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Deluxe Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (135 g)",
+   "kcal": 340,
+   "p": 13,
+   "c": 35,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Deluxe Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (177 g)",
+   "kcal": 450,
+   "p": 18,
+   "c": 46,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "ExtravaganZZa Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (154 g)",
+   "kcal": 400,
+   "p": 16,
+   "c": 38,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "ExtravaganZZa Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (174 g)",
+   "kcal": 440,
+   "p": 18,
+   "c": 40,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "ExtravaganZZa Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (153 g)",
+   "kcal": 380,
+   "p": 16,
+   "c": 36,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "ExtravaganZZa Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (202 g)",
+   "kcal": 500,
+   "p": 21,
+   "c": 47,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Honolulu Hawaiian Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (137 g)",
+   "kcal": 350,
+   "p": 15,
+   "c": 39,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Honolulu Hawaiian Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (150 g)",
+   "kcal": 380,
+   "p": 17,
+   "c": 40,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Honolulu Hawaiian Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (132 g)",
+   "kcal": 330,
+   "p": 14,
+   "c": 36,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Honolulu Hawaiian Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (173 g)",
+   "kcal": 430,
+   "p": 19,
+   "c": 47,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "MeatZZa Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (139 g)",
+   "kcal": 390,
+   "p": 16,
+   "c": 38,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "MeatZZa Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (151 g)",
+   "kcal": 420,
+   "p": 18,
+   "c": 38,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "MeatZZa Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (133 g)",
+   "kcal": 370,
+   "p": 15,
+   "c": 34,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "MeatZZa Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (176 g)",
+   "kcal": 480,
+   "p": 20,
+   "c": 45,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Memphis BBQ Chicken Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (131 g)",
+   "kcal": 360,
+   "p": 15,
+   "c": 41,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Memphis BBQ Chicken Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (147 g)",
+   "kcal": 410,
+   "p": 18,
+   "c": 44,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Memphis BBQ Chicken Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (128 g)",
+   "kcal": 350,
+   "p": 15,
+   "c": 39,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Memphis BBQ Chicken Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (166 g)",
+   "kcal": 460,
+   "p": 20,
+   "c": 51,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Pacific Veggie Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (131 g)",
+   "kcal": 330,
+   "p": 13,
+   "c": 38,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Pacific Veggie Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (149 g)",
+   "kcal": 360,
+   "p": 14,
+   "c": 39,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Pacific Veggie Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (131 g)",
+   "kcal": 310,
+   "p": 12,
+   "c": 35,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Pacific Veggie Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (168 g)",
+   "kcal": 400,
+   "p": 16,
+   "c": 46,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Philly Cheese Steak Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (124 g)",
+   "kcal": 340,
+   "p": 14,
+   "c": 36,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Philly Cheese Steak Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (136 g)",
+   "kcal": 370,
+   "p": 15,
+   "c": 37,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Philly Cheese Steak Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (118 g)",
+   "kcal": 310,
+   "p": 13,
+   "c": 33,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Philly Cheese Steak Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (152 g)",
+   "kcal": 400,
+   "p": 17,
+   "c": 43,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Spinach & Feta Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (119 g)",
+   "kcal": 340,
+   "p": 14,
+   "c": 36,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Spinach & Feta Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (130 g)",
+   "kcal": 370,
+   "p": 15,
+   "c": 37,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Spinach & Feta Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (115 g)",
+   "kcal": 320,
+   "p": 13,
+   "c": 33,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Spinach & Feta Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (149 g)",
+   "kcal": 420,
+   "p": 17,
+   "c": 43,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Ultimate Pepperoni Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (131 g)",
+   "kcal": 380,
+   "p": 16,
+   "c": 38,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Ultimate Pepperoni Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (142 g)",
+   "kcal": 420,
+   "p": 17,
+   "c": 38,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Ultimate Pepperoni Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (125 g)",
+   "kcal": 360,
+   "p": 15,
+   "c": 34,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Ultimate Pepperoni Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (165 g)",
+   "kcal": 480,
+   "p": 20,
+   "c": 45,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Wisconsin 6 Cheese Pizza, Small Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/4 pizza (124 g)",
+   "kcal": 340,
+   "p": 14,
+   "c": 38,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Wisconsin 6 Cheese Pizza, Medium Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/5 pizza (141 g)",
+   "kcal": 390,
+   "p": 17,
+   "c": 39,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Wisconsin 6 Cheese Pizza, Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (122 g)",
+   "kcal": 330,
+   "p": 14,
+   "c": 35,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Wisconsin 6 Cheese Pizza, Extra Large Hand Tossed",
+   "cat": "Specialty Pizzas",
+   "serving": "1/8 pizza (161 g)",
+   "kcal": 440,
+   "p": 19,
+   "c": 46,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Garlic Bread Bites",
+   "cat": "Breads",
+   "serving": "4 pieces (62 g)",
+   "kcal": 210,
+   "p": 5,
+   "c": 27,
+   "f": 9,
+   "tags": "s"
+  },
+  {
+   "name": "Parmesan Bread Bites",
+   "cat": "Breads",
+   "serving": "4 pieces (63 g)",
+   "kcal": 210,
+   "p": 5,
+   "c": 27,
+   "f": 9,
+   "tags": "s"
+  },
+  {
+   "name": "Stuffed Cheesy Bread",
+   "cat": "Breads",
+   "serving": "1 piece (49 g)",
+   "kcal": 150,
+   "p": 6,
+   "c": 16,
+   "f": 7,
+   "tags": "s"
+  },
+  {
+   "name": "Bacon & Jalapeno Stuffed Cheesy Bread",
+   "cat": "Breads",
+   "serving": "1 piece (54 g)",
+   "kcal": 170,
+   "p": 7,
+   "c": 17,
+   "f": 8,
+   "tags": "s"
+  },
+  {
+   "name": "Pepperoni Stuffed Cheesy Bread",
+   "cat": "Breads",
+   "serving": "1 piece (52 g)",
+   "kcal": 170,
+   "p": 7,
+   "c": 16,
+   "f": 8,
+   "tags": "s"
+  },
+  {
+   "name": "Spinach & Feta Stuffed Cheesy Bread",
+   "cat": "Breads",
+   "serving": "1 piece (52 g)",
+   "kcal": 160,
+   "p": 6,
+   "c": 17,
+   "f": 7,
+   "tags": "s"
+  },
+  {
+   "name": "Boneless Chicken",
+   "cat": "Chicken",
+   "serving": "3 pieces (75 g)",
+   "kcal": 170,
+   "p": 9,
+   "c": 18,
+   "f": 7,
+   "tags": "m"
+  },
+  {
+   "name": "Plain Wings (No sauce)",
+   "cat": "Chicken",
+   "serving": "4 pieces (91 g)",
+   "kcal": 250,
+   "p": 14,
+   "c": 8,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Honey BBQ Wings",
+   "cat": "Chicken",
+   "serving": "4 pieces (119 g)",
+   "kcal": 310,
+   "p": 15,
+   "c": 22,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Hot Buffalo Wings",
+   "cat": "Chicken",
+   "serving": "4 pieces (119 g)",
+   "kcal": 260,
+   "p": 15,
+   "c": 9,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Mild Buffalo Wings",
+   "cat": "Chicken",
+   "serving": "4 pieces (119 g)",
+   "kcal": 260,
+   "p": 15,
+   "c": 10,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Garlic Parmesan Wings",
+   "cat": "Chicken",
+   "serving": "4 pieces (119 g)",
+   "kcal": 390,
+   "p": 15,
+   "c": 10,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Sweet Mango Habanero Wings",
+   "cat": "Chicken",
+   "serving": "4 pieces (119 g)",
+   "kcal": 310,
+   "p": 15,
+   "c": 21,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Hot Buffalo Loaded Chicken",
+   "cat": "Chicken",
+   "serving": "4 pieces (85 g)",
+   "kcal": 190,
+   "p": 9,
+   "c": 14,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Bacon & Tomato Loaded Chicken",
+   "cat": "Chicken",
+   "serving": "4 pieces (90 g)",
+   "kcal": 260,
+   "p": 11,
+   "c": 14,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Jalapeno & Pineapple Loaded Chicken",
+   "cat": "Chicken",
+   "serving": "4 pieces (90 g)",
+   "kcal": 190,
+   "p": 9,
+   "c": 21,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Sweet BBQ Bacon Loaded Chicken",
+   "cat": "Chicken",
+   "serving": "4 pieces (85 g)",
+   "kcal": 210,
+   "p": 11,
+   "c": 20,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Chocolate Lava Crunch Cake",
+   "cat": "Desserts",
+   "serving": "1 cake (85 g)",
+   "kcal": 350,
+   "p": 4,
+   "c": 47,
+   "f": 17,
+   "tags": "t"
+  },
+  {
+   "name": "Marbled Cookie Brownie",
+   "cat": "Desserts",
+   "serving": "1 brownie (43 g)",
+   "kcal": 200,
+   "p": 2,
+   "c": 26,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Cinnamon Bread Bites",
+   "cat": "Desserts",
+   "serving": "4 pieces (65 g)",
+   "kcal": 230,
+   "p": 5,
+   "c": 30,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "Honey BBQ Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (35 g)",
+   "kcal": 70,
+   "p": 0,
+   "c": 17,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Blue Cheese Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (35 g)",
+   "kcal": 200,
+   "p": 1,
+   "c": 2,
+   "f": 21,
+   "tags": "x"
+  },
+  {
+   "name": "Garlic Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (28 g)",
+   "kcal": 250,
+   "p": 0,
+   "c": 0,
+   "f": 28,
+   "tags": "x"
+  },
+  {
+   "name": "Hot Buffalo Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (35 g)",
+   "kcal": 15,
+   "p": 0,
+   "c": 1,
+   "f": 1,
+   "tags": "x"
+  },
+  {
+   "name": "Marinara Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (57 g)",
+   "kcal": 30,
+   "p": 0,
+   "c": 6,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Ranch Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (35 g)",
+   "kcal": 160,
+   "p": 0,
+   "c": 1,
+   "f": 17,
+   "tags": "x"
+  },
+  {
+   "name": "Sweet Icing Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (64 g)",
+   "kcal": 220,
+   "p": 0,
+   "c": 52,
+   "f": 4,
+   "tags": "x"
+  },
+  {
+   "name": "Sweet Mango Habanero Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (35 g)",
+   "kcal": 70,
+   "p": 0,
+   "c": 17,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Nacho Cheese Dipping Cup",
+   "cat": "Dipping Cups",
+   "serving": "1 cup (57 g)",
+   "kcal": 120,
+   "p": 6,
+   "c": 5,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "Cheddar Bacon Loaded Tots",
+   "cat": "Loaded Tots",
+   "serving": "1/4 of Loaded Tots (83 g)",
+   "kcal": 240,
+   "p": 7,
+   "c": 17,
+   "f": 16,
+   "tags": "s"
+  },
+  {
+   "name": "Melty 3-Cheese Loaded Tots",
+   "cat": "Loaded Tots",
+   "serving": "1/4 of Loaded Tots (84 g)",
+   "kcal": 210,
+   "p": 6,
+   "c": 17,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Philly Cheese Steak Loaded Tots",
+   "cat": "Loaded Tots",
+   "serving": "1/4 of Loaded Tots (90 g)",
+   "kcal": 200,
+   "p": 6,
+   "c": 18,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Buffalo Chicken Sandwich",
+   "cat": "Oven-Baked Sandwiches",
+   "serving": "1/2 Sandwich (174 g)",
+   "kcal": 420,
+   "p": 20,
+   "c": 39,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Bacon Ranch Sandwich",
+   "cat": "Oven-Baked Sandwiches",
+   "serving": "1/2 Sandwich (157 g)",
+   "kcal": 450,
+   "p": 23,
+   "c": 37,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Parm Sandwich",
+   "cat": "Oven-Baked Sandwiches",
+   "serving": "1/2 Sandwich (161 g)",
+   "kcal": 400,
+   "p": 24,
+   "c": 38,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Italian Sandwich",
+   "cat": "Oven-Baked Sandwiches",
+   "serving": "1/2 Sandwich (163 g)",
+   "kcal": 420,
+   "p": 21,
+   "c": 37,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Philly Cheese Steak Sandwich",
+   "cat": "Oven-Baked Sandwiches",
+   "serving": "1/2 Sandwich (164 g)",
+   "kcal": 380,
+   "p": 20,
+   "c": 38,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Sweet & Spicy Chicken Habanero Sandwich",
+   "cat": "Oven-Baked Sandwiches",
+   "serving": "1/2 Sandwich (170 g)",
+   "kcal": 390,
+   "p": 21,
+   "c": 44,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Alfredo Penne Pasta (1/2 bread bowl)",
+   "cat": "Pasta",
+   "serving": "1/2 bread bowl (264 g)",
+   "kcal": 660,
+   "p": 22,
+   "c": 87,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Alfredo Penne Pasta (1 Dish)",
+   "cat": "Pasta",
+   "serving": "1 Dish (326 g)",
+   "kcal": 590,
+   "p": 24,
+   "c": 60,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Italian Sausage Marinara Penne Pasta (1/2 bread bowl)",
+   "cat": "Pasta",
+   "serving": "1/2 bread bowl (283 g)",
+   "kcal": 700,
+   "p": 23,
+   "c": 89,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Italian Sausage Marinara Penne Pasta (1 Dish)",
+   "cat": "Pasta",
+   "serving": "1 Dish (369 g)",
+   "kcal": 680,
+   "p": 26,
+   "c": 65,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "5-Cheese Mac & Cheese",
+   "cat": "Pasta",
+   "serving": "1 Dish (360 g)",
+   "kcal": 830,
+   "p": 30,
+   "c": 64,
+   "f": 50,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Buffalo 5-Cheese Mac & Cheese",
+   "cat": "Pasta",
+   "serving": "1 Dish (374 g)",
+   "kcal": 840,
+   "p": 31,
+   "c": 64,
+   "f": 50,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Garden Salad",
+   "cat": "Salads",
+   "serving": "1.5 cup (100 g)",
+   "kcal": 80,
+   "p": 3,
+   "c": 8,
+   "f": 4,
+   "tags": "s"
+  },
+  {
+   "name": "Chicken Caesar Salad",
+   "cat": "Salads",
+   "serving": "1 container (198 g)",
+   "kcal": 220,
+   "p": 19,
+   "c": 14,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Marzetti Garden Ranch Dressing",
+   "cat": "Salad Dressings",
+   "serving": "1.5 oz packet (43 g)",
+   "kcal": 220,
+   "p": 1,
+   "c": 2,
+   "f": 24,
+   "tags": "x"
+  },
+  {
+   "name": "Marzetti Cardini Caesar Dressing",
+   "cat": "Salad Dressings",
+   "serving": "1.5 oz packet (43 g)",
+   "kcal": 230,
+   "p": 1,
+   "c": 0,
+   "f": 25,
+   "tags": "x"
+  },
+  {
+   "name": "Marzetti Balsamic Vinaigrette Dressing",
+   "cat": "Salad Dressings",
+   "serving": "1.5 oz packet (43 g)",
+   "kcal": 130,
+   "p": 0,
+   "c": 4,
+   "f": 12,
+   "tags": "x"
+  },
+  {
+   "name": "Ken's Ranch Dressing",
+   "cat": "Salad Dressings",
+   "serving": "1.5 oz packet (43 g)",
+   "kcal": 190,
+   "p": 1,
+   "c": 2,
+   "f": 20,
+   "tags": "x"
+  },
+  {
+   "name": "Ken's Caesar Dressing",
+   "cat": "Salad Dressings",
+   "serving": "1.5 oz packet (43 g)",
+   "kcal": 210,
+   "p": 1,
+   "c": 1,
+   "f": 23,
+   "tags": "x"
+  },
+  {
+   "name": "Ken's Lite Balsamic with Olive Oil",
+   "cat": "Salad Dressings",
+   "serving": "1.5 oz packet (43 g)",
+   "kcal": 100,
+   "p": 0,
+   "c": 4,
+   "f": 8,
+   "tags": "x"
+  }
+ ],
+ "builder": {
+  "name": "Build a Large (14 inch) pizza, per 1/8 slice",
+  "steps": [
+   {
+    "name": "Crust",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Hand Tossed crust",
+      "serving": "61 g",
+      "kcal": 160,
+      "p": 5,
+      "c": 30,
+      "f": 2
+     },
+     {
+      "name": "Crunchy Thin crust",
+      "serving": "28 g",
+      "kcal": 100,
+      "p": 2,
+      "c": 13,
+      "f": 4
+     }
+    ]
+   },
+   {
+    "name": "Crust finish",
+    "pick": "many",
+    "items": [
+     {
+      "name": "Garlic Oil Blend (Hand Tossed only)",
+      "serving": "1.8 g",
+      "kcal": 15,
+      "p": 0,
+      "c": 0,
+      "f": 1.5
+     }
+    ]
+   },
+   {
+    "name": "Sauce",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Pizza Sauce",
+      "serving": "21 g",
+      "kcal": 10,
+      "p": 0,
+      "c": 2,
+      "f": 0
+     },
+     {
+      "name": "Alfredo Sauce",
+      "serving": "14 g",
+      "kcal": 30,
+      "p": 1,
+      "c": 1,
+      "f": 3
+     },
+     {
+      "name": "Honey BBQ Sauce",
+      "serving": "12 g",
+      "kcal": 25,
+      "p": 0,
+      "c": 6,
+      "f": 0
+     },
+     {
+      "name": "Garlic Parm (White Sauce)",
+      "serving": "14 g",
+      "kcal": 70,
+      "p": 0,
+      "c": 1,
+      "f": 7
+     },
+     {
+      "name": "Ranch",
+      "serving": "14 g",
+      "kcal": 70,
+      "p": 0,
+      "c": 1,
+      "f": 7
+     }
+    ]
+   },
+   {
+    "name": "Cheese",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Regular Cheese (cheese-only pizza)",
+      "serving": "37 g",
+      "kcal": 100,
+      "p": 6,
+      "c": 2,
+      "f": 7
+     },
+     {
+      "name": "Light Cheese (cheese-only pizza)",
+      "serving": "28 g",
+      "kcal": 80,
+      "p": 4,
+      "c": 1,
+      "f": 6
+     },
+     {
+      "name": "Extra Cheese (cheese-only pizza)",
+      "serving": "50 g",
+      "kcal": 140,
+      "p": 8,
+      "c": 3,
+      "f": 10
+     },
+     {
+      "name": "Regular Cheese (with other toppings)",
+      "serving": "25 g",
+      "kcal": 70,
+      "p": 4,
+      "c": 1,
+      "f": 5
+     },
+     {
+      "name": "Light Cheese (with other toppings)",
+      "serving": "18 g",
+      "kcal": 50,
+      "p": 3,
+      "c": 1,
+      "f": 3.5
+     },
+     {
+      "name": "Extra Cheese (with other toppings)",
+      "serving": "37 g",
+      "kcal": 100,
+      "p": 6,
+      "c": 2,
+      "f": 7
+     }
+    ]
+   },
+   {
+    "name": "Toppings",
+    "pick": "many",
+    "items": [
+     {
+      "name": "American Cheese",
+      "serving": "12 g",
+      "kcal": 50,
+      "p": 2,
+      "c": 1,
+      "f": 4
+     },
+     {
+      "name": "Bacon",
+      "serving": "12 g",
+      "kcal": 70,
+      "p": 4,
+      "c": 0,
+      "f": 5
+     },
+     {
+      "name": "Beef",
+      "serving": "18 g",
+      "kcal": 60,
+      "p": 3,
+      "c": 0,
+      "f": 5
+     },
+     {
+      "name": "Black Olives",
+      "serving": "11 g",
+      "kcal": 20,
+      "p": 0,
+      "c": 1,
+      "f": 1.5
+     },
+     {
+      "name": "Cheddar Cheese Blend",
+      "serving": "9 g",
+      "kcal": 30,
+      "p": 2,
+      "c": 1,
+      "f": 2.5
+     },
+     {
+      "name": "Premium Chicken",
+      "serving": "18 g",
+      "kcal": 25,
+      "p": 4,
+      "c": 1,
+      "f": 1
+     },
+     {
+      "name": "Feta Cheese",
+      "serving": "7 g",
+      "kcal": 20,
+      "p": 1,
+      "c": 1,
+      "f": 1.5
+     },
+     {
+      "name": "Green Peppers",
+      "serving": "11 g",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Ham",
+      "serving": "12 g",
+      "kcal": 15,
+      "p": 2,
+      "c": 0,
+      "f": 0.5
+     },
+     {
+      "name": "Banana Peppers",
+      "serving": "11 g",
+      "kcal": 0,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Jalapeno Peppers",
+      "serving": "11 g",
+      "kcal": 5,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Mushrooms",
+      "serving": "18 g",
+      "kcal": 5,
+      "p": 1,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Onions",
+      "serving": "11 g",
+      "kcal": 5,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Pepperoni",
+      "serving": "9 g",
+      "kcal": 40,
+      "p": 2,
+      "c": 0,
+      "f": 3.5
+     },
+     {
+      "name": "Philly Steak",
+      "serving": "12 g",
+      "kcal": 20,
+      "p": 2,
+      "c": 1,
+      "f": 1
+     },
+     {
+      "name": "Pineapple",
+      "serving": "18 g",
+      "kcal": 15,
+      "p": 0,
+      "c": 3,
+      "f": 0
+     },
+     {
+      "name": "Shredded Provolone Cheese",
+      "serving": "9 g",
+      "kcal": 30,
+      "p": 2,
+      "c": 0,
+      "f": 2.5
+     },
+     {
+      "name": "Italian Sausage",
+      "serving": "18 g",
+      "kcal": 70,
+      "p": 2,
+      "c": 0,
+      "f": 7
+     },
+     {
+      "name": "Shredded Parmesan Asiago",
+      "serving": "7 g",
+      "kcal": 25,
+      "p": 2,
+      "c": 0,
+      "f": 2
+     },
+     {
+      "name": "Spinach",
+      "serving": "7 g",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Diced Tomatoes",
+      "serving": "18 g",
+      "kcal": 5,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Hot Buffalo Sauce",
+      "serving": "5 g",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Anchovies",
+      "serving": "4 g",
+      "kcal": 5,
+      "p": 1,
+      "c": 0,
+      "f": 0,
+      "note": "Select markets only."
+     },
+     {
+      "name": "BBQ Chicken Topping",
+      "serving": "18 g",
+      "kcal": 20,
+      "p": 2,
+      "c": 3,
+      "f": 0,
+      "note": "Select markets only."
+     },
+     {
+      "name": "Chorizo",
+      "serving": "18 g",
+      "kcal": 40,
+      "p": 3,
+      "c": 0,
+      "f": 3,
+      "note": "Select markets only."
+     },
+     {
+      "name": "Fresh Diced Tomatoes",
+      "serving": "18 g",
+      "kcal": 5,
+      "p": 0,
+      "c": 1,
+      "f": 0,
+      "note": "Select markets only."
+     },
+     {
+      "name": "Fresh Sliced Tomatoes",
+      "serving": "27 g",
+      "kcal": 5,
+      "p": 0,
+      "c": 1,
+      "f": 0,
+      "note": "Select markets only."
+     },
+     {
+      "name": "Garlic",
+      "serving": "4.5 g",
+      "kcal": 5,
+      "p": 0,
+      "c": 1,
+      "f": 0,
+      "note": "Select markets only."
+     },
+     {
+      "name": "Green Chile Peppers",
+      "serving": "11 g",
+      "kcal": 0,
+      "p": 0,
+      "c": 1,
+      "f": 0,
+      "note": "Select markets only."
+     },
+     {
+      "name": "Green Olives",
+      "serving": "11 g",
+      "kcal": 20,
+      "p": 0,
+      "c": 1,
+      "f": 1.5,
+      "note": "Select markets only."
+     }
+    ]
+   }
+  ]
+ }
+}

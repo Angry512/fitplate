@@ -1,0 +1,535 @@
+{
+ "id": "fiveguys",
+ "name": "Five Guys",
+ "market": "US",
+ "source": {
+  "url": "https://www.fiveguys.com/wp-content/uploads/2026/09/Five-Guys-US-Nutrition-Allergen-Guide-English-September-2026.pdf",
+  "title": "Nutrition & Allergen Information - USA (Five Guys US Nutrition Allergen Guide, September 2026)",
+  "published": "2026-09-01",
+  "checked": "2026-12-18"
+ },
+ "notes": "Five Guys publishes values per component (patty, bun, toppings, shake base, mix-ins), not per finished burger or shake, so items are components; where several suppliers are listed the first is used, and values printed as <1 are stored as null. A regular hamburger has two patties and a Little hamburger one; the builder adds up the published parts, and a bun-less order can be built by skipping the bun.",
+ "items": [
+  {
+   "name": "Mini Five Guys Style Fries",
+   "cat": "Fries",
+   "serving": "Mini, 175g",
+   "kcal": 405,
+   "p": 6,
+   "c": 55,
+   "f": 17,
+   "tags": "s"
+  },
+  {
+   "name": "Little Five Guys Style Fries",
+   "cat": "Fries",
+   "serving": "Little, 227g",
+   "kcal": 526,
+   "p": 8,
+   "c": 72,
+   "f": 23,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Five Guys Style Fries",
+   "cat": "Fries",
+   "serving": "Regular, 411g",
+   "kcal": 953,
+   "p": 15,
+   "c": 131,
+   "f": 41,
+   "tags": "s"
+  },
+  {
+   "name": "Large Five Guys Style Fries",
+   "cat": "Fries",
+   "serving": "Large, 567g",
+   "kcal": 1314,
+   "p": 20,
+   "c": 181,
+   "f": 57,
+   "tags": "s"
+  },
+  {
+   "name": "Mini Cajun Style Fries",
+   "cat": "Fries",
+   "serving": "Mini, 178g",
+   "kcal": 413,
+   "p": 6,
+   "c": 56,
+   "f": 17,
+   "tags": "s"
+  },
+  {
+   "name": "Little Cajun Style Fries",
+   "cat": "Fries",
+   "serving": "Little, 232g",
+   "kcal": 540,
+   "p": 8,
+   "c": 75,
+   "f": 28,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Cajun Style Fries",
+   "cat": "Fries",
+   "serving": "Regular, 416g",
+   "kcal": 967,
+   "p": 15,
+   "c": 134,
+   "f": 41,
+   "tags": "s"
+  },
+  {
+   "name": "Large Cajun Style Fries",
+   "cat": "Fries",
+   "serving": "Large, 572g",
+   "kcal": 1328,
+   "p": 20,
+   "c": 184,
+   "f": 57,
+   "tags": "s"
+  },
+  {
+   "name": "Chocolate Milk",
+   "cat": "Drinks",
+   "serving": "245g",
+   "kcal": 150,
+   "p": 8,
+   "c": 23,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Low Fat Milk",
+   "cat": "Drinks",
+   "serving": "213g",
+   "kcal": 90,
+   "p": 7,
+   "c": 10,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "Apple Juice",
+   "cat": "Drinks",
+   "serving": "177g",
+   "kcal": 35,
+   "p": 0,
+   "c": 9,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Orange Juice Blend",
+   "cat": "Drinks",
+   "serving": "300g",
+   "kcal": 140,
+   "p": 1,
+   "c": 34,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Peanuts",
+   "cat": "Peanuts",
+   "serving": "1 oz, 30g",
+   "kcal": 170,
+   "p": 7,
+   "c": 5,
+   "f": 14,
+   "tags": "s"
+  },
+  {
+   "name": "Cajun Peanuts",
+   "cat": "Peanuts",
+   "serving": "30g",
+   "kcal": 170,
+   "p": 7,
+   "c": 5,
+   "f": 14,
+   "tags": "s"
+  },
+  {
+   "name": "Eggs (2)",
+   "cat": "Other Items",
+   "serving": "105g",
+   "kcal": 160,
+   "p": 13,
+   "c": 1,
+   "f": 11,
+   "tags": "b"
+  }
+ ],
+ "builder": {
+  "name": "Build a burger, hot dog or shake",
+  "steps": [
+   {
+    "name": "Patty or hot dog",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Hamburger Patty",
+      "serving": "65g",
+      "kcal": 302,
+      "p": 16,
+      "c": 0,
+      "f": 17,
+      "double": true
+     },
+     {
+      "name": "Mini Patty",
+      "serving": "35g",
+      "kcal": 163,
+      "p": 9,
+      "c": 0,
+      "f": 9,
+      "double": true
+     },
+     {
+      "name": "Hot Dog",
+      "serving": "90g",
+      "kcal": 280,
+      "p": 11,
+      "c": 1,
+      "f": 26
+     }
+    ]
+   },
+   {
+    "name": "Bun",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Hamburger Bun",
+      "serving": "77g",
+      "kcal": 240,
+      "p": 7,
+      "c": 35,
+      "f": 8
+     },
+     {
+      "name": "Mini Bun",
+      "serving": "37g",
+      "kcal": 120,
+      "p": 3,
+      "c": 20,
+      "f": 3
+     },
+     {
+      "name": "Hot Dog Bun",
+      "serving": "71g",
+      "kcal": 220,
+      "p": 6,
+      "c": 33,
+      "f": 7
+     }
+    ]
+   },
+   {
+    "name": "Cheese and bacon",
+    "pick": "many",
+    "items": [
+     {
+      "name": "Cheese (1 slice)",
+      "serving": "19g",
+      "kcal": 70,
+      "p": 4,
+      "c": null,
+      "f": 6,
+      "double": true
+     },
+     {
+      "name": "Bacon (2 pieces)",
+      "serving": "14g",
+      "kcal": 70,
+      "p": 5,
+      "c": 0,
+      "f": 6,
+      "double": true
+     }
+    ]
+   },
+   {
+    "name": "Toppings",
+    "pick": "many",
+    "items": [
+     {
+      "name": "A.1. Sauce",
+      "serving": "17g",
+      "kcal": 15,
+      "p": 0,
+      "c": 3,
+      "f": 0
+     },
+     {
+      "name": "BBQ Sauce",
+      "serving": "28g",
+      "kcal": 49,
+      "p": null,
+      "c": 15,
+      "f": 0
+     },
+     {
+      "name": "Green Peppers",
+      "serving": "25g",
+      "kcal": 3,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Grilled Mushrooms",
+      "serving": "21g",
+      "kcal": 6,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Hot Sauce",
+      "serving": "5g",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Jalapeño Peppers",
+      "serving": "11g",
+      "kcal": 3,
+      "p": 0,
+      "c": null,
+      "f": 0
+     },
+     {
+      "name": "Ketchup",
+      "serving": "17g",
+      "kcal": 30,
+      "p": 0,
+      "c": 5,
+      "f": 0
+     },
+     {
+      "name": "Lettuce",
+      "serving": "30g",
+      "kcal": 3,
+      "p": 0,
+      "c": 1,
+      "f": 0
+     },
+     {
+      "name": "Mayonnaise",
+      "serving": "14g",
+      "kcal": 111,
+      "p": 0,
+      "c": 0,
+      "f": 11
+     },
+     {
+      "name": "Mustard",
+      "serving": "5g",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Onions / Grilled Onions",
+      "serving": "26g",
+      "kcal": 11,
+      "p": 0,
+      "c": 2,
+      "f": 0
+     },
+     {
+      "name": "Pickles",
+      "serving": "28g",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     },
+     {
+      "name": "Relish",
+      "serving": "15g",
+      "kcal": 16,
+      "p": 0,
+      "c": 4,
+      "f": 0
+     },
+     {
+      "name": "Tomatoes",
+      "serving": "52g",
+      "kcal": 8,
+      "p": null,
+      "c": 2,
+      "f": 0
+     }
+    ]
+   },
+   {
+    "name": "Sauces",
+    "pick": "many",
+    "items": [
+     {
+      "name": "Cheese Sauce",
+      "serving": "90g",
+      "kcal": 92,
+      "p": 4,
+      "c": 7,
+      "f": 6
+     },
+     {
+      "name": "Five Guys Sauce",
+      "serving": "35g",
+      "kcal": 169,
+      "p": null,
+      "c": 4,
+      "f": 15
+     },
+     {
+      "name": "Fry Sauce (bulk)",
+      "serving": "28g",
+      "kcal": 80,
+      "p": 0,
+      "c": 6,
+      "f": 6
+     },
+     {
+      "name": "Fry Sauce (packet)",
+      "serving": "35g",
+      "kcal": 100,
+      "p": 0,
+      "c": 5,
+      "f": 9
+     },
+     {
+      "name": "Malt Vinegar",
+      "serving": "1 tbsp, 15g",
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0
+     }
+    ]
+   },
+   {
+    "name": "Shake base",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Vanilla Shake Base",
+      "serving": "315g",
+      "kcal": 524,
+      "p": 10,
+      "c": 65,
+      "f": 25
+     },
+     {
+      "name": "Mini Vanilla Shake Base",
+      "serving": "155g",
+      "kcal": 250,
+      "p": 5,
+      "c": 33,
+      "f": 12
+     }
+    ]
+   },
+   {
+    "name": "Shake mix-ins",
+    "pick": "many",
+    "items": [
+     {
+      "name": "Blackberry Sauce Mix-In",
+      "serving": "60g",
+      "kcal": 80,
+      "p": 0,
+      "c": 20,
+      "f": 0
+     },
+     {
+      "name": "Banana Marinade Mix-In",
+      "serving": "120g",
+      "kcal": 174,
+      "p": null,
+      "c": 43,
+      "f": 0
+     },
+     {
+      "name": "Chocolate Mix-In",
+      "serving": "50g",
+      "kcal": 133,
+      "p": 2,
+      "c": 30,
+      "f": 2
+     },
+     {
+      "name": "Coffee Mix-In",
+      "serving": "17g",
+      "kcal": 27,
+      "p": null,
+      "c": 7,
+      "f": null
+     },
+     {
+      "name": "Oreo Crème Mix-In",
+      "serving": "50g",
+      "kcal": 320,
+      "p": 0,
+      "c": 23,
+      "f": 25
+     },
+     {
+      "name": "Oreo Cookie Pieces Mix-In",
+      "serving": "25g",
+      "kcal": 120,
+      "p": 1,
+      "c": 18,
+      "f": 5
+     },
+     {
+      "name": "Peanut Butter Mix-In",
+      "serving": "50g",
+      "kcal": 322,
+      "p": 9,
+      "c": 9,
+      "f": 29
+     },
+     {
+      "name": "Reese's Peanut Butter Cup Mix-In",
+      "serving": "28g",
+      "kcal": 150,
+      "p": 3,
+      "c": 15,
+      "f": 8
+     },
+     {
+      "name": "Salted Caramel Mix-In",
+      "serving": "50g",
+      "kcal": 155,
+      "p": null,
+      "c": 37,
+      "f": null
+     },
+     {
+      "name": "Strawberry Mix-In",
+      "serving": "80g",
+      "kcal": 107,
+      "p": null,
+      "c": 28,
+      "f": null
+     },
+     {
+      "name": "Whipped Cream",
+      "serving": "7g",
+      "kcal": 7,
+      "p": 0,
+      "c": 1,
+      "f": 1.5
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -172,6 +172,39 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(/estimate/i.test(pv(fp.FOODS.find(f => f.src.startsWith('Indian ·') && !f.ingr))), 'Indian dishes are labelled as estimates');
   }
 
+  /* ---------- official restaurant data (restaurants.js) ---------- */
+  {
+    const fp = load(), c = fp.ctx, O = c.window.REST_OFFICIAL, RS = c.window.RESTAURANTS;
+    ok(O.length >= 15 && O.every(o => /^https:\/\//.test(o.src.url) && /^\d{4}-\d{2}-\d{2}$/.test(o.src.checked) && o.market === 'US'), 'every official chain has an https source and a check date', O.map(o => o.id));
+    const off = fp.FOODS.filter(f => f.rest && f.rest !== 'indian' && RS.find(R => R.id === f.rest).off);
+    ok(off.length >= 1000, 'at least 1,000 official restaurant records', off.length);
+    ok(off.every(f => /official US nutrition/.test(c.provenance(f)) && /checked \d{4}-\d{2}-\d{2}/.test(c.provenance(f))), 'each official item names its source and the date it was checked');
+    ok(off.every(f => !f.est), 'official items are not labelled estimates');
+    const miss = off.filter(f => f.miss);
+    ok(miss.length && miss.every(f => fp.missingMacros(f).length > 0), 'an unpublished protein, carb or fat stays missing (not shown as 0)', miss.length);
+    // old ids from earlier releases still resolve (favorites, recent items)
+    ok(fp.byId['mcd-big-mac'] && /Big Mac/.test(fp.byId['mcd-big-mac'].name) && !fp.byId['mcd-big-mac'].est, 'an old restaurant id resolves to the official item', fp.byId['mcd-big-mac'] && fp.byId['mcd-big-mac'].name);
+    // breakfast items are not treated as builder parts
+    ok(!off.some(f => f.tags.includes('b') && !RS.find(R => R.id === f.rest).bsteps.some(st => st.items.some(([g]) => g === f))), 'only builder components are tagged as parts');
+    // the builder: Chipotle bowl with double chicken and black beans
+    const ch = RS.find(R => R.id === 'chipotle'), comp = (st, n) => ch.bsteps.find(x => x.name === st).items.find(([f]) => f.name === n)[0];
+    fp.U.bld.chipotle = { [comp('Protein', 'Chicken').id]: 2, [comp('Beans', 'Black Beans').id]: 1 };
+    const t = c.bTot(ch);
+    ok(t.k === 490 && t.p === 72 && t.parts.includes('2× Chicken'), 'builder totals add the published parts (2× chicken + black beans = 490 kcal, 72 g protein)', [t.k, t.p, t.parts]);
+    const el = (r, s, id, n) => ({ dataset: { r, s: String(s), id, n: String(n) } });
+    const ps = ch.bsteps.findIndex(x => x.name === 'Protein'), steak = comp('Protein', 'Steak');
+    fp.ACT.bpick(el('chipotle', ps, steak.id, 1));
+    ok(fp.U.bld.chipotle[steak.id] === 1 && !fp.U.bld.chipotle[comp('Protein', 'Chicken').id], '"choose one" steps swap the pick');
+    fp.ACT.bpick(el('chipotle', ps, steak.id, 1)); fp.ACT.bpick(el('chipotle', ps, steak.id, 1));
+    ok(fp.U.bld.chipotle[steak.id] === 2, 'a double is capped at 2');
+    // suggestions: one person's order, never a family size or two of the same entree
+    const bad = RS.flatMap(R => [600, 1000, 1500].flatMap(b => c.combos(R, b, 40, 3))).filter(cb => cb.arr.some(f => fp.SHARE.test(f.name + ' ' + f.s) || fp.KIDS.test(f.name)) || cb.arr.some(f => f.miss));
+    ok(!bad.length, 'order suggestions skip shareable, kids and incomplete items', bad.slice(0, 3).map(cb => cb.arr.map(f => f.name).join(' + ')));
+    const t0 = Date.now(); RS.forEach(R => c.combos(R, 777, 41, 5)); const ms = Date.now() - t0;
+    ok(ms < 1500, 'order suggestions for every chain stay fast', ms + ' ms');
+    ok(fp.search('big mac', 1)[0].rest === 'mcd' && fp.search('chipotle chicken', 3).some(f => f.rest === 'chipotle'), 'official items are searchable');
+  }
+
   /* ---------- documented regional recipes (foods-recipes.js) ---------- */
   {
     const fp = load(); const rx = fp.FOODS.filter(f => f.doc);

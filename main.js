@@ -115,12 +115,12 @@ function validateBackup(j) {
     });
   }
   if (d.packs != null) { const ok = typeof d.packs === 'object' && !Array.isArray(d.packs); const clean = {}; if (ok) for (const [k, v] of Object.entries(d.packs)) if (typeof v === 'string' && /^[\w.-]{1,40}$/.test(k)) clean[k] = v; if (!ok || Object.keys(clean).length !== Object.keys(d.packs).length) W.push('The list of food packs was damaged and will be reset. Packs already on this phone stay.'); d.packs = clean; }
-  const arr = ['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'visits', 'health', 'missing', 'fav'];
+  const arr = ['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'visits', 'health', 'missing', 'fav', 'favRest'];
   arr.forEach(k => { if (d[k] != null && !Array.isArray(d[k])) E.push(`"${k}" is damaged.`); });
   if (Array.isArray(d.weights)) { const n = d.weights.length; d.weights = d.weights.filter(w => w && isDay(w.d) && num(w.lb, 1500)); dropped += n - d.weights.length; }
   if (Array.isArray(d.workouts) && d.workouts.some(w => !w || typeof w.id !== 'string' || !isDay(w.date) || !Array.isArray(w.ex) || w.ex.some(x => !x || typeof x.eid !== 'string' || !Array.isArray(x.sets)))) E.push('A workout is damaged.');
   if (d.measures != null) { const ok = typeof d.measures === 'object' && !Array.isArray(d.measures), k = ok && +d.measures.katori; d.measures = ok && k >= 50 && k <= 600 ? { katori: k } : {}; if (!ok) W.push('Household measures were damaged and will be reset.'); }
-  if (Array.isArray(d.fav)) d.fav = d.fav.filter(x => typeof x === 'string').slice(0, 300);
+  ['fav', 'favRest'].forEach(k => { if (Array.isArray(d[k])) d[k] = d[k].filter(x => typeof x === 'string').slice(0, 300); });
   if (Array.isArray(d.custom)) { const n = d.custom.length; d.custom = d.custom.filter(c => c && typeof c.id === 'string' && typeof c.name === 'string' && numLike(c.k)); dropped += n - d.custom.length; }
   if (d.profile != null && (typeof d.profile !== 'object' || !(+d.profile.age > 0))) E.push('The profile is damaged.');
   if (fixed) W.push(`${plural(fixed, 'negative number')} will be set to 0.`);

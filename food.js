@@ -17,9 +17,26 @@ for (const [cat, rows] of Object.entries(window.INDIAN)) rows.forEach(r => {
   addFood({ id: 'in-' + slug(r[0]), name: r[0], k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', al: r[7] || '', src: 'Indian · ' + cat, cat, est: true });
 });
 const oldWords = o => { const x = OLDROW.get(o); return x ? ' ' + (o + ' ' + (x.r[7] || '')).toLowerCase() : ''; };
+/* restaurants: a chain's official US nutrition file (restaurants.js: source URL, printed date, check date) replaces the older
+   hand-copied list in data.js. Old item ids keep working where the official menu has the same item. Unpublished values stay missing. */
+const OFFICIAL = new Map((window.REST_OFFICIAL || []).map(c => [c.id, c]));
+const normName = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const missOf = (k, p, c, f) => p == null || c == null || f == null ? { miss: [k, p, c, f] } : {};
+OFFICIAL.forEach((c, id) => { if (!window.RESTAURANTS.some(R => R.id === id)) window.RESTAURANTS.push({ id, name: c.name, tip: '', items: [] }); });
+window.RESTAURANTS.sort((a, b) => (a.id === 'indian') - (b.id === 'indian') || a.name.localeCompare(b.name));
 window.RESTAURANTS.forEach(R => {
-  R.foods = [];
-  R.items.forEach(r => R.foods.push(addFood({ id: R.id + '-' + slug(r[0]), name: r[0], k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', src: R.name, rest: R.id })));
+  R.foods = []; const O = OFFICIAL.get(R.id);
+  if (O) {
+    R.off = O; R.name = O.name; R.bsteps = [];
+    O.items.forEach(([n, cat, s, k, p, c, f, tags]) => { if (!tags.includes('c')) R.foods.push(addFood({ id: R.id + '-' + slug(n), name: n, k, p: p ?? 0, c: c ?? 0, f: f ?? 0, s: s || '1 serving', tags: tags.replace(/b/g, 'r'), rcat: cat, src: R.name, rest: R.id, ...missOf(k, p, c, f) })); });
+    (O.builder ? O.builder.steps : []).forEach(([sn, pick, max, comps]) => R.bsteps.push({ name: sn, pick, max, items: comps.map(([n, s, k, p, c, f, dbl]) => {
+      let id = R.id + '-' + slug(n); if (byId[id]) id = R.id + '-b-' + slug(sn + ' ' + n); while (byId[id]) id += '-';
+      const o = addFood({ id, name: n, k, p: p ?? 0, c: c ?? 0, f: f ?? 0, s: s || '1 portion', tags: 'b', rcat: sn, src: R.name, rest: R.id, ...missOf(k, p, c, f) }); R.foods.push(o); return [o, dbl];
+    }) }));
+    R.items.forEach(r => { const id = R.id + '-' + slug(r[0]); if (byId[id]) return; const m = R.foods.find(f => normName(f.name) === normName(r[0])); if (m) byId[id] = m; });
+    return;
+  }
+  R.items.forEach(r => R.foods.push(addFood({ id: R.id + '-' + slug(r[0]), name: r[0], k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', src: R.name, rest: R.id, est: true })));
   (R.presets || []).forEach(([n, parts]) => {
     const o = { id: R.id + '-p-' + slug(n), name: n, k: 0, p: 0, c: 0, f: 0, tags: 'm', src: R.name, rest: R.id, preset: true, parts: [] };
     parts.split('|').forEach(pt => { const [nm, mult] = pt.split('*'); const m = +(mult || 1); const c = R.foods.find(x => x.name === nm); if (!c) return; o.k += c.k * m; o.p += c.p * m; o.c += c.c * m; o.f += c.f * m; o.parts.push((m !== 1 ? m + '× ' : '') + nm); });
@@ -167,13 +184,15 @@ function provenance(f) {
   if (f.rec) return `Your recipe · calculated from ${plural(f.rec.items.length, 'ingredient')}, an estimate`;
   if (f.src === 'My foods' || f.src === 'Quick add') return 'Your own numbers';
   if (f.rest === 'indian') return 'Typical restaurant estimate · varies a lot by kitchen';
+  if (f.rest && OFFICIAL.has(f.rest)) { const o = OFFICIAL.get(f.rest).src; return `${f.src} official US nutrition${o.published ? ` (${o.published})` : ''} · checked ${o.checked} · standard recipe, changes to your order change it`; }
+  if (f.rest) return `${f.src} · older hand-copied value with no per-item source · check the chain's own nutrition page`;
   if (f.rest) return `${f.src} published nutrition · portions vary`;
   if ((f.src || '').startsWith('Indian')) return 'Typical home-style estimate · oil and portion change it';
   return '';
 }
 /* the recipe behind a documented dish: what it assumes, so the user can judge or rebuild it with their own amounts */
 const docDetails = d => `<details class="doc xs muted"><summary>How this is calculated</summary><div>${esc(d.notes)}</div><div>Whole pot (raw): ${d.ing.map(([n, g]) => `${esc(n)} ${g} g`).join(' · ')}. Cooked weight ${d.y} g. Values per 100 g = ingredients ÷ cooked weight. Your family's amounts will differ: use <b>Build a recipe</b> for your own version.</div></details>`;
-const missingMacros = f => f.per ? ['protein', 'carbs', 'fat'].filter((_, i) => (f.miss || f.per)[i + 1] == null) : [];
+const missingMacros = f => f.per || f.miss ? ['protein', 'carbs', 'fat'].filter((_, i) => (f.miss || f.per)[i + 1] == null) : [];
 
 const SRC_FILTERS = [['all', 'All'], ['indian', 'Indian'], ['rest', 'Restaurants'], ['usda', 'Everyday'], ['brand', 'Brands'], ['ingr', 'Ingredients'], ['mine', 'Mine']];
 const srcOk = (f, k) => k === 'indian' ? f.src.startsWith('Indian') : k === 'rest' ? !!f.rest : k === 'usda' ? !!f.usda : k === 'brand' ? !!f.pack : k === 'ingr' ? !!f.ingr : k === 'mine' ? f.src === 'My foods' : true;
@@ -328,7 +347,7 @@ function newCustom(o) {
 const qtyLabel = e => e.u === 'g' ? `${r0(e.qty)} ${e.s === '1 ml' ? 'ml' : 'g'}` : `${r1(e.qty)} × ${esc(e.s)}`;
 const macroLine = x => `${fmt(x.k)} kcal · <span class="p-col">${r0(x.p)}g P</span> · ${r0(x.c)}g C · ${r0(x.f)}g F`;
 function foodItem(f, act = 'pickFood', sub) {
-  return `<ion-item button detail="false" data-act="${act}" data-id="${esc(f.id)}"><ion-label><div class="it-t">${esc(f.name)}</div><div class="it-s">${esc(f.s)} · ${esc(sub || f.src)}</div></ion-label><div slot="end" class="it-r">${fmt(f.k)}<div class="p-col">${r0(f.p)}g P</div></div></ion-item>`;
+  return `<ion-item button detail="false" data-act="${act}" data-id="${esc(f.id)}"><ion-label><div class="it-t">${esc(f.name)}</div><div class="it-s">${esc(f.s)} · ${esc(sub || f.src)}</div></ion-label><div slot="end" class="it-r">${fmt(f.k)}<div class="p-col">${missingMacros(f).includes('protein') ? '?' : r0(f.p) + 'g'} P</div></div></ion-item>`;
 }
 
 /* recent foods: one tap re-adds the amount you logged last time */
@@ -341,7 +360,7 @@ function proteinNudge(T, t, left) {
   if (new Date().getHours() < 15 || need < 30 || (!T.minor && left < 150) || U.protHide === ymd()) return '';
   const lu = lastUses();
   const c = S.recent.map(id => byId[id] && lu[id] ? { f: byId[id], e: lu[id], x: etot(lu[id]) } : null)
-    .filter(o => o && o.x.p >= 12 && (T.minor || o.x.k <= left + 50)).sort((a, b) => b.x.p / b.x.k - a.x.p / a.x.k).slice(0, 3);
+    .filter(o => o && o.x.p >= 12 && o.x.p / Math.max(o.x.k, 1) >= 0.05 && (T.minor || o.x.k <= left + 50)).sort((a, b) => b.x.p / b.x.k - a.x.p / a.x.k).slice(0, 3);
   if (!c.length) return '';
   return `<div class="card pnudge"><div class="pn-h"><span><b class="p-col">${r0(need)}g protein</b> to go${T.minor ? ' today' : ` with ${fmt(left)} kcal left`}</span><button class="xbtn" data-act="protHide" aria-label="Hide for today">${ic('close', 'sm')}</button></div>
     ${c.map(o => `<div class="pn-r"><div style="flex:1;min-width:0"><div class="it-t">${esc(o.f.name)}</div><div class="it-s">${qtyLabel(o.e)} · ${fmt(o.x.k)} kcal</div></div><span class="p-col b">${r0(o.x.p)}g</span><button class="relog" data-act="relog" data-id="${esc(o.f.id)}" aria-label="Add">${ic('add')}</button></div>`).join('')}
@@ -423,7 +442,8 @@ function entryFood(base, e) { const g = e.u === 'g' ? 1 : unitOf(base, e.u)[1], 
 ACT.editEntry = el => { const fe = findEntry(el.dataset.id); if (!fe) return; const base = byId[fe.e.fid]; if (base && base.per && fe.e.u !== undefined) { portionSheet(entryFood(base, fe.e), { entry: fe.e, date: fe.d }); return; } portionSheet({ id: fe.e.fid, name: fe.e.name, s: fe.e.s, src: fe.e.src, k: fe.e.k, p: fe.e.p, c: fe.e.c, f: fe.e.f, tags: fe.e.tags || byId[fe.e.fid]?.tags || '' }, { entry: fe.e, date: fe.d }); };
 
 /* ---------- portion sheet ---------- */
-const totInner = x => `<div><div class="v">${fmt(x.k)}</div><div class="l">kcal</div></div><div><div class="v p-col">${r0(x.p)}g</div><div class="l">protein</div></div><div><div class="v c-col">${r0(x.c)}g</div><div class="l">carbs</div></div><div><div class="v f-col">${r0(x.f)}g</div><div class="l">fat</div></div>`;
+// mm: nutrients the source does not publish, shown as "?" rather than 0
+const totInner = (x, mm = []) => { const v = (n, val) => mm.includes(n) ? '?' : r0(val) + 'g'; return `<div><div class="v">${fmt(x.k)}</div><div class="l">kcal</div></div><div><div class="v p-col">${v('protein', x.p)}</div><div class="l">protein</div></div><div><div class="v c-col">${v('carbs', x.c)}</div><div class="l">carbs</div></div><div><div class="v f-col">${v('fat', x.f)}</div><div class="l">fat</div></div>`; };
 const pTot = m => { const st = m._st, fu = withUnit(m._f, st.u); return etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil }); };
 function pSync(m) { const i = $('#pqIn', m); if (i && +i.value > 0) m._st.qty = +i.value; }
 async function portionSheet(f, { entry, meal, date, onDone } = {}) {
@@ -436,8 +456,8 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       const hasOil = (f.tags || '').includes('oil');
       const pv = provenance(f), mm = missingMacros(f);
       const canFav = f.id && byId[f.id], fav = canFav && S.fav.includes(f.id);
-      return `<div class="sheet-pad"><div class="sh-row"><div class="sh-title" style="flex:1;min-width:0">${esc(f.name)}</div>${canFav ? `<button class="xbtn favbtn" data-act="pfav" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${fav}">${ic('star', fav ? 'fill' : '')}</button>` : ''}</div><div class="muted sm">${grams ? (f.ml ? 'by volume' : 'by weight') : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not reported by the source: ${mm.join(', ')}. Shown as 0 in totals.</div>` : ''}
-      <div class="totbox">${totInner(x)}</div>
+      return `<div class="sheet-pad"><div class="sh-row"><div class="sh-title" style="flex:1;min-width:0">${esc(f.name)}</div>${canFav ? `<button class="xbtn favbtn" data-act="pfav" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${fav}">${ic('star', fav ? 'fill' : '')}</button>` : ''}</div><div class="muted sm">${grams ? (f.ml ? 'by volume' : 'by weight') : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not published by the source: ${mm.join(', ')}. Shown as ?, and counted as 0 in day totals.</div>` : ''}
+      <div class="totbox">${totInner(x, mm)}</div>
       ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)}${/\d\s*(g|ml)\b/i.test(d) ? '' : ` <span class="muted">${portionG(d, g)}${uom(f)}</span>`}</button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 ${uom(f)}</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">${f.ml ? 'ml' : 'grams'}</button></div>` : ''}
       <div class="lbl">${grams ? 'Grams' : 'Servings'}</div>
       <div class="stepper"><button data-act="pq" data-n="${grams ? -10 : -0.5}">−</button><input id="pqIn" type="number" inputmode="decimal" step="${grams ? 1 : 0.25}" value="${st.qty}" data-inp="pqIn"><button data-act="pq" data-n="${grams ? 10 : 0.5}">+</button></div>
@@ -461,7 +481,7 @@ ACT.punit = el => {
 ACT.pqs = el => { const m = PM(el); m._st.qty = +el.dataset.v; m._render(); };
 INP.pqIn = el => {
   const m = PM(el), v = +el.value; if (!(v > 0)) return; m._st.qty = v;
-  const x = pTot(m), tb = $('.totbox', m); if (tb) tb.innerHTML = totInner(x);
+  const x = pTot(m), tb = $('.totbox', m); if (tb) tb.innerHTML = totInner(x, missingMacros(m._f));
   const b = $('[data-act=padd]', m); if (b) b.textContent = `Add · ${fmt(x.k)} kcal`;
   $$('[data-act=pqs]', m).forEach(c => c.classList.toggle('on', +c.dataset.v === v));
 };
@@ -700,22 +720,35 @@ ACT.nfLog = el => {
 
 /* ---------- Eat Out ---------- */
 function remainingToday() { const T = targets(), t = dayTotals(ymd()); return { k: T.kcal - t.k, p: T.protein - t.p, T }; }
+// sizes meant for a group (30 nuggets, family meals, catering) are never suggested as one person's order
+const SHARE = /\b([2-9]\d|\d{3,})\s*-?\s*(ct|count|pc|pcs|piece|pieces)\b|\b(family|party|catering|tray|gallon|bucket|sharing|shareable|serves [2-9]|feast|dozen|for [2-9]\b)/i;
+const KIDS = /\bkids?'?\b|\bcub meal\b|\bmini sub\b|\bhappy meal\b|\bjunior\b/i;
+const COMBO_STOP = new Set(['chicken', 'grilled', 'crispy', 'classic', 'spicy', 'with', 'and', 'regular', 'small', 'medium', 'large', 'original', 'style', 'sandwich', 'piece', 'pieces', 'half', 'whole', 'inch', 'protein', 'fresh', 'signature']);
+const keyWords = f => f._kw || (f._kw = new Set(f.name.toLowerCase().split(/[^a-z]+/).filter(w => w.length >= 4 && !COMBO_STOP.has(w))));
+const COMBO_CACHE = new Map();
 function combos(R, budget, pT, n = 5) {
-  const pool = R.foods.filter(f => !isPart(f) && (f.tags.includes('m') || f.tags.includes('s')) && f.k <= budget);
-  const mains = pool.filter(f => f.tags.includes('m')), sides = pool.filter(f => f.tags.includes('s'));
-  const res = [], seen = new Set(), small = f => f.k <= 200 && /^1\b/.test(f.s);
+  const key = `${R.id}|${budget}|${Math.round(pT)}|${n}|${S.recent.length}`; if (COMBO_CACHE.has(key)) return COMBO_CACHE.get(key);
+  if (COMBO_CACHE.size > 300) COMBO_CACHE.clear();
+  const out = combosCalc(R, budget, pT, n); COMBO_CACHE.set(key, out); return out;
+}
+function combosCalc(R, budget, pT, n) {
+  const dens = f => f.p / Math.max(f.k, 1);
+  const pool = R.foods.filter(f => !isPart(f) && !f.miss && !SHARE.test(f.name + ' ' + f.s) && !KIDS.test(f.name + ' ' + (f.rcat || '')) && (f.tags.includes('m') || f.tags.includes('s') || f.tags.includes('r')) && f.k <= budget);
+  const mains = pool.filter(f => !f.tags.includes('s')).sort((a, b) => dens(b) - dens(a)).slice(0, 20), sides = pool.filter(f => f.tags.includes('s')).sort((a, b) => a.k - b.k).slice(0, 8); // the most protein-dense mains, the lightest sides
+  const res = [], seen = new Set(), small = f => f.k <= 200 && /^1\b/.test(f.s) && /finger|taco|nugget|tender|strip|slider|wing|piece|egg|roti|idli/i.test(f.name);
   const consider = arr => {
     const k = arr.reduce((a, f) => a + f.k, 0); if (k > budget || k === 0) return;
     const key = arr.map(f => f.id).sort().join('|'); if (seen.has(key)) return; seen.add(key);
     const cnt = {}, base = {};
-    for (const f of arr) { cnt[f.id] = (cnt[f.id] || 0) + 1; if (cnt[f.id] > (small(f) ? 3 : 1)) return; const b = f.name.split(' (')[0]; if (cnt[f.id] === 1 && base[b]) return; base[b] = 1; }
+    for (const f of arr) { cnt[f.id] = (cnt[f.id] || 0) + 1; if (cnt[f.id] > (small(f) ? 3 : 1)) return; const b = f.name.split(/ \(|, /)[0]; if (cnt[f.id] === 1 && base[b]) return; base[b] = 1; }
     const p = arr.reduce((a, f) => a + f.p, 0), c = arr.reduce((a, f) => a + f.c, 0), fat = arr.reduce((a, f) => a + f.f, 0);
     res.push({ arr, k, p, c, f: fat, score: Math.min(p, pT) + 0.2 * Math.max(0, p - pT) + 0.008 * k - 0.05 * fat });
   };
   for (let i = 0; i < mains.length; i++) {
     consider([mains[i]]); sides.forEach(s => consider([mains[i], s]));
     for (let j = i; j < mains.length; j++) {
-      if (Math.min(mains[i].k, mains[j].k) > 350) continue; // a second entrée only as a light add-on (nuggets, a taco), never two full meals
+      if (Math.min(mains[i].k, mains[j].k) > 250) continue; // a second entrée only as a light add-on (a few nuggets, a taco), never two full meals
+      if (i !== j && [...keyWords(mains[i])].some(w => keyWords(mains[j]).has(w))) continue; // not the same dish twice (two sirloins, two nugget counts, two salads)
       consider([mains[i], mains[j]]); sides.forEach(s => consider([mains[i], mains[j], s]));
       if (small(mains[i]) && small(mains[j])) for (let l = j; l < mains.length; l++) if (small(mains[l])) consider([mains[i], mains[j], mains[l]]);
     }
@@ -739,40 +772,90 @@ function eatPage() {
     render: () => {
       if (!S.profile) return '';
       const { budget, pT } = eatBudget();
-      const best = window.RESTAURANTS.map(R => ({ R, cb: combos(R, budget, pT, 1)[0] })).filter(x => x.cb).sort((a, b) => b.cb.score - a.cb.score);
-      return `${budgetCard()}<div class="sec-title">Best order at each place</div><div class="card">${best.map(({ R, cb }) => comboRow(cb, R)).join('')}</div>
-      <div class="sec-title">Restaurants</div><ion-list inset="true" class="inset">${window.RESTAURANTS.map(R => `<ion-item button data-act="openRest" data-id="${R.id}"><ion-label><div class="it-t">${esc(R.name)}</div><div class="it-s">${R.foods.filter(f => !isPart(f)).length} items${R.build ? ' · build your own' : ''}</div></ion-label></ion-item>`).join('')}</ion-list>
-      <div class="muted xs center pad">Numbers come from each chain's published nutrition info and are approximate.</div>`;
+      const fav = window.RESTAURANTS.filter(R => S.favRest.includes(R.id)), rec = recentRests().filter(R => !S.favRest.includes(R.id)), orders = S.meals.filter(m => m.rest);
+      const best = (fav.length ? fav : window.RESTAURANTS).map(R => ({ R, cb: combos(R, budget, pT, 1)[0] })).filter(x => x.cb).sort((a, b) => b.cb.score - a.cb.score).slice(0, 8);
+      const row = R => `<ion-item button data-act="openRest" data-id="${R.id}" data-name="${esc(R.name.toLowerCase())}"><ion-label><div class="it-t">${S.favRest.includes(R.id) ? ic('star', 'sm fill') + ' ' : ''}${esc(R.name)}</div><div class="it-s">${R.foods.filter(f => !isPart(f)).length} items${R.bsteps && R.bsteps.length ? ' · build your own' : ''}${R.off ? '' : ' · older list, no source'}</div></ion-label></ion-item>`;
+      return `${budgetCard()}<ion-searchbar class="restq" data-inp="restQ" placeholder="Find a restaurant" debounce="80" show-clear-button="focus"></ion-searchbar>
+      <div class="rest-list"><ion-list inset="true" class="inset">${window.RESTAURANTS.map(row).join('')}</ion-list></div>
+      <div class="rest-home">${orders.length ? `<div class="sec-title">Saved orders</div><ion-list inset="true" class="inset">${orders.map(ml => `<ion-item button detail="false" data-act="logMeal" data-id="${ml.id}"><ion-label><div class="it-t">${ml.fav ? ic('star', 'sm fill') + ' ' : ''}${esc(ml.name)}</div><div class="it-s">${esc((window.RESTAURANTS.find(R => R.id === ml.rest) || {}).name || '')} · ${plural(ml.items.length, 'item')}</div></ion-label><div slot="end" class="it-r">${fmt(ml.items.reduce((a, e) => a + etot(e).k, 0))}</div></ion-item>`).join('')}</ion-list>` : ''}
+      ${fav.length ? `<div class="sec-title">Favorites</div><ion-list inset="true" class="inset">${fav.map(row).join('')}</ion-list>` : ''}
+      ${rec.length ? `<div class="sec-title">Recent</div><ion-list inset="true" class="inset">${rec.map(row).join('')}</ion-list>` : ''}
+      <div class="sec-title">Best order ${fav.length ? 'at your favorites' : 'at each place'}</div><div class="card">${best.map(({ R, cb }) => comboRow(cb, R)).join('') || '<div class="muted">Nothing fits. Raise the budget.</div>'}</div>
+      <div class="sec-title">All restaurants</div><ion-list inset="true" class="inset">${window.RESTAURANTS.map(row).join('')}</ion-list></div>
+      <div class="muted xs center pad">Menus come from each chain's own US nutrition information, with the source and the date it was checked on each restaurant's page. Customizing an order changes the numbers.</div>`;
     }
   });
 }
+U.bld = {};
 ACT.openRest = el => {
-  const R = window.RESTAURANTS.find(r => r.id === el.dataset.id); U.build = U.build || {};
+  const R = window.RESTAURANTS.find(r => r.id === el.dataset.id);
   push(el, makePage({
     title: R.name, back: true, large: false, cls: 'fp-eat',
     render: () => {
       const { budget, pT } = eatBudget();
       const cbs = combos(R, budget, pT, 6);
-      let h = `${budgetCard()}<div class="card tip">${ic('bolt', 'sm')} ${esc(R.tip)}</div><div class="sec-title">Top orders for ${budget} kcal</div><div class="card">${cbs.length ? cbs.map(cb => comboRow(cb)).join('') : '<div class="muted">Nothing fits. Raise the budget.</div>'}</div>`;
-      if (R.build) {
-        const b = U.build[R.id] || (U.build[R.id] = {}), comps = R.foods.filter(isPart);
-        const tot = comps.reduce((a, f) => { const n = b[f.id] || 0; a.k += f.k * n; a.p += f.p * n; a.c += f.c * n; a.f += f.f * n; return a; }, { k: 0, p: 0, c: 0, f: 0 });
-        h += `<div class="sec-title">Build your own</div><ion-list inset="true" class="inset">${comps.map(f => `<ion-item><ion-label><div class="it-t">${esc(f.name)}</div><div class="it-s">${f.k} kcal · ${f.p}g P</div></ion-label><div slot="end" class="stepper" style="margin:0;gap:8px"><button style="width:34px;height:34px;font-size:20px" data-act="bstep" data-r="${R.id}" data-id="${f.id}" data-n="-0.5">−</button><b style="min-width:24px;text-align:center">${b[f.id] || 0}</b><button style="width:34px;height:34px;font-size:20px" data-act="bstep" data-r="${R.id}" data-id="${f.id}" data-n="0.5">+</button></div></ion-item>`).join('')}</ion-list>
-        <div class="card"><div class="b">Your build</div><div class="cm muted sm">${macroLine(tot)}</div><ion-button expand="block" data-act="logBuild" data-r="${R.id}" ${tot.k ? '' : 'disabled'} style="margin-top:10px">Log build</ion-button></div>`;
-      }
+      const fav = S.favRest.includes(R.id), orders = S.meals.filter(m => m.rest === R.id);
+      let h = `<div class="card"><div class="sh-row"><div style="flex:1;min-width:0">${restSource(R)}</div><button class="xbtn favbtn" data-act="restFav" data-id="${R.id}" aria-label="${fav ? 'Remove from favorite restaurants' : 'Add to favorite restaurants'}" aria-pressed="${fav}">${ic('star', fav ? 'fill' : '')}</button></div></div>
+      ${budgetCard()}${restTip(R)}<div class="sec-title">Top orders for ${budget} kcal</div><div class="card">${cbs.length ? cbs.map(cb => comboRow(cb)).join('') : '<div class="muted">Nothing fits. Raise the budget.</div>'}</div>`;
+      if (orders.length) h += `<div class="sec-title">Your saved orders</div><ion-list inset="true" class="inset">${orders.map(ml => `<ion-item button detail="false" data-act="logMeal" data-id="${ml.id}"><ion-label><div class="it-t">${esc(ml.name)}</div><div class="it-s">${ml.items.map(e => esc(e.name)).join(', ')}</div></ion-label><div slot="end" class="it-r">${fmt(ml.items.reduce((a, e) => a + etot(e).k, 0))}</div></ion-item>`).join('')}</ion-list>`;
+      if (R.bsteps && R.bsteps.length) h += builderHtml(R);
       const menu = R.foods.filter(f => !isPart(f)).sort((a, b) => b.p / Math.max(b.k, 1) - a.p / Math.max(a.k, 1));
-      h += `<div class="sec-title">Menu <span class="muted sm" style="font-weight:400">most protein per calorie first</span></div><ion-list inset="true" class="inset">${menu.map(f => foodItem(f)).join('')}</ion-list>`;
+      h += `<div class="sec-title">Menu <span class="muted sm" style="font-weight:400">${menu.length} items, most protein per calorie first</span></div><ion-list inset="true" class="inset">${menu.map(f => foodItem(f, 'pickFood', f.rcat || f.src)).join('')}</ion-list>`;
       return h;
     }
   }));
 };
 ACT.logCombo = el => { const meal = mealNow(); el.dataset.ids.split(',').forEach(id => logFood(byId[id], 1, meal, 0, ymd())); toast('Logged to today', 'success'); refresh(); };
-ACT.bstep = el => { const b = U.build[el.dataset.r]; b[el.dataset.id] = Math.max(0, (b[el.dataset.id] || 0) + +el.dataset.n); refresh(); };
-ACT.logBuild = el => {
-  const R = window.RESTAURANTS.find(r => r.id === el.dataset.r), b = U.build[R.id], comps = R.foods.filter(f => b[f.id]);
-  const o = comps.reduce((s, f) => { const n = b[f.id]; s.k += f.k * n; s.p += f.p * n; s.c += f.c * n; s.f += f.f * n; return s; }, { k: 0, p: 0, c: 0, f: 0 });
-  logFood({ name: R.name + ' build', s: comps.map(f => (b[f.id] !== 1 ? b[f.id] + '× ' : '') + f.name).join(', '), src: R.name, ...o }, 1, mealNow(), 0, ymd());
-  U.build[R.id] = {}; toast('Logged your build', 'success'); refresh();
+/* restaurants you starred, and the ones you logged from in the last 30 days (newest first) */
+function recentRests() {
+  const last = {}, from = addDays(ymd(), -30);
+  for (const d in S.logs) if (d >= from) for (const e of S.logs[d]) { const R = window.RESTAURANTS.find(x => x.name === e.src); if (R && (!last[R.id] || last[R.id] < d)) last[R.id] = d; }
+  return Object.keys(last).sort((a, b) => last[b].localeCompare(last[a])).slice(0, 5).map(id => window.RESTAURANTS.find(R => R.id === id));
+}
+function restSource(R) {
+  if (!R.off) return `<div class="b">${esc(R.name)}</div><div class="muted xs">${R.id === 'indian' ? 'Typical values for a dish at an Indian restaurant; kitchens vary a lot.' : "An older hand-copied list with no per-item source. Check the chain's own nutrition page when it matters."}</div>`;
+  const s = R.off.src, old = daysBetween(s.checked, ymd()) > 365;
+  return `<div class="b">${esc(R.name)}</div><div class="muted xs">From ${esc(R.name)}'s official US nutrition information${s.published ? ` (${esc(s.published)})` : ''}, checked ${esc(fmtDate(s.checked, { month: 'short', day: 'numeric', year: 'numeric' }))}. <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Source</a></div>${old ? '<div class="xs" style="color:#ffd60a">Checked over a year ago. Menus change, so check the source for anything new.</div>' : ''}${R.off.notes ? `<div class="muted xs">${esc(R.off.notes)}</div>` : ''}`;
+}
+function restTip(R) {
+  if (!R.off) return R.tip ? `<div class="card tip">${ic('bolt', 'sm')} ${esc(R.tip)}</div>` : '';
+  const m = R.foods.filter(f => !isPart(f) && !f.miss && f.tags.includes('m') && f.k >= 250).sort((a, b) => b.p / b.k - a.p / a.k)[0];
+  return m ? `<div class="card tip">${ic('bolt', 'sm')} Most protein per calorie among full meals here: ${esc(m.name)} (${fmt(m.k)} kcal, ${r0(m.p)} g protein).</div>` : '';
+}
+ACT.restFav = el => { const id = el.dataset.id; S.favRest = S.favRest.includes(id) ? S.favRest.filter(x => x !== id) : [id, ...S.favRest]; save(); haptic(); refresh(); };
+INP.restQ = el => {
+  const q = (el.value || '').trim().toLowerCase(), pg = el.closest('.pg') || document, list = $('.rest-list', pg), home = $('.rest-home', pg);
+  if (list) list.style.display = q ? 'block' : 'none'; if (home) home.style.display = q ? 'none' : '';
+  if (list) $$('ion-item', list).forEach(it => { it.style.display = !q || it.dataset.name.includes(q) || it.dataset.name.replace(/[^a-z0-9]/g, '').includes(q.replace(/[^a-z0-9]/g, '')) ? '' : 'none'; });
+};
+/* the general meal builder: each step is "choose one" or "choose any" (with an optional limit); a component the chain sells as a double can be doubled */
+function bTot(R) { const b = U.bld[R.id] || {}; const t = { k: 0, p: 0, c: 0, f: 0, miss: false, parts: [] }; R.bsteps.forEach(st => st.items.forEach(([f]) => { const n = b[f.id] || 0; if (!n) return; t.k += f.k * n; t.p += f.p * n; t.c += f.c * n; t.f += f.f * n; if (f.miss) t.miss = true; t.parts.push((n > 1 ? n + '× ' : '') + f.name); })); return t; }
+function builderHtml(R) {
+  const b = U.bld[R.id] || (U.bld[R.id] = {}), t = bTot(R);
+  return `<div class="sec-title">${esc(R.off.builder.name)}</div>${R.bsteps.map((st, si) => {
+    const rule = st.pick === 'one' ? 'choose one' : st.max ? `up to ${st.max}` : 'choose any';
+    return `<div class="bstep-h">${esc(st.name)} <span class="muted xs">${rule}</span></div><ion-list inset="true" class="inset">${st.items.map(([f, dbl]) => { const n = b[f.id] || 0;
+      return `<ion-item class="${n ? 'bon' : ''}"><ion-label><div class="it-t">${esc(f.name)}</div><div class="it-s">${esc(f.s)} · ${fmt(f.k)} kcal · ${f.miss && f.miss[1] == null ? '?' : r0(f.p) + 'g'} P${dbl ? ' · can double' : ''}</div></ion-label><div slot="end" class="bctl">${n ? `<button class="bbtn" data-act="bpick" data-r="${R.id}" data-s="${si}" data-id="${esc(f.id)}" data-n="-1" aria-label="Less ${esc(f.name)}">−</button><b>${n > 1 ? n + '×' : ic('check', 'sm')}</b>` : ''}${n < (dbl ? 2 : 1) ? `<button class="bbtn" data-act="bpick" data-r="${R.id}" data-s="${si}" data-id="${esc(f.id)}" data-n="1" aria-label="${n ? 'Double' : 'Add'} ${esc(f.name)}">+</button>` : ''}</div></ion-item>`; }).join('')}</ion-list>`;
+  }).join('')}<div class="card bsum"><div class="b">Your order</div><div class="muted xs">${t.parts.length ? esc(t.parts.join(', ')) : 'Nothing picked yet'}</div><div class="cm sm" style="margin-top:6px">${macroLine(t)}</div>${t.miss ? '<div class="xs" style="color:#ffd60a">Some picks have no published protein, carbs or fat; those count as 0.</div>' : ''}
+  <div class="grid2" style="margin-top:10px"><ion-button data-act="bLog" data-r="${R.id}" ${t.k ? '' : 'disabled'}>Log</ion-button><ion-button fill="outline" data-act="bSave" data-r="${R.id}" ${t.k ? '' : 'disabled'}>Save order</ion-button></div>${t.parts.length ? `<ion-button fill="clear" size="small" expand="block" data-act="bClear" data-r="${R.id}">Clear</ion-button>` : ''}</div>`;
+}
+ACT.bpick = el => {
+  const R = window.RESTAURANTS.find(r => r.id === el.dataset.r), st = R.bsteps[+el.dataset.s], b = U.bld[R.id], id = el.dataset.id, d = +el.dataset.n, n = b[id] || 0;
+  const it = st.items.find(([f]) => f.id === id), max = it && it[1] ? 2 : 1;
+  if (d > 0 && !n) {
+    if (st.pick === 'one') st.items.forEach(([f]) => { delete b[f.id]; });
+    else if (st.max && st.items.filter(([f]) => b[f.id]).length >= st.max) { toast(`Up to ${st.max} for ${st.name}`, 'warning'); return; }
+  }
+  const v = clamp(n + d, 0, max); if (v) b[id] = v; else delete b[id]; haptic(); refresh();
+};
+ACT.bClear = el => { U.bld[el.dataset.r] = {}; refresh(); };
+const bFood = R => { const t = bTot(R); return { name: `${R.name}: ${t.parts.slice(0, 3).join(', ')}${t.parts.length > 3 ? '…' : ''}`, s: t.parts.join(', '), src: R.name, tags: '', k: t.k, p: t.p, c: t.c, f: t.f, ...(t.miss ? { miss: [t.k, null, null, null] } : {}) }; };
+ACT.bLog = el => { const R = window.RESTAURANTS.find(r => r.id === el.dataset.r); portionSheet(bFood(R), { date: ymd(), onDone: () => { U.bld[R.id] = {}; refresh(); } }); };
+ACT.bSave = async el => {
+  const R = window.RESTAURANTS.find(r => r.id === el.dataset.r), f = bFood(R), name = await promptBox('Save this order', { value: f.name.slice(0, 60), message: 'It shows on this restaurant and in Add Food › My meals.' });
+  if (!name) return;
+  S.meals.unshift({ id: uid(), name: name.trim().slice(0, 80), rest: R.id, items: [{ fid: null, name: f.name, s: f.s, src: f.src, k: r1(f.k), p: r1(f.p), c: r1(f.c), f: r1(f.f), qty: 1, oil: 0, tags: '' }] });
+  save(); toast('Order saved'); refresh();
 };
 
 /* ---------- Progress (weight + nutrition) ---------- */

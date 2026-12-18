@@ -1,0 +1,181 @@
+{
+ "chains": {
+  "bk": {
+   "items": 188,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://www.bk.com/nutrition-explorer",
+   "published": null,
+   "checked": "2026-12-18"
+  },
+  "canes": {
+   "items": 63,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://raisingcanes.cdn.prismic.io/raisingcanes/IxTKraMRo_HyNWx2_Allergen%26NutritionalInformation_ALL_DIGITAL_8.26.pdf",
+   "published": "August 2026",
+   "checked": "2026-12-18"
+  },
+  "cfa": {
+   "items": 177,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://www.chick-fil-a.com/nutrition-allergens",
+   "published": null,
+   "checked": "2026-12-18"
+  },
+  "chilis": {
+   "items": 143,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://restaurant.nutritionix.com/chilis/landing",
+   "published": "Data generated 2026-11-06",
+   "checked": "2026-12-18"
+  },
+  "chipotle": {
+   "items": 38,
+   "dropped": 0,
+   "builder_components": 31,
+   "missing_values": 12,
+   "source": "https://www.chipotle.com/content/dam/chipotle/menu/nutrition/US-Nutrition-Facts-Paper-Menu-3-2025.pdf",
+   "published": "OCT-2024-US-CK / OCT-2024-US-PPS (file named 3-2025)",
+   "checked": "2026-12-18"
+  },
+  "dominos": {
+   "items": 100,
+   "dropped": 0,
+   "builder_components": 44,
+   "missing_values": 0,
+   "source": "https://cache.dominos.com/olo/6_164_0/assets/build/market/US/_en/pdf/DominosNutritionGuide.pdf",
+   "published": "September 2025 (Includes Breads update)",
+   "checked": "2026-12-18"
+  },
+  "fiveguys": {
+   "items": 15,
+   "dropped": 0,
+   "builder_components": 40,
+   "missing_values": 0,
+   "source": "https://www.fiveguys.com/wp-content/uploads/2026/09/Five-Guys-US-Nutrition-Allergen-Guide-English-September-2026.pdf",
+   "published": "2026-09-01",
+   "checked": "2026-12-18"
+  },
+  "innout": {
+   "items": 64,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://www.in-n-out.com/menu/nutrition-info",
+   "published": "January 2026",
+   "checked": "2026-12-18"
+  },
+  "kfc": {
+   "items": 132,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://www.kfc.com/full-nutrition-guide",
+   "published": "2026-11-30",
+   "checked": "2026-12-18"
+  },
+  "mcd": {
+   "items": 230,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html",
+   "published": null,
+   "checked": "2026-12-18"
+  },
+  "olivegarden": {
+   "items": 120,
+   "dropped": 0,
+   "builder_components": 15,
+   "missing_values": 0,
+   "source": "https://media.olivegarden.com/en_us/pdf/olive_garden_nutrition.pdf",
+   "published": "US_112326",
+   "checked": "2026-12-18"
+  },
+  "panda": {
+   "items": 127,
+   "dropped": 0,
+   "builder_components": 20,
+   "missing_values": 0,
+   "source": "https://www.pandaexpress.com/nutritioninformation",
+   "published": null,
+   "checked": "2026-12-18"
+  },
+  "panera": {
+   "items": 332,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 1,
+   "source": "https://www.panerabread.com/content/dam/panerabread/documents/c10-26-nutrition-guide.pdf",
+   "published": "Effective: 11/4/2026 Edition: 1",
+   "checked": "2026-12-18"
+  },
+  "popeyes": {
+   "items": 67,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://plk-use1-prod.sites.rbictg.com/nutrition/PLK_Nutrition.pdf",
+   "published": "November 2026",
+   "checked": "2026-12-18"
+  },
+  "sbux": {
+   "items": 224,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://www.starbucks.com/menu",
+   "published": null,
+   "checked": "2026-12-18"
+  },
+  "subway": {
+   "items": 194,
+   "dropped": 0,
+   "builder_components": 56,
+   "missing_values": 0,
+   "source": "https://media.subway.com/dam/urn:aaid:aem:f20a4541-8c88-496b-940d-4aa8318cae26/original/as/us-nutrition-en.pdf",
+   "published": "October 2026",
+   "checked": "2026-12-18"
+  },
+  "sweetgreen": {
+   "items": 52,
+   "dropped": 0,
+   "builder_components": 67,
+   "missing_values": 0,
+   "source": "https://www.sweetgreen.com/nutrition/nomad",
+   "published": "Last updated December 17, 2026",
+   "checked": "2026-12-18"
+  },
+  "tb": {
+   "items": 200,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://www.tacobell.com/nutrition/info",
+   "published": "Last Updated: 12/17/2026",
+   "checked": "2026-12-18"
+  },
+  "wendys": {
+   "items": 114,
+   "dropped": 0,
+   "builder_components": 0,
+   "missing_values": 0,
+   "source": "https://order.wendys.com/us/en/national/menu",
+   "published": null,
+   "checked": "2026-12-18"
+  }
+ },
+ "items": 2580,
+ "builder_components": 273,
+ "warnings": [
+  "sweetgreen: \"OLIPOP Lemon Lime Soda\" 50 kcal vs 4/4/9 64"
+ ],
+ "sha256": "f4286f4381e8f388d3b0a242a2f39734938df66dd998adf7e3e97a718e0fe0e4"
+}

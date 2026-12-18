@@ -1,0 +1,644 @@
+{
+ "id": "canes",
+ "name": "Raising Cane's",
+ "market": "US",
+ "source": {
+  "url": "https://raisingcanes.cdn.prismic.io/raisingcanes/IxTKraMRo_HyNWx2_Allergen%26NutritionalInformation_ALL_DIGITAL_8.26.pdf",
+  "title": "Raising Cane's Allergen & Nutritional Information (WEB), August 2026",
+  "published": "August 2026",
+  "checked": "2026-12-18"
+ },
+ "notes": "Values from the Allergen & Nutritional Information PDF linked at raisingcanes.com/allergens; drinks exclude ice, gallon jugs and regional kids combos are omitted, and a value printed as <1 g is stored as null.",
+ "items": [
+  {
+   "name": "Chicken Finger",
+   "cat": "Individual Items",
+   "serving": "1.9 oz (55 g)",
+   "kcal": 130,
+   "p": 12,
+   "c": 5,
+   "f": 6,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Sandwich",
+   "cat": "Individual Items",
+   "serving": "10.5 oz (297 g)",
+   "kcal": 810,
+   "p": 45,
+   "c": 68,
+   "f": 40,
+   "tags": "m"
+  },
+  {
+   "name": "Crinkle-Cut Fries",
+   "cat": "Individual Items",
+   "serving": "5.1 oz (144 g)",
+   "kcal": 420,
+   "p": 5,
+   "c": 53,
+   "f": 21,
+   "tags": "s"
+  },
+  {
+   "name": "Texas Toast",
+   "cat": "Individual Items",
+   "serving": "1.7 oz (47 g)",
+   "kcal": 150,
+   "p": 4,
+   "c": 23,
+   "f": 4.5,
+   "tags": "s"
+  },
+  {
+   "name": "Coleslaw",
+   "cat": "Individual Items",
+   "serving": "3.1 oz (87 g)",
+   "kcal": 90,
+   "p": 1,
+   "c": 10,
+   "f": 6,
+   "tags": "s"
+  },
+  {
+   "name": "3 Finger Combo",
+   "cat": "Combination Meals",
+   "serving": "1 combo",
+   "kcal": 1050,
+   "p": 46,
+   "c": 84,
+   "f": 58,
+   "tags": "m"
+  },
+  {
+   "name": "Box Combo",
+   "cat": "Combination Meals",
+   "serving": "1 combo",
+   "kcal": 1270,
+   "p": 60,
+   "c": 99,
+   "f": 70,
+   "tags": "m"
+  },
+  {
+   "name": "Caniac Combo",
+   "cat": "Combination Meals",
+   "serving": "1 combo",
+   "kcal": 1810,
+   "p": 87,
+   "c": 126,
+   "f": 106,
+   "tags": "m"
+  },
+  {
+   "name": "Sandwich Combo",
+   "cat": "Combination Meals",
+   "serving": "1 combo",
+   "kcal": 1130,
+   "p": 50,
+   "c": 109,
+   "f": 56,
+   "tags": "m"
+  },
+  {
+   "name": "Box Combo - The Posty Way",
+   "cat": "Combination Meals",
+   "serving": "51 oz (1444 g)",
+   "kcal": 1730,
+   "p": 64,
+   "c": 174,
+   "f": 88,
+   "tags": "m"
+  },
+  {
+   "name": "Kid's Combo",
+   "cat": "Combination Meals",
+   "serving": "1 combo",
+   "kcal": 640,
+   "p": 28,
+   "c": 40,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "Kid's Sweet Tea",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 130,
+   "p": 0,
+   "c": 33,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Sweet Tea",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 230,
+   "p": 0,
+   "c": 60,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sweet Tea",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 340,
+   "p": 0,
+   "c": 88,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Unsweet Tea",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Unsweet Tea",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Unsweet Tea",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Lemonade",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 160,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Lemonade",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 290,
+   "p": 0,
+   "c": 76,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Lemonade",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 420,
+   "p": 0,
+   "c": 111,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Half Sweet/Half Lemonade",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 140,
+   "p": 0,
+   "c": 37,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Half Sweet/Half Lemonade",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 260,
+   "p": 0,
+   "c": 68,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Half Sweet/Half Lemonade",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 380,
+   "p": 0,
+   "c": 99,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Coca-Cola",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 150,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Coca-Cola",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 280,
+   "p": 0,
+   "c": 77,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Coca-Cola",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 410,
+   "p": 0,
+   "c": 111,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Coca-Cola Zero",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Coca-Cola Zero",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Coca-Cola Zero",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Diet Coke",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Diet Coke",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Diet Coke",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Dr Pepper",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Dr Pepper",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 260,
+   "p": 0,
+   "c": 72,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Dr Pepper",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 380,
+   "p": 0,
+   "c": 104,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Sprite",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 140,
+   "p": 0,
+   "c": 38,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Sprite",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 260,
+   "p": 0,
+   "c": 70,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sprite",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 380,
+   "p": 0,
+   "c": 101,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Barq's Root Beer",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 150,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Barq's Root Beer",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 280,
+   "p": 0,
+   "c": 77,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Barq's Root Beer",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 410,
+   "p": 0,
+   "c": 112,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Fanta Orange",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 150,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Fanta Orange",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 280,
+   "p": 0,
+   "c": 76,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Fanta Orange",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 410,
+   "p": 0,
+   "c": 111,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Hi-C Flashin Fruit Punch",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 160,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Hi-C Flashin Fruit Punch",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 300,
+   "p": 0,
+   "c": 81,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Hi-C Flashin Fruit Punch",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 430,
+   "p": 0,
+   "c": 118,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Pepsi",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 150,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Pepsi",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 280,
+   "p": 0,
+   "c": 76,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Pepsi",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 410,
+   "p": 0,
+   "c": 110,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Diet Pepsi",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Diet Pepsi",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Diet Pepsi",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kid's Mountain Dew",
+   "cat": "Drinks",
+   "serving": "Kid's (12 fl oz, excluding ice)",
+   "kcal": 170,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Mountain Dew",
+   "cat": "Drinks",
+   "serving": "Regular (22 fl oz, excluding ice)",
+   "kcal": 310,
+   "p": 0,
+   "c": 81,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Mountain Dew",
+   "cat": "Drinks",
+   "serving": "Large (32 fl oz, excluding ice)",
+   "kcal": 450,
+   "p": 0,
+   "c": 117,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Milk 1% Box",
+   "cat": "Drinks",
+   "serving": "8 fl oz",
+   "kcal": 110,
+   "p": 8,
+   "c": 13,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Apple Juice Drink Pouch",
+   "cat": "Drinks",
+   "serving": "6 fl oz",
+   "kcal": 35,
+   "p": 0,
+   "c": 9,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cane's Sauce",
+   "cat": "Sauces & Condiments",
+   "serving": "1.5 oz (43 g)",
+   "kcal": 190,
+   "p": 0,
+   "c": 6,
+   "f": 18,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Mustard",
+   "cat": "Sauces & Condiments",
+   "serving": "1.7 oz (48 g)",
+   "kcal": 140,
+   "p": null,
+   "c": 16,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "Ketchup (Dip N Squeeze Cup)",
+   "cat": "Sauces & Condiments",
+   "serving": "1 Pack (27 g)",
+   "kcal": 35,
+   "p": 0,
+   "c": 8,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Louisiana Hot Sauce Packet",
+   "cat": "Sauces & Condiments",
+   "serving": "1 Packet (7 g)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Kraft Mayonnaise Packet",
+   "cat": "Sauces & Condiments",
+   "serving": "1 Packet (12.4 g)",
+   "kcal": 90,
+   "p": 0,
+   "c": 0,
+   "f": 10,
+   "tags": "x"
+  }
+ ]
+}

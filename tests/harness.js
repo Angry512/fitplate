@@ -3,7 +3,7 @@
    without a browser. Usage: const fp = require('./harness')({ state }); fp.search('dal') */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
-module.exports = function load({ state, files = ['data.js', 'foods-usda.js', 'foods-recipes.js', 'foods-ingredients.js', 'exercises.js', 'core.js', 'food.js'], extra = '' } = {}) {
+module.exports = function load({ state, files = ['data.js', 'foods-usda.js', 'foods-recipes.js', 'foods-ingredients.js', 'restaurants.js', 'exercises.js', 'core.js', 'food.js'], extra = '' } = {}) {
   const store = new Map(); if (state) store.set('fitplate.v1', typeof state === 'string' ? state : JSON.stringify(state));
   const el = () => ({ style: {}, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, appendChild() {}, addEventListener() {}, remove() {}, querySelector: () => null, querySelectorAll: () => [] });
   const ctx = {
@@ -18,6 +18,6 @@ module.exports = function load({ state, files = ['data.js', 'foods-usda.js', 'fo
   ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
   const src = files.map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
   // top-level const/let in classic scripts are not globals in a VM, so export what tests need
-  vm.runInContext(src + `\n;${extra}\n;globalThis.__fp = { ACT, search, targets, isMinor, ageNow, hasGoal, FOODS, byId, get S() { return S; }, set S(v) { S = v; }, save, dayTotals, etot, blank, withUnit, logFood, KEY, ymd, addDays, missingMacros, PACKS, EVERYDAY, BRANDQ, typeof_validate: typeof validateBackup };`, ctx, { filename: 'fitplate-bundle.js' });
+  vm.runInContext(src + `\n;${extra}\n;globalThis.__fp = { ACT, search, targets, isMinor, ageNow, hasGoal, FOODS, byId, get S() { return S; }, set S(v) { S = v; }, save, dayTotals, etot, blank, withUnit, logFood, KEY, ymd, addDays, missingMacros, PACKS, EVERYDAY, BRANDQ, typeof_validate: typeof validateBackup, get U() { return U; }, SHARE, KIDS };`, ctx, { filename: 'fitplate-bundle.js' });
   return Object.assign(ctx.__fp, { ctx, store });
 };

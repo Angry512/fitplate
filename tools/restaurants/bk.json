@@ -1,0 +1,1894 @@
+{
+ "id": "bk",
+ "name": "Burger King",
+ "market": "US",
+ "source": {
+  "url": "https://www.bk.com/nutrition-explorer",
+  "title": "Nutrition Explorer - Burger King",
+  "published": null,
+  "checked": "2026-12-18"
+ },
+ "notes": "Values from the Burger King US Nutrition Explorer on bk.com (per serving, standard recipes); customizations change them.",
+ "items": [
+  {
+   "name": "Fully Loaded Croissan'wich",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 620,
+   "p": 30,
+   "c": 31,
+   "f": 43,
+   "tags": "b"
+  },
+  {
+   "name": "Double Sausage, Egg, & Cheese Croissan'wich",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 730,
+   "p": 28,
+   "c": 30,
+   "f": 55,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Sausage, Egg, & Cheese Croissan'wich",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 580,
+   "p": 24,
+   "c": 29,
+   "f": 41,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg, & Cheese Croissan'wich",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 500,
+   "p": 19,
+   "c": 28,
+   "f": 34,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg, & Cheese Croissan'wich",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 360,
+   "p": 15,
+   "c": 28,
+   "f": 21,
+   "tags": "b"
+  },
+  {
+   "name": "Ham, Egg, & Cheese Croissan'wich",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 350,
+   "p": 18,
+   "c": 29,
+   "f": 19,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Cheese Croissan'wich",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 310,
+   "p": 12,
+   "c": 28,
+   "f": 17,
+   "tags": "b"
+  },
+  {
+   "name": "Fully Loaded Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 660,
+   "p": 31,
+   "c": 34,
+   "f": 45,
+   "tags": "b"
+  },
+  {
+   "name": "Double Sausage, Egg, & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 790,
+   "p": 29,
+   "c": 33,
+   "f": 59,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Sausage, Egg, & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 650,
+   "p": 25,
+   "c": 33,
+   "f": 46,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg, & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 560,
+   "p": 20,
+   "c": 32,
+   "f": 39,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg, & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 420,
+   "p": 16,
+   "c": 31,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Ham, Egg, & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 420,
+   "p": 19,
+   "c": 32,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 380,
+   "p": 13,
+   "c": 31,
+   "f": 22,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 440,
+   "p": 12,
+   "c": 30,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Egg-Normous Burrito",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 800,
+   "p": 35,
+   "c": 67,
+   "f": 44,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Burrito Jr.",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 420,
+   "p": 16,
+   "c": 29,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Pancake & Sausage Platter",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 580,
+   "p": 12,
+   "c": 75,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Pancake Platter",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 400,
+   "p": 5,
+   "c": 74,
+   "f": 9,
+   "tags": "b"
+  },
+  {
+   "name": "5 Pc. French Toast Sticks",
+   "cat": "Breakfast",
+   "serving": "5 pieces",
+   "kcal": 500,
+   "p": 6,
+   "c": 71,
+   "f": 21,
+   "tags": "b"
+  },
+  {
+   "name": "3 Pc. French Toast Sticks",
+   "cat": "Breakfast",
+   "serving": "3 pieces",
+   "kcal": 340,
+   "p": 4,
+   "c": 52,
+   "f": 13,
+   "tags": "b"
+  },
+  {
+   "name": "Small Hash Browns",
+   "cat": "Breakfast",
+   "serving": "Small",
+   "kcal": 270,
+   "p": 2,
+   "c": 29,
+   "f": 16,
+   "tags": "b"
+  },
+  {
+   "name": "Medium Hash Browns",
+   "cat": "Breakfast",
+   "serving": "Medium",
+   "kcal": 510,
+   "p": 4,
+   "c": 55,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Large Hash Browns",
+   "cat": "Breakfast",
+   "serving": "Large",
+   "kcal": 700,
+   "p": 6,
+   "c": 76,
+   "f": 42,
+   "tags": "b"
+  },
+  {
+   "name": "Whopper",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 710,
+   "p": 34,
+   "c": 57,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Whopper with Bacon",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 770,
+   "p": 38,
+   "c": 57,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Whopper with Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 790,
+   "p": 37,
+   "c": 58,
+   "f": 49,
+   "tags": "m"
+  },
+  {
+   "name": "Whopper with Bacon & Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 860,
+   "p": 42,
+   "c": 58,
+   "f": 54,
+   "tags": "m"
+  },
+  {
+   "name": "Impossible Whopper",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 670,
+   "p": 32,
+   "c": 64,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Texas Whopper",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 850,
+   "p": 42,
+   "c": 56,
+   "f": 54,
+   "tags": "m"
+  },
+  {
+   "name": "Texas Double Whopper",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1120,
+   "p": 64,
+   "c": 56,
+   "f": 74,
+   "tags": "m"
+  },
+  {
+   "name": "Impossible Texas Whopper",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 810,
+   "p": 41,
+   "c": 64,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Texas Whopper Jr.",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 420,
+   "p": 21,
+   "c": 29,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Double Whopper",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 980,
+   "p": 56,
+   "c": 57,
+   "f": 62,
+   "tags": "m"
+  },
+  {
+   "name": "Double Whopper with Bacon",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1040,
+   "p": 60,
+   "c": 57,
+   "f": 67,
+   "tags": "m"
+  },
+  {
+   "name": "Double Whopper with Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1060,
+   "p": 60,
+   "c": 59,
+   "f": 69,
+   "tags": "m"
+  },
+  {
+   "name": "Double Whopper with Bacon & Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1120,
+   "p": 64,
+   "c": 59,
+   "f": 74,
+   "tags": "m"
+  },
+  {
+   "name": "Triple Whopper",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1250,
+   "p": 78,
+   "c": 57,
+   "f": 82,
+   "tags": "m"
+  },
+  {
+   "name": "Triple Whopper with Bacon",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1310,
+   "p": 83,
+   "c": 58,
+   "f": 87,
+   "tags": "m"
+  },
+  {
+   "name": "Triple Whopper with Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1330,
+   "p": 82,
+   "c": 59,
+   "f": 89,
+   "tags": "m"
+  },
+  {
+   "name": "Triple Whopper with Bacon & Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1390,
+   "p": 87,
+   "c": 59,
+   "f": 94,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon King",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 1260,
+   "p": 69,
+   "c": 58,
+   "f": 84,
+   "tags": "m"
+  },
+  {
+   "name": "BBQ Bacon Whopper Jr.",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 390,
+   "p": 19,
+   "c": 32,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Whopper Jr.",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 340,
+   "p": 15,
+   "c": 30,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Whopper Jr. with Bacon",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 380,
+   "p": 19,
+   "c": 30,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Whopper Jr. with Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 380,
+   "p": 17,
+   "c": 31,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Whopper Jr. with Bacon & Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 430,
+   "p": 20,
+   "c": 31,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Double Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 500,
+   "p": 30,
+   "c": 31,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 350,
+   "p": 19,
+   "c": 30,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Double Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 460,
+   "p": 27,
+   "c": 31,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 300,
+   "p": 16,
+   "c": 30,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Rodeo Burger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 340,
+   "p": 15,
+   "c": 40,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Rodeo Double Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 530,
+   "p": 28,
+   "c": 41,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Rodeo Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 380,
+   "p": 17,
+   "c": 41,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Hamburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 260,
+   "p": 14,
+   "c": 29,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Kid's Hamburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 260,
+   "p": 14,
+   "c": 29,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Kid's Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 300,
+   "p": 16,
+   "c": 29,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Original Chicken Sandwich",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 680,
+   "p": 23,
+   "c": 63,
+   "f": 39,
+   "tags": "m"
+  },
+  {
+   "name": "Royal Crispy Chicken",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 600,
+   "p": 31,
+   "c": 54,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Royal Crispy Chicken",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 760,
+   "p": 31,
+   "c": 58,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon and Swiss Royal Crispy Chicken",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 740,
+   "p": 39,
+   "c": 56,
+   "f": 43,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Jr.",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 440,
+   "p": 13,
+   "c": 39,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "20 Pc. Chicken Nuggets",
+   "cat": "Chicken & Fish",
+   "serving": "20 pieces",
+   "kcal": 1030,
+   "p": 53,
+   "c": 62,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "10 Pc. Chicken Nuggets",
+   "cat": "Chicken & Fish",
+   "serving": "10 pieces",
+   "kcal": 520,
+   "p": 26,
+   "c": 31,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "6 Pc. Chicken Nuggets",
+   "cat": "Chicken & Fish",
+   "serving": "6 pieces",
+   "kcal": 310,
+   "p": 16,
+   "c": 19,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "4 Pc. Chicken Nuggets",
+   "cat": "Chicken & Fish",
+   "serving": "4 pieces",
+   "kcal": 210,
+   "p": 11,
+   "c": 12,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Big Fish",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 570,
+   "p": 19,
+   "c": 58,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Big Fish",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 730,
+   "p": 19,
+   "c": 61,
+   "f": 46,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Original Chicken Wrap",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 310,
+   "p": 13,
+   "c": 31,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Original Chicken Wrap",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 390,
+   "p": 13,
+   "c": 32,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Mustard Original Chicken Wrap",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 290,
+   "p": 13,
+   "c": 33,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Original Chicken Sandwich",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 790,
+   "p": 23,
+   "c": 64,
+   "f": 49,
+   "tags": "m"
+  },
+  {
+   "name": "Royal Crispy Wrap",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 310,
+   "p": 15,
+   "c": 28,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Royal Crispy Wrap",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 390,
+   "p": 15,
+   "c": 30,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Mustard Royal Crispy Wrap",
+   "cat": "Chicken & Fish",
+   "serving": "1 item",
+   "kcal": 290,
+   "p": 15,
+   "c": 30,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "12 Pc. Chicken Fries",
+   "cat": "Chicken & Fish",
+   "serving": "12 pieces",
+   "kcal": 340,
+   "p": 20,
+   "c": 25,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "8 Pc. Chicken Fries",
+   "cat": "Chicken & Fish",
+   "serving": "8 pieces",
+   "kcal": 220,
+   "p": 13,
+   "c": 16,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "4 Pc. Chicken Fries",
+   "cat": "Chicken & Fish",
+   "serving": "4 pieces",
+   "kcal": 110,
+   "p": 7,
+   "c": 8,
+   "f": 6,
+   "tags": "m"
+  },
+  {
+   "name": "Value French Fries",
+   "cat": "Sides",
+   "serving": "Value",
+   "kcal": 230,
+   "p": 3,
+   "c": 31,
+   "f": 10,
+   "tags": "s"
+  },
+  {
+   "name": "Small French Fries",
+   "cat": "Sides",
+   "serving": "Small",
+   "kcal": 300,
+   "p": 4,
+   "c": 40,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Medium French Fries",
+   "cat": "Sides",
+   "serving": "Medium",
+   "kcal": 370,
+   "p": 5,
+   "c": 50,
+   "f": 17,
+   "tags": "s"
+  },
+  {
+   "name": "Large French Fries",
+   "cat": "Sides",
+   "serving": "Large",
+   "kcal": 440,
+   "p": 6,
+   "c": 60,
+   "f": 20,
+   "tags": "s"
+  },
+  {
+   "name": "Value Onion Rings",
+   "cat": "Sides",
+   "serving": "Value",
+   "kcal": 170,
+   "p": 2,
+   "c": 22,
+   "f": 8,
+   "tags": "s"
+  },
+  {
+   "name": "Small Onion Rings",
+   "cat": "Sides",
+   "serving": "Small",
+   "kcal": 230,
+   "p": 3,
+   "c": 31,
+   "f": 11,
+   "tags": "s"
+  },
+  {
+   "name": "Medium Onion Rings",
+   "cat": "Sides",
+   "serving": "Medium",
+   "kcal": 290,
+   "p": 4,
+   "c": 39,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Large Onion Rings",
+   "cat": "Sides",
+   "serving": "Large",
+   "kcal": 430,
+   "p": 5,
+   "c": 57,
+   "f": 20,
+   "tags": "s"
+  },
+  {
+   "name": "Value Have-sies",
+   "cat": "Sides",
+   "serving": "Value",
+   "kcal": 220,
+   "p": 3,
+   "c": 27,
+   "f": 9,
+   "tags": "s"
+  },
+  {
+   "name": "Small Have-sies",
+   "cat": "Sides",
+   "serving": "Small",
+   "kcal": 280,
+   "p": 4,
+   "c": 38,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Medium Have-sies",
+   "cat": "Sides",
+   "serving": "Medium",
+   "kcal": 350,
+   "p": 4,
+   "c": 47,
+   "f": 16,
+   "tags": "s"
+  },
+  {
+   "name": "Large Have-sies",
+   "cat": "Sides",
+   "serving": "Large",
+   "kcal": 490,
+   "p": 6,
+   "c": 67,
+   "f": 23,
+   "tags": "s"
+  },
+  {
+   "name": "4 Pc. Charlie Brown Loaded Potato Tots",
+   "cat": "Sides",
+   "serving": "4 pieces",
+   "kcal": 130,
+   "p": 3,
+   "c": 16,
+   "f": 6,
+   "tags": "s"
+  },
+  {
+   "name": "8 Pc. Charlie Brown Loaded Potato Tots",
+   "cat": "Sides",
+   "serving": "8 pieces",
+   "kcal": 260,
+   "p": 6,
+   "c": 32,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "8 Pc. Jalapeño Cheddar Bites",
+   "cat": "Sides",
+   "serving": "8 pieces",
+   "kcal": 460,
+   "p": 13,
+   "c": 54,
+   "f": 21,
+   "tags": "s"
+  },
+  {
+   "name": "4 Pc. Jalapeño Cheddar Bites",
+   "cat": "Sides",
+   "serving": "4 pieces",
+   "kcal": 230,
+   "p": 6,
+   "c": 27,
+   "f": 11,
+   "tags": "s"
+  },
+  {
+   "name": "Mott's Applesauce",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 50,
+   "p": 0,
+   "c": 13,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "12 Pc. Mozzarella Fries",
+   "cat": "Sides",
+   "serving": "12 pieces",
+   "kcal": 660,
+   "p": 29,
+   "c": 71,
+   "f": 36,
+   "tags": "s"
+  },
+  {
+   "name": "8 Pc. Mozzarella Fries",
+   "cat": "Sides",
+   "serving": "8 pieces",
+   "kcal": 440,
+   "p": 19,
+   "c": 48,
+   "f": 24,
+   "tags": "s"
+  },
+  {
+   "name": "4 Pc. Mozzarella Fries",
+   "cat": "Sides",
+   "serving": "4 pieces",
+   "kcal": 220,
+   "p": 10,
+   "c": 24,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Value Coca-Cola",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Coca-Cola",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 180,
+   "p": 0,
+   "c": 50,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Coca-Cola",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 270,
+   "p": 0,
+   "c": 70,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Coca-Cola",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 320,
+   "p": 0,
+   "c": 88,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Diet Coke",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Diet Coke",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Diet Coke",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Diet Coke",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Coca-Cola Zero",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Coca-Cola Zero",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Coca-Cola Zero",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Coca-Cola Zero",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Sweetened Iced Tea",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 90,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sweetened Iced Tea",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 130,
+   "p": 0,
+   "c": 32,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sweetened Iced Tea",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 170,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sweetened Iced Tea",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 240,
+   "p": 0,
+   "c": 59,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Unsweetened Iced Tea",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Unsweetened Iced Tea",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Unsweetened Iced Tea",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Unsweetened Iced Tea",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Sprite",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 130,
+   "p": 0,
+   "c": 35,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sprite",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 170,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sprite",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 260,
+   "p": 0,
+   "c": 68,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sprite",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 310,
+   "p": 0,
+   "c": 81,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Barqs Root Beer",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 150,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Barqs Root Beer",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 200,
+   "p": 0,
+   "c": 54,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Barq's Root Beer",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 300,
+   "p": 0,
+   "c": 81,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Barq's Root Beer",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 350,
+   "p": 0,
+   "c": 96,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Dr Pepper",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 130,
+   "p": 0,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Dr Pepper",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 170,
+   "p": 0,
+   "c": 46,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Dr Pepper",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 260,
+   "p": 0,
+   "c": 70,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Dr Pepper",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 310,
+   "p": 0,
+   "c": 82,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Diet Dr Pepper",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Diet Dr Pepper",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Diet Dr Pepper",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Diet Dr Pepper",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Fanta Orange",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 140,
+   "p": 0,
+   "c": 38,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Fanta Orange",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 180,
+   "p": 0,
+   "c": 49,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Fanta Orange",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 280,
+   "p": 0,
+   "c": 74,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Fanta Orange",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 330,
+   "p": 0,
+   "c": 88,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Value Hi-C Fruit Punch",
+   "cat": "Drinks & Coffee",
+   "serving": "Value",
+   "kcal": 160,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Hi-C Fruit Punch",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 210,
+   "p": 0,
+   "c": 53,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Hi-C Fruit Punch",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 310,
+   "p": 0,
+   "c": 79,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Hi-C Fruit Punch",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 370,
+   "p": 0,
+   "c": 94,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kids Signature Mango Peach Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Kids",
+   "kcal": 150,
+   "p": 0,
+   "c": 37,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Signature Mango Peach Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 200,
+   "p": 0,
+   "c": 50,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Signature Mango Peach Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 250,
+   "p": 0,
+   "c": 63,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Signature Mango Peach Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 360,
+   "p": 0,
+   "c": 92,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kids Signature Strawberry Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Kids",
+   "kcal": 150,
+   "p": 0,
+   "c": 38,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Signature Strawberry Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 200,
+   "p": 0,
+   "c": 50,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Signature Strawberry Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 250,
+   "p": 0,
+   "c": 63,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Minute Maid Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 190,
+   "p": 0,
+   "c": 50,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Minute Maid Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 290,
+   "p": 0,
+   "c": 76,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Minute Maid Lemonade",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 340,
+   "p": 0,
+   "c": 90,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Honest Kids Apple Juice Drink",
+   "cat": "Drinks & Coffee",
+   "serving": "1 drink",
+   "kcal": 35,
+   "p": 0,
+   "c": 9,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Coke Freezee King",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 100,
+   "p": 0,
+   "c": 26,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Coke Freezee King",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 130,
+   "p": 0,
+   "c": 35,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Coke Freezee King",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 160,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Brewed Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Brewed Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Brewed Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Black Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Black Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Large Black Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Extra Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Black Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Plain Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 150,
+   "p": 1,
+   "c": 21,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Plain Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 200,
+   "p": 2,
+   "c": 27,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Large Plain Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 260,
+   "p": 2,
+   "c": 35,
+   "f": 12,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Large Plain Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Extra Large",
+   "kcal": 390,
+   "p": 3,
+   "c": 53,
+   "f": 18,
+   "tags": "d"
+  },
+  {
+   "name": "Small Mocha Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 160,
+   "p": 2,
+   "c": 21,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Mocha Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 200,
+   "p": 2,
+   "c": 27,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Large Mocha Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 260,
+   "p": 3,
+   "c": 34,
+   "f": 12,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Large Mocha Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Extra Large",
+   "kcal": 400,
+   "p": 4,
+   "c": 52,
+   "f": 19,
+   "tags": "d"
+  },
+  {
+   "name": "Small Vanilla Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Small",
+   "kcal": 150,
+   "p": 1,
+   "c": 20,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Vanilla Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Medium",
+   "kcal": 200,
+   "p": 2,
+   "c": 27,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Large Vanilla Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Large",
+   "kcal": 250,
+   "p": 2,
+   "c": 34,
+   "f": 12,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Large Vanilla Iced Coffee",
+   "cat": "Drinks & Coffee",
+   "serving": "Extra Large",
+   "kcal": 390,
+   "p": 3,
+   "c": 51,
+   "f": 19,
+   "tags": "d"
+  },
+  {
+   "name": "Fat Free Milk",
+   "cat": "Drinks & Coffee",
+   "serving": "1 drink",
+   "kcal": 100,
+   "p": 10,
+   "c": 15,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Chocolate Milk",
+   "cat": "Drinks & Coffee",
+   "serving": "1 drink",
+   "kcal": 170,
+   "p": 10,
+   "c": 28.06,
+   "f": 2.36,
+   "tags": "d"
+  },
+  {
+   "name": "Simply Orange Juice",
+   "cat": "Drinks & Coffee",
+   "serving": "1 drink",
+   "kcal": 160,
+   "p": 2,
+   "c": 35,
+   "f": 1.5,
+   "tags": "d"
+  },
+  {
+   "name": "Classic Oreo Shake",
+   "cat": "Sweets",
+   "serving": "1 shake",
+   "kcal": 640,
+   "p": 13,
+   "c": 109,
+   "f": 17,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Oreo Shake",
+   "cat": "Sweets",
+   "serving": "1 shake",
+   "kcal": 670,
+   "p": 13,
+   "c": 116,
+   "f": 17,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Shake",
+   "cat": "Sweets",
+   "serving": "1 shake",
+   "kcal": 590,
+   "p": 13,
+   "c": 103,
+   "f": 14,
+   "tags": "t"
+  },
+  {
+   "name": "Vanilla Shake",
+   "cat": "Sweets",
+   "serving": "1 shake",
+   "kcal": 560,
+   "p": 12,
+   "c": 96,
+   "f": 14,
+   "tags": "t"
+  },
+  {
+   "name": "Strawberry Shake",
+   "cat": "Sweets",
+   "serving": "1 shake",
+   "kcal": 610,
+   "p": 12,
+   "c": 110,
+   "f": 14,
+   "tags": "t"
+  },
+  {
+   "name": "Snoopy Cookies & Creme Pie",
+   "cat": "Sweets",
+   "serving": "1 item",
+   "kcal": 270,
+   "p": 3,
+   "c": 37,
+   "f": 13,
+   "tags": "t"
+  },
+  {
+   "name": "HERSHEY'S Sundae Pie",
+   "cat": "Sweets",
+   "serving": "1 item",
+   "kcal": 310,
+   "p": 3,
+   "c": 32,
+   "f": 18,
+   "tags": "t"
+  },
+  {
+   "name": "Soft Serve Cup",
+   "cat": "Sweets",
+   "serving": "1 item",
+   "kcal": 180,
+   "p": 4,
+   "c": 28,
+   "f": 5,
+   "tags": "t"
+  },
+  {
+   "name": "Soft Serve Cone",
+   "cat": "Sweets",
+   "serving": "1 item",
+   "kcal": 200,
+   "p": 5,
+   "c": 33,
+   "f": 5,
+   "tags": "t"
+  },
+  {
+   "name": "2 Pc. Chocolate Chip Cookies",
+   "cat": "Sweets",
+   "serving": "2 pieces",
+   "kcal": 320,
+   "p": 4,
+   "c": 46,
+   "f": 15,
+   "tags": "t"
+  }
+ ]
+}

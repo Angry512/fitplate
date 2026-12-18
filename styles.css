@@ -282,3 +282,10 @@ svg.i.fill { fill: currentColor; }
 .mlsheet .ml-q { width: 64px; }
 .datein { background: transparent; color: inherit; border: 1px solid var(--fp-line, #3a3a3c); border-radius: 10px; padding: 8px 10px; min-height: 44px; font: inherit; }
 .sh-row { display: flex; align-items: center; gap: 8px; }
+.bstep-h { margin: 14px 20px 4px; font-weight: 600; }
+.bctl { display: flex; align-items: center; gap: 6px; }
+.bctl b { min-width: 28px; text-align: center; color: var(--ion-color-primary); }
+.bbtn { width: 44px; height: 44px; border-radius: 22px; border: 0; background: #2c2c2e; color: #fff; font-size: 22px; }
+ion-item.bon { --background: #16301d; }
+.restq { padding: 4px 12px 0; }
+.rest-list { display: none; }

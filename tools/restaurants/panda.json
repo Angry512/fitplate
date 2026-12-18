@@ -1,0 +1,1462 @@
+{
+ "id": "panda",
+ "name": "Panda Express",
+ "market": "US",
+ "source": {
+  "url": "https://www.pandaexpress.com/nutritioninformation",
+  "title": "Nutrition & Allergen Info - Panda Express",
+  "published": null,
+  "checked": "2026-12-18"
+ },
+ "notes": "Panda Express US nutrition table per published portion (sides, entrees, appetizers, soup, sauces, Cub Meal components and fountain drinks by cup size); items marked regional or limited time on the page are included, promotional entrees and the ranged Panda Crafted Beverages row are not.",
+ "items": [
+  {
+   "name": "Chow Mein",
+   "cat": "Base",
+   "serving": "12 oz",
+   "kcal": 520,
+   "p": 14,
+   "c": 89,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Chow Fun",
+   "cat": "Base",
+   "serving": "12 oz",
+   "kcal": 580,
+   "p": 13,
+   "c": 103,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Fried Rice",
+   "cat": "Base",
+   "serving": "12 oz",
+   "kcal": 610,
+   "p": 15,
+   "c": 109,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "White Steamed Rice",
+   "cat": "Base",
+   "serving": "12 oz",
+   "kcal": 570,
+   "p": 11,
+   "c": 129,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Quinoa Fried Rice",
+   "cat": "Base",
+   "serving": "12 oz",
+   "kcal": 600,
+   "p": 15,
+   "c": 91,
+   "f": 19,
+   "tags": "s"
+  },
+  {
+   "name": "Super Greens",
+   "cat": "Base",
+   "serving": "10 oz",
+   "kcal": 180,
+   "p": 8,
+   "c": 17,
+   "f": 9,
+   "tags": "s"
+  },
+  {
+   "name": "Eggplant Tofu",
+   "cat": "Vegetables",
+   "serving": "6.1 oz",
+   "kcal": 310,
+   "p": 8,
+   "c": 23,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Super Greens (Entree)",
+   "cat": "Vegetables",
+   "serving": "3.5 oz",
+   "kcal": 45,
+   "p": 3,
+   "c": 5,
+   "f": 2,
+   "tags": "m"
+  },
+  {
+   "name": "Black Pepper Chicken",
+   "cat": "Chicken",
+   "serving": "6.3 oz",
+   "kcal": 200,
+   "p": 15,
+   "c": 9,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Kung Pao Chicken",
+   "cat": "Chicken",
+   "serving": "6.7 oz",
+   "kcal": 270,
+   "p": 20,
+   "c": 16,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Teriyaki Chicken",
+   "cat": "Chicken",
+   "serving": "6.1 oz",
+   "kcal": 280,
+   "p": 38,
+   "c": 13,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "Mushroom Chicken",
+   "cat": "Chicken",
+   "serving": "5.7 oz",
+   "kcal": 180,
+   "p": 13,
+   "c": 12,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "The Original Orange Chicken",
+   "cat": "Chicken",
+   "serving": "6.2 oz",
+   "kcal": 560,
+   "p": 19,
+   "c": 63,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Sesame Chicken Breast",
+   "cat": "Chicken Breast",
+   "serving": "6.2 oz",
+   "kcal": 420,
+   "p": 16,
+   "c": 44,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "String Bean Chicken Breast",
+   "cat": "Chicken Breast",
+   "serving": "5.6 oz",
+   "kcal": 210,
+   "p": 15,
+   "c": 15,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Sweetfire Chicken Breast",
+   "cat": "Chicken Breast",
+   "serving": "5.8 oz",
+   "kcal": 360,
+   "p": 15,
+   "c": 40,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Beijing Beef",
+   "cat": "Beef",
+   "serving": "5.6 oz",
+   "kcal": 480,
+   "p": 14,
+   "c": 46,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "Broccoli Beef",
+   "cat": "Beef",
+   "serving": "6.3 oz",
+   "kcal": 190,
+   "p": 17,
+   "c": 14,
+   "f": 7,
+   "tags": "m"
+  },
+  {
+   "name": "Black Pepper Sirloin Steak",
+   "cat": "Beef",
+   "serving": "5.9 oz",
+   "kcal": 200,
+   "p": 17,
+   "c": 15,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Walnut Shrimp",
+   "cat": "Seafood",
+   "serving": "4.4 oz",
+   "kcal": 340,
+   "p": 13,
+   "c": 28,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Egg Roll",
+   "cat": "Appetizers",
+   "serving": "2.75 oz / 1 roll",
+   "kcal": 200,
+   "p": 6,
+   "c": 20,
+   "f": 10,
+   "tags": "s"
+  },
+  {
+   "name": "Chicken Potsticker",
+   "cat": "Appetizers",
+   "serving": "3.3 oz / 3 pcs",
+   "kcal": 160,
+   "p": 6,
+   "c": 20,
+   "f": 6,
+   "tags": "s"
+  },
+  {
+   "name": "Cream Cheese Rangoon",
+   "cat": "Appetizers",
+   "serving": "2.4 oz / 3 pcs",
+   "kcal": 190,
+   "p": 5,
+   "c": 24,
+   "f": 8,
+   "tags": "s"
+  },
+  {
+   "name": "Vegetable Spring Roll",
+   "cat": "Appetizers",
+   "serving": "3.5 oz / 2 rolls",
+   "kcal": 240,
+   "p": 4,
+   "c": 24,
+   "f": 14,
+   "tags": "s"
+  },
+  {
+   "name": "Hot & Sour Soup, Cup",
+   "cat": "Soup",
+   "serving": "12.2 oz",
+   "kcal": 140,
+   "p": 9,
+   "c": 16,
+   "f": 4,
+   "tags": "s"
+  },
+  {
+   "name": "Hot & Sour Soup, Bowl",
+   "cat": "Soup",
+   "serving": "17.4 oz",
+   "kcal": 170,
+   "p": 10,
+   "c": 20,
+   "f": 6,
+   "tags": "s"
+  },
+  {
+   "name": "Teriyaki Sauce",
+   "cat": "Sauces & More",
+   "serving": "1.8 oz",
+   "kcal": 70,
+   "p": 0,
+   "c": 16,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Sweet & Sour Sauce",
+   "cat": "Sauces & More",
+   "serving": "1.8 oz",
+   "kcal": 70,
+   "p": 0,
+   "c": 21,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Chili Sauce",
+   "cat": "Sauces & More",
+   "serving": "1 packet (7 g)",
+   "kcal": 10,
+   "p": 0,
+   "c": 2,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Soy Sauce",
+   "cat": "Sauces & More",
+   "serving": "1 packet (6 g)",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Potsticker Sauce",
+   "cat": "Sauces & More",
+   "serving": "1 packet (11.4 g)",
+   "kcal": 10,
+   "p": 0,
+   "c": 3,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Hot Mustard",
+   "cat": "Sauces & More",
+   "serving": "1 packet (7 g)",
+   "kcal": 10,
+   "p": 0,
+   "c": 0,
+   "f": 1,
+   "tags": "x"
+  },
+  {
+   "name": "Fortune Cookies",
+   "cat": "Sauces & More",
+   "serving": "5 g / 1 pc",
+   "kcal": 20,
+   "p": 0,
+   "c": 5,
+   "f": 0,
+   "tags": "t"
+  },
+  {
+   "name": "Tree Top Apple Crisps",
+   "cat": "Sauces & More",
+   "serving": ".34 oz",
+   "kcal": 40,
+   "p": 0,
+   "c": 10,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "White Steamed Rice, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": "2.5 oz",
+   "kcal": 120,
+   "p": 2,
+   "c": 27,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Super Greens, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": "2.6 oz",
+   "kcal": 45,
+   "p": 2,
+   "c": 4,
+   "f": 2,
+   "tags": "s"
+  },
+  {
+   "name": "The Original Orange Chicken, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": "4 oz",
+   "kcal": 360,
+   "p": 12,
+   "c": 41,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Tree Top Apple Crisps, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": ".34 oz",
+   "kcal": 40,
+   "p": 0,
+   "c": 10,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Honest Kid's Appley Ever After Juice, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": "6.0 oz",
+   "kcal": 35,
+   "p": 0,
+   "c": 9,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Water, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": "16 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Chow Mein, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": "2.3 oz",
+   "kcal": 100,
+   "p": 3,
+   "c": 17,
+   "f": 2,
+   "tags": "s"
+  },
+  {
+   "name": "Grilled Teriyaki Chicken, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": "3.3 oz",
+   "kcal": 150,
+   "p": 20,
+   "c": 7,
+   "f": 5,
+   "tags": "m"
+  },
+  {
+   "name": "Broccoli Beef, Cub Meal portion",
+   "cat": "Cub Meal (kids)",
+   "serving": "4.7 oz",
+   "kcal": 140,
+   "p": 13,
+   "c": 10,
+   "f": 5,
+   "tags": "m"
+  },
+  {
+   "name": "Barq's Root Beer, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 150,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Barq's Root Beer, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 270,
+   "p": 0,
+   "c": 74,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Barq's Root Beer, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 370,
+   "p": 0,
+   "c": 101,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Barq's Root Beer, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 520,
+   "p": 0,
+   "c": 141,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cherry Coca-Cola, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 150,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cherry Coca-Cola, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 280,
+   "p": 0,
+   "c": 77,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cherry Coca-Cola, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 380,
+   "p": 0,
+   "c": 105,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cherry Coca-Cola, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 540,
+   "p": 0,
+   "c": 147,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coca-Cola, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coca-Cola, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 260,
+   "p": 0,
+   "c": 71,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coca-Cola, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 360,
+   "p": 0,
+   "c": 97,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coca-Cola, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 500,
+   "p": 0,
+   "c": 136,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coca-Cola Zero Sugar, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coca-Cola Zero Sugar, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coca-Cola Zero Sugar, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coca-Cola Zero Sugar, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Coke, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Coke, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Coke, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Coke, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 260,
+   "p": 0,
+   "c": 72,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 360,
+   "p": 0,
+   "c": 98,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 500,
+   "p": 0,
+   "c": 137,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Fruit Punch, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 220,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Fruit Punch, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 380,
+   "p": 0,
+   "c": 98,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Fruit Punch, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 510,
+   "p": 0,
+   "c": 131,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Fruit Punch, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 720,
+   "p": 0,
+   "c": 183,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Orange, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 150,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Orange, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 270,
+   "p": 0,
+   "c": 73,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Orange, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 370,
+   "p": 0,
+   "c": 99,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Orange, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 520,
+   "p": 0,
+   "c": 139,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Strawberry, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 160,
+   "p": 0,
+   "c": 43,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Strawberry, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 290,
+   "p": 0,
+   "c": 79,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Strawberry, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 400,
+   "p": 0,
+   "c": 107,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fanta Strawberry, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 550,
+   "p": 0,
+   "c": 150,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fuze Lemon Black Tea, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 90,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fuze Lemon Black Tea, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 160,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fuze Lemon Black Tea, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 220,
+   "p": 0,
+   "c": 55,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fuze Lemon Black Tea, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 310,
+   "p": 0,
+   "c": 77,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fuze Raspberry Tea, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 90,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fuze Raspberry Tea, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 160,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fuze Raspberry Tea, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 220,
+   "p": 0,
+   "c": 55,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Fuze Raspberry Tea, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 310,
+   "p": 0,
+   "c": 77,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Hi-C Flashin Fruit Punch, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 150,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Hi-C Flashin Fruit Punch, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 270,
+   "p": 0,
+   "c": 73,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Hi-C Flashin Fruit Punch, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 370,
+   "p": 0,
+   "c": 100,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Hi-C Flashin Fruit Punch, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 570,
+   "p": 0,
+   "c": 140,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mello Yellow, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 160,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mello Yellow, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 290,
+   "p": 0,
+   "c": 80,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mello Yellow, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 390,
+   "p": 0,
+   "c": 109,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mello Yellow, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 550,
+   "p": 0,
+   "c": 152,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Lemonade, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 130,
+   "p": 0,
+   "c": 34,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Lemonade, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 240,
+   "p": 0,
+   "c": 63,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Lemonade, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 330,
+   "p": 0,
+   "c": 86,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Lemonade, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 460,
+   "p": 0,
+   "c": 121,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Light Lemonade, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 5,
+   "p": 0,
+   "c": 2,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Light Lemonade, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 10,
+   "p": 0,
+   "c": 4,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Light Lemonade, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 15,
+   "p": 0,
+   "c": 5,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Light Lemonade, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 20,
+   "p": 0,
+   "c": 7,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Powerade Mountain Berry Blast, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 80,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Powerade Mountain Berry Blast, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 150,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Powerade Mountain Berry Blast, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 210,
+   "p": 0,
+   "c": 55,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Powerade Mountain Berry Blast, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 290,
+   "p": 0,
+   "c": 77,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 140,
+   "p": 0,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 250,
+   "p": 0,
+   "c": 67,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 340,
+   "p": 0,
+   "c": 91,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 480,
+   "p": 0,
+   "c": 128,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite Zero, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite Zero, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite Zero, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite Zero, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 10,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Black Tea, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Black Tea, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 5,
+   "p": 0,
+   "c": 2,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Black Tea, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 10,
+   "p": 0,
+   "c": 3,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Black Tea, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 10,
+   "p": 0,
+   "c": 3,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sweet Tea, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 150,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sweet Tea, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 280,
+   "p": 0,
+   "c": 71,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sweet Tea, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 410,
+   "p": 0,
+   "c": 103,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sweet Tea, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 510,
+   "p": 0,
+   "c": 129,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "vitaminwater XXX, 12 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "12 fl oz cup",
+   "kcal": 70,
+   "p": 0,
+   "c": 19,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "vitaminwater XXX, 22 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "22 fl oz cup",
+   "kcal": 130,
+   "p": 0,
+   "c": 34,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "vitaminwater XXX, 30 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "30 fl oz cup",
+   "kcal": 180,
+   "p": 0,
+   "c": 47,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "vitaminwater XXX, 42 fl oz",
+   "cat": "Fountain & Panda Crafted Beverages",
+   "serving": "42 fl oz cup",
+   "kcal": 250,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  }
+ ],
+ "builder": {
+  "name": "Build a plate",
+  "steps": [
+   {
+    "name": "Side",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Chow Mein",
+      "serving": "12 oz",
+      "kcal": 520,
+      "p": 14,
+      "c": 89,
+      "f": 12
+     },
+     {
+      "name": "Chow Fun",
+      "serving": "12 oz",
+      "kcal": 580,
+      "p": 13,
+      "c": 103,
+      "f": 13
+     },
+     {
+      "name": "Fried Rice",
+      "serving": "12 oz",
+      "kcal": 610,
+      "p": 15,
+      "c": 109,
+      "f": 13
+     },
+     {
+      "name": "White Steamed Rice",
+      "serving": "12 oz",
+      "kcal": 570,
+      "p": 11,
+      "c": 129,
+      "f": 0
+     },
+     {
+      "name": "Quinoa Fried Rice",
+      "serving": "12 oz",
+      "kcal": 600,
+      "p": 15,
+      "c": 91,
+      "f": 19
+     },
+     {
+      "name": "Super Greens",
+      "serving": "10 oz",
+      "kcal": 180,
+      "p": 8,
+      "c": 17,
+      "f": 9
+     }
+    ]
+   },
+   {
+    "name": "Entree",
+    "pick": "many",
+    "max": 3,
+    "items": [
+     {
+      "name": "Eggplant Tofu",
+      "serving": "6.1 oz",
+      "kcal": 310,
+      "p": 8,
+      "c": 23,
+      "f": 21
+     },
+     {
+      "name": "Super Greens (Entree)",
+      "serving": "3.5 oz",
+      "kcal": 45,
+      "p": 3,
+      "c": 5,
+      "f": 2
+     },
+     {
+      "name": "Black Pepper Chicken",
+      "serving": "6.3 oz",
+      "kcal": 200,
+      "p": 15,
+      "c": 9,
+      "f": 12
+     },
+     {
+      "name": "Kung Pao Chicken",
+      "serving": "6.7 oz",
+      "kcal": 270,
+      "p": 20,
+      "c": 16,
+      "f": 14
+     },
+     {
+      "name": "Grilled Teriyaki Chicken",
+      "serving": "6.1 oz",
+      "kcal": 280,
+      "p": 38,
+      "c": 13,
+      "f": 9
+     },
+     {
+      "name": "Mushroom Chicken",
+      "serving": "5.7 oz",
+      "kcal": 180,
+      "p": 13,
+      "c": 12,
+      "f": 9
+     },
+     {
+      "name": "The Original Orange Chicken",
+      "serving": "6.2 oz",
+      "kcal": 560,
+      "p": 19,
+      "c": 63,
+      "f": 25
+     },
+     {
+      "name": "Honey Sesame Chicken Breast",
+      "serving": "6.2 oz",
+      "kcal": 420,
+      "p": 16,
+      "c": 44,
+      "f": 20
+     },
+     {
+      "name": "String Bean Chicken Breast",
+      "serving": "5.6 oz",
+      "kcal": 210,
+      "p": 15,
+      "c": 15,
+      "f": 10
+     },
+     {
+      "name": "Sweetfire Chicken Breast",
+      "serving": "5.8 oz",
+      "kcal": 360,
+      "p": 15,
+      "c": 40,
+      "f": 15
+     },
+     {
+      "name": "Beijing Beef",
+      "serving": "5.6 oz",
+      "kcal": 480,
+      "p": 14,
+      "c": 46,
+      "f": 27
+     },
+     {
+      "name": "Broccoli Beef",
+      "serving": "6.3 oz",
+      "kcal": 190,
+      "p": 17,
+      "c": 14,
+      "f": 7
+     },
+     {
+      "name": "Black Pepper Sirloin Steak",
+      "serving": "5.9 oz",
+      "kcal": 200,
+      "p": 17,
+      "c": 15,
+      "f": 8
+     },
+     {
+      "name": "Honey Walnut Shrimp",
+      "serving": "4.4 oz",
+      "kcal": 340,
+      "p": 13,
+      "c": 28,
+      "f": 20
+     }
+    ]
+   }
+  ]
+ }
+}

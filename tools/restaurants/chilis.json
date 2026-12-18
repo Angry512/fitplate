@@ -1,0 +1,1444 @@
+{
+ "id": "chilis",
+ "name": "Chili's",
+ "market": "US",
+ "source": {
+  "url": "https://restaurant.nutritionix.com/chilis/landing",
+  "title": "Chili's - Interactive Nutrition Menu (linked as Interactive Nutrition & Allergen Guide from chilis.com/nutrition)",
+  "published": "Data generated 2026-11-06",
+  "checked": "2026-12-18"
+ },
+ "notes": "Chili's official interactive nutrition menu per order as served (category notes: burgers, sandwiches and crisper combos exclude fries and sides, fajitas exclude tortillas, toppings, rice and beans, salads exclude dressing); no serving weights are given, and kids, drinks, alcohol, party platters, 3 for Me and Triple Dipper component items are left out.",
+ "items": [
+  {
+   "name": "Bottomless Chips & Salsa",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 910,
+   "p": 13,
+   "c": 113,
+   "f": 45,
+   "tags": "s"
+  },
+  {
+   "name": "Chicken Bacon Ranch Nachos",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 2260,
+   "p": 112,
+   "c": 109,
+   "f": 155,
+   "tags": "s"
+  },
+  {
+   "name": "Dip Trio - Chips Only (Choose 3 Dips)",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 880,
+   "p": 12,
+   "c": 107,
+   "f": 45,
+   "tags": "s"
+  },
+  {
+   "name": "Dip Trio - Fresh Guacamole",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 160,
+   "p": 2,
+   "c": 9,
+   "f": 14,
+   "tags": "x"
+  },
+  {
+   "name": "Dip Trio - Fresh Salsa",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 30,
+   "p": 1,
+   "c": 7,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Dip Trio - House-Made Ranch",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 450,
+   "p": 3,
+   "c": 5,
+   "f": 47,
+   "tags": "x"
+  },
+  {
+   "name": "Dip Trio - Skillet Beef Queso",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 220,
+   "p": 11,
+   "c": 8,
+   "f": 16,
+   "tags": "x"
+  },
+  {
+   "name": "Dip Trio - Southwestern Queso",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 230,
+   "p": 10,
+   "c": 6,
+   "f": 19,
+   "tags": "x"
+  },
+  {
+   "name": "Fresh Guacamole & Chips",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1150,
+   "p": 16,
+   "c": 127,
+   "f": 67,
+   "tags": "s"
+  },
+  {
+   "name": "Fried Mozzarella, 3 Count",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 920,
+   "p": 48,
+   "c": 59,
+   "f": 55,
+   "tags": "s"
+  },
+  {
+   "name": "Fried Mozzarella, 6 Count",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1790,
+   "p": 95,
+   "c": 108,
+   "f": 109,
+   "tags": "s"
+  },
+  {
+   "name": "Fried Mozzarella - Honey Chipotle, 3 Count",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1450,
+   "p": 50,
+   "c": 86,
+   "f": 101,
+   "tags": "s"
+  },
+  {
+   "name": "Fried Mozzarella - Honey Chipotle, 6 Count",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 2440,
+   "p": 97,
+   "c": 167,
+   "f": 155,
+   "tags": "s"
+  },
+  {
+   "name": "Fried Mozzarella - Nashville Sauce, 3 Count",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1460,
+   "p": 51,
+   "c": 60,
+   "f": 114,
+   "tags": "s"
+  },
+  {
+   "name": "Fried Mozzarella - Nashville Sauce, 6 Count",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 2470,
+   "p": 99,
+   "c": 114,
+   "f": 181,
+   "tags": "s"
+  },
+  {
+   "name": "Skillet Beef Queso & Chips",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1340,
+   "p": 35,
+   "c": 129,
+   "f": 77,
+   "tags": "s"
+  },
+  {
+   "name": "Southwest Queso & Chips",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1360,
+   "p": 33,
+   "c": 125,
+   "f": 83,
+   "tags": "s"
+  },
+  {
+   "name": "Southwestern Eggrolls",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1020,
+   "p": 36,
+   "c": 108,
+   "f": 49,
+   "tags": "s"
+  },
+  {
+   "name": "Texas Cheese Fries",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1790,
+   "p": 72,
+   "c": 101,
+   "f": 123,
+   "tags": "s"
+  },
+  {
+   "name": "12 Count Wings - Buffalo",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1310,
+   "p": 110,
+   "c": 7,
+   "f": 94,
+   "tags": "m"
+  },
+  {
+   "name": "12 Count Wings - Honey Chipotle",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1580,
+   "p": 110,
+   "c": 88,
+   "f": 89,
+   "tags": "m"
+  },
+  {
+   "name": "12 Count Wings - House BBQ",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1540,
+   "p": 111,
+   "c": 77,
+   "f": 89,
+   "tags": "m"
+  },
+  {
+   "name": "12 Count Wings - Nashville Hot",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1610,
+   "p": 113,
+   "c": 17,
+   "f": 122,
+   "tags": "m"
+  },
+  {
+   "name": "8 Count Wings - Buffalo",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 990,
+   "p": 74,
+   "c": 6,
+   "f": 74,
+   "tags": "m"
+  },
+  {
+   "name": "8 Count Wings - Honey Chipotle",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1170,
+   "p": 74,
+   "c": 60,
+   "f": 71,
+   "tags": "m"
+  },
+  {
+   "name": "8 Count Wings - House BBQ",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1140,
+   "p": 75,
+   "c": 53,
+   "f": 71,
+   "tags": "m"
+  },
+  {
+   "name": "8 Count Wings - Nashville Hot",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1190,
+   "p": 76,
+   "c": 13,
+   "f": 93,
+   "tags": "m"
+  },
+  {
+   "name": "12 Count Boneless Wings - Buffalo",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1210,
+   "p": 53,
+   "c": 64,
+   "f": 83,
+   "tags": "m"
+  },
+  {
+   "name": "12 Count Boneless Wings - Honey Chipotle",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1490,
+   "p": 53,
+   "c": 148,
+   "f": 78,
+   "tags": "m"
+  },
+  {
+   "name": "12 Count Boneless Wings - House BBQ",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1420,
+   "p": 54,
+   "c": 129,
+   "f": 78,
+   "tags": "m"
+  },
+  {
+   "name": "12 Count Boneless Wings - Nashville Hot",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1610,
+   "p": 57,
+   "c": 78,
+   "f": 120,
+   "tags": "m"
+  },
+  {
+   "name": "8 Count Boneless Wings - Buffalo",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 920,
+   "p": 36,
+   "c": 44,
+   "f": 67,
+   "tags": "m"
+  },
+  {
+   "name": "8 Count Boneless Wings - Honey Chipotle",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1110,
+   "p": 36,
+   "c": 100,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "8 Count Boneless Wings - House BBQ",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1060,
+   "p": 37,
+   "c": 88,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "8 Count Boneless Wings - Nashville Hot",
+   "cat": "Appetizers",
+   "serving": "1 order",
+   "kcal": 1190,
+   "p": 39,
+   "c": 53,
+   "f": 92,
+   "tags": "m"
+  },
+  {
+   "name": "Fajita Grilled Chicken",
+   "cat": "Fajitas",
+   "serving": "1 order",
+   "kcal": 480,
+   "p": 62,
+   "c": 22,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Fajita Grilled Steak",
+   "cat": "Fajitas",
+   "serving": "1 order",
+   "kcal": 570,
+   "p": 57,
+   "c": 24,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Fajita Shrimp",
+   "cat": "Fajitas",
+   "serving": "1 order",
+   "kcal": 310,
+   "p": 25,
+   "c": 21,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Fajita Trio",
+   "cat": "Fajitas",
+   "serving": "1 order",
+   "kcal": 590,
+   "p": 71,
+   "c": 24,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Fajita Veggie",
+   "cat": "Fajitas",
+   "serving": "1 order",
+   "kcal": 340,
+   "p": 17,
+   "c": 45,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Alex's Santa Fe Burger",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 930,
+   "p": 49,
+   "c": 48,
+   "f": 62,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 1130,
+   "p": 63,
+   "c": 44,
+   "f": 79,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Rancher Burger",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 1710,
+   "p": 107,
+   "c": 48,
+   "f": 123,
+   "tags": "m"
+  },
+  {
+   "name": "Burger Big Mouth Bites",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 1220,
+   "p": 57,
+   "c": 78,
+   "f": 76,
+   "tags": "m"
+  },
+  {
+   "name": "Mushroom Swiss Burger",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 1010,
+   "p": 53,
+   "c": 50,
+   "f": 68,
+   "tags": "m"
+  },
+  {
+   "name": "Oldtimer Burger with Cheese",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 850,
+   "p": 49,
+   "c": 45,
+   "f": 53,
+   "tags": "m"
+  },
+  {
+   "name": "The Big QP Burger",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 890,
+   "p": 51,
+   "c": 47,
+   "f": 56,
+   "tags": "m"
+  },
+  {
+   "name": "The Big Smasher Burger",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 950,
+   "p": 47,
+   "c": 49,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Santa Fe Burger",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 640,
+   "p": 28,
+   "c": 74,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "The Double Big Smasher Burger",
+   "cat": "Burgers",
+   "serving": "1 order",
+   "kcal": 1490,
+   "p": 86,
+   "c": 50,
+   "f": 106,
+   "tags": "m"
+  },
+  {
+   "name": "Big Crispy Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 order",
+   "kcal": 880,
+   "p": 43,
+   "c": 61,
+   "f": 52,
+   "tags": "m"
+  },
+  {
+   "name": "Deluxe Big Crispy Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 order",
+   "kcal": 1050,
+   "p": 56,
+   "c": 63,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "Deluxe Grilled Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 order",
+   "kcal": 800,
+   "p": 50,
+   "c": 46,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo Big Crispy Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 order",
+   "kcal": 710,
+   "p": 43,
+   "c": 62,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Honey-Chipotle Big Crispy Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 order",
+   "kcal": 840,
+   "p": 43,
+   "c": 104,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Nashville Hot Big Crispy Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 order",
+   "kcal": 950,
+   "p": 45,
+   "c": 70,
+   "f": 54,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Big Crispy Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 order",
+   "kcal": 870,
+   "p": 43,
+   "c": 61,
+   "f": 52,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 order",
+   "kcal": 740,
+   "p": 51,
+   "c": 54,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Fresh Fajita Toppings",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 260,
+   "p": 15,
+   "c": 4,
+   "f": 20,
+   "tags": "x"
+  },
+  {
+   "name": "Side Dippable Guacamole",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 160,
+   "p": 2,
+   "c": 9,
+   "f": 14,
+   "tags": "x"
+  },
+  {
+   "name": "Side Dippable House-Made Ranch",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 450,
+   "p": 3,
+   "c": 5,
+   "f": 47,
+   "tags": "x"
+  },
+  {
+   "name": "Side Dippable Skillet Beef Queso",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 220,
+   "p": 11,
+   "c": 8,
+   "f": 16,
+   "tags": "x"
+  },
+  {
+   "name": "Side Dippable Southwestern Queso",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 230,
+   "p": 10,
+   "c": 6,
+   "f": 19,
+   "tags": "x"
+  },
+  {
+   "name": "Tortillas Corn, 4 Each",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 240,
+   "p": 5,
+   "c": 44,
+   "f": 4,
+   "tags": "x"
+  },
+  {
+   "name": "Tortillas Flour, 4 Each",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 390,
+   "p": 8,
+   "c": 57,
+   "f": 14,
+   "tags": "x"
+  },
+  {
+   "name": "Applewood Smoked Bacon (Add-on)",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 80,
+   "p": 7,
+   "c": 0,
+   "f": 6,
+   "tags": "x"
+  },
+  {
+   "name": "Garlic Butter Mushrooms (Add-on)",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 50,
+   "p": 2,
+   "c": 3,
+   "f": 3.5,
+   "tags": "x"
+  },
+  {
+   "name": "Guacamole (Add-on)",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 50,
+   "p": 1,
+   "c": 3,
+   "f": 4.5,
+   "tags": "x"
+  },
+  {
+   "name": "Sub Black Bean Patty",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 180,
+   "p": 15,
+   "c": 26,
+   "f": 6,
+   "tags": "x"
+  },
+  {
+   "name": "Sub Classic Beef Patty",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 470,
+   "p": 36,
+   "c": 0,
+   "f": 37,
+   "tags": "x"
+  },
+  {
+   "name": "Jalapeno-Cheddar Smoked Sausage",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 380,
+   "p": 21,
+   "c": 4,
+   "f": 31,
+   "tags": "x"
+  },
+  {
+   "name": "Seared Shrimp - Full Order",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 60,
+   "p": 11,
+   "c": 1,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Seared Shrimp - Half Order",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 30,
+   "p": 6,
+   "c": 0,
+   "f": 1,
+   "tags": "x"
+  },
+  {
+   "name": "Ancho Salmon (Add-on)",
+   "cat": "Extras and Add-Ons",
+   "serving": "1 order",
+   "kcal": 330,
+   "p": 41,
+   "c": 4,
+   "f": 21,
+   "tags": "x"
+  },
+  {
+   "name": "Crispy Crispers, 4 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 790,
+   "p": 45,
+   "c": 38,
+   "f": 51,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Crispers, 5 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 990,
+   "p": 57,
+   "c": 47,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Crispers, 6 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 1190,
+   "p": 68,
+   "c": 57,
+   "f": 76,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Chipotle Crispy Crispers, 4 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 1040,
+   "p": 45,
+   "c": 103,
+   "f": 51,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Chipotle Crispy Crispers, 5 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 1300,
+   "p": 57,
+   "c": 129,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Chipotle Crispy Crispers, 6 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 1560,
+   "p": 68,
+   "c": 154,
+   "f": 77,
+   "tags": "m"
+  },
+  {
+   "name": "Nashville Hot Crispy Crispers, 4 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 1140,
+   "p": 48,
+   "c": 51,
+   "f": 83,
+   "tags": "m"
+  },
+  {
+   "name": "Nashville Hot Crispy Crispers, 5 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 1420,
+   "p": 60,
+   "c": 63,
+   "f": 104,
+   "tags": "m"
+  },
+  {
+   "name": "Nashville Hot Crispy Crispers, 6 Count",
+   "cat": "Chicken Crispers",
+   "serving": "1 order",
+   "kcal": 1710,
+   "p": 72,
+   "c": 76,
+   "f": 125,
+   "tags": "m"
+  },
+  {
+   "name": "Buffalo, 1.5 oz",
+   "cat": "Dipping Sauces",
+   "serving": "1 order",
+   "kcal": 40,
+   "p": 0,
+   "c": 2,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "Buffalo Ranch, 1.5 oz",
+   "cat": "Dipping Sauces",
+   "serving": "1 order",
+   "kcal": 180,
+   "p": 1,
+   "c": 2,
+   "f": 19,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Mustard, 1.5 oz",
+   "cat": "Dipping Sauces",
+   "serving": "1 order",
+   "kcal": 200,
+   "p": 1,
+   "c": 10,
+   "f": 18,
+   "tags": "x"
+  },
+  {
+   "name": "House BBQ, 1.5 oz",
+   "cat": "Dipping Sauces",
+   "serving": "1 order",
+   "kcal": 110,
+   "p": 1,
+   "c": 27,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Ranch, 1.5 oz",
+   "cat": "Dipping Sauces",
+   "serving": "1 order",
+   "kcal": 170,
+   "p": 1,
+   "c": 2,
+   "f": 18,
+   "tags": "x"
+  },
+  {
+   "name": "Bacon Ranch Chicken Quesadilla",
+   "cat": "BBQ Classics",
+   "serving": "1 order",
+   "kcal": 740,
+   "p": 34,
+   "c": 32,
+   "f": 53,
+   "tags": "m"
+  },
+  {
+   "name": "Brisket Quesadilla",
+   "cat": "BBQ Classics",
+   "serving": "1 order",
+   "kcal": 700,
+   "p": 25,
+   "c": 40,
+   "f": 50,
+   "tags": "m"
+  },
+  {
+   "name": "House BBQ - Full Rack",
+   "cat": "BBQ Classics",
+   "serving": "1 order",
+   "kcal": 2160,
+   "p": 136,
+   "c": 81,
+   "f": 145,
+   "tags": "m"
+  },
+  {
+   "name": "House BBQ - Half Rack",
+   "cat": "BBQ Classics",
+   "serving": "1 order",
+   "kcal": 1130,
+   "p": 68,
+   "c": 54,
+   "f": 73,
+   "tags": "m"
+  },
+  {
+   "name": "Monterey Chicken",
+   "cat": "BBQ Classics",
+   "serving": "1 order",
+   "kcal": 880,
+   "p": 62,
+   "c": 55,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Ribeye",
+   "cat": "Steaks",
+   "serving": "1 order",
+   "kcal": 620,
+   "p": 67,
+   "c": 0,
+   "f": 39,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Sirloin, 10 oz",
+   "cat": "Steaks",
+   "serving": "1 order",
+   "kcal": 390,
+   "p": 54,
+   "c": 2,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Sirloin, 6 oz",
+   "cat": "Steaks",
+   "serving": "1 order",
+   "kcal": 250,
+   "p": 34,
+   "c": 1,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Surf & Turf Ribeye",
+   "cat": "Steaks",
+   "serving": "1 order",
+   "kcal": 690,
+   "p": 78,
+   "c": 1,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "Surf & Turf Sirloin, 10 oz",
+   "cat": "Steaks",
+   "serving": "1 order",
+   "kcal": 450,
+   "p": 66,
+   "c": 3,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Cajun Pasta with Grilled Chicken",
+   "cat": "Pastas",
+   "serving": "1 order",
+   "kcal": 1160,
+   "p": 64,
+   "c": 109,
+   "f": 51,
+   "tags": "m"
+  },
+  {
+   "name": "Cajun Pasta with Shrimp",
+   "cat": "Pastas",
+   "serving": "1 order",
+   "kcal": 1070,
+   "p": 46,
+   "c": 108,
+   "f": 50,
+   "tags": "m"
+  },
+  {
+   "name": "Ultimate Cajun Pasta",
+   "cat": "Pastas",
+   "serving": "1 order",
+   "kcal": 1230,
+   "p": 76,
+   "c": 110,
+   "f": 53,
+   "tags": "m"
+  },
+  {
+   "name": "Smoked Cajun Pasta",
+   "cat": "Pastas",
+   "serving": "1 order",
+   "kcal": 1540,
+   "p": 86,
+   "c": 113,
+   "f": 83,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Pasta",
+   "cat": "Pastas",
+   "serving": "1 order",
+   "kcal": 1010,
+   "p": 35,
+   "c": 107,
+   "f": 48,
+   "tags": "m"
+  },
+  {
+   "name": "Ancho Salmon",
+   "cat": "Guiltless Grill",
+   "serving": "1 order",
+   "kcal": 590,
+   "p": 48,
+   "c": 41,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Guiltless 10 oz Sirloin",
+   "cat": "Guiltless Grill",
+   "serving": "1 order",
+   "kcal": 450,
+   "p": 59,
+   "c": 10,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Guiltless 6 oz Sirloin",
+   "cat": "Guiltless Grill",
+   "serving": "1 order",
+   "kcal": 300,
+   "p": 38,
+   "c": 9,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Margarita Grilled Chicken",
+   "cat": "Guiltless Grill",
+   "serving": "1 order",
+   "kcal": 640,
+   "p": 69,
+   "c": 61,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Guiltless Grill Chicken Platter",
+   "cat": "Guiltless Grill",
+   "serving": "1 order",
+   "kcal": 350,
+   "p": 35,
+   "c": 37,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Quesadillas - Brisket",
+   "cat": "Quesadillas",
+   "serving": "1 order",
+   "kcal": 1620,
+   "p": 53,
+   "c": 86,
+   "f": 120,
+   "tags": "m"
+  },
+  {
+   "name": "Quesadillas - Chicken Bacon Ranch",
+   "cat": "Quesadillas",
+   "serving": "1 order",
+   "kcal": 1700,
+   "p": 70,
+   "c": 71,
+   "f": 127,
+   "tags": "m"
+  },
+  {
+   "name": "Quesadillas - Veggie",
+   "cat": "Quesadillas",
+   "serving": "1 order",
+   "kcal": 1390,
+   "p": 40,
+   "c": 79,
+   "f": 101,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Chicken Fresh Mex Bowl",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 880,
+   "p": 46,
+   "c": 80,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "House Side Salad without Dressing",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 130,
+   "p": 5,
+   "c": 12,
+   "f": 7,
+   "tags": "s"
+  },
+  {
+   "name": "Quesadilla Explosion Salad with Crispers",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 1420,
+   "p": 51,
+   "c": 82,
+   "f": 100,
+   "tags": "m"
+  },
+  {
+   "name": "Quesadilla Explosion Salad with Grilled Chicken",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 1180,
+   "p": 58,
+   "c": 65,
+   "f": 77,
+   "tags": "m"
+  },
+  {
+   "name": "Santa Fe Chicken Salad with Crispers",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 780,
+   "p": 28,
+   "c": 42,
+   "f": 58,
+   "tags": "m"
+  },
+  {
+   "name": "Santa Fe Chicken Salad with Grilled Chicken",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 540,
+   "p": 35,
+   "c": 24,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Avocado Ranch, 1.5 oz",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 130,
+   "p": 1,
+   "c": 3,
+   "f": 14,
+   "tags": "x"
+  },
+  {
+   "name": "Blue Cheese, 1.5 oz",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 250,
+   "p": 1,
+   "c": 1,
+   "f": 27,
+   "tags": "x"
+  },
+  {
+   "name": "Citrus Balsamic Vinaigrette, 1.5 oz",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 250,
+   "p": 0,
+   "c": 5,
+   "f": 25,
+   "tags": "x"
+  },
+  {
+   "name": "Ranch Dressing, 1.5 oz",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 170,
+   "p": 1,
+   "c": 2,
+   "f": 18,
+   "tags": "x"
+  },
+  {
+   "name": "Santa Fe, 1.5 oz",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 230,
+   "p": 1,
+   "c": 3,
+   "f": 24,
+   "tags": "x"
+  },
+  {
+   "name": "Thousand Island, 1.5 oz",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 200,
+   "p": 0,
+   "c": 6,
+   "f": 19,
+   "tags": "x"
+  },
+  {
+   "name": "Chicken Enchilada, Bowl",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 390,
+   "p": 19,
+   "c": 23,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Enchilada, Cup",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 200,
+   "p": 10,
+   "c": 11,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Loaded Baked Potato, Bowl",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 430,
+   "p": 16,
+   "c": 25,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Loaded Baked Potato, Cup",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 220,
+   "p": 8,
+   "c": 12,
+   "f": 15,
+   "tags": "s"
+  },
+  {
+   "name": "House Large Salad without Dressing",
+   "cat": "Salads, Soups and Bowls",
+   "serving": "1 order",
+   "kcal": 270,
+   "p": 11,
+   "c": 25,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Molten Chocolate Cake",
+   "cat": "Desserts",
+   "serving": "1 order",
+   "kcal": 1140,
+   "p": 13,
+   "c": 147,
+   "f": 57,
+   "tags": "t"
+  },
+  {
+   "name": "Skillet Chocolate Chip Cookie",
+   "cat": "Desserts",
+   "serving": "1 order",
+   "kcal": 1210,
+   "p": 17,
+   "c": 174,
+   "f": 49,
+   "tags": "t"
+  },
+  {
+   "name": "Classic Cheesecake",
+   "cat": "Desserts",
+   "serving": "1 order",
+   "kcal": 870,
+   "p": 11,
+   "c": 71,
+   "f": 60,
+   "tags": "t"
+  },
+  {
+   "name": "Asparagus",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 35,
+   "p": 3,
+   "c": 5,
+   "f": 1,
+   "tags": "s"
+  },
+  {
+   "name": "Black Beans",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 110,
+   "p": 6,
+   "c": 20,
+   "f": 0.5,
+   "tags": "s"
+  },
+  {
+   "name": "Bowl of Loaded Street Corn",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 350,
+   "p": 6,
+   "c": 24,
+   "f": 26,
+   "tags": "s"
+  },
+  {
+   "name": "Garlic Butter Mushrooms",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 100,
+   "p": 5,
+   "c": 5,
+   "f": 7,
+   "tags": "s"
+  },
+  {
+   "name": "Homestyle Fries",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 420,
+   "p": 6,
+   "c": 60,
+   "f": 17,
+   "tags": "s"
+  },
+  {
+   "name": "Loaded Mac & Cheese",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 350,
+   "p": 18,
+   "c": 19,
+   "f": 23,
+   "tags": "s"
+  },
+  {
+   "name": "Loaded Mashed Potatoes",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 320,
+   "p": 9,
+   "c": 25,
+   "f": 21,
+   "tags": "s"
+  },
+  {
+   "name": "Mashed Potatoes",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 230,
+   "p": 4,
+   "c": 25,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Mexican Rice",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 160,
+   "p": 3,
+   "c": 27,
+   "f": 4.5,
+   "tags": "s"
+  },
+  {
+   "name": "Steamed Broccoli",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 40,
+   "p": 3,
+   "c": 8,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Texas Cheese Fries - Half Order",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 1300,
+   "p": 51,
+   "c": 68,
+   "f": 92,
+   "tags": "s"
+  },
+  {
+   "name": "White Cheddar Mac & Cheese",
+   "cat": "Sides",
+   "serving": "1 order",
+   "kcal": 260,
+   "p": 12,
+   "c": 19,
+   "f": 15,
+   "tags": "s"
+  }
+ ]
+}

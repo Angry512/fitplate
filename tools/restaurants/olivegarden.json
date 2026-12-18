@@ -1,0 +1,1363 @@
+{
+ "id": "olivegarden",
+ "name": "Olive Garden",
+ "market": "US",
+ "source": {
+  "url": "https://media.olivegarden.com/en_us/pdf/olive_garden_nutrition.pdf",
+  "title": "Olive Garden Nutrition Information (U.S. Restaurants, excludes Hawaii)",
+  "published": "US_112326",
+  "checked": "2026-12-18"
+ },
+ "notes": "Official US nutrition PDF with values as served per menu item (no serving weights); values printed as less than 1 g are stored as null with a note, and kids, gluten-sensitive, lighter-portion duplicates, alcohol, to-go and catering sections are left out.",
+ "items": [
+  {
+   "name": "Calamari",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 670,
+   "p": 24,
+   "c": 48,
+   "f": 42,
+   "tags": "s"
+  },
+  {
+   "name": "Fried Mozzarella",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 800,
+   "p": 33,
+   "c": 57,
+   "f": 49,
+   "tags": "s"
+  },
+  {
+   "name": "Lasagna Fritta",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 1130,
+   "p": 39,
+   "c": 75,
+   "f": 76,
+   "tags": "s"
+  },
+  {
+   "name": "Meatballs Parmigiana",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 1040,
+   "p": 51,
+   "c": 27,
+   "f": 83,
+   "tags": "s"
+  },
+  {
+   "name": "Shrimp Fritto Misto",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 1280,
+   "p": 41,
+   "c": 101,
+   "f": 79,
+   "tags": "s"
+  },
+  {
+   "name": "Spinach-Artichoke Dip with flatbread crisps",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 1160,
+   "p": 33,
+   "c": 75,
+   "f": 81,
+   "tags": "s"
+  },
+  {
+   "name": "Stuffed Ziti Fritta",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 500,
+   "p": 27,
+   "c": 40,
+   "f": 26,
+   "tags": "s"
+  },
+  {
+   "name": "Toasted Ravioli",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 650,
+   "p": 25,
+   "c": 69,
+   "f": 31,
+   "tags": "s"
+  },
+  {
+   "name": "Alfredo dipping sauce",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 440,
+   "p": 8,
+   "c": 5,
+   "f": 43,
+   "tags": "x"
+  },
+  {
+   "name": "Alfredo dipping sauce (Large)",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 870,
+   "p": 15,
+   "c": 11,
+   "f": 87,
+   "tags": "x"
+  },
+  {
+   "name": "Five Cheese Marinara dipping sauce",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 200,
+   "p": 5,
+   "c": 9,
+   "f": 17,
+   "tags": "x"
+  },
+  {
+   "name": "Five Cheese Marinara dipping sauce (Large)",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 400,
+   "p": 11,
+   "c": 17,
+   "f": 33,
+   "tags": "x"
+  },
+  {
+   "name": "Marinara dipping sauce",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 70,
+   "p": 2,
+   "c": 8,
+   "f": 4.5,
+   "tags": "x"
+  },
+  {
+   "name": "Marinara dipping sauce (Large)",
+   "cat": "Appetizers",
+   "serving": null,
+   "kcal": 150,
+   "p": 4,
+   "c": 17,
+   "f": 9,
+   "tags": "x"
+  },
+  {
+   "name": "Breadstick with garlic topping (1 ea.)",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 140,
+   "p": 4,
+   "c": 25,
+   "f": 2.5,
+   "tags": "s"
+  },
+  {
+   "name": "Breadstick, plain (no garlic topping, 1 ea.)",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 130,
+   "p": 4,
+   "c": 25,
+   "f": 1,
+   "tags": "s"
+  },
+  {
+   "name": "Chicken & Gnocchi Soup",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 230,
+   "p": 11,
+   "c": 22,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Minestrone Soup",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 110,
+   "p": 5,
+   "c": 17,
+   "f": 1,
+   "tags": "s"
+  },
+  {
+   "name": "Pasta Fagioli Soup",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 150,
+   "p": 8,
+   "c": 16,
+   "f": 5,
+   "tags": "s"
+  },
+  {
+   "name": "Zuppa Toscana Soup",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 220,
+   "p": 7,
+   "c": 15,
+   "f": 15,
+   "tags": "s"
+  },
+  {
+   "name": "Stellini Soup (Regional)",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 200,
+   "p": 9,
+   "c": 22,
+   "f": 7,
+   "tags": "s"
+  },
+  {
+   "name": "Salad with Signature Italian Dressing",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 150,
+   "p": 3,
+   "c": 13,
+   "f": 10,
+   "tags": "s"
+  },
+  {
+   "name": "Salad without Dressing",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 70,
+   "p": 2,
+   "c": 11,
+   "f": 2,
+   "tags": "s"
+  },
+  {
+   "name": "Italian Dressing (1 fl oz)",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 80,
+   "p": 0,
+   "c": 2,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "Low-Fat Italian Dressing (1 fl oz)",
+   "cat": "Soups, Salad & Breadsticks",
+   "serving": null,
+   "kcal": 30,
+   "p": 0,
+   "c": 2,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Cheese Ravioli with Marinara Sauce, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 440,
+   "p": 25,
+   "c": 38,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Cheese Ravioli with Meat Sauce, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 500,
+   "p": 29,
+   "c": 39,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Parmigiana, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 630,
+   "p": 36,
+   "c": 61,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Eggplant Parmigiana, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 660,
+   "p": 21,
+   "c": 75,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Fettuccine Alfredo, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 920,
+   "p": 20,
+   "c": 58,
+   "f": 67,
+   "tags": "m"
+  },
+  {
+   "name": "Five Cheese Ziti al Forno, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 630,
+   "p": 24,
+   "c": 57,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Lasagna Classico, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 500,
+   "p": 29,
+   "c": 33,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Shrimp Scampi, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 460,
+   "p": 20,
+   "c": 52,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti with Marinara, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 370,
+   "p": 11,
+   "c": 63,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti with Meat Sauce, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 480,
+   "p": 19,
+   "c": 64,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti & Meatballs with Meat Sauce, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 800,
+   "p": 35,
+   "c": 69,
+   "f": 43,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti & Meatballs with Marinara, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 690,
+   "p": 27,
+   "c": 67,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti with Meat Sauce & Italian Sausage, lunch portion",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 720,
+   "p": 33,
+   "c": 65,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Parmigiana Sandwich (with fries)",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 960,
+   "p": 40,
+   "c": 92,
+   "f": 49,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Parmigiana Sandwich (with fries)",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 840,
+   "p": 45,
+   "c": 78,
+   "f": 40,
+   "tags": "m"
+  },
+  {
+   "name": "Eggplant Parmigiana Sandwich (with fries)",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 980,
+   "p": 25,
+   "c": 106,
+   "f": 52,
+   "tags": "m"
+  },
+  {
+   "name": "Italian Grilled Chicken Sandwich (with fries)",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 860,
+   "p": 45,
+   "c": 77,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Alfredo Flatbread",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 920,
+   "p": 55,
+   "c": 55,
+   "f": 55,
+   "tags": "m"
+  },
+  {
+   "name": "Five Cheese Flatbread",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 510,
+   "p": 23,
+   "c": 53,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Pepperoni Flatbread",
+   "cat": "Lunch",
+   "serving": null,
+   "kcal": 560,
+   "p": 26,
+   "c": 53,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Lombardy",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1520,
+   "p": 69,
+   "c": 78,
+   "f": 103,
+   "tags": "m",
+   "note": "Limited time item."
+  },
+  {
+   "name": "Braised Beef Tortelloni",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1300,
+   "p": 67,
+   "c": 98,
+   "f": 70,
+   "tags": "m",
+   "note": "Limited time item."
+  },
+  {
+   "name": "Calabrian Steak & Shrimp Bucatini",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1220,
+   "p": 78,
+   "c": 82,
+   "f": 65,
+   "tags": "m"
+  },
+  {
+   "name": "Calabrian Steak Bucatini",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1130,
+   "p": 59,
+   "c": 81,
+   "f": 65,
+   "tags": "m"
+  },
+  {
+   "name": "Calabrian Shrimp Bucatini",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1040,
+   "p": 51,
+   "c": 81,
+   "f": 58,
+   "tags": "m"
+  },
+  {
+   "name": "Cheese Ravioli with Marinara Sauce",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 750,
+   "p": 41,
+   "c": 63,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Cheese Ravioli with Meat Sauce",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 860,
+   "p": 50,
+   "c": 65,
+   "f": 46,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken & Shrimp Carbonara",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1370,
+   "p": 64,
+   "c": 75,
+   "f": 91,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Alfredo (with crispy chicken fritta)",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1710,
+   "p": 67,
+   "c": 106,
+   "f": 113,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Alfredo (with grilled chicken)",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1480,
+   "p": 79,
+   "c": 79,
+   "f": 95,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Parmigiana",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1020,
+   "p": 64,
+   "c": 80,
+   "f": 51,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Scampi",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1050,
+   "p": 49,
+   "c": 106,
+   "f": 45,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Tortelloni Alfredo",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1980,
+   "p": 112,
+   "c": 95,
+   "f": 131,
+   "tags": "m"
+  },
+  {
+   "name": "Eggplant Parmigiana",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1070,
+   "p": 35,
+   "c": 108,
+   "f": 58,
+   "tags": "m"
+  },
+  {
+   "name": "Fettuccine Alfredo",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1220,
+   "p": 27,
+   "c": 78,
+   "f": 89,
+   "tags": "m"
+  },
+  {
+   "name": "Five Cheese Ziti al Forno",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1170,
+   "p": 46,
+   "c": 98,
+   "f": 69,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Margherita",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 650,
+   "p": 65,
+   "c": 15,
+   "f": 39,
+   "tags": "m"
+  },
+  {
+   "name": "Herb-Grilled Salmon",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 610,
+   "p": 45,
+   "c": 9,
+   "f": 45,
+   "tags": "m"
+  },
+  {
+   "name": "Herb-Grilled Salmon Coho (Regional)",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 510,
+   "p": 50,
+   "c": 9,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Lasagna Classico",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 940,
+   "p": 54,
+   "c": 61,
+   "f": 55,
+   "tags": "m"
+  },
+  {
+   "name": "Ravioli Carbonara",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1390,
+   "p": 53,
+   "c": 63,
+   "f": 104,
+   "tags": "m"
+  },
+  {
+   "name": "Seafood Alfredo",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1370,
+   "p": 53,
+   "c": 81,
+   "f": 93,
+   "tags": "m"
+  },
+  {
+   "name": "Shrimp Alfredo",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1390,
+   "p": 60,
+   "c": 79,
+   "f": 93,
+   "tags": "m"
+  },
+  {
+   "name": "Shrimp Carbonara",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1200,
+   "p": 58,
+   "c": 63,
+   "f": 81,
+   "tags": "m"
+  },
+  {
+   "name": "Shrimp Scampi",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 490,
+   "p": 29,
+   "c": 52,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti with Marinara",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 490,
+   "p": 15,
+   "c": 83,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti with Meat Sauce",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 640,
+   "p": 26,
+   "c": 85,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti with Meat Sauce & Meatballs (3)",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1120,
+   "p": 49,
+   "c": 92,
+   "f": 62,
+   "tags": "m"
+  },
+  {
+   "name": "Spaghetti with Meat Sauce & Sausage (2)",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1110,
+   "p": 52,
+   "c": 87,
+   "f": 62,
+   "tags": "m"
+  },
+  {
+   "name": "Steak Gorgonzola Alfredo",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1580,
+   "p": 74,
+   "c": 85,
+   "f": 105,
+   "tags": "m"
+  },
+  {
+   "name": "Stuffed Chicken Marsala",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1170,
+   "p": 70,
+   "c": 94,
+   "f": 58,
+   "tags": "m"
+  },
+  {
+   "name": "Tour of Italy",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 1550,
+   "p": 72,
+   "c": 99,
+   "f": 97,
+   "tags": "m"
+  },
+  {
+   "name": "6 oz. Sirloin",
+   "cat": "Dinner Entrees",
+   "serving": null,
+   "kcal": 980,
+   "p": 57,
+   "c": 49,
+   "f": 62,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken (side)",
+   "cat": "Sides",
+   "serving": null,
+   "kcal": 130,
+   "p": 26,
+   "c": null,
+   "f": 2.5,
+   "tags": "s",
+   "note": "Published as less than 1 g for: c."
+  },
+  {
+   "name": "Italian Sausage (2) (side)",
+   "cat": "Sides",
+   "serving": null,
+   "kcal": 510,
+   "p": 27,
+   "c": 6,
+   "f": 42,
+   "tags": "s"
+  },
+  {
+   "name": "Mashed Potatoes (side)",
+   "cat": "Sides",
+   "serving": null,
+   "kcal": 200,
+   "p": 4,
+   "c": 27,
+   "f": 8,
+   "tags": "s"
+  },
+  {
+   "name": "Meatballs (3) (side)",
+   "cat": "Sides",
+   "serving": null,
+   "kcal": 520,
+   "p": 24,
+   "c": 11,
+   "f": 42,
+   "tags": "s"
+  },
+  {
+   "name": "Parmesan Garlic Broccoli (side)",
+   "cat": "Sides",
+   "serving": null,
+   "kcal": 150,
+   "p": 5,
+   "c": 8,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Apple Breadstick Pudding",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 510,
+   "p": 9,
+   "c": 81,
+   "f": 16,
+   "tags": "t",
+   "note": "Limited time item."
+  },
+  {
+   "name": "Black Tie Mousse Cake",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 750,
+   "p": 9,
+   "c": 76,
+   "f": 50,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Lasagna",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 980,
+   "p": 13,
+   "c": 116,
+   "f": 58,
+   "tags": "t"
+  },
+  {
+   "name": "Sicilian Cheesecake with Strawberry Topping",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 730,
+   "p": 12,
+   "c": 78,
+   "f": 42,
+   "tags": "t"
+  },
+  {
+   "name": "Strawberry Cream Cake",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 540,
+   "p": 9,
+   "c": 69,
+   "f": 26,
+   "tags": "t"
+  },
+  {
+   "name": "Tiramisu",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 470,
+   "p": 6,
+   "c": 54,
+   "f": 27,
+   "tags": "t"
+  },
+  {
+   "name": "Warm Italian Doughnuts",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 810,
+   "p": 20,
+   "c": 119,
+   "f": 28,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate sauce (dessert add-on)",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 220,
+   "p": 2,
+   "c": 48,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "Raspberry sauce (dessert add-on)",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 210,
+   "p": 0,
+   "c": 51,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Mint candy (1 ea.)",
+   "cat": "Desserts",
+   "serving": null,
+   "kcal": 25,
+   "p": 0,
+   "c": 3,
+   "f": 1.5,
+   "tags": "t"
+  },
+  {
+   "name": "Coffee",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tea",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": null,
+   "f": 0,
+   "tags": "d",
+   "note": "Published as less than 1 g for: c."
+  },
+  {
+   "name": "Cappuccino",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 150,
+   "p": 9,
+   "c": 13,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Coffee - Caramel",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 250,
+   "p": 7,
+   "c": 40,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Coffee - Traditional",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 210,
+   "p": 7,
+   "c": 29,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Coffee - Vanilla",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 240,
+   "p": 7,
+   "c": 38,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Lavazza Espresso",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 60,
+   "p": 5,
+   "c": 6,
+   "f": 1.5,
+   "tags": "d"
+  },
+  {
+   "name": "NAB Half Tea + Half Lemonade",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 80,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Tea, Bellini Peach-Raspberry",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 80,
+   "p": 0,
+   "c": 18,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Tea, Mango-Passion Fruit",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 100,
+   "p": 0,
+   "c": 26,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Italian Bottled Water",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lemonade, Classic",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 170,
+   "p": 0,
+   "c": 43,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lemonade, Raspberry",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 160,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Limonata, Sweet Pear",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 240,
+   "p": 0,
+   "c": 60,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Limonata, Strawberry-Passion Fruit",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 180,
+   "p": 0,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coke",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Coke Zero",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Coke",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr. Pepper",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 150,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Minute Maid Lemonade",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 170,
+   "p": 0,
+   "c": 43,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sprite",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 140,
+   "p": 0,
+   "c": 38,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Juice, Apple",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 210,
+   "p": 0,
+   "c": 53,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Juice, Cranberry",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 230,
+   "p": 0,
+   "c": 56,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Juice, Grapefruit",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 190,
+   "p": 4,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Juice, Orange",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 230,
+   "p": 4,
+   "c": 51,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Juice, Pineapple",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 250,
+   "p": 2,
+   "c": 60,
+   "f": 0.5,
+   "tags": "d"
+  },
+  {
+   "name": "Juice, Tomato",
+   "cat": "Non-Alcoholic Drinks",
+   "serving": null,
+   "kcal": 90,
+   "p": 4,
+   "c": 19,
+   "f": 0,
+   "tags": "d"
+  }
+ ],
+ "builder": {
+  "name": "Create your own pasta",
+  "steps": [
+   {
+    "name": "Pasta",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Angel Hair",
+      "serving": null,
+      "kcal": 350,
+      "p": 12,
+      "c": 67,
+      "f": 2.5
+     },
+     {
+      "name": "Bucatini",
+      "serving": null,
+      "kcal": 410,
+      "p": 15,
+      "c": 81,
+      "f": 3
+     },
+     {
+      "name": "Gluten-Free Rotini",
+      "serving": null,
+      "kcal": 380,
+      "p": 9,
+      "c": 77,
+      "f": 3.5
+     },
+     {
+      "name": "Rigatoni",
+      "serving": null,
+      "kcal": 440,
+      "p": 14,
+      "c": 83,
+      "f": 6
+     },
+     {
+      "name": "Spaghetti",
+      "serving": null,
+      "kcal": 340,
+      "p": 12,
+      "c": 67,
+      "f": 3.5
+     }
+    ]
+   },
+   {
+    "name": "Sauce",
+    "pick": "one",
+    "items": [
+     {
+      "name": "Creamy Mushroom Sauce",
+      "serving": null,
+      "kcal": 860,
+      "p": 10,
+      "c": 13,
+      "f": 87
+     },
+     {
+      "name": "Five Cheese Marinara",
+      "serving": null,
+      "kcal": 400,
+      "p": 11,
+      "c": 17,
+      "f": 33
+     },
+     {
+      "name": "Marinara",
+      "serving": null,
+      "kcal": 150,
+      "p": 4,
+      "c": 17,
+      "f": 9
+     },
+     {
+      "name": "Meat Sauce",
+      "serving": null,
+      "kcal": 300,
+      "p": 14,
+      "c": 19,
+      "f": 19
+     }
+    ]
+   },
+   {
+    "name": "Toppings",
+    "pick": "many",
+    "items": [
+     {
+      "name": "Crispy Chicken Fritta",
+      "serving": null,
+      "kcal": 240,
+      "p": 20,
+      "c": 14,
+      "f": 12
+     },
+     {
+      "name": "Grilled Chicken",
+      "serving": null,
+      "kcal": 130,
+      "p": 26,
+      "c": null,
+      "f": 2.5,
+      "note": "Published as less than 1 g for: c."
+     },
+     {
+      "name": "Italian Sausage (2 Links)",
+      "serving": null,
+      "kcal": 470,
+      "p": 27,
+      "c": 2,
+      "f": 39
+     },
+     {
+      "name": "Meatballs (3)",
+      "serving": null,
+      "kcal": 480,
+      "p": 23,
+      "c": 7,
+      "f": 40
+     },
+     {
+      "name": "Sauteed Shrimp",
+      "serving": null,
+      "kcal": 170,
+      "p": 33,
+      "c": 1,
+      "f": 3.5
+     },
+     {
+      "name": "Broccoli",
+      "serving": null,
+      "kcal": 150,
+      "p": 4,
+      "c": 8,
+      "f": 13
+     }
+    ]
+   }
+  ]
+ }
+}

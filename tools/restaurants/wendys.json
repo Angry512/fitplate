@@ -1,0 +1,1154 @@
+{
+ "id": "wendys",
+ "name": "Wendy's",
+ "market": "US",
+ "source": {
+  "url": "https://order.wendys.com/us/en/national/menu",
+  "title": "Categories | Wendy's Menu (item nutrition panels)",
+  "published": null,
+  "checked": "2026-12-18"
+ },
+ "notes": "Values from the nutrition panels on Wendy's official US online menu (order.wendys.com, linked from wendys.com/nutrition-allergens); default size only for sized items, salads exclude dressing, standard ice fill for drinks.",
+ "items": [
+  {
+   "name": "Dave's Single",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 560,
+   "p": 31,
+   "c": 37,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Dave's Double",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 810,
+   "p": 50,
+   "c": 37,
+   "f": 52,
+   "tags": "m"
+  },
+  {
+   "name": "Dave's Triple",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 1100,
+   "p": 72,
+   "c": 38,
+   "f": 74,
+   "tags": "m"
+  },
+  {
+   "name": "Baconator",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 890,
+   "p": 59,
+   "c": 36,
+   "f": 58,
+   "tags": "m"
+  },
+  {
+   "name": "Son of Baconator",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 590,
+   "p": 34,
+   "c": 35,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Big Bacon Classic",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 600,
+   "p": 35,
+   "c": 36,
+   "f": 37,
+   "tags": "m"
+  },
+  {
+   "name": "Big Bacon Classic Double",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 850,
+   "p": 55,
+   "c": 36,
+   "f": 55,
+   "tags": "m"
+  },
+  {
+   "name": "Big Bacon Classic Triple",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 1140,
+   "p": 77,
+   "c": 36,
+   "f": 77,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Double Stack",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 420,
+   "p": 26,
+   "c": 25,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Jr. Bacon Cheeseburger",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 350,
+   "p": 18,
+   "c": 24,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Jr. Cheeseburger Deluxe",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 270,
+   "p": 15,
+   "c": 24,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Jr. Cheeseburger",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 270,
+   "p": 14,
+   "c": 24,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Double Stack",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 380,
+   "p": 23,
+   "c": 25,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Jr. Hamburger",
+   "cat": "Hamburgers",
+   "serving": "1 sandwich",
+   "kcal": 230,
+   "p": 12,
+   "c": 24,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Nuggs Party Pack",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "1 item",
+   "kcal": 2340,
+   "p": 128,
+   "c": 112,
+   "f": 153,
+   "tags": "m"
+  },
+  {
+   "name": "10 PC. Spicy Chicken Nuggets",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "10 pieces",
+   "kcal": 470,
+   "p": 26,
+   "c": 22,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "6 PC. Spicy Chicken Nuggets",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "6 pieces",
+   "kcal": 280,
+   "p": 15,
+   "c": 13,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "4 PC. Spicy Chicken Nuggets",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "4 pieces",
+   "kcal": 190,
+   "p": 10,
+   "c": 9,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Chicken Sandwich",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "1 sandwich",
+   "kcal": 550,
+   "p": 28,
+   "c": 55,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Chicken Sandwich",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "1 sandwich",
+   "kcal": 560,
+   "p": 28,
+   "c": 55,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Ranch Wrap",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "1 item",
+   "kcal": 410,
+   "p": 27,
+   "c": 40,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Asiago Ranch Club Sandwich, Classic",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "1 sandwich",
+   "kcal": 670,
+   "p": 37,
+   "c": 55,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Asiago Ranch Club Sandwich, Spicy",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "1 sandwich",
+   "kcal": 680,
+   "p": 36,
+   "c": 56,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Chicken BLT",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "1 sandwich",
+   "kcal": 420,
+   "p": 20,
+   "c": 34,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Chicken Sandwich",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "1 sandwich",
+   "kcal": 340,
+   "p": 15,
+   "c": 32,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "10 PC. Chicken Nuggets",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "10 pieces",
+   "kcal": 430,
+   "p": 23,
+   "c": 22,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "6 PC. Chicken Nuggets",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "6 pieces",
+   "kcal": 260,
+   "p": 14,
+   "c": 13,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "4 PC. Chicken Nuggets",
+   "cat": "Chicken, Nuggets & More",
+   "serving": "4 pieces",
+   "kcal": 170,
+   "p": 9,
+   "c": 9,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "3 PC. Tenders",
+   "cat": "Tenders",
+   "serving": "3 pieces",
+   "kcal": 420,
+   "p": 33,
+   "c": 22,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "4 PC. Tenders",
+   "cat": "Tenders",
+   "serving": "4 pieces",
+   "kcal": 560,
+   "p": 44,
+   "c": 29,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Small Natural-Cut Fries",
+   "cat": "Fries & Sides",
+   "serving": "Small",
+   "kcal": 260,
+   "p": 4,
+   "c": 35,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Baconator Fries",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 450,
+   "p": 14,
+   "c": 42,
+   "f": 25,
+   "tags": "s"
+  },
+  {
+   "name": "Chili Cheese Fries",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 510,
+   "p": 18,
+   "c": 49,
+   "f": 27,
+   "tags": "s"
+  },
+  {
+   "name": "Cheese Fries",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 470,
+   "p": 12,
+   "c": 44,
+   "f": 27,
+   "tags": "s"
+  },
+  {
+   "name": "Small Chili",
+   "cat": "Fries & Sides",
+   "serving": "Small",
+   "kcal": 280,
+   "p": 19,
+   "c": 24,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Sour Cream and Chive Baked Potato",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 300,
+   "p": 8,
+   "c": 63,
+   "f": 2.5,
+   "tags": "s"
+  },
+  {
+   "name": "Plain Baked Potato",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 270,
+   "p": 7,
+   "c": 61,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Bacon Cheese Baked Potato",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 420,
+   "p": 17,
+   "c": 64,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Chili & Cheese Baked Potato",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 490,
+   "p": 21,
+   "c": 70,
+   "f": 14,
+   "tags": "s"
+  },
+  {
+   "name": "Cheese Baked Potato",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 440,
+   "p": 15,
+   "c": 65,
+   "f": 14,
+   "tags": "s"
+  },
+  {
+   "name": "Apple Bites",
+   "cat": "Fries & Sides",
+   "serving": "1 order",
+   "kcal": 35,
+   "p": 0,
+   "c": 8,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Parmesan Caesar Salad",
+   "cat": "Fresh-Made Salads",
+   "serving": "1 salad, without dressing",
+   "kcal": 270,
+   "p": 31,
+   "c": 12,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Cobb Salad",
+   "cat": "Fresh-Made Salads",
+   "serving": "1 salad, without dressing",
+   "kcal": 410,
+   "p": 37,
+   "c": 16,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Apple Pecan Salad",
+   "cat": "Fresh-Made Salads",
+   "serving": "1 salad, without dressing",
+   "kcal": 420,
+   "p": 30,
+   "c": 27,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Taco Salad",
+   "cat": "Fresh-Made Salads",
+   "serving": "1 salad, without dressing",
+   "kcal": 470,
+   "p": 27,
+   "c": 36,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Medium Regular Hot Coffee",
+   "cat": "Coffee",
+   "serving": "Medium",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Cold Brew",
+   "cat": "Coffee",
+   "serving": "Small",
+   "kcal": 20,
+   "p": 1,
+   "c": 4,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Vanilla Cold Brew with Cream",
+   "cat": "Coffee",
+   "serving": "Small",
+   "kcal": 120,
+   "p": 1,
+   "c": 17,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Small Caramel Cold Brew with Cream",
+   "cat": "Coffee",
+   "serving": "Small",
+   "kcal": 120,
+   "p": 1,
+   "c": 18,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Small Chocolate Cold Brew with Cream",
+   "cat": "Coffee",
+   "serving": "Small",
+   "kcal": 120,
+   "p": 1,
+   "c": 19,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Small Cold Brew with Cream and Sugar",
+   "cat": "Coffee",
+   "serving": "Small",
+   "kcal": 110,
+   "p": 1,
+   "c": 18,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Small Watermelon Lemonade",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 220,
+   "p": 0,
+   "c": 57,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Pineapple Mango Lemonade",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 230,
+   "p": 0,
+   "c": 58,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small All-Natural Lemonade",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 190,
+   "p": 0,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Strawberry Lemonade",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 230,
+   "p": 0,
+   "c": 60,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sprite Watermelon",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 170,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Watermelon Sparkling Energy",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 190,
+   "p": 0,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Pineapple Citrus Sparkling Energy",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 160,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Coca-Cola",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 180,
+   "p": 0,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Coca-Cola Zero Sugar",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Diet Coke",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sprite",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 160,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Dr Pepper",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 170,
+   "p": 0,
+   "c": 47,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Diet Dr. Pepper",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Barq's Root Beer",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 180,
+   "p": 0,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Fanta Orange",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 180,
+   "p": 0,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Minute Maid Light Lemonade",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 10,
+   "p": 0,
+   "c": 2,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Hi-C Flashin' Fruit Punch",
+   "cat": "Beverages",
+   "serving": "Small",
+   "kcal": 200,
+   "p": 0,
+   "c": 51,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pure Life Bottled Water",
+   "cat": "Beverages",
+   "serving": "1 bottle",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Milk",
+   "cat": "Beverages",
+   "serving": "1 drink",
+   "kcal": 90,
+   "p": 7,
+   "c": 10,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "Chocolate Milk",
+   "cat": "Beverages",
+   "serving": "1 drink",
+   "kcal": 140,
+   "p": 7,
+   "c": 23,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Honest Kids Fruit Punch",
+   "cat": "Beverages",
+   "serving": "1 drink",
+   "kcal": 35,
+   "p": 0,
+   "c": 8,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Simply Orange Juice",
+   "cat": "Beverages",
+   "serving": "1 drink",
+   "kcal": 160,
+   "p": 3,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Classic Chocolate Frosty",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 310,
+   "p": 9,
+   "c": 49,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "Small Vanilla Frosty",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 310,
+   "p": 9,
+   "c": 49,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "Small Peppermint Brownie Frosty Fusion, Vanilla",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 500,
+   "p": 9,
+   "c": 69,
+   "f": 22,
+   "tags": "t"
+  },
+  {
+   "name": "Small Peppermint Brownie Frosty Fusion, Chocolate",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 500,
+   "p": 9,
+   "c": 69,
+   "f": 22,
+   "tags": "t"
+  },
+  {
+   "name": "Small Cookie Dough Frosty Fusion, Vanilla",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 540,
+   "p": 10,
+   "c": 73,
+   "f": 24,
+   "tags": "t"
+  },
+  {
+   "name": "Small Cookie Dough Frosty Fusion, Chocolate",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 540,
+   "p": 10,
+   "c": 72,
+   "f": 25,
+   "tags": "t"
+  },
+  {
+   "name": "Small OREO Brownie Vanilla Frosty Fusion",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 500,
+   "p": 10,
+   "c": 66,
+   "f": 23,
+   "tags": "t"
+  },
+  {
+   "name": "Small Caramel Crunch Vanilla Frosty Fusion",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 410,
+   "p": 9,
+   "c": 73,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Small Peppermint Frosty Swirl, Vanilla",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 450,
+   "p": 8,
+   "c": 60,
+   "f": 20,
+   "tags": "t"
+  },
+  {
+   "name": "Small Peppermint Frosty Swirl, Chocolate",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 450,
+   "p": 8,
+   "c": 60,
+   "f": 20,
+   "tags": "t"
+  },
+  {
+   "name": "Small Brownie Batter Vanilla Frosty Swirl",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 480,
+   "p": 9,
+   "c": 60,
+   "f": 24,
+   "tags": "t"
+  },
+  {
+   "name": "Small Strawberry Vanilla Frosty Swirl",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 350,
+   "p": 8,
+   "c": 63,
+   "f": 8,
+   "tags": "t"
+  },
+  {
+   "name": "Small Caramel Vanilla Frosty Swirl",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 370,
+   "p": 9,
+   "c": 63,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "Small OREO Brownie Chocolate Frosty Fusion",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 500,
+   "p": 10,
+   "c": 65,
+   "f": 23,
+   "tags": "t"
+  },
+  {
+   "name": "Small Caramel Crunch Chocolate Frosty Fusion",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 410,
+   "p": 9,
+   "c": 73,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Small Brownie Batter Chocolate Frosty Swirl",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 480,
+   "p": 9,
+   "c": 59,
+   "f": 24,
+   "tags": "t"
+  },
+  {
+   "name": "Small Strawberry Chocolate Frosty Swirl",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 350,
+   "p": 8,
+   "c": 62,
+   "f": 8,
+   "tags": "t"
+  },
+  {
+   "name": "Small Caramel Chocolate Frosty Swirl",
+   "cat": "Frosty",
+   "serving": "Small",
+   "kcal": 370,
+   "p": 9,
+   "c": 63,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Cinnabon Pull-Apart",
+   "cat": "Bakery",
+   "serving": "1 item",
+   "kcal": 550,
+   "p": 8,
+   "c": 70,
+   "f": 26,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Chunk Cookie",
+   "cat": "Bakery",
+   "serving": "1 item",
+   "kcal": 330,
+   "p": 3,
+   "c": 43,
+   "f": 16,
+   "tags": "t"
+  },
+  {
+   "name": "Sugar Cookie",
+   "cat": "Bakery",
+   "serving": "1 item",
+   "kcal": 330,
+   "p": 3,
+   "c": 44,
+   "f": 16,
+   "tags": "t"
+  },
+  {
+   "name": "Maple Bacon Chicken Croissant",
+   "cat": "Breakfast",
+   "serving": "1 sandwich",
+   "kcal": 540,
+   "p": 19,
+   "c": 48,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg & Swiss Croissant",
+   "cat": "Breakfast",
+   "serving": "1 sandwich",
+   "kcal": 590,
+   "p": 21,
+   "c": 35,
+   "f": 40,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Swiss Croissant",
+   "cat": "Breakfast",
+   "serving": "1 sandwich",
+   "kcal": 420,
+   "p": 18,
+   "c": 34,
+   "f": 23,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 590,
+   "p": 21,
+   "c": 35,
+   "f": 41,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 420,
+   "p": 17,
+   "c": 34,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 370,
+   "p": 13,
+   "c": 34,
+   "f": 21,
+   "tags": "b"
+  },
+  {
+   "name": "Honey Buddy Chicken Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 490,
+   "p": 14,
+   "c": 48,
+   "f": 27,
+   "tags": "b"
+  },
+  {
+   "name": "Honey Butter Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 330,
+   "p": 5,
+   "c": 39,
+   "f": 17,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage Gravy & Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 410,
+   "p": 7,
+   "c": 45,
+   "f": 23,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 470,
+   "p": 12,
+   "c": 34,
+   "f": 31,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Baconator",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 630,
+   "p": 30,
+   "c": 36,
+   "f": 42,
+   "tags": "b"
+  },
+  {
+   "name": "Homestyle French Toast Sticks, 4 PC",
+   "cat": "Breakfast",
+   "serving": "4 pieces",
+   "kcal": 460,
+   "p": 10,
+   "c": 63,
+   "f": 18,
+   "tags": "b"
+  },
+  {
+   "name": "Homestyle French Toast Sticks, 6 PC",
+   "cat": "Breakfast",
+   "serving": "6 pieces",
+   "kcal": 630,
+   "p": 16,
+   "c": 79,
+   "f": 27,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Burrito, Bacon",
+   "cat": "Breakfast",
+   "serving": "1 burrito",
+   "kcal": 700,
+   "p": 32,
+   "c": 55,
+   "f": 39,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Burrito, Sausage",
+   "cat": "Breakfast",
+   "serving": "1 burrito",
+   "kcal": 820,
+   "p": 31,
+   "c": 55,
+   "f": 53,
+   "tags": "b"
+  },
+  {
+   "name": "Small Seasoned Potatoes",
+   "cat": "Breakfast",
+   "serving": "Small",
+   "kcal": 280,
+   "p": 3,
+   "c": 39,
+   "f": 13,
+   "tags": "b"
+  },
+  {
+   "name": "Parmesan Caesar Salad Dressing",
+   "cat": "Dressings",
+   "serving": "1 packet",
+   "kcal": 240,
+   "p": 2,
+   "c": 2,
+   "f": 25,
+   "tags": "x"
+  },
+  {
+   "name": "Cobb Salad Dressing",
+   "cat": "Dressings",
+   "serving": "1 packet",
+   "kcal": 250,
+   "p": 1,
+   "c": 2,
+   "f": 26,
+   "tags": "x"
+  },
+  {
+   "name": "Apple Pecan Salad Dressing",
+   "cat": "Dressings",
+   "serving": "1 packet",
+   "kcal": 90,
+   "p": 0,
+   "c": 16,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "Taco Salad Dressing",
+   "cat": "Dressings",
+   "serving": "1 packet",
+   "kcal": 150,
+   "p": 1,
+   "c": 3,
+   "f": 15,
+   "tags": "x"
+  }
+ ]
+}

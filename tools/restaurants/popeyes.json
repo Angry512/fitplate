@@ -1,0 +1,684 @@
+{
+ "id": "popeyes",
+ "name": "Popeyes",
+ "market": "US",
+ "source": {
+  "url": "https://plk-use1-prod.sites.rbictg.com/nutrition/PLK_Nutrition.pdf",
+  "title": "Popeyes USA Nutrition Guide",
+  "published": "November 2026",
+  "checked": "2026-12-18"
+ },
+ "notes": "Values from the Popeyes USA Nutrition Guide PDF linked at popeyes.com/nutritional-information; standard formulations and portions, kids meal entries omitted.",
+ "items": [
+  {
+   "name": "Signature Chicken Wing",
+   "cat": "Signature Chicken",
+   "serving": "1 piece",
+   "kcal": 220,
+   "p": 14,
+   "c": 11,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Signature Chicken Leg",
+   "cat": "Signature Chicken",
+   "serving": "1 piece",
+   "kcal": 200,
+   "p": 15,
+   "c": 9,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Signature Chicken Thigh",
+   "cat": "Signature Chicken",
+   "serving": "1 piece",
+   "kcal": 490,
+   "p": 25,
+   "c": 18,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Signature Chicken Breast",
+   "cat": "Signature Chicken",
+   "serving": "1 piece",
+   "kcal": 620,
+   "p": 52,
+   "c": 17,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Tenders, Classic or Spicy (3 pieces)",
+   "cat": "Tenders",
+   "serving": "3 pieces",
+   "kcal": 390,
+   "p": 35,
+   "c": 25,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Tenders, Classic or Spicy (5 pieces)",
+   "cat": "Tenders",
+   "serving": "5 pieces",
+   "kcal": 650,
+   "p": 58,
+   "c": 41,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Blackened Tenders (3 pieces)",
+   "cat": "Tenders",
+   "serving": "3 pieces",
+   "kcal": 170,
+   "p": 28,
+   "c": 2,
+   "f": 6,
+   "tags": "m"
+  },
+  {
+   "name": "Blackened Tenders (5 pieces)",
+   "cat": "Tenders",
+   "serving": "5 pieces",
+   "kcal": 280,
+   "p": 47,
+   "c": 4,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Bone-In Wings (6 pieces)",
+   "cat": "Wings",
+   "serving": "6 pieces",
+   "kcal": 640,
+   "p": 35,
+   "c": 40,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Ghost Pepper Bone-In Wings (6 pieces)",
+   "cat": "Wings",
+   "serving": "6 pieces",
+   "kcal": 650,
+   "p": 35,
+   "c": 42,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Honey BBQ Bone-In Wings (6 pieces)",
+   "cat": "Wings",
+   "serving": "6 pieces",
+   "kcal": 850,
+   "p": 36,
+   "c": 90,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Sweet & Spicy Bone-In Wings (6 pieces)",
+   "cat": "Wings",
+   "serving": "6 pieces",
+   "kcal": 870,
+   "p": 36,
+   "c": 96,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Butterfly Shrimp (8 pieces)",
+   "cat": "Seafood",
+   "serving": "8 pieces",
+   "kcal": 360,
+   "p": 14,
+   "c": 30,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 item",
+   "kcal": 700,
+   "p": 28,
+   "c": 50,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 item",
+   "kcal": 700,
+   "p": 28,
+   "c": 50,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Honey Chicken Biscuit",
+   "cat": "Sandwiches",
+   "serving": "1 item",
+   "kcal": 730,
+   "p": 23,
+   "c": 67,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Tender Wrap",
+   "cat": "Wraps",
+   "serving": "1 item",
+   "kcal": 480,
+   "p": 19,
+   "c": 31,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Tender Wrap",
+   "cat": "Wraps",
+   "serving": "1 item",
+   "kcal": 480,
+   "p": 19,
+   "c": 32,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Classic Tender Blackened Ranch Wrap",
+   "cat": "Wraps",
+   "serving": "1 item",
+   "kcal": 430,
+   "p": 19,
+   "c": 32,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Biscuit",
+   "cat": "Signature Sides",
+   "serving": "1 item",
+   "kcal": 230,
+   "p": 3,
+   "c": 24,
+   "f": 14,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Cajun Fries",
+   "cat": "Signature Sides",
+   "serving": "Regular",
+   "kcal": 270,
+   "p": 3,
+   "c": 31,
+   "f": 15,
+   "tags": "s"
+  },
+  {
+   "name": "Large Cajun Fries",
+   "cat": "Signature Sides",
+   "serving": "Large",
+   "kcal": 740,
+   "p": 9,
+   "c": 86,
+   "f": 41,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Homestyle Mac & Cheese",
+   "cat": "Signature Sides",
+   "serving": "Regular",
+   "kcal": 280,
+   "p": 11,
+   "c": 16,
+   "f": 20,
+   "tags": "s"
+  },
+  {
+   "name": "Large Homestyle Mac & Cheese",
+   "cat": "Signature Sides",
+   "serving": "Large",
+   "kcal": 850,
+   "p": 33,
+   "c": 48,
+   "f": 63,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Mashed Potatoes with Cajun Gravy",
+   "cat": "Signature Sides",
+   "serving": "Regular",
+   "kcal": 110,
+   "p": 3,
+   "c": 13,
+   "f": 6,
+   "tags": "s"
+  },
+  {
+   "name": "Large Mashed Potatoes with Cajun Gravy",
+   "cat": "Signature Sides",
+   "serving": "Large",
+   "kcal": 310,
+   "p": 7,
+   "c": 39,
+   "f": 14,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Red Beans & Rice",
+   "cat": "Signature Sides",
+   "serving": "Regular",
+   "kcal": 260,
+   "p": 7,
+   "c": 29,
+   "f": 16,
+   "tags": "s"
+  },
+  {
+   "name": "Large Red Beans & Rice",
+   "cat": "Signature Sides",
+   "serving": "Large",
+   "kcal": 640,
+   "p": 18,
+   "c": 73,
+   "f": 40,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Coleslaw",
+   "cat": "Signature Sides",
+   "serving": "Regular",
+   "kcal": 160,
+   "p": 1,
+   "c": 12,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Large Coleslaw",
+   "cat": "Signature Sides",
+   "serving": "Large",
+   "kcal": 480,
+   "p": 3,
+   "c": 37,
+   "f": 37,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Cajun Rice",
+   "cat": "Signature Sides",
+   "serving": "Regular",
+   "kcal": 230,
+   "p": 9,
+   "c": 27,
+   "f": 10,
+   "tags": "s"
+  },
+  {
+   "name": "Large Cajun Rice",
+   "cat": "Signature Sides",
+   "serving": "Large",
+   "kcal": 780,
+   "p": 31,
+   "c": 107,
+   "f": 26,
+   "tags": "s"
+  },
+  {
+   "name": "Regular Cajun Gravy",
+   "cat": "Signature Sides",
+   "serving": "Regular",
+   "kcal": 160,
+   "p": 10,
+   "c": 2,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Jalapeño",
+   "cat": "Signature Sides",
+   "serving": "1 portion",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Bayou Buffalo Sauce",
+   "cat": "Signature Dipping Sauces",
+   "serving": "1 sauce",
+   "kcal": 50,
+   "p": 0,
+   "c": 2,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "BoldBQ Sauce",
+   "cat": "Signature Dipping Sauces",
+   "serving": "1 sauce",
+   "kcal": 60,
+   "p": 0,
+   "c": 14,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Blackened Ranch Sauce",
+   "cat": "Signature Dipping Sauces",
+   "serving": "1 sauce",
+   "kcal": 110,
+   "p": 0,
+   "c": 2,
+   "f": 11,
+   "tags": "x"
+  },
+  {
+   "name": "Buttermilk Ranch Sauce",
+   "cat": "Signature Dipping Sauces",
+   "serving": "1 sauce",
+   "kcal": 130,
+   "p": 0,
+   "c": 2,
+   "f": 14,
+   "tags": "x"
+  },
+  {
+   "name": "Mardi Gras Mustard Sauce",
+   "cat": "Signature Dipping Sauces",
+   "serving": "1 sauce",
+   "kcal": 90,
+   "p": 1,
+   "c": 4,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "Sweet Heat Sauce",
+   "cat": "Signature Dipping Sauces",
+   "serving": "1 sauce",
+   "kcal": 70,
+   "p": 0,
+   "c": 19,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Wild Honey Mustard Sauce",
+   "cat": "Signature Dipping Sauces",
+   "serving": "1 sauce",
+   "kcal": 110,
+   "p": 0,
+   "c": 5,
+   "f": 11,
+   "tags": "x"
+  },
+  {
+   "name": "Cocktail Sauce",
+   "cat": "Signature Dipping Sauces",
+   "serving": "1 sauce",
+   "kcal": 35,
+   "p": 1,
+   "c": 9,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Chicken Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 490,
+   "p": 17,
+   "c": 47,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 540,
+   "p": 13,
+   "c": 41,
+   "f": 36,
+   "tags": "b"
+  },
+  {
+   "name": "Egg Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 510,
+   "p": 13,
+   "c": 41,
+   "f": 29,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Sausage Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 690,
+   "p": 20,
+   "c": 43,
+   "f": 45,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 400,
+   "p": 8,
+   "c": 37,
+   "f": 25,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage & Gravy Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 510,
+   "p": 10,
+   "c": 42,
+   "f": 33,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Rounds",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 360,
+   "p": 3,
+   "c": 41,
+   "f": 20,
+   "tags": "b"
+  },
+  {
+   "name": "Coffee",
+   "cat": "Breakfast",
+   "serving": "1 drink",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Orange Juice",
+   "cat": "Breakfast",
+   "serving": "1 drink",
+   "kcal": 140,
+   "p": 2,
+   "c": 33,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Coke",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 240,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Diet Coke",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Sprite",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 230,
+   "p": 0,
+   "c": 61,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Fanta Strawberry",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 260,
+   "p": 0,
+   "c": 72,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Fanta Orange",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 250,
+   "p": 0,
+   "c": 66,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Mountain Dew",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 280,
+   "p": 0,
+   "c": 73,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Pepsi",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 250,
+   "p": 0,
+   "c": 69,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Diet Pepsi",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Dr Pepper",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 240,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Minute Maid Lemonade",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 270,
+   "p": 0,
+   "c": 71,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Unsweetened Tea",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Sweet Tea",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 180,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Chilled Premium Lemonade",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 300,
+   "p": 0,
+   "c": 79,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Regular Frozen Premium Lemonade",
+   "cat": "Beverages",
+   "serving": "Regular",
+   "kcal": 430,
+   "p": 0,
+   "c": 111,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cinnamon Apple Pie",
+   "cat": "Desserts",
+   "serving": "1 item",
+   "kcal": 280,
+   "p": 3,
+   "c": 35,
+   "f": 14,
+   "tags": "t"
+  },
+  {
+   "name": "Strawberry & Cream Cheese Pie",
+   "cat": "Desserts",
+   "serving": "1 item",
+   "kcal": 300,
+   "p": 4,
+   "c": 34,
+   "f": 17,
+   "tags": "t"
+  }
+ ]
+}

@@ -1,0 +1,3334 @@
+{
+ "id": "panera",
+ "name": "Panera Bread",
+ "market": "US",
+ "source": {
+  "url": "https://www.panerabread.com/content/dam/panerabread/documents/c10-26-nutrition-guide.pdf",
+  "title": "Panera Bread Nutrition Guide",
+  "published": "Effective: 11/4/2026 Edition: 1",
+  "checked": "2026-12-18"
+ },
+ "notes": "Panera Bread US nutrition guide covering bagels, breads, breakfast, pastries, salads, bowls, sandwiches (half and whole), soups, sides, kids items, dressings and drinks as standard recipes; catering, group containers, drive-thru cup variants, bottled and canned drinks and syrup or sweetener add-ins are left out, and the guide notes menus vary by bakery-cafe.",
+ "items": [
+  {
+   "name": "Asiago Cheese Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 350,
+   "p": 14,
+   "c": 55,
+   "f": 9,
+   "tags": "b"
+  },
+  {
+   "name": "Asiago Everything Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 370,
+   "p": 15,
+   "c": 55,
+   "f": 9,
+   "tags": "b"
+  },
+  {
+   "name": "Blueberry Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 290,
+   "p": 10,
+   "c": 60,
+   "f": 1.5,
+   "tags": "b"
+  },
+  {
+   "name": "Chocolate Chip Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 330,
+   "p": 10,
+   "c": 65,
+   "f": 4.5,
+   "tags": "b"
+  },
+  {
+   "name": "Cinnamon Crunch Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 430,
+   "p": 13,
+   "c": 78,
+   "f": 7,
+   "tags": "b"
+  },
+  {
+   "name": "Cinnamon Swirl Raisin Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 300,
+   "p": 8,
+   "c": 65,
+   "f": 1.5,
+   "tags": "b"
+  },
+  {
+   "name": "Everything Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 300,
+   "p": 8,
+   "c": 61,
+   "f": 2.5,
+   "tags": "b"
+  },
+  {
+   "name": "Multigrain Bagel Flat",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 190,
+   "p": 6,
+   "c": 35,
+   "f": 2.5,
+   "tags": "b"
+  },
+  {
+   "name": "Plain Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 280,
+   "p": 7,
+   "c": 59,
+   "f": 1,
+   "tags": "b"
+  },
+  {
+   "name": "Sesame Bagel",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Bagel",
+   "kcal": 310,
+   "p": 8,
+   "c": 61,
+   "f": 3.5,
+   "tags": "b"
+  },
+  {
+   "name": "Honey Walnut Cream Cheese Spread - 1.5 oz",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Container",
+   "kcal": 130,
+   "p": 4,
+   "c": 9,
+   "f": 10,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Walnut Cream Cheese Spread - 8 oz",
+   "cat": "Bagels & Spreads",
+   "serving": "2 Tbsp",
+   "kcal": 90,
+   "p": 3,
+   "c": 6,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Plain Cream Cheese Spread - 1.5 oz",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Container",
+   "kcal": 110,
+   "p": 3,
+   "c": 3,
+   "f": 10,
+   "tags": "x"
+  },
+  {
+   "name": "Plain Cream Cheese Spread - 8 oz",
+   "cat": "Bagels & Spreads",
+   "serving": "2 Tbsp",
+   "kcal": 80,
+   "p": 2,
+   "c": 2,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Pecan Cream Cheese Spread - 1.5 oz",
+   "cat": "Bagels & Spreads",
+   "serving": "1 Container",
+   "kcal": 110,
+   "p": 3,
+   "c": 8,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Pecan Cream Cheese Spread - 8 oz",
+   "cat": "Bagels & Spreads",
+   "serving": "2 Tbsp",
+   "kcal": 80,
+   "p": 2,
+   "c": 6,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "Bread Portion - Croissant",
+   "cat": "Breads",
+   "serving": "1 Croissant",
+   "kcal": 260,
+   "p": 6,
+   "c": 32,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Bread Portion - Italian Style Roll",
+   "cat": "Breads",
+   "serving": "1/2 Roll",
+   "kcal": 230,
+   "p": 8,
+   "c": 42,
+   "f": 3,
+   "tags": "s"
+  },
+  {
+   "name": "Artisan Ciabatta",
+   "cat": "Breads",
+   "serving": "2 oz (about 2 3/4 inch slice / 57g)",
+   "kcal": 150,
+   "p": 5,
+   "c": 30,
+   "f": 1.5,
+   "tags": "s"
+  },
+  {
+   "name": "Black Pepper Focaccia",
+   "cat": "Breads",
+   "serving": "2 oz (about 1 3/4 inch slice / 57g)",
+   "kcal": 160,
+   "p": 5,
+   "c": 30,
+   "f": 2.5,
+   "tags": "s"
+  },
+  {
+   "name": "Classic White Loaf",
+   "cat": "Breads",
+   "serving": "2.2 oz (about 3/4 inch slice / 62g)",
+   "kcal": 190,
+   "p": 6,
+   "c": 32,
+   "f": 3.5,
+   "tags": "s"
+  },
+  {
+   "name": "Country Rustic Sourdough",
+   "cat": "Breads",
+   "serving": "2 oz (about 2/3 inch slice / 57g)",
+   "kcal": 140,
+   "p": 5,
+   "c": 30,
+   "f": 0.5,
+   "tags": "s"
+  },
+  {
+   "name": "French Baguette",
+   "cat": "Breads",
+   "serving": "2 oz (about 2 3/4 inch slice / 57g)",
+   "kcal": 150,
+   "p": 5,
+   "c": 32,
+   "f": 0.5,
+   "tags": "s"
+  },
+  {
+   "name": "Sourdough Soup Bowl",
+   "cat": "Breads",
+   "serving": "1 Bread Bowl",
+   "kcal": 650,
+   "p": 21,
+   "c": 136,
+   "f": 2.5,
+   "tags": "s"
+  },
+  {
+   "name": "Tomato Basil Miche",
+   "cat": "Breads",
+   "serving": "2 oz (about 1/2 inch slice / 57g)",
+   "kcal": 150,
+   "p": 5,
+   "c": 30,
+   "f": 0.5,
+   "tags": "s"
+  },
+  {
+   "name": "Italian Style Roll",
+   "cat": "Breads",
+   "serving": "2 oz (about 2.5 inch slice / 57g)",
+   "kcal": 150,
+   "p": 5,
+   "c": 28,
+   "f": 2,
+   "tags": "s"
+  },
+  {
+   "name": "Whole Grain Lahvash",
+   "cat": "Breads",
+   "serving": "1 Lahvash",
+   "kcal": 170,
+   "p": 12,
+   "c": 25,
+   "f": 4,
+   "tags": "s"
+  },
+  {
+   "name": "Bacon, Egg & Cheese on Croissant",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 480,
+   "p": 22,
+   "c": 33,
+   "f": 29,
+   "tags": "b"
+  },
+  {
+   "name": "Asiago Bagel Stack - Sausage & Egg",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 810,
+   "p": 33,
+   "c": 58,
+   "f": 50,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Cheese on Artisan Ciabatta",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 470,
+   "p": 23,
+   "c": 51,
+   "f": 20,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon Double Take on Black Pepper Focaccia",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 550,
+   "p": 28,
+   "c": 43,
+   "f": 29,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Portion - Artisan Ciabatta",
+   "cat": "Breakfast",
+   "serving": "1/3 Loaf",
+   "kcal": 250,
+   "p": 8,
+   "c": 49,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Breakfast Portion - Black Pepper Focaccia",
+   "cat": "Breakfast",
+   "serving": "1/4 loaf",
+   "kcal": 210,
+   "p": 6,
+   "c": 40,
+   "f": 3.5,
+   "tags": "x"
+  },
+  {
+   "name": "Breakfast Portion - Classic White Miche",
+   "cat": "Breakfast",
+   "serving": "1 Slice",
+   "kcal": 190,
+   "p": 6,
+   "c": 32,
+   "f": 3.5,
+   "tags": "x"
+  },
+  {
+   "name": "Breakfast Portion - Country Rustic Sourdough",
+   "cat": "Breakfast",
+   "serving": "1 Slice",
+   "kcal": 130,
+   "p": 4,
+   "c": 27,
+   "f": 0.5,
+   "tags": "x"
+  },
+  {
+   "name": "Breakfast Portion - French Baguette",
+   "cat": "Breakfast",
+   "serving": "1/4 Baguette",
+   "kcal": 290,
+   "p": 9,
+   "c": 61,
+   "f": 1,
+   "tags": "x"
+  },
+  {
+   "name": "Breakfast Portion - Tomato Basil Miche",
+   "cat": "Breakfast",
+   "serving": "1 Slice",
+   "kcal": 160,
+   "p": 6,
+   "c": 33,
+   "f": 0.5,
+   "tags": "x"
+  },
+  {
+   "name": "Chipotle Chicken, Egg & Avo on Artisan Ciabatta",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 600,
+   "p": 26,
+   "c": 55,
+   "f": 31,
+   "tags": "b"
+  },
+  {
+   "name": "Ham, Egg & Cheese on Ciabatta",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 460,
+   "p": 25,
+   "c": 51,
+   "f": 17,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg & Cheese on Artisan Ciabatta",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 610,
+   "p": 28,
+   "c": 51,
+   "f": 33,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Cheese on Artisan Ciabatta",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 430,
+   "p": 20,
+   "c": 51,
+   "f": 16,
+   "tags": "b"
+  },
+  {
+   "name": "Steak & Wake on Ciabatta",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 520,
+   "p": 32,
+   "c": 53,
+   "f": 20,
+   "tags": "b"
+  },
+  {
+   "name": "Asiago Everything Bagel Stack Sandwich - Wake-Up BLT",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 570,
+   "p": 27,
+   "c": 59,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Asiago Bagel Stack - Farmhouse Duo",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 730,
+   "p": 34,
+   "c": 58,
+   "f": 40,
+   "tags": "b"
+  },
+  {
+   "name": "Egg Whites",
+   "cat": "Breakfast",
+   "serving": "1 Portion",
+   "kcal": 30,
+   "p": 6,
+   "c": 1,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Souffle - Four Cheese",
+   "cat": "Breakfast",
+   "serving": "1 Souffle",
+   "kcal": 470,
+   "p": 14,
+   "c": 36,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Ham Croissant Benny",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 430,
+   "p": 21,
+   "c": 34,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg & Cheese on Croissant",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 620,
+   "p": 26,
+   "c": 33,
+   "f": 42,
+   "tags": "b"
+  },
+  {
+   "name": "Scrambled Egg",
+   "cat": "Breakfast",
+   "serving": "1 egg",
+   "kcal": 90,
+   "p": 8,
+   "c": 1,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Egg & Cheese on Croissant",
+   "cat": "Breakfast",
+   "serving": "1 Sandwich",
+   "kcal": 440,
+   "p": 19,
+   "c": 33,
+   "f": 25,
+   "tags": "b"
+  },
+  {
+   "name": "Souffle - Spinach & Bacon",
+   "cat": "Breakfast",
+   "serving": "1 Souffle",
+   "kcal": 550,
+   "p": 19,
+   "c": 36,
+   "f": 37,
+   "tags": "b"
+  },
+  {
+   "name": "Steel Cut Oatmeal with Strawberries, Pecans & Cinnamon Crunch Topping",
+   "cat": "Breakfast",
+   "serving": "1 Bowl",
+   "kcal": 330,
+   "p": 8,
+   "c": 51,
+   "f": 13,
+   "tags": "b"
+  },
+  {
+   "name": "Sauce - Apple Cider Vinegar BBQ Sauce, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 20,
+   "p": 0,
+   "c": 5,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Asian Sesame Vinaigrette, Half Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 80,
+   "p": 0,
+   "c": 5,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Asian Sesame Vinaigrette, Whole Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 170,
+   "p": 0,
+   "c": 9,
+   "f": 15,
+   "tags": "x"
+  },
+  {
+   "name": "Sauce - Balsamic Glaze, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 Portion",
+   "kcal": 20,
+   "p": 0,
+   "c": 5,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing - Caesar, Half",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 160,
+   "p": 1,
+   "c": 2,
+   "f": 16,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing - Caesar, Whole",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 320,
+   "p": 3,
+   "c": 4,
+   "f": 33,
+   "tags": "x"
+  },
+  {
+   "name": "Sauce - Chipotle Aioli, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 Portion",
+   "kcal": 100,
+   "p": 0,
+   "c": 1,
+   "f": 11,
+   "tags": "x"
+  },
+  {
+   "name": "Creamy Garden Herb Dressing, Half Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 160,
+   "p": 1,
+   "c": 2,
+   "f": 17,
+   "tags": "x"
+  },
+  {
+   "name": "Creamy Garden Herb Dressing, Whole Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 330,
+   "p": 1,
+   "c": 4,
+   "f": 34,
+   "tags": "x"
+  },
+  {
+   "name": "Sauce - Creamy Pesto, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 25,
+   "p": 1,
+   "c": 1,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Farmhouse Ranch Dressing, Half Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 170,
+   "p": 1,
+   "c": 3,
+   "f": 17,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing - Farmhouse Ranch Dressing, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 110,
+   "p": 1,
+   "c": 2,
+   "f": 11,
+   "tags": "x"
+  },
+  {
+   "name": "Farmhouse Ranch Dressing, Whole Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 340,
+   "p": 2,
+   "c": 5,
+   "f": 35,
+   "tags": "x"
+  },
+  {
+   "name": "Sauce - Garlic Aioli, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 110,
+   "p": 0,
+   "c": 0,
+   "f": 12,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing Greek, Half",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 220,
+   "p": 0,
+   "c": 1,
+   "f": 24,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing - Greek Dressing, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 Portion",
+   "kcal": 40,
+   "p": 0,
+   "c": 0,
+   "f": 4,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing Greek, Whole",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 440,
+   "p": 0,
+   "c": 1,
+   "f": 48,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing - Green Goddess, Half Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 80,
+   "p": 2,
+   "c": 4,
+   "f": 6,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing - Green Goddess Dressing, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 Portion",
+   "kcal": 30,
+   "p": 1,
+   "c": 1,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Dressing - Green Goddess, Whole Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 150,
+   "p": 4,
+   "c": 7,
+   "f": 12,
+   "tags": "x"
+  },
+  {
+   "name": "Spread - Hummus, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 60,
+   "p": 2,
+   "c": 4,
+   "f": 4.5,
+   "tags": "x"
+  },
+  {
+   "name": "Sauce - Mayonnaise, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 130,
+   "p": 0,
+   "c": 0,
+   "f": 14,
+   "tags": "x"
+  },
+  {
+   "name": "Spread - Green Chile Salsa Verde, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 Portion",
+   "kcal": 60,
+   "p": 1,
+   "c": 2,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "Sauce- Cheese Hollandaise - Breakfast Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 50,
+   "p": 2,
+   "c": 2,
+   "f": 4.5,
+   "tags": "x"
+  },
+  {
+   "name": "Sauce- Creamy Basil Pesto, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 25,
+   "p": 1,
+   "c": 1,
+   "f": 2,
+   "tags": "x"
+  },
+  {
+   "name": "Sesame Ginger Dressing, Half Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 170,
+   "p": 1,
+   "c": 6,
+   "f": 16,
+   "tags": "x"
+  },
+  {
+   "name": "Sesame Ginger Dressing, Whole Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 340,
+   "p": 1,
+   "c": 13,
+   "f": 32,
+   "tags": "x"
+  },
+  {
+   "name": "Sauce - Signature Sauce, Sandwich Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 portion",
+   "kcal": 90,
+   "p": 0,
+   "c": 4,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "White Balsamic with Apple Vinaigrette, Half Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 150,
+   "p": 0,
+   "c": 10,
+   "f": 12,
+   "tags": "x"
+  },
+  {
+   "name": "White Balsamic with Apple Vinaigrette, Whole Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 300,
+   "p": 0,
+   "c": 21,
+   "f": 24,
+   "tags": "x"
+  },
+  {
+   "name": "Zesty Smoky Lemon Vinaigrette, Half Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 180,
+   "p": 0,
+   "c": 4,
+   "f": 18,
+   "tags": "x"
+  },
+  {
+   "name": "Zesty Smoky Lemon Vinaigrette, Whole Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 350,
+   "p": 0,
+   "c": 7,
+   "f": 36,
+   "tags": "x"
+  },
+  {
+   "name": "Balsamic Vinaigrette Dressing, Half Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "1 dressing cup",
+   "kcal": 100,
+   "p": 0,
+   "c": 8,
+   "f": 7,
+   "tags": "x"
+  },
+  {
+   "name": "Balsamic Vinaigrette Dressing, Whole Portion",
+   "cat": "Dressings/Sauces/Spreads",
+   "serving": "2 dressing cups",
+   "kcal": 200,
+   "p": 0,
+   "c": 16,
+   "f": 15,
+   "tags": "x"
+  },
+  {
+   "name": "Sweet Cream Cold Foam",
+   "cat": "Drinks",
+   "serving": "3 swirls",
+   "kcal": 80,
+   "p": 1,
+   "c": 13,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "Additional Shot of Espresso",
+   "cat": "Drinks",
+   "serving": "1 fl oz (30 mL)",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Agave Lemonade, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 210,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Agave Lemonade, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 320,
+   "p": 0,
+   "c": 78,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Americano, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "British Breakfast Tea, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Blend Dark Roast Coffee, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 5,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Blend Dark Roast Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 5,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Blend Light Roast Coffee, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 5,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Blend Light Roast Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 5,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Frozen Java, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 440,
+   "p": 8,
+   "c": 73,
+   "f": 13,
+   "tags": "d"
+  },
+  {
+   "name": "Caffe Latte, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473mL)",
+   "kcal": 130,
+   "p": 8,
+   "c": 12,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Caffe Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591mL)",
+   "kcal": 160,
+   "p": 10,
+   "c": 15,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Cappuccino, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473mL)",
+   "kcal": 130,
+   "p": 8,
+   "c": 12,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Cappuccino, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591mL)",
+   "kcal": 160,
+   "p": 10,
+   "c": 15,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Caramel Latte, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 320,
+   "p": 9,
+   "c": 50,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Caramel Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591mL)",
+   "kcal": 400,
+   "p": 11,
+   "c": 64,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Chai Tea Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 280,
+   "p": 12,
+   "c": 42,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Chai Tea Latte, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 230,
+   "p": 10,
+   "c": 33,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Cherry Lime Fresca, 20 fl oz with ice",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 180,
+   "p": 0,
+   "c": 43,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cherry Lime Fresca, 30 fl oz with ice",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 280,
+   "p": 0,
+   "c": 69,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Half & Half, 1 fl oz",
+   "cat": "Drinks",
+   "serving": "1 fl oz",
+   "kcal": 40,
+   "p": 1,
+   "c": 1,
+   "f": 3.5,
+   "tags": "x"
+  },
+  {
+   "name": "Sugar",
+   "cat": "Drinks",
+   "serving": "1 packet",
+   "kcal": 10,
+   "p": 0,
+   "c": 3,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Decaf Coffee, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Decaf Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 0,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dragonfruit Sunset Energy Refresher - Naturally Flavored, 20 fl oz with ice",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 190,
+   "p": 1,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dragonfruit Sunset Energy Refresher - Naturally Flavored, 30 fl oz with ice",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 270,
+   "p": 1,
+   "c": 64,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Strawberry Basil Lemonade Fresca, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 150,
+   "p": 1,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Strawberry Basil Lemonade Fresca, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 220,
+   "p": 1,
+   "c": 55,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Espresso",
+   "cat": "Drinks",
+   "serving": "2 fl oz (59 mL)",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Frozen Signature Hot Chocolate",
+   "cat": "Drinks",
+   "serving": "16 fl oz",
+   "kcal": 530,
+   "p": 9,
+   "c": 93,
+   "f": 14,
+   "tags": "d"
+  },
+  {
+   "name": "Hazelnut Flavored Coffee, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 5,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Hazelnut Flavored Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 5,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Hazelnut Flavored Mocha Frozen Coffee - Naturally Flavored, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 460,
+   "p": 8,
+   "c": 74,
+   "f": 14,
+   "tags": "d"
+  },
+  {
+   "name": "Hazelnut Flavored Mocha Iced Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 210,
+   "p": 1,
+   "c": 42,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Hazelnut Flavored Mocha Iced Coffee, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 240,
+   "p": 1,
+   "c": 48,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Honey Ginseng Green Tea, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Signature Hot Chocolate, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 340,
+   "p": 10,
+   "c": 53,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Signature Hot Chocolate, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 420,
+   "p": 13,
+   "c": 68,
+   "f": 11,
+   "tags": "d"
+  },
+  {
+   "name": "Hot Tea, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Blend Iced Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Blend Iced Coffee, 20 fl oz - no ice",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 5,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Blend Iced Coffee, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Cafe Blend Iced Coffee, 30 fl oz - no ice",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 10,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Caffe Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 160,
+   "p": 10,
+   "c": 15,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Caramel Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 350,
+   "p": 11,
+   "c": 53,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Chai Tea Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 230,
+   "p": 10,
+   "c": 33,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Madagascar Vanilla Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 280,
+   "p": 11,
+   "c": 35,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Mocha Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL",
+   "kcal": 380,
+   "p": 13,
+   "c": 57,
+   "f": 11,
+   "tags": "d"
+  },
+  {
+   "name": "Island Mango Energy Refresher - Naturally Flavored, 20 fl oz with ice",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591mL)",
+   "kcal": 190,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Island Mango Energy Refresher - Naturally Flavored, 30 fl oz with ice",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887mL)",
+   "kcal": 270,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Island Mango Energy Refresher - Naturally Flavored, 20 fl oz with ice - With Pineapple",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591mL)",
+   "kcal": 190,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Island Mango Energy Refresher - Naturally Flavored, 30 fl oz with ice - With Pineapple",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887mL)",
+   "kcal": 270,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kids Organic Apple juice",
+   "cat": "Drinks",
+   "serving": "6.75 fl oz (200 mL)",
+   "kcal": 100,
+   "p": 0,
+   "c": 24,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kids Organic Chocolate Milk",
+   "cat": "Drinks",
+   "serving": "8 fl oz (237 mL)",
+   "kcal": 150,
+   "p": 8,
+   "c": 23,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Kids Organic White Milk",
+   "cat": "Drinks",
+   "serving": "8 fl oz  (237 mL)",
+   "kcal": 110,
+   "p": 8,
+   "c": 13,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Madagascar Vanilla Latte, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 250,
+   "p": 9,
+   "c": 32,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Madagascar Vanilla Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 300,
+   "p": 11,
+   "c": 41,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Mango Smoothie with Greek Yogurt, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 300,
+   "p": 13,
+   "c": 51,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Mocha Latte, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 340,
+   "p": 10,
+   "c": 54,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Mocha Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591mL)",
+   "kcal": 430,
+   "p": 13,
+   "c": 69,
+   "f": 11,
+   "tags": "d"
+  },
+  {
+   "name": "Blackberry Hibiscus Iced Tea - Naturally Flavored Herbal Tea, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Blackberry Hibiscus Iced Tea - Naturally Flavored Herbal Tea, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Orange Ginger Mint Tea, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Passion Papaya Naturally Flavored Iced Green Tea, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 140,
+   "p": 0,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Passion Papaya Naturally Flavored Iced Green Tea, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 220,
+   "p": 0,
+   "c": 54,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Passionfruit Paradise Energy Refresher - Naturally Flavored, 20 fl oz with ice",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 130,
+   "p": 0,
+   "c": 31,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Passionfruit Paradise Energy Refresher - Naturally Flavored, 30 fl oz with ice",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 210,
+   "p": 0,
+   "c": 47,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Peppermint White Mocha Latte, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 470,
+   "p": 14,
+   "c": 74,
+   "f": 13,
+   "tags": "d"
+  },
+  {
+   "name": "Peppermint White Mocha Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 390,
+   "p": 11,
+   "c": 59,
+   "f": 12,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Peppermint White Mocha Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 420,
+   "p": 13,
+   "c": 62,
+   "f": 13,
+   "tags": "d"
+  },
+  {
+   "name": "Peppermint White Mocha Iced Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 290,
+   "p": 3,
+   "c": 56,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Peppermint White Mocha Iced Coffee, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 340,
+   "p": 4,
+   "c": 69,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Peppermint White Mocha Frozen Java, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 530,
+   "p": 10,
+   "c": 88,
+   "f": 16,
+   "tags": "d"
+  },
+  {
+   "name": "Pistachio White Mocha Latte, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 390,
+   "p": 12,
+   "c": 55,
+   "f": 13,
+   "tags": "d"
+  },
+  {
+   "name": "Pistachio White Mocha Latte, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 470,
+   "p": 15,
+   "c": 71,
+   "f": 14,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Pistachio White Mocha Latte",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 420,
+   "p": 14,
+   "c": 58,
+   "f": 14,
+   "tags": "d"
+  },
+  {
+   "name": "Pistachio White Mocha Iced Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 290,
+   "p": 4,
+   "c": 53,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Pistachio White Mocha Iced Coffee, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 350,
+   "p": 5,
+   "c": 65,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Pistachio White Mocha Frozen Java, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 530,
+   "p": 11,
+   "c": 84,
+   "f": 17,
+   "tags": "d"
+  },
+  {
+   "name": "Snickerdoodle Frozen Java, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 440,
+   "p": 8,
+   "c": 71,
+   "f": 13,
+   "tags": "d"
+  },
+  {
+   "name": "Snickerdoodle Iced Coffee, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 190,
+   "p": 1,
+   "c": 40,
+   "f": 3,
+   "tags": "d"
+  },
+  {
+   "name": "Snickerdoodle Iced Coffee, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 220,
+   "p": 1,
+   "c": 45,
+   "f": 3,
+   "tags": "d"
+  },
+  {
+   "name": "Strawberry Banana Smoothie with Greek Yogurt, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473 mL)",
+   "kcal": 250,
+   "p": 7,
+   "c": 51,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Strawberry Smoothie with Greek Yogurt, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz ( 473 mL)",
+   "kcal": 260,
+   "p": 12,
+   "c": 43,
+   "f": 4.5,
+   "tags": "d"
+  },
+  {
+   "name": "Sweet Iced Tea, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 170,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Sweet Iced Tea, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 260,
+   "p": 0,
+   "c": 68,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropical Green Smoothie, 16 fl oz",
+   "cat": "Drinks",
+   "serving": "16 fl oz (473mL)",
+   "kcal": 200,
+   "p": 1,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Unsweetened Iced Tea, 20 fl oz",
+   "cat": "Drinks",
+   "serving": "20 fl oz (591 mL)",
+   "kcal": 5,
+   "p": 0,
+   "c": 2,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Unsweetened Iced Tea, 30 fl oz",
+   "cat": "Drinks",
+   "serving": "30 fl oz (887 mL)",
+   "kcal": 10,
+   "p": 0,
+   "c": 3,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Kids Grilled Cheese on Classic White Loaf, Whole",
+   "cat": "Kids",
+   "serving": "1 Sandwich",
+   "kcal": 810,
+   "p": 32,
+   "c": 74,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Kids Ham & American Cheese on Classic White Loaf, Whole",
+   "cat": "Kids",
+   "serving": "1 Sandwich",
+   "kcal": 640,
+   "p": 38,
+   "c": 69,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Kids Turkey & American Cheese on Classic White Loaf, Whole",
+   "cat": "Kids",
+   "serving": "1 Sandwich",
+   "kcal": 640,
+   "p": 40,
+   "c": 69,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Kids Mac & Cheese, Cup",
+   "cat": "Kids",
+   "serving": "About 1 Cup",
+   "kcal": 490,
+   "p": 16,
+   "c": 34,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Kids Broccoli Cheddar, Cup",
+   "cat": "Kids",
+   "serving": "1 Cup",
+   "kcal": 280,
+   "p": 8,
+   "c": 17,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Pastry - Asiago Croissant Twists 2 -Pack",
+   "cat": "Pastries & Sweets",
+   "serving": "2 Twists",
+   "kcal": 210,
+   "p": 7,
+   "c": 16,
+   "f": 13,
+   "tags": "t"
+  },
+  {
+   "name": "Muffin - Blueberry",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Muffin",
+   "kcal": 530,
+   "p": 7,
+   "c": 75,
+   "f": 22,
+   "tags": "t"
+  },
+  {
+   "name": "Brownie",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Brownie",
+   "kcal": 520,
+   "p": 7,
+   "c": 70,
+   "f": 24,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - Candy",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Cookie",
+   "kcal": 410,
+   "p": 4,
+   "c": 58,
+   "f": 19,
+   "tags": "t"
+  },
+  {
+   "name": "Muffie - Chocolate Chip",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Muffie",
+   "kcal": 340,
+   "p": 5,
+   "c": 51,
+   "f": 13,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - Chocolate Chipper",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Cookie",
+   "kcal": 390,
+   "p": 4,
+   "c": 52,
+   "f": 18,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Chocolate Croissant",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Croissant",
+   "kcal": 410,
+   "p": 7,
+   "c": 51,
+   "f": 20,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - Chocolate Coconut Macaroon",
+   "cat": "Pastries & Sweets",
+   "serving": "1 macaroon",
+   "kcal": 190,
+   "p": 3,
+   "c": 23,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - Coconut Macaroon",
+   "cat": "Pastries & Sweets",
+   "serving": "1 macaroon",
+   "kcal": 180,
+   "p": 3,
+   "c": 24,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - PB&J",
+   "cat": "Pastries & Sweets",
+   "serving": "1  Cookie",
+   "kcal": 390,
+   "p": 6,
+   "c": 52,
+   "f": 19,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Cranberry Orange Loaf Slice - Naturally Flavored",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Slice",
+   "kcal": 370,
+   "p": 5,
+   "c": 53,
+   "f": 14,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Cocoa Marshmallow Cake Slice- Naturally Flavored",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Slice",
+   "kcal": 420,
+   "p": 7,
+   "c": 57,
+   "f": 18,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - Dubai Style Chocolate Pistachio",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Cookie",
+   "kcal": 220,
+   "p": 4,
+   "c": 25,
+   "f": 13,
+   "tags": "t"
+  },
+  {
+   "name": "Cinnamon Roll",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Roll",
+   "kcal": 580,
+   "p": 7,
+   "c": 97,
+   "f": 18,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - Kitchen Sink",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Cookie",
+   "kcal": 810,
+   "p": 7,
+   "c": 100,
+   "f": 42,
+   "tags": "t"
+  },
+  {
+   "name": "Mini Scone - Orange",
+   "cat": "Pastries & Sweets",
+   "serving": "1 mini scone",
+   "kcal": 180,
+   "p": 3,
+   "c": 25,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - Oatmeal Raisin with Berries",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Cookie",
+   "kcal": 340,
+   "p": 4,
+   "c": 55,
+   "f": 12,
+   "tags": "t"
+  },
+  {
+   "name": "Scone - Orange",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Scone",
+   "kcal": 540,
+   "p": 8,
+   "c": 77,
+   "f": 21,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Almond",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Pastry",
+   "kcal": 470,
+   "p": 10,
+   "c": 54,
+   "f": 24,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Cherry",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Pastry",
+   "kcal": 330,
+   "p": 6,
+   "c": 53,
+   "f": 11,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Pecan Braid",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Pastry",
+   "kcal": 450,
+   "p": 7,
+   "c": 51,
+   "f": 25,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Cinnamon Croissant Bites with Icing - 12 Count",
+   "cat": "Pastries & Sweets",
+   "serving": "12 Pieces with Icing",
+   "kcal": 750,
+   "p": 10,
+   "c": 113,
+   "f": 29,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Cinnamon Croissant Bites with Icing - 24 Count",
+   "cat": "Pastries & Sweets",
+   "serving": "24 Pieces with Icing",
+   "kcal": 2180,
+   "p": 22,
+   "c": 392,
+   "f": 60,
+   "tags": "t"
+  },
+  {
+   "name": "Pastry - Cinnamon Croissant Bites with Icing - 4 Count",
+   "cat": "Pastries & Sweets",
+   "serving": "4 Pieces with Icing",
+   "kcal": 360,
+   "p": 4,
+   "c": 65,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Cookie - Petite Chocolate Chipper",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Cookie",
+   "kcal": 100,
+   "p": 1,
+   "c": 13,
+   "f": 4.5,
+   "tags": "t"
+  },
+  {
+   "name": "Add on - White Icing Portion Cup",
+   "cat": "Pastries & Sweets",
+   "serving": "1 portion cup",
+   "kcal": 170,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Cookie- Mitten Shaped Shortbread",
+   "cat": "Pastries & Sweets",
+   "serving": "1 Cookie",
+   "kcal": 410,
+   "p": 4,
+   "c": 46,
+   "f": 23,
+   "tags": "t"
+  },
+  {
+   "name": "Salad Stuffer - Green Goddess Cobb with Chicken",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 600,
+   "p": 29,
+   "c": 61,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Asian Sesame Chicken, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 260,
+   "p": 15,
+   "c": 17,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Asian Sesame Chicken, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 530,
+   "p": 29,
+   "c": 35,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Caesar Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 270,
+   "p": 7,
+   "c": 11,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Caesar Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 530,
+   "p": 14,
+   "c": 22,
+   "f": 44,
+   "tags": "m"
+  },
+  {
+   "name": "Caesar with Chicken Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 340,
+   "p": 18,
+   "c": 14,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Caesar with Chicken Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 670,
+   "p": 35,
+   "c": 27,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Fuji Apple Chicken Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 350,
+   "p": 14,
+   "c": 24,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Fuji Apple Chicken Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 710,
+   "p": 28,
+   "c": 49,
+   "f": 44,
+   "tags": "m"
+  },
+  {
+   "name": "Greek Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 310,
+   "p": 4,
+   "c": 9,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Greek Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 630,
+   "p": 8,
+   "c": 17,
+   "f": 59,
+   "tags": "m"
+  },
+  {
+   "name": "Greek Salad with Chicken, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 380,
+   "p": 15,
+   "c": 11,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Greek Salad with Chicken, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 760,
+   "p": 30,
+   "c": 22,
+   "f": 62,
+   "tags": "m"
+  },
+  {
+   "name": "Green Goddess Cobb Salad with Chicken, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 290,
+   "p": 20,
+   "c": 15,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Green Goddess Cobb Salad with Chicken, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 580,
+   "p": 40,
+   "c": 30,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Harvest Medley Chicken Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 440,
+   "p": 17,
+   "c": 41,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Harvest Medley Chicken Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 880,
+   "p": 34,
+   "c": 83,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Harvest Medley Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 370,
+   "p": 6,
+   "c": 39,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Harvest Medley Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 750,
+   "p": 12,
+   "c": 78,
+   "f": 44,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Harvest Medley Chicken Salad",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 770,
+   "p": 25,
+   "c": 91,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Harvest Medley Salad",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 700,
+   "p": 14,
+   "c": 88,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Ranch Parm BLT Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 380,
+   "p": 12,
+   "c": 14,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Ranch Parm BLT Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 750,
+   "p": 23,
+   "c": 28,
+   "f": 62,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Ranch Parm BLT",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 780,
+   "p": 21,
+   "c": 59,
+   "f": 51,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Southwest Chicken Ranch",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 800,
+   "p": 24,
+   "c": 65,
+   "f": 50,
+   "tags": "m"
+  },
+  {
+   "name": "Southwest Chicken Ranch Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 400,
+   "p": 15,
+   "c": 20,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "Southwest Chicken Ranch Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 810,
+   "p": 30,
+   "c": 40,
+   "f": 59,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Farmhouse Crunch Salad",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 790,
+   "p": 18,
+   "c": 69,
+   "f": 51,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Ultimate Garden Steak Salad",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 790,
+   "p": 25,
+   "c": 70,
+   "f": 46,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Asian Sesame Chicken Salad",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 580,
+   "p": 22,
+   "c": 64,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Caesar",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 650,
+   "p": 16,
+   "c": 55,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Caesar with Chicken",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 720,
+   "p": 27,
+   "c": 57,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Fuji Apple Chicken",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 700,
+   "p": 21,
+   "c": 74,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Salad Stuffer - Greek",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Stuffer",
+   "kcal": 700,
+   "p": 12,
+   "c": 51,
+   "f": 50,
+   "tags": "m"
+  },
+  {
+   "name": "Farmhouse Crunch Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 400,
+   "p": 9,
+   "c": 25,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Farmhouse Crunch Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 790,
+   "p": 18,
+   "c": 49,
+   "f": 61,
+   "tags": "m"
+  },
+  {
+   "name": "Ultimate Garden Steak Salad, Half",
+   "cat": "Salads & Stuffers",
+   "serving": "1/2 Salad",
+   "kcal": 400,
+   "p": 16,
+   "c": 26,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Ultimate Garden Steak Salad, Whole",
+   "cat": "Salads & Stuffers",
+   "serving": "1 Salad",
+   "kcal": 800,
+   "p": 33,
+   "c": 53,
+   "f": 52,
+   "tags": "m"
+  },
+  {
+   "name": "Market Bowl - All-In Veggie, Half",
+   "cat": "Market Bowls",
+   "serving": "1/2 Bowl",
+   "kcal": 450,
+   "p": 7,
+   "c": 50,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Market Bowl -All-In Veggie, Whole",
+   "cat": "Market Bowls",
+   "serving": "1 Bowl",
+   "kcal": 910,
+   "p": 14,
+   "c": 101,
+   "f": 49,
+   "tags": "m"
+  },
+  {
+   "name": "Market Bowl - Carnitas Elote, Half",
+   "cat": "Market Bowls",
+   "serving": "1/2 Bowl",
+   "kcal": 550,
+   "p": 22,
+   "c": 43,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Market Bowl - Carnitas Elote, Whole",
+   "cat": "Market Bowls",
+   "serving": "1 Bowl",
+   "kcal": 1100,
+   "p": 44,
+   "c": 86,
+   "f": 63,
+   "tags": "m"
+  },
+  {
+   "name": "Market Bowl - Sesame Ginger Chicken, Half",
+   "cat": "Market Bowls",
+   "serving": "1/2 Bowl",
+   "kcal": 470,
+   "p": 19,
+   "c": 47,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Market Bowl - Sesame Ginger Chicken, Whole",
+   "cat": "Market Bowls",
+   "serving": "1 Bowl",
+   "kcal": 930,
+   "p": 38,
+   "c": 95,
+   "f": 44,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Bacon Rancher on Black Pepper Focaccia, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 510,
+   "p": 26,
+   "c": 44,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Bacon Rancher on Black Pepper Focaccia, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 1010,
+   "p": 52,
+   "c": 87,
+   "f": 51,
+   "tags": "m"
+  },
+  {
+   "name": "Mediterranean Veggie on Tomato Basil, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 260,
+   "p": 9,
+   "c": 41,
+   "f": 7,
+   "tags": "m"
+  },
+  {
+   "name": "Mediterranean Veggie on Tomato Basil, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 520,
+   "p": 18,
+   "c": 83,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Toasted Italiano on Baguette, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 670,
+   "p": 29,
+   "c": 65,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Toasted Italiano on Baguette, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 1330,
+   "p": 58,
+   "c": 130,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Turkey Bravo Sandwich on Tomato Basil, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 430,
+   "p": 24,
+   "c": 40,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Turkey Bravo Sandwich on Tomato Basil, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 860,
+   "p": 47,
+   "c": 80,
+   "f": 39,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Chicken Avo Melt on Black Pepper Focaccia Round, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 500,
+   "p": 21,
+   "c": 45,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Chipotle Chicken Avo Melt on Black Pepper Focaccia Round, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 1000,
+   "p": 43,
+   "c": 90,
+   "f": 52,
+   "tags": "m"
+  },
+  {
+   "name": "Ciabatta Cheesesteak on Ciabatta, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 580,
+   "p": 26,
+   "c": 58,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "Ciabatta Cheesesteak on Ciabatta, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 1160,
+   "p": 52,
+   "c": 117,
+   "f": 54,
+   "tags": "m"
+  },
+  {
+   "name": "Cranberry Walnut Chicken Salad on Country Rustic, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 350,
+   "p": 16,
+   "c": 34,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Cranberry Walnut Chicken Salad on Country Rustic, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 690,
+   "p": 32,
+   "c": 68,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Cheese on Classic White Loaf, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 400,
+   "p": 16,
+   "c": 37,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken & Avo BLT on Country Rustic Sourdough, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 470,
+   "p": 24,
+   "c": 33,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken & Avo BLT on Country Rustic Sourdough, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 940,
+   "p": 48,
+   "c": 66,
+   "f": 55,
+   "tags": "m"
+  },
+  {
+   "name": "Smokehouse BBQ Chicken on Artisan Ciabatta, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 410,
+   "p": 22,
+   "c": 56,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Smokehouse BBQ Chicken on Artisan Ciabatta, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 820,
+   "p": 45,
+   "c": 113,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Fiesta Chicken on Ciabatta, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 470,
+   "p": 26,
+   "c": 56,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Fiesta Chicken on Ciabatta, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 940,
+   "p": 51,
+   "c": 112,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Toasted Frontega Chicken on Black Pepper Focaccia, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 430,
+   "p": 20,
+   "c": 43,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Toasted Frontega Chicken on Black Pepper Focaccia, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 860,
+   "p": 40,
+   "c": 87,
+   "f": 39,
+   "tags": "m"
+  },
+  {
+   "name": "Tomato Basil BLT on Tomato Basil Miche, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 390,
+   "p": 12,
+   "c": 35,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Tomato Basil BLT on Tomato Basil Miche, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 780,
+   "p": 23,
+   "c": 71,
+   "f": 45,
+   "tags": "m"
+  },
+  {
+   "name": "Tuna Salad on Country Rustic Sourdough, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 300,
+   "p": 12,
+   "c": 30,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Tuna Salad on Country Rustic Sourdough, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 590,
+   "p": 24,
+   "c": 60,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey & Cheddar on Country Rustic Sourdough, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich",
+   "kcal": 420,
+   "p": 20,
+   "c": 31,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Turkey & Cheddar on Country Rustic Sourdough, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 840,
+   "p": 40,
+   "c": 63,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Asiago Bagel Stack Sandwich - Chicken Roma",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 610,
+   "p": 31,
+   "c": 59,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "Asiago Bagel Stack Sandwich - Spicy Steak",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich",
+   "kcal": 630,
+   "p": 39,
+   "c": 62,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Toasted Caprese Focaccia, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 sandwich",
+   "kcal": 370,
+   "p": 15,
+   "c": 47,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Toasted Caprese Focaccia, Whole",
+   "cat": "Sandwiches",
+   "serving": "1sandwich",
+   "kcal": 730,
+   "p": 30,
+   "c": 94,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "French Ciabatta Dipper, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich + Dipper",
+   "kcal": 640,
+   "p": 34,
+   "c": 61,
+   "f": 30,
+   "tags": "m"
+  },
+  {
+   "name": "French Ciabatta Dipper, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich + Dipper",
+   "kcal": 1240,
+   "p": 66,
+   "c": 114,
+   "f": 58,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Pesto Ciabatta Dipper, Half",
+   "cat": "Sandwiches",
+   "serving": "1/2 Sandwich + Dipper",
+   "kcal": 560,
+   "p": 30,
+   "c": 61,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Pesto Ciabatta Dipper, Whole",
+   "cat": "Sandwiches",
+   "serving": "1 Sandwich + Dipper",
+   "kcal": 1010,
+   "p": 59,
+   "c": 114,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Side - Apple",
+   "cat": "Sides",
+   "serving": "1 Apple",
+   "kcal": 80,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Banana",
+   "cat": "Sides",
+   "serving": "1 Banana",
+   "kcal": 90,
+   "p": 1,
+   "c": 23,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "French Baguette - Side Portion",
+   "cat": "Sides",
+   "serving": "3 1/2 inch slice",
+   "kcal": 190,
+   "p": 6,
+   "c": 41,
+   "f": 0.5,
+   "tags": "s"
+  },
+  {
+   "name": "Greek Yogurt with Berries",
+   "cat": "Sides",
+   "serving": "1 Parfait",
+   "kcal": 250,
+   "p": 15,
+   "c": 27,
+   "f": 10,
+   "tags": "s"
+  },
+  {
+   "name": "Kettle Cooked Potato Chips",
+   "cat": "Sides",
+   "serving": "1 package",
+   "kcal": 150,
+   "p": null,
+   "c": 17,
+   "f": 9,
+   "tags": "s"
+  },
+  {
+   "name": "Side - Pickle Spear",
+   "cat": "Sides",
+   "serving": "1 Spear",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Fruit Cup",
+   "cat": "Sides",
+   "serving": "1 container",
+   "kcal": 60,
+   "p": 1,
+   "c": 14,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Bistro French Onion, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 1/2 Cups",
+   "kcal": 300,
+   "p": 10,
+   "c": 33,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Bistro French Onion, Cup",
+   "cat": "Soups & Mac",
+   "serving": "1 Cup",
+   "kcal": 200,
+   "p": 6,
+   "c": 22,
+   "f": 10,
+   "tags": "s"
+  },
+  {
+   "name": "Bistro French Onion, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with soup",
+   "kcal": 850,
+   "p": 27,
+   "c": 158,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Vegetarian Creamy Tomato with Croissant Croutons, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with soup",
+   "kcal": 880,
+   "p": 24,
+   "c": 157,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Vegetarian Creamy Tomato Soup with Croissant Croutons, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 1/2 Cups",
+   "kcal": 340,
+   "p": 4,
+   "c": 30,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Vegetarian Creamy Tomato Soup with Croissant Croutons, Cup",
+   "cat": "Soups & Mac",
+   "serving": "1 Cup",
+   "kcal": 240,
+   "p": 3,
+   "c": 21,
+   "f": 16,
+   "tags": "s"
+  },
+  {
+   "name": "Broccoli Cheddar, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 1/2 Cups",
+   "kcal": 420,
+   "p": 12,
+   "c": 25,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Broccoli Cheddar Soup, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with soup",
+   "kcal": 930,
+   "p": 29,
+   "c": 152,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Mac & Cheese, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "About 2 Cups",
+   "kcal": 1050,
+   "p": 36,
+   "c": 68,
+   "f": 71,
+   "tags": "m"
+  },
+  {
+   "name": "Bacon Mac & Cheese, Cup",
+   "cat": "Soups & Mac",
+   "serving": "About 1 Cup",
+   "kcal": 530,
+   "p": 18,
+   "c": 34,
+   "f": 35,
+   "tags": "s"
+  },
+  {
+   "name": "Bacon Mac & Cheese, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with mac & cheese",
+   "kcal": 1170,
+   "p": 39,
+   "c": 170,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Cream of Chicken & Wild Rice, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 1/2 Cups",
+   "kcal": 300,
+   "p": 9,
+   "c": 29,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Cream of Chicken & Wild Rice, Cup",
+   "cat": "Soups & Mac",
+   "serving": "1 Cup",
+   "kcal": 200,
+   "p": 6,
+   "c": 19,
+   "f": 11,
+   "tags": "s"
+  },
+  {
+   "name": "Cream of Chicken & Wild Rice Soup, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with soup",
+   "kcal": 850,
+   "p": 27,
+   "c": 155,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Homestyle Chicken Noodle Soup, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 bowl",
+   "kcal": 180,
+   "p": 14,
+   "c": 21,
+   "f": 4.5,
+   "tags": "m"
+  },
+  {
+   "name": "Homestyle Chicken Noodle Soup, Cup",
+   "cat": "Soups & Mac",
+   "serving": "1 cup",
+   "kcal": 120,
+   "p": 10,
+   "c": 14,
+   "f": 3,
+   "tags": "s"
+  },
+  {
+   "name": "Homestyle Chicken Noodle Soup, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 bread bowl with soup",
+   "kcal": 770,
+   "p": 30,
+   "c": 150,
+   "f": 5,
+   "tags": "m"
+  },
+  {
+   "name": "Mac & Cheese, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "About 2 Cups",
+   "kcal": 980,
+   "p": 32,
+   "c": 68,
+   "f": 64,
+   "tags": "m"
+  },
+  {
+   "name": "Mac & Cheese, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with mac & cheese",
+   "kcal": 1140,
+   "p": 37,
+   "c": 170,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Hearty Fireside Chili, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bowl",
+   "kcal": 410,
+   "p": 19,
+   "c": 49,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Hearty Fireside Chili, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with soup",
+   "kcal": 940,
+   "p": 40,
+   "c": 163,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Hearty Fireside Chili, Cup",
+   "cat": "Soups & Mac",
+   "serving": "1 Cup",
+   "kcal": 270,
+   "p": 13,
+   "c": 32,
+   "f": 10,
+   "tags": "s"
+  },
+  {
+   "name": "Three Cheese Lasagna Soup, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bowl",
+   "kcal": 360,
+   "p": 19,
+   "c": 33,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Three Cheese Lasagna Soup, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with soup",
+   "kcal": 880,
+   "p": 33,
+   "c": 158,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Three Cheese Lasagna Soup, Cup",
+   "cat": "Soups & Mac",
+   "serving": "1 Cup",
+   "kcal": 230,
+   "p": 12,
+   "c": 22,
+   "f": 11,
+   "tags": "s"
+  },
+  {
+   "name": "Vegetarian Autumn Squash Soup, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 1/2 Cups",
+   "kcal": 330,
+   "p": 8,
+   "c": 41,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Vegetarian Autumn Squash Soup, Cup",
+   "cat": "Soups & Mac",
+   "serving": "1 Cup",
+   "kcal": 220,
+   "p": 5,
+   "c": 27,
+   "f": 11,
+   "tags": "s"
+  },
+  {
+   "name": "Vegetarian Autumn Squash Soup with Pepitas, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 Bread bowl with soup",
+   "kcal": 860,
+   "p": 26,
+   "c": 163,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Rustic Baked Potato Soup, Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 1/2 cups",
+   "kcal": 430,
+   "p": 14,
+   "c": 38,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Rustic Baked Potato Soup, Bread Bowl",
+   "cat": "Soups & Mac",
+   "serving": "1 bread bowl with soup",
+   "kcal": 920,
+   "p": 29,
+   "c": 161,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Rustic Baked Potato Soup, Cup",
+   "cat": "Soups & Mac",
+   "serving": "1 Cup",
+   "kcal": 280,
+   "p": 9,
+   "c": 25,
+   "f": 16,
+   "tags": "s"
+  },
+  {
+   "name": "Chicken Caesar Wrap",
+   "cat": "Grab n' Go",
+   "serving": "1 Wrap",
+   "kcal": 480,
+   "p": 32,
+   "c": 41,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Green Goddess Chicken Wrap",
+   "cat": "Grab n' Go",
+   "serving": "1 Wrap",
+   "kcal": 460,
+   "p": 32,
+   "c": 46,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Frontega Chicken Wrap",
+   "cat": "Grab n' Go",
+   "serving": "1 Wrap",
+   "kcal": 450,
+   "p": 30,
+   "c": 37,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Hard Boiled Eggs",
+   "cat": "Grab n' Go",
+   "serving": "1 Container",
+   "kcal": 150,
+   "p": 13,
+   "c": 1,
+   "f": 11,
+   "tags": "s"
+  },
+  {
+   "name": "Turkey & Cheddar Wrap",
+   "cat": "Grab n' Go",
+   "serving": "1 wrap",
+   "kcal": 460,
+   "p": 32,
+   "c": 38,
+   "f": 22,
+   "tags": "m"
+  }
+ ]
+}

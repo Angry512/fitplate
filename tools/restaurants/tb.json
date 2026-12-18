@@ -1,0 +1,2014 @@
+{
+ "id": "tb",
+ "name": "Taco Bell",
+ "market": "US",
+ "source": {
+  "url": "https://www.tacobell.com/nutrition/info",
+  "title": "Nutrition Information | Taco Bell (Full Nutrition Information)",
+  "published": "Last Updated: 12/17/2026",
+  "checked": "2026-12-18"
+ },
+ "notes": "Taco Bell US full nutrition table as standard-built items, shown on tacobell.com/nutrition/info through an embedded table served from www.nutritionix.com/taco-bell/menu/premium; serving weights are not listed in the table, values printed as <1 are kept as the string \"<1\", and alcohol, Las Vegas and Cantina-only items, Live Mas Cafe drinks and Dirty Sodas are excluded.",
+ "items": [
+  {
+   "name": "Black Bean Chalupa Supreme",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 340,
+   "p": 10,
+   "c": 36,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Chalupa Supreme - Beef",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 350,
+   "p": 12,
+   "c": 32,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Chalupa Supreme - Chicken",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 330,
+   "p": 15,
+   "c": 30,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Chalupa Supreme - Steak",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 340,
+   "p": 15,
+   "c": 30,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Cheesy Gordita Crunch",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 480,
+   "p": 20,
+   "c": 44,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Crunchy Taco",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 170,
+   "p": 7,
+   "c": 13,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "Crunchy Taco Supreme",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 190,
+   "p": 8,
+   "c": 16,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Doritos Cheesy Gordita Crunch - Nacho Cheese",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 480,
+   "p": 20,
+   "c": 43,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Double Stacked Taco",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 320,
+   "p": 10,
+   "c": 34,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Nacho Cheese Doritos Locos Taco",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 170,
+   "p": 7,
+   "c": 13,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Nacho Cheese Doritos Locos Taco Supreme",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 190,
+   "p": 8,
+   "c": 15,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Soft Taco - Beef",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 180,
+   "p": 9,
+   "c": 18,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Soft Taco - Chicken",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 160,
+   "p": 12,
+   "c": 16,
+   "f": 5,
+   "tags": "m"
+  },
+  {
+   "name": "Soft Taco Supreme - Beef",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 200,
+   "p": 9,
+   "c": 21,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "Soft Taco Supreme - Chicken",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 180,
+   "p": 12,
+   "c": 19,
+   "f": 6,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Potato Soft Taco",
+   "cat": "Tacos",
+   "serving": null,
+   "kcal": 240,
+   "p": 5,
+   "c": 28,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Bean Burrito",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 360,
+   "p": 13,
+   "c": 54,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Beefy 5-Layer Burrito",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 490,
+   "p": 17,
+   "c": 65,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Black Bean Grilled Cheese Burrito",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 680,
+   "p": 23,
+   "c": 72,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Burrito Supreme - Beef",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 390,
+   "p": 16,
+   "c": 52,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Burrito Supreme - Chicken",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 370,
+   "p": 19,
+   "c": 49,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Burrito Supreme - Steak",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 380,
+   "p": 19,
+   "c": 50,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Cheesy Bean & Rice Burrito",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 400,
+   "p": 9,
+   "c": 56,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Cheesy Double Beef Burrito",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 560,
+   "p": 20,
+   "c": 64,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Enchilada Burrito",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 370,
+   "p": 18,
+   "c": 50,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Chili Cheese Burrito (regional)",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 380,
+   "p": 15,
+   "c": 41,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Cheese Burrito",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 690,
+   "p": 25,
+   "c": 68,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Cheese Burrito - Chicken",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 670,
+   "p": 28,
+   "c": 66,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Cheese Burrito - Steak",
+   "cat": "Burritos",
+   "serving": null,
+   "kcal": 680,
+   "p": 28,
+   "c": 66,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "3-Cheese Chicken Flatbread Melt",
+   "cat": "Specialties",
+   "serving": null,
+   "kcal": 320,
+   "p": 20,
+   "c": 30,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "Black Bean Crunchwrap Supreme",
+   "cat": "Specialties",
+   "serving": null,
+   "kcal": 520,
+   "p": 13,
+   "c": 78,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Cheesy Roll Up",
+   "cat": "Specialties",
+   "serving": null,
+   "kcal": 170,
+   "p": 8,
+   "c": 18,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Crunchwrap Supreme",
+   "cat": "Specialties",
+   "serving": null,
+   "kcal": 530,
+   "p": 15,
+   "c": 74,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Mexican Pizza",
+   "cat": "Specialties",
+   "serving": null,
+   "kcal": 530,
+   "p": 19,
+   "c": 51,
+   "f": 27,
+   "tags": "m"
+  },
+  {
+   "name": "Stacker",
+   "cat": "Specialties",
+   "serving": null,
+   "kcal": 390,
+   "p": 17,
+   "c": 43,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "Veggie Mexican Pizza",
+   "cat": "Specialties",
+   "serving": null,
+   "kcal": 460,
+   "p": 14,
+   "c": 48,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Quesadilla - Cheese",
+   "cat": "Quesadillas",
+   "serving": null,
+   "kcal": 440,
+   "p": 18,
+   "c": 43,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Quesadilla - Chicken",
+   "cat": "Quesadillas",
+   "serving": null,
+   "kcal": 490,
+   "p": 26,
+   "c": 44,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Quesadilla - Steak",
+   "cat": "Quesadillas",
+   "serving": null,
+   "kcal": 500,
+   "p": 26,
+   "c": 44,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Chips and Nacho Cheese Sauce",
+   "cat": "Nachos",
+   "serving": null,
+   "kcal": 220,
+   "p": 3,
+   "c": 24,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Loaded Beef Nachos",
+   "cat": "Nachos",
+   "serving": null,
+   "kcal": 440,
+   "p": 12,
+   "c": 45,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Nachos BellGrande - Beef",
+   "cat": "Nachos",
+   "serving": null,
+   "kcal": 730,
+   "p": 17,
+   "c": 81,
+   "f": 38,
+   "tags": "m"
+  },
+  {
+   "name": "Nachos BellGrande - Chicken",
+   "cat": "Nachos",
+   "serving": null,
+   "kcal": 710,
+   "p": 20,
+   "c": 79,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Nachos BellGrande - Steak",
+   "cat": "Nachos",
+   "serving": null,
+   "kcal": 720,
+   "p": 20,
+   "c": 79,
+   "f": 36,
+   "tags": "m"
+  },
+  {
+   "name": "Avocado Salsa Verde Packet",
+   "cat": "Cantina Chicken Menu",
+   "serving": null,
+   "kcal": 50,
+   "p": 0,
+   "c": "<1",
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "Cantina Chicken Bowl",
+   "cat": "Cantina Chicken Menu",
+   "serving": null,
+   "kcal": 580,
+   "p": 26,
+   "c": 55,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Cantina Chicken Burrito",
+   "cat": "Cantina Chicken Menu",
+   "serving": null,
+   "kcal": 530,
+   "p": 24,
+   "c": 44,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Cantina Chicken Crispy Taco",
+   "cat": "Cantina Chicken Menu",
+   "serving": null,
+   "kcal": 270,
+   "p": 15,
+   "c": 19,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Cantina Chicken Rolled Quesadilla",
+   "cat": "Cantina Chicken Menu",
+   "serving": null,
+   "kcal": 570,
+   "p": 33,
+   "c": 46,
+   "f": 28,
+   "tags": "m"
+  },
+  {
+   "name": "Cantina Chicken Soft Taco",
+   "cat": "Cantina Chicken Menu",
+   "serving": null,
+   "kcal": 210,
+   "p": 12,
+   "c": 19,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Avocado Ranch Chicken Stacker",
+   "cat": "Luxe Value Menu",
+   "serving": null,
+   "kcal": 350,
+   "p": 16,
+   "c": 40,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Beefy Potato Loaded Griller",
+   "cat": "Luxe Value Menu",
+   "serving": null,
+   "kcal": 480,
+   "p": 12,
+   "c": 56,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Chips and Nacho Supreme Dip",
+   "cat": "Luxe Value Menu",
+   "serving": null,
+   "kcal": 360,
+   "p": 10,
+   "c": 37,
+   "f": 19,
+   "tags": "s"
+  },
+  {
+   "name": "Mini Taco Salad",
+   "cat": "Luxe Value Menu",
+   "serving": null,
+   "kcal": 280,
+   "p": 9,
+   "c": 27,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "Black Beans & Rice",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 160,
+   "p": 4,
+   "c": 25,
+   "f": 4.5,
+   "tags": "s"
+  },
+  {
+   "name": "Black Beans",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 50,
+   "p": 3,
+   "c": 7,
+   "f": 1.5,
+   "tags": "s"
+  },
+  {
+   "name": "Cheesy Fiesta Potatoes",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 240,
+   "p": 3,
+   "c": 29,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Cinnabon Delights (2 Pack)",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 170,
+   "p": 2,
+   "c": 15,
+   "f": 11,
+   "tags": "t"
+  },
+  {
+   "name": "Cinnabon Delights (12 Pack - Serves 4)",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 1010,
+   "p": 11,
+   "c": 88,
+   "f": 68,
+   "tags": "t"
+  },
+  {
+   "name": "Cinnamon Twists",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 170,
+   "p": 2,
+   "c": 27,
+   "f": 6,
+   "tags": "t"
+  },
+  {
+   "name": "Diablo Sauce Packet",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Fire Sauce Packet",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Hot Sauce Packet",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Large Nacho Fries",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 500,
+   "p": 6,
+   "c": 52,
+   "f": 29,
+   "tags": "s"
+  },
+  {
+   "name": "Mild Sauce Packet",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Nacho Fries",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 350,
+   "p": 4,
+   "c": 36,
+   "f": 21,
+   "tags": "s"
+  },
+  {
+   "name": "Pintos N Cheese",
+   "cat": "Sides & Sweets",
+   "serving": null,
+   "kcal": 170,
+   "p": 9,
+   "c": 19,
+   "f": 6,
+   "tags": "s"
+  },
+  {
+   "name": "Breakfast California Crunchwrap - Bacon",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 640,
+   "p": 21,
+   "c": 54,
+   "f": 37,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast California Crunchwrap - Sausage",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 700,
+   "p": 20,
+   "c": 54,
+   "f": 44,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Crunchwrap - Bacon",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 660,
+   "p": 21,
+   "c": 54,
+   "f": 40,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Crunchwrap - Sausage Patty",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 740,
+   "p": 21,
+   "c": 55,
+   "f": 49,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Crunchwrap - Steak",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 650,
+   "p": 24,
+   "c": 55,
+   "f": 38,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Quesadilla - Bacon",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 500,
+   "p": 25,
+   "c": 42,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Quesadilla - Sausage",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 500,
+   "p": 23,
+   "c": 42,
+   "f": 27,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Quesadilla - Steak",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 500,
+   "p": 28,
+   "c": 43,
+   "f": 23,
+   "tags": "b"
+  },
+  {
+   "name": "Breakfast Salsa Packet",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": "<1",
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Cheesy Toasted Breakfast Burrito - Bacon",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 350,
+   "p": 13,
+   "c": 38,
+   "f": 16,
+   "tags": "b"
+  },
+  {
+   "name": "Cheesy Toasted Breakfast Burrito - Fiesta Potato",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 340,
+   "p": 9,
+   "c": 44,
+   "f": 14,
+   "tags": "b"
+  },
+  {
+   "name": "Cheesy Toasted Breakfast Burrito - Sausage",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 350,
+   "p": 10,
+   "c": 38,
+   "f": 17,
+   "tags": "b"
+  },
+  {
+   "name": "Cinnabon Delights Coffee - Hot",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 160,
+   "p": 1,
+   "c": 34,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "Cinnabon Delights Coffee - Iced",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 160,
+   "p": 1,
+   "c": 34,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "Grande Toasted Breakfast Burrito - Bacon",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 570,
+   "p": 23,
+   "c": 52,
+   "f": 29,
+   "tags": "b"
+  },
+  {
+   "name": "Grande Toasted Breakfast Burrito - Sausage",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 570,
+   "p": 21,
+   "c": 52,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Grande Toasted Breakfast Burrito - Steak",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 560,
+   "p": 26,
+   "c": 53,
+   "f": 27,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 170,
+   "p": 2,
+   "c": 14,
+   "f": 11,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Toasted Breakfast Burrito - Bacon",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 580,
+   "p": 20,
+   "c": 53,
+   "f": 31,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Toasted Breakfast Burrito - Sausage",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 580,
+   "p": 18,
+   "c": 53,
+   "f": 32,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Toasted Breakfast Burrito - Steak",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 570,
+   "p": 24,
+   "c": 54,
+   "f": 29,
+   "tags": "b"
+  },
+  {
+   "name": "Hot Coffee with Creamer",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 45,
+   "p": "<1",
+   "c": 8,
+   "f": 1,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Coffee with Creamer",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 45,
+   "p": "<1",
+   "c": 8,
+   "f": 1,
+   "tags": "d"
+  },
+  {
+   "name": "Orange Juice",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 140,
+   "p": 2,
+   "c": 33,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Premium Roast Coffee - Hot",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Premium Roast Coffee - Iced",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Vanilla Creamer",
+   "cat": "Breakfast (Regional)",
+   "serving": null,
+   "kcal": 20,
+   "p": 0,
+   "c": 4,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Veggie Bowl",
+   "cat": "Veggie Cravings",
+   "serving": null,
+   "kcal": 510,
+   "p": 13,
+   "c": 60,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Avocado Ranch Crispy Chicken Burrito",
+   "cat": "New",
+   "serving": null,
+   "kcal": 650,
+   "p": 24,
+   "c": 61,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Birria Dipping Quesadilla",
+   "cat": "New",
+   "serving": null,
+   "kcal": 520,
+   "p": 26,
+   "c": 50,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Butter Chicken Chalupa",
+   "cat": "New",
+   "serving": null,
+   "kcal": 350,
+   "p": 14,
+   "c": 30,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Butter Chicken Quesadilla",
+   "cat": "New",
+   "serving": null,
+   "kcal": 510,
+   "p": 25,
+   "c": 46,
+   "f": 25,
+   "tags": "m"
+  },
+  {
+   "name": "Caramel Apple Empanada",
+   "cat": "New",
+   "serving": null,
+   "kcal": 290,
+   "p": 3,
+   "c": 38,
+   "f": 14,
+   "tags": "t"
+  },
+  {
+   "name": "Cheesy Gordita Crunch Sliders - Beef",
+   "cat": "New",
+   "serving": null,
+   "kcal": 350,
+   "p": 15,
+   "c": 30,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Cheesy Gordita Crunch Sliders - Chicken",
+   "cat": "New",
+   "serving": null,
+   "kcal": 340,
+   "p": 18,
+   "c": 28,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Cheesy Gordita Crunch Sliders - Steak",
+   "cat": "New",
+   "serving": null,
+   "kcal": 340,
+   "p": 18,
+   "c": 28,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Chicken Burrito - Creamy Chipotle Sauce",
+   "cat": "New",
+   "serving": null,
+   "kcal": 640,
+   "p": 23,
+   "c": 61,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Chicken Crunchwrap",
+   "cat": "New",
+   "serving": null,
+   "kcal": 670,
+   "p": 26,
+   "c": 62,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Chicken Strips - 2 piece",
+   "cat": "New",
+   "serving": null,
+   "kcal": 230,
+   "p": 14,
+   "c": 19,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Chicken Strips - 4 piece",
+   "cat": "New",
+   "serving": null,
+   "kcal": 460,
+   "p": 28,
+   "c": 39,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Chicken Taco - Avocado Ranch",
+   "cat": "New",
+   "serving": null,
+   "kcal": 260,
+   "p": 11,
+   "c": 27,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Crispy Chicken Taco - Creamy Chipotle Sauce",
+   "cat": "New",
+   "serving": null,
+   "kcal": 260,
+   "p": 11,
+   "c": 27,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Dragonfruit Freeze, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 160,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dragonfruit Freeze, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dragonfruit Freeze with Dragonfruit Syrup, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 170,
+   "p": 0,
+   "c": 46,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dragonfruit Freeze with Dragonfruit Syrup, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 210,
+   "p": 0,
+   "c": 56,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Ghost Pepper Quesarito",
+   "cat": "New",
+   "serving": null,
+   "kcal": 640,
+   "p": 20,
+   "c": 69,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Pineapple Citrus Energy",
+   "cat": "New",
+   "serving": null,
+   "kcal": 50,
+   "p": 0,
+   "c": 13,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pineapple Citrus Energy Freeze, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pineapple Citrus Energy Freeze, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 49,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pineapple Freeze, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 160,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pineapple Freeze, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pink Passionfruit Freeze, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 160,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pink Passionfruit Freeze, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 51,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pink Passionfruit Refresca Freeze, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 160,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pink Passionfruit Refresca Freeze, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 53,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pretty Pink Baja Blast, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 250,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pretty Pink Baja Blast, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 310,
+   "p": 0,
+   "c": 80,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pretty Pink Baja Blast, 30 oz",
+   "cat": "New",
+   "serving": "30 oz",
+   "kcal": 470,
+   "p": 0,
+   "c": 123,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pretty Pink Baja Blast Freeze, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 180,
+   "p": 0,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pretty Pink Baja Blast Freeze, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 220,
+   "p": 0,
+   "c": 58,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Quesarito",
+   "cat": "New",
+   "serving": null,
+   "kcal": 570,
+   "p": 20,
+   "c": 67,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Shredded Beef Nacho Fries",
+   "cat": "New",
+   "serving": null,
+   "kcal": 480,
+   "p": 13,
+   "c": 42,
+   "f": 30,
+   "tags": "s"
+  },
+  {
+   "name": "Strawberry Horchata Refresca, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 240,
+   "p": 3,
+   "c": 54,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Strawberry Tropics Energy",
+   "cat": "New",
+   "serving": null,
+   "kcal": 50,
+   "p": 0,
+   "c": 13,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Supreme Nacho Fries",
+   "cat": "New",
+   "serving": null,
+   "kcal": 550,
+   "p": 13,
+   "c": 45,
+   "f": 35,
+   "tags": "s"
+  },
+  {
+   "name": "Tajín Cheesy Gordita Crunch",
+   "cat": "New",
+   "serving": null,
+   "kcal": 460,
+   "p": 19,
+   "c": 45,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Tajín Pineapple Strawberry Freeze, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 180,
+   "p": 0,
+   "c": 47,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tajín Pineapple Strawberry Freeze, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 220,
+   "p": 0,
+   "c": 58,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tajín Taco",
+   "cat": "New",
+   "serving": null,
+   "kcal": 210,
+   "p": 8,
+   "c": 16,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Vanilla Cream Soda Freeze, 16 oz",
+   "cat": "New",
+   "serving": "16 oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 49,
+   "f": 1,
+   "tags": "d"
+  },
+  {
+   "name": "Vanilla Cream Soda Freeze, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 240,
+   "p": 0,
+   "c": 60,
+   "f": 1,
+   "tags": "d"
+  },
+  {
+   "name": "Vanilla Spiced Horchata Refresca, 20 oz",
+   "cat": "New",
+   "serving": "20 oz",
+   "kcal": 210,
+   "p": 3,
+   "c": 47,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Blue Raspberry Freeze, 16 oz",
+   "cat": "Drinks",
+   "serving": "16 oz",
+   "kcal": 120,
+   "p": 0,
+   "c": 30,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Blue Raspberry Freeze, 20 oz",
+   "cat": "Drinks",
+   "serving": "20 oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 38,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lowfat Milk - CA (Regional)",
+   "cat": "Drinks",
+   "serving": null,
+   "kcal": 100,
+   "p": 9,
+   "c": 13,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "Lowfat Milk - Federal (Regional)",
+   "cat": "Drinks",
+   "serving": null,
+   "kcal": 80,
+   "p": 7,
+   "c": 10,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast Freeze, 16 oz",
+   "cat": "Drinks",
+   "serving": "16 oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast Freeze, 20 oz",
+   "cat": "Drinks",
+   "serving": "20 oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 51,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Water",
+   "cat": "Drinks",
+   "serving": null,
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Wild Strawberry Freeze, 16 oz",
+   "cat": "Drinks",
+   "serving": "16 oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Wild Strawberry Freeze, 20 oz",
+   "cat": "Drinks",
+   "serving": "20 oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 51,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Brisk Mango Iced Tea, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 90,
+   "p": 0,
+   "c": 24,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Dr Pepper, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Pepsi, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "G2 - Fruit Punch, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 45,
+   "p": 0,
+   "c": 10,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Unsweetened Iced Tea, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Midnight Mtn Dew Baja Blast, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 220,
+   "p": 0,
+   "c": 59,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 220,
+   "p": 0,
+   "c": 59,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 220,
+   "p": 0,
+   "c": 59,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast Midnight Zero Sugar, 16 oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 oz",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast Zero Sugar, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 5,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mug Root Beer, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 51,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 55,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Wild Cherry, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 210,
+   "p": 0,
+   "c": 56,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Zero Sugar, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Starry, 16 fl oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 fl oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Original Lemonade, 16 oz",
+   "cat": "Fountain Beverages (16 oz)",
+   "serving": "16 oz",
+   "kcal": 70,
+   "p": 0,
+   "c": 16,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Brisk Mango Iced Tea, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 110,
+   "p": 0,
+   "c": 30,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Dr Pepper, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Pepsi, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 240,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "G2 - Fruit Punch, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 50,
+   "p": 0,
+   "c": 13,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Unsweetened Iced Tea, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Midnight Mtn Dew Baja Blast, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 280,
+   "p": 0,
+   "c": 74,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 280,
+   "p": 0,
+   "c": 73,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 280,
+   "p": 0,
+   "c": 74,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast Midnight Zero Sugar, 20 oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 oz",
+   "kcal": 10,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast Zero Sugar, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 10,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mug Root Beer, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 240,
+   "p": 0,
+   "c": 64,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 250,
+   "p": 0,
+   "c": 69,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Wild Cherry, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 260,
+   "p": 0,
+   "c": 70,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Zero Sugar, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Starry, 20 fl oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 fl oz",
+   "kcal": 240,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Original Lemonade, 20 oz",
+   "cat": "Fountain Beverages (20 oz)",
+   "serving": "20 oz",
+   "kcal": 80,
+   "p": 0,
+   "c": 21,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Brisk Mango Iced Tea, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 170,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Dr Pepper, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": "<1",
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Pepsi, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 360,
+   "p": 0,
+   "c": 98,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "G2 - Fruit Punch, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 80,
+   "p": 0,
+   "c": 19,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Unsweetened Iced Tea, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Midnight Mtn Dew Baja Blast, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 420,
+   "p": 0,
+   "c": 111,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 420,
+   "p": 0,
+   "c": 110,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 420,
+   "p": 0,
+   "c": 111,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast Midnight Zero Sugar, 30 oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 oz",
+   "kcal": 10,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mtn Dew Baja Blast Zero Sugar, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 15,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mug Root Beer, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 360,
+   "p": 0,
+   "c": 96,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 380,
+   "p": 0,
+   "c": 103,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Wild Cherry, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 390,
+   "p": 0,
+   "c": 106,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Zero Sugar, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": "<1",
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Starry, 30 fl oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 fl oz",
+   "kcal": 370,
+   "p": 0,
+   "c": 97,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Original Lemonade, 30 oz",
+   "cat": "Fountain Beverages (30 oz)",
+   "serving": "30 oz",
+   "kcal": 120,
+   "p": 0,
+   "c": 31,
+   "f": 0,
+   "tags": "d"
+  }
+ ]
+}

@@ -1,0 +1,2314 @@
+{
+ "id": "mcd",
+ "name": "McDonald's",
+ "market": "US",
+ "source": {
+  "url": "https://www.mcdonalds.com/us/en-us/about-our-food/nutrition-calculator.html",
+  "title": "Nutrition Calculator: Macros, Calorie Tracker & More | McDonald's",
+  "published": null,
+  "checked": "2026-12-18"
+ },
+ "notes": "Values from the McDonald's US Nutrition Calculator (item data served by mcdonalds.com); standard recipes, fountain drinks without ice where noted, customizations change them.",
+ "items": [
+  {
+   "name": "Bacon, Egg & Cheese Bagel",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 590,
+   "p": 25,
+   "c": 56,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 460,
+   "p": 17,
+   "c": 39,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Cheese McGriddles",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 430,
+   "p": 17,
+   "c": 44,
+   "f": 21,
+   "tags": "b"
+  },
+  {
+   "name": "Big Breakfast",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 1060,
+   "p": 26,
+   "c": 131,
+   "f": 48,
+   "tags": "b"
+  },
+  {
+   "name": "Big Breakfast with Hotcakes",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 1340,
+   "p": 36,
+   "c": 158,
+   "f": 63,
+   "tags": "b"
+  },
+  {
+   "name": "Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 390,
+   "p": 13,
+   "c": 39,
+   "f": 21,
+   "tags": "b"
+  },
+  {
+   "name": "Egg and Cheese Bagel",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 520,
+   "p": 21,
+   "c": 55,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Egg McMuffin",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 310,
+   "p": 17,
+   "c": 30,
+   "f": 13,
+   "tags": "b"
+  },
+  {
+   "name": "Fruit & Maple Oatmeal",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 320,
+   "p": 6,
+   "c": 64,
+   "f": 4.5,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Browns",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 140,
+   "p": 2,
+   "c": 18,
+   "f": 8,
+   "tags": "b"
+  },
+  {
+   "name": "Hotcakes",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 580,
+   "p": 9,
+   "c": 101,
+   "f": 15,
+   "tags": "b"
+  },
+  {
+   "name": "Hotcakes and Sausage",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 770,
+   "p": 15,
+   "c": 102,
+   "f": 33,
+   "tags": "b"
+  },
+  {
+   "name": "Plain Bagel",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 270,
+   "p": 9,
+   "c": 51,
+   "f": 3.5,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage Biscuit",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 460,
+   "p": 11,
+   "c": 37,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage Biscuit with Egg",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 530,
+   "p": 17,
+   "c": 38,
+   "f": 35,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage Burrito",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 310,
+   "p": 13,
+   "c": 25,
+   "f": 17,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage McGriddles",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 430,
+   "p": 11,
+   "c": 41,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage McMuffin",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 400,
+   "p": 14,
+   "c": 29,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage McMuffin with Egg",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 480,
+   "p": 20,
+   "c": 30,
+   "f": 31,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg & Cheese Bagel",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 710,
+   "p": 27,
+   "c": 56,
+   "f": 42,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg & Cheese McGriddles",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 550,
+   "p": 19,
+   "c": 44,
+   "f": 33,
+   "tags": "b"
+  },
+  {
+   "name": "Steak, Egg & Cheese Bagel",
+   "cat": "Breakfast",
+   "serving": "1 item",
+   "kcal": 680,
+   "p": 34,
+   "c": 57,
+   "f": 35,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon Quarter Pounder with Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 630,
+   "p": 36,
+   "c": 43,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Big Mac",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 580,
+   "p": 25,
+   "c": 45,
+   "f": 34,
+   "tags": "m"
+  },
+  {
+   "name": "Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 300,
+   "p": 15,
+   "c": 31,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Daily Double",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 490,
+   "p": 22,
+   "c": 30,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Double Cheeseburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 440,
+   "p": 25,
+   "c": 34,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Double Quarter Pounder with Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 740,
+   "p": 48,
+   "c": 43,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Hamburger",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 250,
+   "p": 12,
+   "c": 30,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "McDouble",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 390,
+   "p": 22,
+   "c": 32,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Quarter Pounder with Cheese",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 520,
+   "p": 30,
+   "c": 42,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Quarter Pounder with Cheese Deluxe",
+   "cat": "Burgers",
+   "serving": "1 sandwich",
+   "kcal": 630,
+   "p": 30,
+   "c": 44,
+   "f": 37,
+   "tags": "m"
+  },
+  {
+   "name": "Deluxe McCrispy",
+   "cat": "Chicken & Fish Sandwiches",
+   "serving": "1 sandwich",
+   "kcal": 530,
+   "p": 27,
+   "c": 48,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Filet-O-Fish",
+   "cat": "Chicken & Fish Sandwiches",
+   "serving": "1 sandwich",
+   "kcal": 380,
+   "p": 16,
+   "c": 38,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "McChicken",
+   "cat": "Chicken & Fish Sandwiches",
+   "serving": "1 sandwich",
+   "kcal": 390,
+   "p": 14,
+   "c": 38,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "McCrispy",
+   "cat": "Chicken & Fish Sandwiches",
+   "serving": "1 sandwich",
+   "kcal": 470,
+   "p": 26,
+   "c": 46,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Deluxe McCrispy",
+   "cat": "Chicken & Fish Sandwiches",
+   "serving": "1 sandwich",
+   "kcal": 530,
+   "p": 27,
+   "c": 49,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy McCrispy",
+   "cat": "Chicken & Fish Sandwiches",
+   "serving": "1 sandwich",
+   "kcal": 530,
+   "p": 27,
+   "c": 48,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken McNuggets (10 piece)",
+   "cat": "McNuggets & McCrispy Strips",
+   "serving": "10 piece",
+   "kcal": 410,
+   "p": 23,
+   "c": 26,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken McNuggets (20 piece)",
+   "cat": "McNuggets & McCrispy Strips",
+   "serving": "20 piece",
+   "kcal": 830,
+   "p": 46,
+   "c": 51,
+   "f": 49,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken McNuggets (4 piece)",
+   "cat": "McNuggets & McCrispy Strips",
+   "serving": "4 piece",
+   "kcal": 170,
+   "p": 9,
+   "c": 10,
+   "f": 10,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken McNuggets (40 piece)",
+   "cat": "McNuggets & McCrispy Strips",
+   "serving": "40 piece",
+   "kcal": 1650,
+   "p": 92,
+   "c": 102,
+   "f": 98,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken McNuggets (6 piece)",
+   "cat": "McNuggets & McCrispy Strips",
+   "serving": "6 piece",
+   "kcal": 250,
+   "p": 14,
+   "c": 15,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "McCrispy Strips (3 piece)",
+   "cat": "McNuggets & McCrispy Strips",
+   "serving": "3 piece",
+   "kcal": 400,
+   "p": 31,
+   "c": 24,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "McCrispy Strips (4 piece)",
+   "cat": "McNuggets & McCrispy Strips",
+   "serving": "4 piece",
+   "kcal": 530,
+   "p": 41,
+   "c": 32,
+   "f": 26,
+   "tags": "m"
+  },
+  {
+   "name": "Ranch Snack Wrap",
+   "cat": "Snack Wrap",
+   "serving": "1 item",
+   "kcal": 400,
+   "p": 17,
+   "c": 32,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Snack Wrap",
+   "cat": "Snack Wrap",
+   "serving": "1 item",
+   "kcal": 390,
+   "p": 17,
+   "c": 32,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Apple Slices",
+   "cat": "Fries & Sides",
+   "serving": "1 item",
+   "kcal": 15,
+   "p": 0,
+   "c": 4,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Kids World Famous Fries",
+   "cat": "Fries & Sides",
+   "serving": "Kids",
+   "kcal": 110,
+   "p": 2,
+   "c": 14,
+   "f": 5,
+   "tags": "s"
+  },
+  {
+   "name": "Large World Famous Fries",
+   "cat": "Fries & Sides",
+   "serving": "Large",
+   "kcal": 480,
+   "p": 7,
+   "c": 65,
+   "f": 23,
+   "tags": "s"
+  },
+  {
+   "name": "Medium World Famous Fries",
+   "cat": "Fries & Sides",
+   "serving": "Medium",
+   "kcal": 320,
+   "p": 5,
+   "c": 43,
+   "f": 15,
+   "tags": "s"
+  },
+  {
+   "name": "Small World Famous Fries",
+   "cat": "Fries & Sides",
+   "serving": "Small",
+   "kcal": 230,
+   "p": 3,
+   "c": 31,
+   "f": 11,
+   "tags": "s"
+  },
+  {
+   "name": "Baked Apple Pie",
+   "cat": "Sweets & Treats",
+   "serving": "1 item",
+   "kcal": 230,
+   "p": 2,
+   "c": 33,
+   "f": 11,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Chip Cookie",
+   "cat": "Sweets & Treats",
+   "serving": "1 item",
+   "kcal": 170,
+   "p": 2,
+   "c": 22,
+   "f": 8,
+   "tags": "t"
+  },
+  {
+   "name": "Hot Caramel Sundae",
+   "cat": "Sweets & Treats",
+   "serving": "1 item",
+   "kcal": 330,
+   "p": 7,
+   "c": 58,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Hot Fudge Sundae",
+   "cat": "Sweets & Treats",
+   "serving": "1 item",
+   "kcal": 330,
+   "p": 8,
+   "c": 51,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Large Chocolate Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Large",
+   "kcal": 800,
+   "p": 18,
+   "c": 134,
+   "f": 20,
+   "tags": "t"
+  },
+  {
+   "name": "Large Strawberry Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Large",
+   "kcal": 850,
+   "p": 19,
+   "c": 143,
+   "f": 21,
+   "tags": "t"
+  },
+  {
+   "name": "Large Vanilla Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Large",
+   "kcal": 780,
+   "p": 17,
+   "c": 133,
+   "f": 19,
+   "tags": "t"
+  },
+  {
+   "name": "Medium Chocolate Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Medium",
+   "kcal": 650,
+   "p": 15,
+   "c": 107,
+   "f": 17,
+   "tags": "t"
+  },
+  {
+   "name": "Medium Strawberry Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Medium",
+   "kcal": 600,
+   "p": 13,
+   "c": 99,
+   "f": 16,
+   "tags": "t"
+  },
+  {
+   "name": "Medium Vanilla Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Medium",
+   "kcal": 570,
+   "p": 12,
+   "c": 97,
+   "f": 15,
+   "tags": "t"
+  },
+  {
+   "name": "Mini M&M'S McFlurry",
+   "cat": "Sweets & Treats",
+   "serving": "Mini",
+   "kcal": 340,
+   "p": 7,
+   "c": 51,
+   "f": 12,
+   "tags": "t"
+  },
+  {
+   "name": "Mini OREO McFlurry",
+   "cat": "Sweets & Treats",
+   "serving": "Mini",
+   "kcal": 240,
+   "p": 5,
+   "c": 38,
+   "f": 8,
+   "tags": "t"
+  },
+  {
+   "name": "Regular M&M'S McFlurry",
+   "cat": "Sweets & Treats",
+   "serving": "Regular",
+   "kcal": 570,
+   "p": 11,
+   "c": 85,
+   "f": 19,
+   "tags": "t"
+  },
+  {
+   "name": "Regular OREO McFlurry",
+   "cat": "Sweets & Treats",
+   "serving": "Regular",
+   "kcal": 410,
+   "p": 10,
+   "c": 64,
+   "f": 13,
+   "tags": "t"
+  },
+  {
+   "name": "Small Chocolate Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Small",
+   "kcal": 520,
+   "p": 12,
+   "c": 85,
+   "f": 14,
+   "tags": "t"
+  },
+  {
+   "name": "Small Strawberry Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Small",
+   "kcal": 470,
+   "p": 10,
+   "c": 77,
+   "f": 13,
+   "tags": "t"
+  },
+  {
+   "name": "Small Vanilla Shake",
+   "cat": "Sweets & Treats",
+   "serving": "Small",
+   "kcal": 480,
+   "p": 10,
+   "c": 80,
+   "f": 13,
+   "tags": "t"
+  },
+  {
+   "name": "Vanilla Cone",
+   "cat": "Sweets & Treats",
+   "serving": "1 item",
+   "kcal": 200,
+   "p": 5,
+   "c": 33,
+   "f": 5,
+   "tags": "t"
+  },
+  {
+   "name": "Large Blackberry Passion Fruit Refresher",
+   "cat": "McCafe",
+   "serving": "Large (30 oz)",
+   "kcal": 270,
+   "p": 1,
+   "c": 66,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Dirty Dr Pepper",
+   "cat": "McCafe",
+   "serving": "Large (30 oz)",
+   "kcal": 430,
+   "p": 0,
+   "c": 92,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Large Hot Tea",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 15,
+   "p": 3,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Mango Pineapple Refresher",
+   "cat": "McCafe",
+   "serving": "Large (30 oz)",
+   "kcal": 330,
+   "p": 0,
+   "c": 77,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Americano",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Cappuccino",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 200,
+   "p": 11,
+   "c": 18,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Caramel Cappuccino",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 340,
+   "p": 11,
+   "c": 55,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Caramel Frappe",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 650,
+   "p": 11,
+   "c": 94,
+   "f": 26,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Caramel Latte",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 390,
+   "p": 14,
+   "c": 60,
+   "f": 11,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Caramel Macchiato",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 400,
+   "p": 14,
+   "c": 62,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe French Vanilla Cappuccino",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 340,
+   "p": 9,
+   "c": 58,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe French Vanilla Latte",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 400,
+   "p": 12,
+   "c": 63,
+   "f": 11,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Hot Chocolate",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 540,
+   "p": 17,
+   "c": 73,
+   "f": 20,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Iced Black Coffee",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 15,
+   "p": 1,
+   "c": 2,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Iced Caramel Coffee",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 280,
+   "p": 5,
+   "c": 46,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Iced Caramel Latte",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 330,
+   "p": 11,
+   "c": 54,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Iced Caramel Macchiato",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 360,
+   "p": 12,
+   "c": 59,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Iced Coffee",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 270,
+   "p": 2,
+   "c": 47,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Iced French Vanilla Coffee",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 280,
+   "p": 2,
+   "c": 49,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Iced Latte",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 170,
+   "p": 9,
+   "c": 15,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Iced Mocha Latte",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 440,
+   "p": 11,
+   "c": 67,
+   "f": 14,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Latte",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 250,
+   "p": 13,
+   "c": 22,
+   "f": 12,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Mocha Frappe",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 660,
+   "p": 11,
+   "c": 97,
+   "f": 26,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Mocha Latte",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 460,
+   "p": 14,
+   "c": 68,
+   "f": 14,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Premium Roast Coffee",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 10,
+   "p": 1,
+   "c": 2,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large McCafe Premium Roast Decaf Coffee",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 15,
+   "p": 1,
+   "c": 2,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Orange Dream with Fanta",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 440,
+   "p": 0,
+   "c": 93,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Large Orange Dream with Hi-C",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 450,
+   "p": 0,
+   "c": 96,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Large Reduced Sugar Vanilla Swirl with Diet Coke",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 230,
+   "p": 0,
+   "c": 39,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sprite Berry Blast",
+   "cat": "McCafe",
+   "serving": "Large (30 oz)",
+   "kcal": 410,
+   "p": 0,
+   "c": 85,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Large Strawberry Watermelon Refresher",
+   "cat": "McCafe",
+   "serving": "Large (30 oz)",
+   "kcal": 260,
+   "p": 1,
+   "c": 62,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Vanilla Swirl with Coca-Cola",
+   "cat": "McCafe",
+   "serving": "Large",
+   "kcal": 430,
+   "p": 0,
+   "c": 95,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Blackberry Passion Fruit Refresher",
+   "cat": "McCafe",
+   "serving": "Medium (22 oz)",
+   "kcal": 230,
+   "p": 1,
+   "c": 54,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Dirty Dr Pepper",
+   "cat": "McCafe",
+   "serving": "Medium (22 oz)",
+   "kcal": 330,
+   "p": 0,
+   "c": 70,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Hot Tea",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 10,
+   "p": 3,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Mango Pineapple Refresher",
+   "cat": "McCafe",
+   "serving": "Medium (22 oz)",
+   "kcal": 250,
+   "p": 0,
+   "c": 58,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Americano",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Cappuccino",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 160,
+   "p": 9,
+   "c": 14,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Caramel Cappuccino",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 260,
+   "p": 8,
+   "c": 44,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Caramel Frappe",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 490,
+   "p": 8,
+   "c": 70,
+   "f": 20,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Caramel Latte",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 320,
+   "p": 11,
+   "c": 49,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Caramel Macchiato",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 320,
+   "p": 11,
+   "c": 51,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe French Vanilla Cappuccino",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 260,
+   "p": 7,
+   "c": 47,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe French Vanilla Latte",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 320,
+   "p": 10,
+   "c": 52,
+   "f": 8,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Hot Chocolate",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 440,
+   "p": 14,
+   "c": 62,
+   "f": 15,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Iced Black Coffee",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 10,
+   "p": 1,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Iced Caramel Coffee",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 200,
+   "p": 3,
+   "c": 31,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Iced Caramel Latte",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 220,
+   "p": 7,
+   "c": 36,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Iced Caramel Macchiato",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 240,
+   "p": 8,
+   "c": 41,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Iced Coffee",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 190,
+   "p": 2,
+   "c": 32,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Iced French Vanilla Coffee",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 200,
+   "p": 2,
+   "c": 33,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Iced Latte",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 120,
+   "p": 6,
+   "c": 11,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Iced Mocha Latte",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 320,
+   "p": 8,
+   "c": 47,
+   "f": 11,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Latte",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 190,
+   "p": 10,
+   "c": 17,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Mocha Frappe",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 490,
+   "p": 8,
+   "c": 72,
+   "f": 20,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Mocha Latte",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 370,
+   "p": 10,
+   "c": 56,
+   "f": 11,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Premium Roast Coffee",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 10,
+   "p": 1,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium McCafe Premium Roast Decaf Coffee",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 10,
+   "p": 1,
+   "c": 2,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Orange Dream with Fanta",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 340,
+   "p": 0,
+   "c": 70,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Orange Dream with Hi-C",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 350,
+   "p": 0,
+   "c": 72,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Reduced Sugar Vanilla Swirl with Diet Coke",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 190,
+   "p": 0,
+   "c": 32,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sprite Berry Blast",
+   "cat": "McCafe",
+   "serving": "Medium (22 oz)",
+   "kcal": 320,
+   "p": 0,
+   "c": 64,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Strawberry Watermelon Refresher",
+   "cat": "McCafe",
+   "serving": "Medium (22 oz)",
+   "kcal": 210,
+   "p": 0,
+   "c": 50,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Vanilla Swirl with Coca-Cola",
+   "cat": "McCafe",
+   "serving": "Medium",
+   "kcal": 340,
+   "p": 0,
+   "c": 71,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Small Blackberry Passion Fruit Refresher",
+   "cat": "McCafe",
+   "serving": "Small (16 oz)",
+   "kcal": 170,
+   "p": 1,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Dirty Dr Pepper",
+   "cat": "McCafe",
+   "serving": "Small (16 oz)",
+   "kcal": 250,
+   "p": 0,
+   "c": 51,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Small Hot Tea",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 10,
+   "p": 2,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Mango Pineapple Refresher",
+   "cat": "McCafe",
+   "serving": "Small (16 oz)",
+   "kcal": 180,
+   "p": 0,
+   "c": 43,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Americano",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Cappuccino",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 110,
+   "p": 6,
+   "c": 10,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Caramel Cappuccino",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 210,
+   "p": 7,
+   "c": 35,
+   "f": 4.5,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Caramel Frappe",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 420,
+   "p": 7,
+   "c": 60,
+   "f": 17,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Caramel Latte",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 250,
+   "p": 9,
+   "c": 39,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Caramel Macchiato",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 260,
+   "p": 9,
+   "c": 41,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe French Vanilla Cappuccino",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 210,
+   "p": 5,
+   "c": 37,
+   "f": 4.5,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe French Vanilla Latte",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 250,
+   "p": 8,
+   "c": 41,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Hot Chocolate",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 360,
+   "p": 11,
+   "c": 51,
+   "f": 12,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Iced Black Coffee",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 5,
+   "p": 1,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Iced Caramel Coffee",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 150,
+   "p": 2,
+   "c": 23,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Iced Caramel Latte",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 180,
+   "p": 6,
+   "c": 28,
+   "f": 4.5,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Iced Caramel Macchiato",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 200,
+   "p": 7,
+   "c": 33,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Iced Coffee",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 150,
+   "p": 1,
+   "c": 25,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Iced French Vanilla Coffee",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 150,
+   "p": 1,
+   "c": 25,
+   "f": 5,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Iced Latte",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 80,
+   "p": 5,
+   "c": 8,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Iced Mocha Latte",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 270,
+   "p": 7,
+   "c": 39,
+   "f": 10,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Latte",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 140,
+   "p": 8,
+   "c": 13,
+   "f": 7,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Mocha Frappe",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 430,
+   "p": 7,
+   "c": 61,
+   "f": 17,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Mocha Latte",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 290,
+   "p": 8,
+   "c": 45,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Small McCafe Premium Roast Coffee",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Orange Dream with Fanta",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 250,
+   "p": 0,
+   "c": 51,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Small Orange Dream with Hi-C",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 260,
+   "p": 0,
+   "c": 53,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Small Reduced Sugar Vanilla Swirl with Diet Coke",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 150,
+   "p": 0,
+   "c": 25,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sprite Berry Blast",
+   "cat": "McCafe",
+   "serving": "Small (16 oz)",
+   "kcal": 240,
+   "p": 0,
+   "c": 47,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "Small Strawberry Watermelon Refresher",
+   "cat": "McCafe",
+   "serving": "Small (16 oz)",
+   "kcal": 160,
+   "p": 0,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Vanilla Swirl with Coca-Cola",
+   "cat": "McCafe",
+   "serving": "Small",
+   "kcal": 260,
+   "p": 0,
+   "c": 53,
+   "f": 6,
+   "tags": "d"
+  },
+  {
+   "name": "DASANI Water",
+   "cat": "Drinks",
+   "serving": "1 bottle",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Small Coca-Cola",
+   "cat": "Drinks",
+   "serving": "Extra Small, no ice",
+   "kcal": 150,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Small Coca-Cola Zero Sugar",
+   "cat": "Drinks",
+   "serving": "Extra Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Small Diet Coke",
+   "cat": "Drinks",
+   "serving": "Extra Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Small Dr Pepper",
+   "cat": "Drinks",
+   "serving": "Extra Small, no ice",
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Small Hi-C Orange Lavaburst",
+   "cat": "Drinks",
+   "serving": "Extra Small, no ice",
+   "kcal": 160,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Small Sprite",
+   "cat": "Drinks",
+   "serving": "Extra Small, no ice",
+   "kcal": 140,
+   "p": 0,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Small Sweet Tea",
+   "cat": "Drinks",
+   "serving": "Extra Small, no ice",
+   "kcal": 110,
+   "p": 1,
+   "c": 28,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Extra Small Unsweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "Extra Small",
+   "kcal": 0,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Honest Kids Appley Ever After Organic Juice Drink",
+   "cat": "Drinks",
+   "serving": "6 fl oz box",
+   "kcal": 35,
+   "p": 0,
+   "c": 8,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Coca-Cola",
+   "cat": "Drinks",
+   "serving": "Large, no ice",
+   "kcal": 380,
+   "p": 0,
+   "c": 100,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Coca-Cola Zero Sugar",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Diet Coke",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Dr Pepper",
+   "cat": "Drinks",
+   "serving": "Large, no ice",
+   "kcal": 360,
+   "p": 0,
+   "c": 98,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Frozen Coca-Cola Classic",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 160,
+   "p": 0,
+   "c": 43,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Frozen Fanta Blue Raspberry",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 160,
+   "p": 0,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Frozen Hawaiian Punch",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 110,
+   "p": 0,
+   "c": 28,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Hi-C Orange Lavaburst",
+   "cat": "Drinks",
+   "serving": "Large, no ice",
+   "kcal": 410,
+   "p": 0,
+   "c": 104,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Lemonade",
+   "cat": "Drinks",
+   "serving": "Large (30 oz)",
+   "kcal": 270,
+   "p": 1,
+   "c": 68,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Mango Pineapple Smoothie",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 340,
+   "p": 4,
+   "c": 78,
+   "f": 1,
+   "tags": "d"
+  },
+  {
+   "name": "Large Minute Maid Premium Orange Juice",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 270,
+   "p": 4,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sprite",
+   "cat": "Drinks",
+   "serving": "Large, no ice",
+   "kcal": 350,
+   "p": 0,
+   "c": 91,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Strawberry Banana Smoothie",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 330,
+   "p": 4,
+   "c": 76,
+   "f": 1,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sweet Tea",
+   "cat": "Drinks",
+   "serving": "Large, no ice",
+   "kcal": 280,
+   "p": 1,
+   "c": 70,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Unsweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "Large",
+   "kcal": 0,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Coca-Cola",
+   "cat": "Drinks",
+   "serving": "Medium, no ice",
+   "kcal": 270,
+   "p": 0,
+   "c": 70,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Coca-Cola Zero Sugar",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Diet Coke",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Dr Pepper",
+   "cat": "Drinks",
+   "serving": "Medium, no ice",
+   "kcal": 250,
+   "p": 0,
+   "c": 68,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Frozen Coca-Cola Classic",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 110,
+   "p": 0,
+   "c": 31,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Frozen Fanta Blue Raspberry",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 110,
+   "p": 0,
+   "c": 31,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Frozen Hawaiian Punch",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 70,
+   "p": 0,
+   "c": 20,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Hi-C Orange Lavaburst",
+   "cat": "Drinks",
+   "serving": "Medium, no ice",
+   "kcal": 280,
+   "p": 0,
+   "c": 73,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Lemonade",
+   "cat": "Drinks",
+   "serving": "Medium (22 oz)",
+   "kcal": 190,
+   "p": 1,
+   "c": 48,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Mango Pineapple Smoothie",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 250,
+   "p": 3,
+   "c": 57,
+   "f": 1,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Minute Maid Premium Orange Juice",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 190,
+   "p": 3,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sprite",
+   "cat": "Drinks",
+   "serving": "Medium, no ice",
+   "kcal": 250,
+   "p": 0,
+   "c": 64,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Strawberry Banana Smoothie",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 240,
+   "p": 3,
+   "c": 55,
+   "f": 1,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sweet Tea",
+   "cat": "Drinks",
+   "serving": "Medium, no ice",
+   "kcal": 200,
+   "p": 1,
+   "c": 50,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Unsweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "Medium",
+   "kcal": 0,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Coca-Cola",
+   "cat": "Drinks",
+   "serving": "Small, no ice",
+   "kcal": 200,
+   "p": 0,
+   "c": 53,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Coca-Cola Zero Sugar",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Diet Coke",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Dr Pepper",
+   "cat": "Drinks",
+   "serving": "Small, no ice",
+   "kcal": 190,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Frozen Coca-Cola Classic",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 90,
+   "p": 0,
+   "c": 24,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Frozen Fanta Blue Raspberry",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 90,
+   "p": 0,
+   "c": 23,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Frozen Hawaiian Punch",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 60,
+   "p": 0,
+   "c": 15,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Hi-C Orange Lavaburst",
+   "cat": "Drinks",
+   "serving": "Small, no ice",
+   "kcal": 220,
+   "p": 0,
+   "c": 56,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Lemonade",
+   "cat": "Drinks",
+   "serving": "Small (16 oz)",
+   "kcal": 120,
+   "p": 0,
+   "c": 31,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Mango Pineapple Smoothie",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 200,
+   "p": 2,
+   "c": 45,
+   "f": 0.5,
+   "tags": "d"
+  },
+  {
+   "name": "Small Minute Maid Premium Orange Juice",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 150,
+   "p": 2,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sprite",
+   "cat": "Drinks",
+   "serving": "Small, no ice",
+   "kcal": 190,
+   "p": 0,
+   "c": 49,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Strawberry Banana Smoothie",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 190,
+   "p": 2,
+   "c": 44,
+   "f": 0.5,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sweet Tea",
+   "cat": "Drinks",
+   "serving": "Small, no ice",
+   "kcal": 170,
+   "p": 1,
+   "c": 42,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Unsweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "Small",
+   "kcal": 0,
+   "p": 1,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Creamy Chili McCrispy Strip Dip",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 110,
+   "p": 0,
+   "c": 3,
+   "f": 11,
+   "tags": "x"
+  },
+  {
+   "name": "Tangy Barbeque Sauce",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 45,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Spicy Buffalo Sauce",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 30,
+   "p": 0,
+   "c": 1,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "Creamy Ranch Sauce",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 110,
+   "p": 0,
+   "c": 1,
+   "f": 12,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Mustard Sauce",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 60,
+   "p": 0,
+   "c": 6,
+   "f": 3.5,
+   "tags": "x"
+  },
+  {
+   "name": "Sweet 'N Sour Sauce",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 50,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Ketchup Packet",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 10,
+   "p": 0,
+   "c": 2,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Mayonnaise Packet",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 90,
+   "p": 0,
+   "c": 0,
+   "f": 10,
+   "tags": "x"
+  },
+  {
+   "name": "Mustard Packet",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Honey",
+   "cat": "Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 50,
+   "p": 0,
+   "c": 12,
+   "f": 0,
+   "tags": "x"
+  }
+ ]
+}

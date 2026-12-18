@@ -1,0 +1,1784 @@
+{
+ "id": "cfa",
+ "name": "Chick-fil-A",
+ "market": "US",
+ "source": {
+  "url": "https://www.chick-fil-a.com/nutrition-allergens",
+  "title": "Nutrition Guide: View Calories, Allergens, and More | Chick-fil-A",
+  "published": null,
+  "checked": "2026-12-18"
+ },
+ "notes": "Values from the Chick-fil-A US Nutrition & Allergens web page; standard recipes, customizations change them.",
+ "items": [
+  {
+   "name": "4 ct Chick-fil-A Chick-n-Minis",
+   "cat": "Breakfast",
+   "serving": "127g",
+   "kcal": 360,
+   "p": 20,
+   "c": 41,
+   "f": 13,
+   "tags": "b"
+  },
+  {
+   "name": "10 ct Chick-fil-A Chick-n-Minis",
+   "cat": "Breakfast",
+   "serving": "318g",
+   "kcal": 910,
+   "p": 49,
+   "c": 103,
+   "f": 34,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Burrito w/ Nuggets",
+   "cat": "Breakfast",
+   "serving": "304g",
+   "kcal": 700,
+   "p": 34,
+   "c": 51,
+   "f": 40,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Burrito w/ Sausage",
+   "cat": "Breakfast",
+   "serving": "283g",
+   "kcal": 720,
+   "p": 28,
+   "c": 46,
+   "f": 47,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Burrito w/ Grilled Filet",
+   "cat": "Breakfast",
+   "serving": "301g",
+   "kcal": 650,
+   "p": 35,
+   "c": 46,
+   "f": 36,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Burrito w/ Spicy Chicken",
+   "cat": "Breakfast",
+   "serving": "322g",
+   "kcal": 740,
+   "p": 37,
+   "c": 53,
+   "f": 42,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Burrito w/ Bacon",
+   "cat": "Breakfast",
+   "serving": "271g",
+   "kcal": 680,
+   "p": 30,
+   "c": 46,
+   "f": 42,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Burrito w/ No Meat",
+   "cat": "Breakfast",
+   "serving": "251g",
+   "kcal": 580,
+   "p": 22,
+   "c": 47,
+   "f": 34,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Bowl w/ Nuggets",
+   "cat": "Breakfast",
+   "serving": "233g",
+   "kcal": 470,
+   "p": 29,
+   "c": 19,
+   "f": 30,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Bowl w/ Sausage",
+   "cat": "Breakfast",
+   "serving": "212g",
+   "kcal": 480,
+   "p": 23,
+   "c": 15,
+   "f": 37,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Bowl w/ Grilled Filet",
+   "cat": "Breakfast",
+   "serving": "230g",
+   "kcal": 410,
+   "p": 30,
+   "c": 15,
+   "f": 26,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Bowl w/ Spicy Chicken",
+   "cat": "Breakfast",
+   "serving": "251g",
+   "kcal": 500,
+   "p": 32,
+   "c": 21,
+   "f": 32,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Bowl w/ Bacon",
+   "cat": "Breakfast",
+   "serving": "200g",
+   "kcal": 450,
+   "p": 23,
+   "c": 15,
+   "f": 32,
+   "tags": "b"
+  },
+  {
+   "name": "Hash Brown Scramble Bowl w/ No Meat",
+   "cat": "Breakfast",
+   "serving": "180g",
+   "kcal": 350,
+   "p": 17,
+   "c": 16,
+   "f": 24,
+   "tags": "b"
+  },
+  {
+   "name": "Small Hash Browns",
+   "cat": "Breakfast",
+   "serving": "77g",
+   "kcal": 270,
+   "p": 3,
+   "c": 23,
+   "f": 18,
+   "tags": "b"
+  },
+  {
+   "name": "Large Hash Browns",
+   "cat": "Breakfast",
+   "serving": "121g",
+   "kcal": 420,
+   "p": 4,
+   "c": 35,
+   "f": 29,
+   "tags": "b"
+  },
+  {
+   "name": "Buttery Biscuit",
+   "cat": "Breakfast",
+   "serving": "81g",
+   "kcal": 350,
+   "p": 4,
+   "c": 53,
+   "f": 15,
+   "tags": "b"
+  },
+  {
+   "name": "English Muffin",
+   "cat": "Breakfast",
+   "serving": "58g",
+   "kcal": 200,
+   "p": 5,
+   "c": 43,
+   "f": 1,
+   "tags": "b"
+  },
+  {
+   "name": "4 ct Mini Yeast Rolls",
+   "cat": "Breakfast",
+   "serving": "70g",
+   "kcal": 300,
+   "p": 6,
+   "c": 52,
+   "f": 8,
+   "tags": "b"
+  },
+  {
+   "name": "Small Fruit Cup",
+   "cat": "Breakfast",
+   "serving": "107g",
+   "kcal": 60,
+   "p": 1,
+   "c": 14,
+   "f": 0,
+   "tags": "b"
+  },
+  {
+   "name": "Medium Fruit Cup",
+   "cat": "Breakfast",
+   "serving": "125g",
+   "kcal": 70,
+   "p": 1,
+   "c": 16,
+   "f": 0,
+   "tags": "b"
+  },
+  {
+   "name": "Large Fruit Cup",
+   "cat": "Breakfast",
+   "serving": "215g",
+   "kcal": 120,
+   "p": 1,
+   "c": 28,
+   "f": 0,
+   "tags": "b"
+  },
+  {
+   "name": "Berry Parfait w/ Cookie Crumbs",
+   "cat": "Breakfast",
+   "serving": "195g",
+   "kcal": 240,
+   "p": 12,
+   "c": 31,
+   "f": 8,
+   "tags": "b"
+  },
+  {
+   "name": "Berry Parfait w/ Granola",
+   "cat": "Breakfast",
+   "serving": "206g",
+   "kcal": 270,
+   "p": 13,
+   "c": 35,
+   "f": 9,
+   "tags": "b"
+  },
+  {
+   "name": "Chick-fil-A Chicken Biscuit",
+   "cat": "Breakfast",
+   "serving": "153g",
+   "kcal": 460,
+   "p": 19,
+   "c": 45,
+   "f": 23,
+   "tags": "b"
+  },
+  {
+   "name": "Spicy Chicken Biscuit",
+   "cat": "Breakfast",
+   "serving": "153g",
+   "kcal": 450,
+   "p": 19,
+   "c": 44,
+   "f": 22,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg & Cheese Muffin",
+   "cat": "Breakfast",
+   "serving": "173g",
+   "kcal": 490,
+   "p": 23,
+   "c": 29,
+   "f": 32,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Cheese Muffin",
+   "cat": "Breakfast",
+   "serving": "126g",
+   "kcal": 300,
+   "p": 16,
+   "c": 28,
+   "f": 13,
+   "tags": "b"
+  },
+  {
+   "name": "Chicken, Egg & Cheese Muffin",
+   "cat": "Breakfast",
+   "serving": "187g",
+   "kcal": 410,
+   "p": 27,
+   "c": 36,
+   "f": 18,
+   "tags": "b"
+  },
+  {
+   "name": "Sausage, Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "192g",
+   "kcal": 620,
+   "p": 22,
+   "c": 38,
+   "f": 42,
+   "tags": "b"
+  },
+  {
+   "name": "Bacon, Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "145g",
+   "kcal": 420,
+   "p": 15,
+   "c": 38,
+   "f": 23,
+   "tags": "b"
+  },
+  {
+   "name": "Chicken, Egg & Cheese Biscuit",
+   "cat": "Breakfast",
+   "serving": "211g",
+   "kcal": 550,
+   "p": 27,
+   "c": 48,
+   "f": 28,
+   "tags": "b"
+  },
+  {
+   "name": "Egg White Grill",
+   "cat": "Breakfast",
+   "serving": "172g",
+   "kcal": 300,
+   "p": 27,
+   "c": 29,
+   "f": 8,
+   "tags": "b"
+  },
+  {
+   "name": "Chick-fil-A Deluxe Sandwich w/ American",
+   "cat": "Entrees",
+   "serving": "247g",
+   "kcal": 490,
+   "p": 32,
+   "c": 43,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Chick-fil-A Deluxe Sandwich w/ Colby Jack",
+   "cat": "Entrees",
+   "serving": "254g",
+   "kcal": 510,
+   "p": 34,
+   "c": 43,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Chick-fil-A Deluxe Sandwich w/ Pepper Jack",
+   "cat": "Entrees",
+   "serving": "254g",
+   "kcal": 510,
+   "p": 34,
+   "c": 43,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Chick-fil-A Deluxe Sandwich w/ No Cheese",
+   "cat": "Entrees",
+   "serving": "233g",
+   "kcal": 430,
+   "p": 29,
+   "c": 42,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Deluxe Sandwich w/ Pepper Jack",
+   "cat": "Entrees",
+   "serving": "259g",
+   "kcal": 540,
+   "p": 34,
+   "c": 46,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Deluxe Sandwich w/ American",
+   "cat": "Entrees",
+   "serving": "252g",
+   "kcal": 510,
+   "p": 31,
+   "c": 47,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Deluxe Sandwich w/ Colby Jack",
+   "cat": "Entrees",
+   "serving": "259g",
+   "kcal": 540,
+   "p": 33,
+   "c": 46,
+   "f": 24,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Deluxe Sandwich w/ No Cheese",
+   "cat": "Entrees",
+   "serving": "238g",
+   "kcal": 460,
+   "p": 28,
+   "c": 46,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Club w/ Colby Jack",
+   "cat": "Entrees",
+   "serving": "237g",
+   "kcal": 520,
+   "p": 37,
+   "c": 45,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Club w/ American",
+   "cat": "Entrees",
+   "serving": "230g",
+   "kcal": 490,
+   "p": 34,
+   "c": 45,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Club w/ Pepper Jack",
+   "cat": "Entrees",
+   "serving": "237g",
+   "kcal": 520,
+   "p": 37,
+   "c": 45,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Club w/ No Cheese",
+   "cat": "Entrees",
+   "serving": "216g",
+   "kcal": 440,
+   "p": 31,
+   "c": 45,
+   "f": 15,
+   "tags": "m"
+  },
+  {
+   "name": "8 ct Chick-fil-A Nuggets",
+   "cat": "Entrees",
+   "serving": "113g",
+   "kcal": 250,
+   "p": 27,
+   "c": 11,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "12 ct Chick-fil-A Nuggets",
+   "cat": "Entrees",
+   "serving": "170g",
+   "kcal": 380,
+   "p": 40,
+   "c": 16,
+   "f": 17,
+   "tags": "m"
+  },
+  {
+   "name": "30 ct Chick-fil-A Nuggets",
+   "cat": "Entrees",
+   "serving": "425g",
+   "kcal": 950,
+   "p": 100,
+   "c": 41,
+   "f": 43,
+   "tags": "m"
+  },
+  {
+   "name": "8 ct Grilled Nuggets",
+   "cat": "Entrees",
+   "serving": "95g",
+   "kcal": 130,
+   "p": 25,
+   "c": 1,
+   "f": 3,
+   "tags": "m"
+  },
+  {
+   "name": "12 ct Grilled Nuggets",
+   "cat": "Entrees",
+   "serving": "142g",
+   "kcal": 200,
+   "p": 38,
+   "c": 2,
+   "f": 4.5,
+   "tags": "m"
+  },
+  {
+   "name": "30 ct Grilled Nuggets",
+   "cat": "Entrees",
+   "serving": "369g",
+   "kcal": 510,
+   "p": 98,
+   "c": 4,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "2 ct Chick-fil-A Chick-n-Strips",
+   "cat": "Entrees",
+   "serving": "91g",
+   "kcal": 200,
+   "p": 19,
+   "c": 11,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "3 ct Chick-fil-A Chick-n-Strips",
+   "cat": "Entrees",
+   "serving": "136g",
+   "kcal": 310,
+   "p": 29,
+   "c": 16,
+   "f": 14,
+   "tags": "m"
+  },
+  {
+   "name": "4 ct Chick-fil-A Chick-n-Strips",
+   "cat": "Entrees",
+   "serving": "181g",
+   "kcal": 410,
+   "p": 39,
+   "c": 22,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "10 ct Chick-fil-A Chick-n-Strips",
+   "cat": "Entrees",
+   "serving": "452g",
+   "kcal": 1020,
+   "p": 96,
+   "c": 54,
+   "f": 46,
+   "tags": "m"
+  },
+  {
+   "name": "Chick-fil-A Chicken Sandwich",
+   "cat": "Entrees",
+   "serving": "183g",
+   "kcal": 420,
+   "p": 29,
+   "c": 41,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Chicken Sandwich",
+   "cat": "Entrees",
+   "serving": "188g",
+   "kcal": 450,
+   "p": 28,
+   "c": 44,
+   "f": 18,
+   "tags": "m"
+  },
+  {
+   "name": "Chick-fil-A Cool Wrap",
+   "cat": "Entrees",
+   "serving": "231g",
+   "kcal": 660,
+   "p": 43,
+   "c": 32,
+   "f": 45,
+   "tags": "m"
+  },
+  {
+   "name": "Grilled Chicken Sandwich",
+   "cat": "Entrees",
+   "serving": "206g",
+   "kcal": 390,
+   "p": 28,
+   "c": 45,
+   "f": 11,
+   "tags": "m"
+  },
+  {
+   "name": "Cobb Salad w/ Nuggets",
+   "cat": "Salads",
+   "serving": "411g",
+   "kcal": 830,
+   "p": 41,
+   "c": 31,
+   "f": 60,
+   "tags": "m"
+  },
+  {
+   "name": "Cobb Salad w/ Grilled Nuggets",
+   "cat": "Salads",
+   "serving": "378g",
+   "kcal": 630,
+   "p": 39,
+   "c": 16,
+   "f": 45,
+   "tags": "m"
+  },
+  {
+   "name": "Cobb Salad w/ Chick-fil-A Chick-n-Strips",
+   "cat": "Salads",
+   "serving": "420g",
+   "kcal": 810,
+   "p": 43,
+   "c": 31,
+   "f": 56,
+   "tags": "m"
+  },
+  {
+   "name": "Cobb Salad w/ Grilled Filet",
+   "cat": "Salads",
+   "serving": "368g",
+   "kcal": 600,
+   "p": 35,
+   "c": 16,
+   "f": 44,
+   "tags": "m"
+  },
+  {
+   "name": "Cobb Salad w/ No Chicken",
+   "cat": "Salads",
+   "serving": "284g",
+   "kcal": 500,
+   "p": 14,
+   "c": 15,
+   "f": 42,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Southwest Salad w/ Nuggets",
+   "cat": "Salads",
+   "serving": "448g",
+   "kcal": 800,
+   "p": 39,
+   "c": 35,
+   "f": 56,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Southwest Salad w/ Grilled Nuggets",
+   "cat": "Salads",
+   "serving": "434g",
+   "kcal": 700,
+   "p": 39,
+   "c": 26,
+   "f": 49,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Southwest Salad w/ Chick-fil-A Chick-n-Strips",
+   "cat": "Salads",
+   "serving": "475g",
+   "kcal": 880,
+   "p": 43,
+   "c": 41,
+   "f": 60,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Southwest Salad w/ Grilled Filet",
+   "cat": "Salads",
+   "serving": "423g",
+   "kcal": 680,
+   "p": 35,
+   "c": 26,
+   "f": 48,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Southwest Salad w/ No Chicken",
+   "cat": "Salads",
+   "serving": "339g",
+   "kcal": 570,
+   "p": 14,
+   "c": 25,
+   "f": 47,
+   "tags": "m"
+  },
+  {
+   "name": "Market Salad w/ Chick-fil-A Chick-n-Strips",
+   "cat": "Salads",
+   "serving": "377g",
+   "kcal": 750,
+   "p": 36,
+   "c": 57,
+   "f": 43,
+   "tags": "m"
+  },
+  {
+   "name": "Market Salad w/ Nuggets",
+   "cat": "Salads",
+   "serving": "354g",
+   "kcal": 700,
+   "p": 34,
+   "c": 51,
+   "f": 40,
+   "tags": "m"
+  },
+  {
+   "name": "Market Salad w/ Grilled Nuggets",
+   "cat": "Salads",
+   "serving": "335g",
+   "kcal": 570,
+   "p": 32,
+   "c": 41,
+   "f": 32,
+   "tags": "m"
+  },
+  {
+   "name": "Market Salad w/ Grilled Filet",
+   "cat": "Salads",
+   "serving": "325g",
+   "kcal": 550,
+   "p": 28,
+   "c": 42,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Market Salad w/ No Chicken",
+   "cat": "Salads",
+   "serving": "241g",
+   "kcal": 440,
+   "p": 7,
+   "c": 40,
+   "f": 29,
+   "tags": "m"
+  },
+  {
+   "name": "Small Chick-fil-A Waffle Potato Fries",
+   "cat": "Sides",
+   "serving": "96g",
+   "kcal": 320,
+   "p": 4,
+   "c": 35,
+   "f": 19,
+   "tags": "s"
+  },
+  {
+   "name": "Medium Chick-fil-A Waffle Potato Fries",
+   "cat": "Sides",
+   "serving": "125g",
+   "kcal": 420,
+   "p": 5,
+   "c": 45,
+   "f": 24,
+   "tags": "s"
+  },
+  {
+   "name": "Large Chick-fil-A Waffle Potato Fries",
+   "cat": "Sides",
+   "serving": "179g",
+   "kcal": 600,
+   "p": 7,
+   "c": 65,
+   "f": 35,
+   "tags": "s"
+  },
+  {
+   "name": "Small Mac & Cheese",
+   "cat": "Sides",
+   "serving": "136g",
+   "kcal": 270,
+   "p": 12,
+   "c": 17,
+   "f": 17,
+   "tags": "s"
+  },
+  {
+   "name": "Medium Mac & Cheese",
+   "cat": "Sides",
+   "serving": "227g",
+   "kcal": 450,
+   "p": 20,
+   "c": 28,
+   "f": 29,
+   "tags": "s"
+  },
+  {
+   "name": "Cup of Chicken Noodle Soup",
+   "cat": "Sides",
+   "serving": "252g",
+   "kcal": 190,
+   "p": 11,
+   "c": 27,
+   "f": 4.5,
+   "tags": "s"
+  },
+  {
+   "name": "Bowl of Chicken Noodle Soup",
+   "cat": "Sides",
+   "serving": "476g",
+   "kcal": 320,
+   "p": 20,
+   "c": 42,
+   "f": 8,
+   "tags": "s"
+  },
+  {
+   "name": "Chicken Tortilla Soup",
+   "cat": "Sides",
+   "serving": "265g",
+   "kcal": 350,
+   "p": 25,
+   "c": 39,
+   "f": 11,
+   "tags": "s"
+  },
+  {
+   "name": "Kale Crunch Side",
+   "cat": "Sides",
+   "serving": "112g",
+   "kcal": 170,
+   "p": 4,
+   "c": 13,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Side Salad",
+   "cat": "Sides",
+   "serving": "166g",
+   "kcal": 470,
+   "p": 6,
+   "c": 14,
+   "f": 42,
+   "tags": "s"
+  },
+  {
+   "name": "Original Flavor Waffle Potato Chips",
+   "cat": "Sides",
+   "serving": "43g",
+   "kcal": 220,
+   "p": 3,
+   "c": 25,
+   "f": 13,
+   "tags": "s"
+  },
+  {
+   "name": "Chick-fil-A Sauce Flavored Waffle Potato Chips",
+   "cat": "Sides",
+   "serving": "43g",
+   "kcal": 210,
+   "p": 3,
+   "c": 26,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Buddy Fruits Apple Sauce",
+   "cat": "Sides",
+   "serving": "90g",
+   "kcal": 45,
+   "p": 0,
+   "c": 12,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Pineapple Dragonfruit Frosted Lemonade",
+   "cat": "Treats",
+   "serving": "375g",
+   "kcal": 360,
+   "p": 7,
+   "c": 70,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Pineapple Dragonfruit Frosted Lemonade w/ Diet Lemonade",
+   "cat": "Treats",
+   "serving": "375g",
+   "kcal": 300,
+   "p": 7,
+   "c": 54,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Frosted Lemonade",
+   "cat": "Treats",
+   "serving": "383g",
+   "kcal": 350,
+   "p": 7,
+   "c": 67,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Frosted Lemonade w/ Diet Lemonade",
+   "cat": "Treats",
+   "serving": "383g",
+   "kcal": 280,
+   "p": 7,
+   "c": 50,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Frosted Dr Pepper",
+   "cat": "Treats",
+   "serving": "369g",
+   "kcal": 320,
+   "p": 7,
+   "c": 60,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Frosted Coke",
+   "cat": "Treats",
+   "serving": "369g",
+   "kcal": 320,
+   "p": 7,
+   "c": 60,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Frosted Coca-Cola Cherry",
+   "cat": "Treats",
+   "serving": "369g",
+   "kcal": 320,
+   "p": 7,
+   "c": 61,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Frosted Diet Coke",
+   "cat": "Treats",
+   "serving": "369g",
+   "kcal": 260,
+   "p": 7,
+   "c": 45,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Frosted Coke Zero Sugar",
+   "cat": "Treats",
+   "serving": "369g",
+   "kcal": 260,
+   "p": 7,
+   "c": 45,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Chunk Cookie",
+   "cat": "Treats",
+   "serving": "78g",
+   "kcal": 370,
+   "p": 5,
+   "c": 49,
+   "f": 17,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Fudge Brownie",
+   "cat": "Treats",
+   "serving": "85g",
+   "kcal": 370,
+   "p": 4,
+   "c": 47,
+   "f": 21,
+   "tags": "t"
+  },
+  {
+   "name": "Dr Pepper Float",
+   "cat": "Treats",
+   "serving": "369g",
+   "kcal": 320,
+   "p": 7,
+   "c": 60,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Caramel Frosted Coffee",
+   "cat": "Treats",
+   "serving": "406g",
+   "kcal": 370,
+   "p": 7,
+   "c": 63,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Mocha Frosted Coffee",
+   "cat": "Treats",
+   "serving": "400g",
+   "kcal": 330,
+   "p": 7,
+   "c": 61,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Vanilla Frosted Coffee",
+   "cat": "Treats",
+   "serving": "400g",
+   "kcal": 330,
+   "p": 7,
+   "c": 62,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Frosted Coffee",
+   "cat": "Treats",
+   "serving": "374g",
+   "kcal": 260,
+   "p": 7,
+   "c": 45,
+   "f": 7,
+   "tags": "t"
+  },
+  {
+   "name": "Chick-fil-A Icedream Cone",
+   "cat": "Treats",
+   "serving": "135g",
+   "kcal": 180,
+   "p": 4,
+   "c": 32,
+   "f": 4,
+   "tags": "t"
+  },
+  {
+   "name": "Chick-fil-A Icedream Cup",
+   "cat": "Treats",
+   "serving": "122g",
+   "kcal": 140,
+   "p": 4,
+   "c": 24,
+   "f": 3.5,
+   "tags": "t"
+  },
+  {
+   "name": "Vanilla Milkshake",
+   "cat": "Treats",
+   "serving": "409g",
+   "kcal": 580,
+   "p": 13,
+   "c": 82,
+   "f": 23,
+   "tags": "t"
+  },
+  {
+   "name": "Strawberry Milkshake",
+   "cat": "Treats",
+   "serving": "409g",
+   "kcal": 560,
+   "p": 10,
+   "c": 92,
+   "f": 18,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Milkshake",
+   "cat": "Treats",
+   "serving": "409g",
+   "kcal": 600,
+   "p": 12,
+   "c": 93,
+   "f": 22,
+   "tags": "t"
+  },
+  {
+   "name": "Cookies & Cream Milkshake",
+   "cat": "Treats",
+   "serving": "409g",
+   "kcal": 630,
+   "p": 13,
+   "c": 91,
+   "f": 25,
+   "tags": "t"
+  },
+  {
+   "name": "Peppermint Chip Milkshake",
+   "cat": "Treats",
+   "serving": "405g",
+   "kcal": 650,
+   "p": 11,
+   "c": 105,
+   "f": 22,
+   "tags": "t"
+  },
+  {
+   "name": "Peppermint Chip Frosted Coffee",
+   "cat": "Treats",
+   "serving": "369g",
+   "kcal": 410,
+   "p": 7,
+   "c": 78,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "Pineapple Dragonfruit Lemonade",
+   "cat": "Drinks",
+   "serving": "691g",
+   "kcal": 290,
+   "p": 0,
+   "c": 72,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pineapple Dragonfruit Diet Lemonade",
+   "cat": "Drinks",
+   "serving": "662g",
+   "kcal": 90,
+   "p": 0,
+   "c": 21,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Freshly-Brewed Sweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "451g",
+   "kcal": 90,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Freshly-Brewed Sweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "604g",
+   "kcal": 120,
+   "p": 0,
+   "c": 31,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Freshly-Brewed Sweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "893g",
+   "kcal": 170,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Freshly-Brewed Unsweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "451g",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Freshly-Brewed Unsweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "604g",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Freshly-Brewed Unsweetened Iced Tea",
+   "cat": "Drinks",
+   "serving": "893g",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Chick-fil-A Lemonade",
+   "cat": "Drinks",
+   "serving": "465g",
+   "kcal": 190,
+   "p": 0,
+   "c": 49,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Chick-fil-A Lemonade",
+   "cat": "Drinks",
+   "serving": "612g",
+   "kcal": 260,
+   "p": 0,
+   "c": 66,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Chick-fil-A Lemonade",
+   "cat": "Drinks",
+   "serving": "916g",
+   "kcal": 380,
+   "p": 1,
+   "c": 98,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Chick-fil-A Diet Lemonade",
+   "cat": "Drinks",
+   "serving": "465g",
+   "kcal": 40,
+   "p": 0,
+   "c": 12,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Chick-fil-A Diet Lemonade",
+   "cat": "Drinks",
+   "serving": "612g",
+   "kcal": 60,
+   "p": 0,
+   "c": 15,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Chick-fil-A Diet Lemonade",
+   "cat": "Drinks",
+   "serving": "916g",
+   "kcal": 80,
+   "p": 0,
+   "c": 23,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sunjoy (1/2 Sweet Tea, 1/2 Lemonade)",
+   "cat": "Drinks",
+   "serving": "479g",
+   "kcal": 180,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sunjoy (1/2 Sweet Tea, 1/2 Lemonade)",
+   "cat": "Drinks",
+   "serving": "641g",
+   "kcal": 240,
+   "p": 0,
+   "c": 60,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sunjoy (1/2 Sweet Tea, 1/2 Lemonade)",
+   "cat": "Drinks",
+   "serving": "944g",
+   "kcal": 350,
+   "p": 0,
+   "c": 91,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sunjoy (1/2 Sweet Tea, 1/2 Diet Lemonade)",
+   "cat": "Drinks",
+   "serving": "479g",
+   "kcal": 80,
+   "p": 0,
+   "c": 20,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sunjoy (1/2 Sweet Tea, 1/2 Diet Lemonade)",
+   "cat": "Drinks",
+   "serving": "641g",
+   "kcal": 110,
+   "p": 0,
+   "c": 29,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sunjoy (1/2 Sweet Tea, 1/2 Diet Lemonade)",
+   "cat": "Drinks",
+   "serving": "944g",
+   "kcal": 150,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sunjoy (1/2 Unsweet Tea, 1/2 Lemonade)",
+   "cat": "Drinks",
+   "serving": "479g",
+   "kcal": 130,
+   "p": 0,
+   "c": 33,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sunjoy (1/2 Unsweet Tea, 1/2 Lemonade)",
+   "cat": "Drinks",
+   "serving": "641g",
+   "kcal": 160,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sunjoy (1/2 Unsweet Tea, 1/2 Lemonade)",
+   "cat": "Drinks",
+   "serving": "944g",
+   "kcal": 260,
+   "p": 0,
+   "c": 66,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Sunjoy (1/2 Unsweet Tea, 1/2 Diet Lemonade)",
+   "cat": "Drinks",
+   "serving": "479g",
+   "kcal": 30,
+   "p": 0,
+   "c": 8,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Sunjoy (1/2 Unsweet Tea, 1/2 Diet Lemonade)",
+   "cat": "Drinks",
+   "serving": "641g",
+   "kcal": 35,
+   "p": 0,
+   "c": 10,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Sunjoy (1/2 Unsweet Tea, 1/2 Diet Lemonade)",
+   "cat": "Drinks",
+   "serving": "944g",
+   "kcal": 60,
+   "p": 0,
+   "c": 15,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Coca-Cola",
+   "cat": "Drinks",
+   "serving": "451g",
+   "kcal": 130,
+   "p": 0,
+   "c": 35,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Coca-Cola",
+   "cat": "Drinks",
+   "serving": "584g",
+   "kcal": 170,
+   "p": 0,
+   "c": 46,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Coca-Cola",
+   "cat": "Drinks",
+   "serving": "859g",
+   "kcal": 250,
+   "p": 0,
+   "c": 68,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Small Dr Pepper",
+   "cat": "Drinks",
+   "serving": "451g",
+   "kcal": 130,
+   "p": 0,
+   "c": 34,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Medium Dr Pepper",
+   "cat": "Drinks",
+   "serving": "584g",
+   "kcal": 170,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Large Dr Pepper",
+   "cat": "Drinks",
+   "serving": "859g",
+   "kcal": 250,
+   "p": 0,
+   "c": 64,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Simply Orange",
+   "cat": "Drinks",
+   "serving": "326g",
+   "kcal": 160,
+   "p": 2,
+   "c": 34,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "DASANI Bottled Water",
+   "cat": "Drinks",
+   "serving": "479g",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Honest Kids Apple Juice",
+   "cat": "Drinks",
+   "serving": "170g",
+   "kcal": 35,
+   "p": 0,
+   "c": 9,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "1% Milk",
+   "cat": "Drinks",
+   "serving": "213g",
+   "kcal": 90,
+   "p": 7,
+   "c": 10,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "1% Chocolate Milk",
+   "cat": "Drinks",
+   "serving": "198g",
+   "kcal": 140,
+   "p": 7,
+   "c": 23,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "Pineapple Dragonfruit & Sprite",
+   "cat": "Drinks",
+   "serving": "662g",
+   "kcal": 190,
+   "p": 0,
+   "c": 50,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Peppermint Hot Coffee",
+   "cat": "Drinks",
+   "serving": "369g",
+   "kcal": 80,
+   "p": 0,
+   "c": 19,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Peppermint Iced Coffee",
+   "cat": "Drinks",
+   "serving": "695g",
+   "kcal": 240,
+   "p": 8,
+   "c": 41,
+   "f": 4.5,
+   "tags": "d"
+  },
+  {
+   "name": "Caramel Cream Cold Brew",
+   "cat": "Coffee",
+   "serving": "700g",
+   "kcal": 520,
+   "p": 9,
+   "c": 75,
+   "f": 22,
+   "tags": "d"
+  },
+  {
+   "name": "Mocha Cream Cold Brew",
+   "cat": "Coffee",
+   "serving": "689g",
+   "kcal": 460,
+   "p": 9,
+   "c": 71,
+   "f": 17,
+   "tags": "d"
+  },
+  {
+   "name": "Vanilla Cream Cold Brew",
+   "cat": "Coffee",
+   "serving": "689g",
+   "kcal": 470,
+   "p": 8,
+   "c": 72,
+   "f": 17,
+   "tags": "d"
+  },
+  {
+   "name": "Cream Cold Brew",
+   "cat": "Coffee",
+   "serving": "652g",
+   "kcal": 370,
+   "p": 8,
+   "c": 48,
+   "f": 17,
+   "tags": "d"
+  },
+  {
+   "name": "Caramel Iced Coffee",
+   "cat": "Coffee",
+   "serving": "672g",
+   "kcal": 260,
+   "p": 8,
+   "c": 38,
+   "f": 9,
+   "tags": "d"
+  },
+  {
+   "name": "Mocha Iced Coffee",
+   "cat": "Coffee",
+   "serving": "661g",
+   "kcal": 200,
+   "p": 8,
+   "c": 34,
+   "f": 4.5,
+   "tags": "d"
+  },
+  {
+   "name": "Vanilla Iced Coffee",
+   "cat": "Coffee",
+   "serving": "661g",
+   "kcal": 210,
+   "p": 7,
+   "c": 35,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Iced Coffee",
+   "cat": "Coffee",
+   "serving": "624g",
+   "kcal": 110,
+   "p": 7,
+   "c": 11,
+   "f": 4,
+   "tags": "d"
+  },
+  {
+   "name": "Hot Coffees",
+   "cat": "Coffee",
+   "serving": "340g",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Spicy Chick-fil-A Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "28g",
+   "kcal": 130,
+   "p": 0,
+   "c": 6,
+   "f": 12,
+   "tags": "x"
+  },
+  {
+   "name": "Barbeque Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "28g",
+   "kcal": 45,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Chick-fil-A Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "28g",
+   "kcal": 140,
+   "p": 0,
+   "c": 6,
+   "f": 13,
+   "tags": "x"
+  },
+  {
+   "name": "Garden Herb Ranch Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "21g",
+   "kcal": 100,
+   "p": 0,
+   "c": 1,
+   "f": 11,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Mustard Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "28g",
+   "kcal": 50,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Polynesian Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "28g",
+   "kcal": 110,
+   "p": 0,
+   "c": 14,
+   "f": 6,
+   "tags": "x"
+  },
+  {
+   "name": "Sweet & Spicy Sriracha Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "28g",
+   "kcal": 45,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Zesty Buffalo Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "21g",
+   "kcal": 25,
+   "p": 0,
+   "c": 1,
+   "f": 2.5,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Roasted BBQ Sauce",
+   "cat": "Dipping Sauces",
+   "serving": "12g",
+   "kcal": 60,
+   "p": 0,
+   "c": 3,
+   "f": 5,
+   "tags": "x"
+  },
+  {
+   "name": "Classic Syrup",
+   "cat": "Dipping Sauces",
+   "serving": "23g",
+   "kcal": 60,
+   "p": 0,
+   "c": 16,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Avocado Lime Ranch Dressing",
+   "cat": "Dressings",
+   "serving": "57g",
+   "kcal": 310,
+   "p": 1,
+   "c": 3,
+   "f": 32,
+   "tags": "x"
+  },
+  {
+   "name": "Creamy Salsa Dressing",
+   "cat": "Dressings",
+   "serving": "57g",
+   "kcal": 290,
+   "p": 1,
+   "c": 2,
+   "f": 31,
+   "tags": "x"
+  },
+  {
+   "name": "Fat-Free Honey Mustard Dressing",
+   "cat": "Dressings",
+   "serving": "57g",
+   "kcal": 90,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Garden Herb Ranch Dressing",
+   "cat": "Dressings",
+   "serving": "57g",
+   "kcal": 280,
+   "p": 1,
+   "c": 2,
+   "f": 29,
+   "tags": "x"
+  },
+  {
+   "name": "Light Balsamic Vinaigrette Dressing",
+   "cat": "Dressings",
+   "serving": "57g",
+   "kcal": 80,
+   "p": 0,
+   "c": 10,
+   "f": 4,
+   "tags": "x"
+  },
+  {
+   "name": "Light Italian Dressing",
+   "cat": "Dressings",
+   "serving": "57g",
+   "kcal": 25,
+   "p": 0,
+   "c": 3,
+   "f": 1,
+   "tags": "x"
+  },
+  {
+   "name": "Zesty Apple Cider Vinaigrette Dressing",
+   "cat": "Dressings",
+   "serving": "56g",
+   "kcal": 230,
+   "p": 0,
+   "c": 16,
+   "f": 19,
+   "tags": "x"
+  }
+ ]
+}

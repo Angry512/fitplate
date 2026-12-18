@@ -21,7 +21,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ---------- state ---------- */
-function blank() { return { v: 2, profile: null, logs: {}, weights: [], meals: [], custom: [], recent: [], workouts: [], routines: [], customEx: [], keyLifts: [], active: null, visits: [], health: [], gym: null, exRange: {}, missing: [], packs: {}, fav: [], measures: {} }; }
+function blank() { return { v: 2, profile: null, logs: {}, weights: [], meals: [], custom: [], recent: [], workouts: [], routines: [], customEx: [], keyLifts: [], active: null, visits: [], health: [], gym: null, exRange: {}, missing: [], packs: {}, fav: [], favRest: [], measures: {} }; }
 let S;
 let LOAD_ERR = '', SAVE_BLOCKED = false;
 try { const raw = localStorage.getItem(KEY), j = raw ? JSON.parse(raw) : {}; if (!j || typeof j !== 'object' || Array.isArray(j)) throw 0; S = Object.assign(blank(), j); }
@@ -32,7 +32,7 @@ catch {
 delete S._meta;
 delete S.settings; S.v = 2;
 ['logs', 'measures'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
-['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'missing', 'fav'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
+['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'missing', 'fav', 'favRest'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
 function save() { if (SAVE_BLOCKED) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Storage is full. Export a backup in Profile.', 'danger'); } }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 const U = { date: ymd() }; // ui state (not persisted)

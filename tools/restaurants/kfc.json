@@ -1,0 +1,1334 @@
+{
+ "id": "kfc",
+ "name": "KFC",
+ "market": "US",
+ "source": {
+  "url": "https://www.kfc.com/full-nutrition-guide",
+  "title": "KFC Full Nutrition Guide | KFC (Interactive Nutrition Menu)",
+  "published": "2026-11-30",
+  "checked": "2026-12-18"
+ },
+ "notes": "Values from the interactive nutrition menu embedded on kfc.com's Full Nutrition Guide page (last updated 11/30/2026); combos, kids meals, regional items and most limited-time items omitted.",
+ "items": [
+  {
+   "name": "Popcorn Chicken",
+   "cat": "Popcorn Chicken",
+   "serving": "1 order",
+   "kcal": 620,
+   "p": 23,
+   "c": 40,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "Potato Wedges",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 320,
+   "p": 5,
+   "c": 40,
+   "f": 15,
+   "tags": "s"
+  },
+  {
+   "name": "Large Potato Wedges",
+   "cat": "Homestyle Sides",
+   "serving": "Large",
+   "kcal": 760,
+   "p": 11,
+   "c": 97,
+   "f": 36,
+   "tags": "s"
+  },
+  {
+   "name": "Original Recipe Chicken Breast",
+   "cat": "Original Recipe Chicken",
+   "serving": "1 piece",
+   "kcal": 390,
+   "p": 39,
+   "c": 11,
+   "f": 21,
+   "tags": "m"
+  },
+  {
+   "name": "Original Recipe Chicken Drumstick",
+   "cat": "Original Recipe Chicken",
+   "serving": "1 piece",
+   "kcal": 130,
+   "p": 12,
+   "c": 4,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Original Recipe Chicken Thigh",
+   "cat": "Original Recipe Chicken",
+   "serving": "1 piece",
+   "kcal": 280,
+   "p": 19,
+   "c": 8,
+   "f": 19,
+   "tags": "m"
+  },
+  {
+   "name": "Original Recipe Chicken Whole Wing",
+   "cat": "Original Recipe Chicken",
+   "serving": "1 piece",
+   "kcal": 130,
+   "p": 10,
+   "c": 3,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Extra Crispy Chicken Breast",
+   "cat": "Extra Crispy Chicken",
+   "serving": "1 piece",
+   "kcal": 530,
+   "p": 35,
+   "c": 18,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "Extra Crispy Chicken Drumstick",
+   "cat": "Extra Crispy Chicken",
+   "serving": "1 piece",
+   "kcal": 170,
+   "p": 10,
+   "c": 5,
+   "f": 12,
+   "tags": "m"
+  },
+  {
+   "name": "Extra Crispy Chicken Thigh",
+   "cat": "Extra Crispy Chicken",
+   "serving": "1 piece",
+   "kcal": 330,
+   "p": 22,
+   "c": 9,
+   "f": 23,
+   "tags": "m"
+  },
+  {
+   "name": "Extra Crispy Chicken Whole Wing",
+   "cat": "Extra Crispy Chicken",
+   "serving": "1 piece",
+   "kcal": 170,
+   "p": 10,
+   "c": 5,
+   "f": 13,
+   "tags": "m"
+  },
+  {
+   "name": "Kentucky Grilled Chicken Breast",
+   "cat": "Kentucky Grilled Chicken",
+   "serving": "1 piece",
+   "kcal": 210,
+   "p": 38,
+   "c": 0,
+   "f": 7,
+   "tags": "m"
+  },
+  {
+   "name": "Kentucky Grilled Chicken Drumstick",
+   "cat": "Kentucky Grilled Chicken",
+   "serving": "1 piece",
+   "kcal": 80,
+   "p": 11,
+   "c": 0,
+   "f": 4,
+   "tags": "m"
+  },
+  {
+   "name": "Kentucky Grilled Chicken Thigh",
+   "cat": "Kentucky Grilled Chicken",
+   "serving": "1 piece",
+   "kcal": 150,
+   "p": 17,
+   "c": 0,
+   "f": 9,
+   "tags": "m"
+  },
+  {
+   "name": "Kentucky Grilled Chicken Whole Wing",
+   "cat": "Kentucky Grilled Chicken",
+   "serving": "1 piece",
+   "kcal": 70,
+   "p": 9,
+   "c": 0,
+   "f": 3,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Crispy Chicken Breast",
+   "cat": "Spicy Crispy Chicken",
+   "serving": "1 piece",
+   "kcal": 350,
+   "p": 30,
+   "c": 11,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Crispy Chicken Drumstick",
+   "cat": "Spicy Crispy Chicken",
+   "serving": "1 piece",
+   "kcal": 130,
+   "p": 9,
+   "c": 5,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Crispy Chicken Thigh",
+   "cat": "Spicy Crispy Chicken",
+   "serving": "1 piece",
+   "kcal": 270,
+   "p": 13,
+   "c": 10,
+   "f": 20,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Crispy Chicken Whole Wing",
+   "cat": "Spicy Crispy Chicken",
+   "serving": "1 piece",
+   "kcal": 120,
+   "p": 7,
+   "c": 5,
+   "f": 8,
+   "tags": "m"
+  },
+  {
+   "name": "Original Recipe Tender",
+   "cat": "Original Recipe Tenders",
+   "serving": "1 piece",
+   "kcal": 170,
+   "p": 11,
+   "c": 20,
+   "f": 6,
+   "tags": "m"
+  },
+  {
+   "name": "Kentucky Fried Nuggets",
+   "cat": "Kentucky Fried Nuggets",
+   "serving": "1 piece",
+   "kcal": 35,
+   "p": 3,
+   "c": 1,
+   "f": 1.5,
+   "tags": "m"
+  },
+  {
+   "name": "BBQ Baked Beans",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 190,
+   "p": 11,
+   "c": 34,
+   "f": 1,
+   "tags": "s"
+  },
+  {
+   "name": "Biscuit",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 180,
+   "p": 4,
+   "c": 22,
+   "f": 8,
+   "tags": "s"
+  },
+  {
+   "name": "Cheese Curds",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 350,
+   "p": 17,
+   "c": 17,
+   "f": 23,
+   "tags": "s"
+  },
+  {
+   "name": "Cheese Curd Snack Box",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 340,
+   "p": 25,
+   "c": 15,
+   "f": 20,
+   "tags": "s"
+  },
+  {
+   "name": "Coleslaw",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 170,
+   "p": 1,
+   "c": 14,
+   "f": 12,
+   "tags": "s"
+  },
+  {
+   "name": "Corn on the Cob",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 70,
+   "p": 2,
+   "c": 17,
+   "f": 0.5,
+   "tags": "s"
+  },
+  {
+   "name": "Green Beans",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 25,
+   "p": 1,
+   "c": 5,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "KFC Cornbread Muffin",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 210,
+   "p": 3,
+   "c": 28,
+   "f": 9,
+   "tags": "s"
+  },
+  {
+   "name": "Macaroni & Cheese",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 140,
+   "p": 5,
+   "c": 17,
+   "f": 6,
+   "tags": "s"
+  },
+  {
+   "name": "Mashed Potatoes",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 110,
+   "p": 2,
+   "c": 17,
+   "f": 3.5,
+   "tags": "s"
+  },
+  {
+   "name": "Mashed Potatoes With Gravy",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 130,
+   "p": 3,
+   "c": 20,
+   "f": 4.5,
+   "tags": "s"
+  },
+  {
+   "name": "Secret Recipe Fries",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 320,
+   "p": 5,
+   "c": 41,
+   "f": 15,
+   "tags": "s"
+  },
+  {
+   "name": "Sweet Kernel Corn",
+   "cat": "Homestyle Sides",
+   "serving": "Individual",
+   "kcal": 70,
+   "p": 2,
+   "c": 16,
+   "f": 0.5,
+   "tags": "s"
+  },
+  {
+   "name": "Family BBQ Baked Beans",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 830,
+   "p": 47,
+   "c": 148,
+   "f": 5,
+   "tags": "s"
+  },
+  {
+   "name": "Family Coleslaw",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 640,
+   "p": 4,
+   "c": 54,
+   "f": 46,
+   "tags": "s"
+  },
+  {
+   "name": "Family Corn on the Cob",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 280,
+   "p": 9,
+   "c": 67,
+   "f": 2,
+   "tags": "s"
+  },
+  {
+   "name": "Family Green Beans",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 80,
+   "p": 4,
+   "c": 15,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Family Macaroni & Cheese",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 540,
+   "p": 18,
+   "c": 66,
+   "f": 23,
+   "tags": "s"
+  },
+  {
+   "name": "Family Mashed Potatoes",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 460,
+   "p": 9,
+   "c": 72,
+   "f": 15,
+   "tags": "s"
+  },
+  {
+   "name": "Family Mashed Potatoes With Gravy",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 590,
+   "p": 12,
+   "c": 88,
+   "f": 21,
+   "tags": "s"
+  },
+  {
+   "name": "Family Secret Recipe Fries",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 840,
+   "p": 13,
+   "c": 108,
+   "f": 40,
+   "tags": "s"
+  },
+  {
+   "name": "Family Sweet Kernel Corn",
+   "cat": "Homestyle Sides",
+   "serving": "Family",
+   "kcal": 280,
+   "p": 10,
+   "c": 67,
+   "f": 2.5,
+   "tags": "s"
+  },
+  {
+   "name": "Classic Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 item",
+   "kcal": 650,
+   "p": 34,
+   "c": 49,
+   "f": 35,
+   "tags": "m"
+  },
+  {
+   "name": "KFC Snacker",
+   "cat": "Sandwiches",
+   "serving": "1 item",
+   "kcal": 350,
+   "p": 15,
+   "c": 39,
+   "f": 16,
+   "tags": "m"
+  },
+  {
+   "name": "Spicy Chicken Sandwich",
+   "cat": "Sandwiches",
+   "serving": "1 item",
+   "kcal": 620,
+   "p": 34,
+   "c": 49,
+   "f": 33,
+   "tags": "m"
+  },
+  {
+   "name": "Twister",
+   "cat": "Sandwiches",
+   "serving": "1 item",
+   "kcal": 680,
+   "p": 29,
+   "c": 74,
+   "f": 31,
+   "tags": "m"
+  },
+  {
+   "name": "Chicken Pot Pie",
+   "cat": "Pot Pie and Bowls",
+   "serving": "1 item",
+   "kcal": 720,
+   "p": 26,
+   "c": 60,
+   "f": 41,
+   "tags": "m"
+  },
+  {
+   "name": "KFC Famous Bowl",
+   "cat": "Pot Pie and Bowls",
+   "serving": "1 item",
+   "kcal": 590,
+   "p": 31,
+   "c": 67,
+   "f": 22,
+   "tags": "m"
+  },
+  {
+   "name": "Caesar Side Salad",
+   "cat": "Salads",
+   "serving": "1 salad, without dressing",
+   "kcal": 40,
+   "p": 3,
+   "c": 2,
+   "f": 2,
+   "tags": "s"
+  },
+  {
+   "name": "House Side Salad",
+   "cat": "Salads",
+   "serving": "1 salad, without dressing",
+   "kcal": 15,
+   "p": 1,
+   "c": 3,
+   "f": 0,
+   "tags": "s"
+  },
+  {
+   "name": "Heinz Buttermilk Dressing",
+   "cat": "Dressing and Croutons",
+   "serving": "1 packet",
+   "kcal": 160,
+   "p": 0,
+   "c": 1,
+   "f": 17,
+   "tags": "x"
+  },
+  {
+   "name": "Hidden Valley The Original Ranch Fat Free Dressing",
+   "cat": "Dressing and Croutons",
+   "serving": "1 packet",
+   "kcal": 35,
+   "p": 1,
+   "c": 8,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "KFC Creamy Parmesan Caesar Dressing",
+   "cat": "Dressing and Croutons",
+   "serving": "1 packet",
+   "kcal": 260,
+   "p": 2,
+   "c": 4,
+   "f": 26,
+   "tags": "x"
+  },
+  {
+   "name": "Marzetti Light Italian Dressing",
+   "cat": "Dressing and Croutons",
+   "serving": "1 packet",
+   "kcal": 15,
+   "p": 0,
+   "c": 2,
+   "f": 0.5,
+   "tags": "x"
+  },
+  {
+   "name": "Parmesan Garlic Croutons",
+   "cat": "Dressing and Croutons",
+   "serving": "1 packet",
+   "kcal": 60,
+   "p": 2,
+   "c": 8,
+   "f": 3,
+   "tags": "x"
+  },
+  {
+   "name": "Apple Turnover",
+   "cat": "Desserts",
+   "serving": "1 item",
+   "kcal": 230,
+   "p": 2,
+   "c": 32,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Café Valley Chocolate Chip Cake",
+   "cat": "Desserts",
+   "serving": "1 slice",
+   "kcal": 300,
+   "p": 4,
+   "c": 39,
+   "f": 15,
+   "tags": "t"
+  },
+  {
+   "name": "Café Valley Lemon Cake",
+   "cat": "Desserts",
+   "serving": "1 slice",
+   "kcal": 220,
+   "p": 2,
+   "c": 30,
+   "f": 10,
+   "tags": "t"
+  },
+  {
+   "name": "Café Valley Mini Chocolate Chip Cake",
+   "cat": "Desserts",
+   "serving": "1 item",
+   "kcal": 300,
+   "p": 3,
+   "c": 49,
+   "f": 12,
+   "tags": "t"
+  },
+  {
+   "name": "Café Valley Mini Lemon Cake",
+   "cat": "Desserts",
+   "serving": "1 item",
+   "kcal": 300,
+   "p": 3,
+   "c": 43,
+   "f": 13,
+   "tags": "t"
+  },
+  {
+   "name": "Chocolate Chunk Cookie",
+   "cat": "Desserts",
+   "serving": "1 item",
+   "kcal": 190,
+   "p": 2,
+   "c": 26,
+   "f": 9,
+   "tags": "t"
+  },
+  {
+   "name": "BBQ Dipping Sauce",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 cup",
+   "kcal": 45,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Buffalo Ranch Dipping Sauce",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 cup",
+   "kcal": 120,
+   "p": 1,
+   "c": 2,
+   "f": 13,
+   "tags": "x"
+  },
+  {
+   "name": "Colonel's Buttery Spread",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 35,
+   "p": 0,
+   "c": 0,
+   "f": 4,
+   "tags": "x"
+  },
+  {
+   "name": "Comeback Sauce Dipping Sauce",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 cup",
+   "kcal": 120,
+   "p": 0,
+   "c": 2,
+   "f": 12,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Mustard Dipping Sauce",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 cup",
+   "kcal": 110,
+   "p": 0,
+   "c": 6,
+   "f": 9,
+   "tags": "x"
+  },
+  {
+   "name": "Honey Sauce Packet",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 30,
+   "p": 0,
+   "c": 8,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Ketchup",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 packet",
+   "kcal": 30,
+   "p": 0,
+   "c": 8,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "KFC Sauce Dipping Sauce",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 cup",
+   "kcal": 90,
+   "p": 0,
+   "c": 5,
+   "f": 8,
+   "tags": "x"
+  },
+  {
+   "name": "Ranch Dipping Sauce",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 cup",
+   "kcal": 130,
+   "p": 0,
+   "c": 2,
+   "f": 14,
+   "tags": "x"
+  },
+  {
+   "name": "Sticky Chicky Sweet n' Sour Dipping Sauce",
+   "cat": "Dipping Sauces & Condiments",
+   "serving": "1 cup",
+   "kcal": 45,
+   "p": 0,
+   "c": 11,
+   "f": 0,
+   "tags": "x"
+  },
+  {
+   "name": "Capri Sun 100% Juice Fruit Punch",
+   "cat": "Kids Drinks",
+   "serving": "1 drink",
+   "kcal": 80,
+   "p": 0,
+   "c": 21,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Chocolate Milk 1%",
+   "cat": "Kids Drinks",
+   "serving": "1 drink",
+   "kcal": 150,
+   "p": 7,
+   "c": 26,
+   "f": 2.5,
+   "tags": "d"
+  },
+  {
+   "name": "Milk 1%",
+   "cat": "Kids Drinks",
+   "serving": "1 drink",
+   "kcal": 90,
+   "p": 7,
+   "c": 10,
+   "f": 2,
+   "tags": "d"
+  },
+  {
+   "name": "7UP (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 140,
+   "p": 0,
+   "c": 35,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "7UP (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 46,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "7UP (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 240,
+   "p": 0,
+   "c": 58,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "7UP (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 350,
+   "p": 0,
+   "c": 87,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Classic Lemonade (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Dr Pepper (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Dr Pepper (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Dr Pepper (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Dr Pepper (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Mountain Dew (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Mountain Dew (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 5,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Mountain Dew (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 10,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Diet Mountain Dew (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 10,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 240,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Dr Pepper (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 360,
+   "p": 0,
+   "c": 98,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Brisk Sweet Iced Tea (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 80,
+   "p": 0,
+   "c": 22,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Brisk Sweet Iced Tea (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 110,
+   "p": 0,
+   "c": 29,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Brisk Sweet Iced Tea (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 130,
+   "p": 0,
+   "c": 36,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Brisk Sweet Iced Tea (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 54,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Brisk Unsweetened No Lemon Iced Tea (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Brisk Unsweetened No Lemon Iced Tea (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Brisk Unsweetened No Lemon Iced Tea (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Lipton Brisk Unsweetened No Lemon Iced Tea (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mountain Dew (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 160,
+   "p": 0,
+   "c": 44,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mountain Dew (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 220,
+   "p": 0,
+   "c": 59,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mountain Dew (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 270,
+   "p": 0,
+   "c": 73,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mountain Dew (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 410,
+   "p": 0,
+   "c": 110,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mug Root Beer (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 140,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mug Root Beer (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 190,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mug Root Beer (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 240,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Mug Root Beer (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 360,
+   "p": 0,
+   "c": 98,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Zero Sugar (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Zero Sugar (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Zero Sugar (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi Zero Sugar (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 0,
+   "p": 0,
+   "c": 1,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 41,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 55,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 250,
+   "p": 0,
+   "c": 69,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Pepsi (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 380,
+   "p": 0,
+   "c": 104,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Southern Iced Tea (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 210,
+   "p": 1,
+   "c": 51,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Southern Iced Tea (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 280,
+   "p": 2,
+   "c": 69,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Southern Iced Tea (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 350,
+   "p": 2,
+   "c": 86,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Southern Iced Tea (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 530,
+   "p": 4,
+   "c": 128,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Starry (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 39,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Starry (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 200,
+   "p": 0,
+   "c": 52,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Starry (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 240,
+   "p": 0,
+   "c": 65,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Starry (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 370,
+   "p": 0,
+   "c": 97,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Fruit Punch (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 170,
+   "p": 0,
+   "c": 45,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Fruit Punch (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 230,
+   "p": 0,
+   "c": 60,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Fruit Punch (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 280,
+   "p": 0,
+   "c": 75,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Fruit Punch (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 420,
+   "p": 0,
+   "c": 113,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Pink Lemonade (12 fl oz)",
+   "cat": "Beverages",
+   "serving": "12 fl oz",
+   "kcal": 150,
+   "p": 0,
+   "c": 40,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Pink Lemonade (16 fl oz)",
+   "cat": "Beverages",
+   "serving": "16 fl oz",
+   "kcal": 210,
+   "p": 0,
+   "c": 53,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Pink Lemonade (20 fl oz)",
+   "cat": "Beverages",
+   "serving": "20 fl oz",
+   "kcal": 260,
+   "p": 0,
+   "c": 67,
+   "f": 0,
+   "tags": "d"
+  },
+  {
+   "name": "Tropicana Pink Lemonade (30 fl oz)",
+   "cat": "Beverages",
+   "serving": "30 fl oz",
+   "kcal": 390,
+   "p": 0,
+   "c": 100,
+   "f": 0,
+   "tags": "d"
+  }
+ ]
+}
