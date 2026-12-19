@@ -20,7 +20,7 @@ const oldWords = o => { const x = OLDROW.get(o); return x ? ' ' + (o + ' ' + (x.
 /* restaurants: a chain's official US nutrition file (restaurants.js: source URL, printed date, check date) replaces the older
    hand-copied list in data.js. Old item ids keep working where the official menu has the same item. Unpublished values stay missing. */
 const OFFICIAL = new Map((window.REST_OFFICIAL || []).map(c => [c.id, c]));
-const normName = x => x.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const normName = x => x.toLowerCase().replace(/\b(\d+)\s*(pc|pcs|pieces?)\b\.?/g, '$1piece').replace(/\b(\d+)\s*(ct|count)\b/g, '$1count').replace(/[^a-z0-9]+/g, '');
 const missOf = (k, p, c, f) => p == null || c == null || f == null ? { miss: [k, p, c, f] } : {};
 OFFICIAL.forEach((c, id) => { if (!window.RESTAURANTS.some(R => R.id === id)) window.RESTAURANTS.push({ id, name: c.name, tip: '', items: [] }); });
 window.RESTAURANTS.sort((a, b) => (a.id === 'indian') - (b.id === 'indian') || a.name.localeCompare(b.name));
@@ -30,8 +30,10 @@ window.RESTAURANTS.forEach(R => {
     R.off = O; R.name = O.name; R.bsteps = [];
     O.items.forEach(([n, cat, s, k, p, c, f, tags]) => { if (!tags.includes('c')) R.foods.push(addFood({ id: R.id + '-' + slug(n), name: n, k, p: p ?? 0, c: c ?? 0, f: f ?? 0, s: s || '1 serving', tags: tags.replace(/b/g, 'r'), rcat: cat, src: R.name, rest: R.id, ...missOf(k, p, c, f) })); });
     (O.builder ? O.builder.steps : []).forEach(([sn, pick, max, comps]) => R.bsteps.push({ name: sn, pick, max, items: comps.map(([n, s, k, p, c, f, dbl]) => {
-      let id = R.id + '-' + slug(n); if (byId[id]) id = R.id + '-b-' + slug(sn + ' ' + n); while (byId[id]) id += '-';
-      const o = addFood({ id, name: n, k, p: p ?? 0, c: c ?? 0, f: f ?? 0, s: s || '1 portion', tags: 'b', rcat: sn, src: R.name, rest: R.id, ...missOf(k, p, c, f) }); R.foods.push(o); return [o, dbl];
+      let id = R.id + '-' + slug(n); const same = byId[id];
+      if (same && same.rest === R.id && same.k === k && same.p === (p ?? 0) && same.c === (c ?? 0) && same.f === (f ?? 0)) return [same, dbl]; // the menu item itself (Panda sides)
+      if (same) id = R.id + '-b-' + slug(sn + ' ' + n); while (byId[id]) id += '-';
+      const o = addFood({ id, name: n, k, p: p ?? 0, c: c ?? 0, f: f ?? 0, s: s || '1 portion', tags: 'b', rcat: sn, src: R.name, rest: R.id, ...missOf(k, p, c, f) }); if (!k) o.q = ''; R.foods.push(o); return [o, dbl];
     }) }));
     // an older item with the same name points at the official one; one the official menu names differently stays reachable by its id
     // (favorites, saved meals) but is kept out of search and menus, and is labelled as an older value
@@ -59,8 +61,14 @@ window.RESTAURANTS.forEach(R => {
 /* USDA generic foods: values per 100 g plus household portions. Unit u = portion index, -1 = 100 g, 'g' = grams. */
 const uom = f => f.ml ? 'ml' : 'g'; // packaged drinks are per 100 ml (1 ml counted as 1 g)
 const KATORI_STD = 150; // grams in FitPlate's "1 katori" portions; Profile › Household measures sets the size of yours
-const portionG = (d, g) => { const k = +(S.measures && S.measures.katori); return k > 0 && k !== KATORI_STD && /\bkatori\b/i.test(d) && !/\b(small|big|large|mini)\b/i.test(d) ? Math.round(g * k / KATORI_STD) : g; };
-function unitOf(f, u) { if (u === 'g') return [uom(f), 1]; const p = u >= 0 && f.portions[u]; return p ? [p[0], portionG(p[0], p[1])] : ['100 ' + uom(f), 100]; }
+// your own foods and recipes are left alone: their "katori" is already your bowl, worked out from your pot
+const katoriScaled = (f, d) => { const k = +(S.measures && S.measures.katori); return k > 0 && k !== KATORI_STD && f.src !== 'My foods' && /\bkatori\b/i.test(d) && !/\b(small|big|large|mini)\b/i.test(d) ? k : 0; };
+const portionG = (d, g, f) => { const k = f ? katoriScaled(f, d) : 0; return k ? Math.round(g * k / KATORI_STD) : g; };
+function unitOf(f, u) {
+  if (u === 'g') return [uom(f), 1]; const p = u >= 0 && f.portions[u]; if (!p) return ['100 ' + uom(f), 100];
+  // a scaled katori drops the standard amount from its label, so the label shows the grams actually counted
+  return katoriScaled(f, p[0]) ? [p[0].replace(/\s*\(\s*\d+(\.\d+)?\s*(g|ml)\s*\)/i, ''), portionG(p[0], p[1], f)] : [p[0], p[1]];
+}
 function withUnit(f, u) {
   if (!f.per) return f;
   const [d, g] = unitOf(f, u), m = g / 100;
@@ -93,7 +101,9 @@ const EVERYDAY = Object.assign(Object.create(null), {
   egg: ['us-egg-whole-boiled-or-poached', 'in-boiled-egg', 'in-plain-omelette-2-eggs', 'us-egg-whole-fried-no-added-fat'], tea: ['in-chai-no-sugar', 'us-tea-hot-leaf-black'], chai: ['in-chai-no-sugar'], coffee: ['us-coffee-brewed'],
   chicken: ['us-chicken-breast-baked-broiled-or-roasted-skin-not-eaten-from-raw', 'ig-chicken-breast-raw-boneless'], pea: ['us-green-peas-fresh-cooked-no-added-fat'],
   bread: ['us-bread-white', 'us-bread-whole-wheat'], salmon: ['us-fish-salmon-baked-or-broiled'], tuna: ['us-fish-tuna-canned'],
-  juice: ['us-orange-juice-100'], corn: ['us-corn-canned-cooked-no-added-fat'], lettuce: ['us-lettuce-raw'], salad: ['us-lettuce-salad-with-assorted-vegetables-excluding-tomatoes-and-carrots-no-dressing']
+  'chicken breast': ['us-chicken-breast-baked-broiled-or-roasted-skin-not-eaten-from-raw', 'ig-chicken-breast-raw-boneless'], fries: ['us-potato-french-fries', 'us-potato-french-fries-fast-food'], 'french fries': ['us-potato-french-fries', 'us-potato-french-fries-fast-food'],
+  juice: ['us-orange-juice-100'], 'orange juice': ['us-orange-juice-100'], cappuccino: ['us-coffee-cappuccino'], latte: ['us-coffee-latte'],
+  'boiled egg': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], 'boiled eggs': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], 'hard boiled egg': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], 'hard boiled eggs': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], corn: ['us-corn-canned-cooked-no-added-fat'], lettuce: ['us-lettuce-raw'], salad: ['us-lettuce-salad-with-assorted-vegetables-excluding-tomatoes-and-carrots-no-dressing']
 });
 /* ---------- optional food packs: downloaded only when the user adds them (Profile › Food packs), kept in IndexedDB ---------- */
 const PACKS = {}, BRANDQ = new Set(), BRANDFOODS = new Map(); // loaded pack id -> {version, sha, count}; squashed brand names (to notice a brand in a search) -> their products
@@ -189,14 +199,14 @@ const isPart = f => (f.tags || '').includes('b');
 /* where a food's numbers come from, shown on the portion sheet so estimates never look like lab values */
 function provenance(f) {
   if (f.pack) return `${f.brand} label, via USDA FoodData Central Branded Foods · FDC ${f.fdc} · per 100 ${f.ml ? 'ml (1 ml counted as 1 g)' : 'g'} · check your package, recipes change`;
-  if (f.usda) return `USDA FoodData Central${f.fdc ? ` · FDC ${f.fdc}` : ''} · lab/survey data per 100 g`;
+  if (f.usda) return `USDA FoodData Central${f.fdc ? ` · FDC ${f.fdc}` : ''} · survey food values per 100 g`;
   if (f.ingr && f.fdc) return `USDA SR Legacy · FDC ${f.fdc} · per 100 g as described${f.note ? ` · ${f.note}` : ''}`;
   if (f.ingr) return 'Raw ingredient · estimated typical values per 100 g (no matching USDA entry)';
   if (f.doc) return `Recipe estimate · ${plural(f.doc.ing.filter(i => i[2]).length, 'USDA ingredient')}, ${f.doc.y} g cooked pot · home versions vary`;
   if (f.rec) return `Your recipe · calculated from ${plural(f.rec.items.length, 'ingredient')}, an estimate`;
   if (f.src === 'My foods' || f.src === 'Quick add') return 'Your own numbers';
   if (f.rest === 'indian') return 'Typical restaurant estimate · varies a lot by kitchen';
-  if (f.legacy) return `${f.src} · an older hand-copied value; this item is not on ${f.src}'s current official list`;
+  if (f.legacy) return `${f.src} · an older hand-copied value; this item is not on the chain's current official list`;
   if (f.rest && OFFICIAL.has(f.rest)) { const o = OFFICIAL.get(f.rest).src; return `${f.src} official US nutrition${o.published ? ` (${o.published})` : ''} · checked ${o.checked} · standard recipe, changes to your order change it`; }
   if (f.rest) return `${f.src} · older hand-copied value with no per-item source · check the chain's own nutrition page`;
   if (f.rest) return `${f.src} published nutrition · portions vary`;
@@ -244,7 +254,7 @@ const SYN_GROUPS = [
   'begun|baingan|baigan|brinjal|eggplant|aubergine', 'doi|dahi|curd|yogurt|yoghurt', 'chingri|prawn|shrimp|jhinga', 'chawal|chaval|rice|bhaat|bhat',
   'mung|moong|moog|mug', 'roti|chapati|chapathi|chappati|chapatti|phulka|fulka', 'paneer|panner|paner|chhena|chena', 'mach|maach|machh|macher|machher|fish|meen|meen',
   'aloo|alu|potato', 'gobi|gobhi|cauliflower|phulkopi', 'bhindi|okra|dherosh|bhendi|vendakkai', 'palak|spinach|palong', 'matar|mattar|mutter|peas',
-  'dal|daal|dhal|dahl|paruppu|pappu', 'chana|channa|chole|cholar|chickpea|chickpeas|garbanzo|kabuli', 'rajma|kidney', 'murgh|murg|chicken|kozhi',
+  'dal|daal|dhal|dahl|paruppu|pappu', 'chana|channa|chole|cholar|chickpea|chickpeas|garbanzo|kabuli', 'rajma|kidney beans|kidney bean', 'murgh|murg|chicken|kozhi',
   'gosht|mutton|mangsho|mangso|goat', 'anda|egg|eggs|dim|motte|mutta', 'lauki|lau|dudhi|ghiya|sorakaya', 'kaddu|kumro|pumpkin|kaddoo', 'posto|poppy|khus',
   'sarson|shorshe|sorshe|mustard', 'ilish|hilsa|hilsha', 'rui|rohu|ruhi', 'bhetki|barramundi', 'luchi|poori|puri', 'sabzi|sabji|subzi|torkari|tarkari|curry',
   'shukto|shukto', 'kheer|payesh|payasam|payasa', 'besan|gram flour|chickpea flour', 'atta|wheat flour', 'maida|all purpose flour|refined flour',
@@ -264,9 +274,17 @@ function baseWords() {
   BASEWORDS = new Set(); for (const f of FOODS) if (!f.pack) for (const w of f.q.split(/[^a-z0-9]+/)) if (w.length >= 3) BASEWORDS.add(w);
   BASECOUNT = n; return BASEWORDS;
 }
+// chain menu items that USDA also lists under the chain's name ("Big Mac (McDonalds)", "Whopper (Burger King)"): typing one asks for that item
+let CHB = null;
+function chainItemNames() {
+  if (CHB) return CHB; const chains = new Set(window.RESTAURANTS.map(R => squash(R.name))); CHB = new Set();
+  for (const f of FOODS) { if (f.rest || f.pack) continue; const m = /^(.+?) \(([^)]+)\)$/.exec(f.name); if (m && chains.has(squash(m[2]))) CHB.add(normName(m[1])); }
+  return CHB;
+}
 function search(q, limit = 60, src = 'all', recipe = false) {
   const ql = q.toLowerCase().trim(), t = ql.split(/\s+/).filter(Boolean); if (!t.length) return [];
-  const alts = t.map(w => SYN[w] || (w.length > 3 && w.endsWith('s') && SYN[w.slice(0, -1)]) || []);
+  const sing = w => w.length > 3 && w.endsWith('s') && !w.endsWith('ies') && !w.endsWith('ss') ? w.slice(0, -1) : null; // fries, glass: no singular by dropping the s
+  const alts = t.map(w => SYN[w] || (sing(w) && SYN[sing(w)]) || []);
   const qs = squash(ql), qOne = t.length === 1 ? [t[0], t[0].replace(/s$/, ''), ...alts[0]] : [ql, ql.replace(/s$/, '')];
   const wb = c => ' (/,-'.includes(c);
   const at = (f, w) => { const i = f.q.indexOf(w); return i < 0 ? -1 : (i === 0 || wb(f.q[i - 1])) ? 3 : 1; };
@@ -275,7 +293,7 @@ function search(q, limit = 60, src = 'all', recipe = false) {
   window.RESTAURANTS.forEach(R => { const n = squash(R.name); if ((n.length > 3 && qs.includes(n)) || t.includes(n) || (R.id.length > 1 && t.includes(R.id))) restQ[R.id] = 1; });
   const anyRest = Object.keys(restQ).length > 0;
   const FAV = new Set(S.fav), fzc = t.map(() => new Map());
-  const pref = t.length === 1 && !recipe ? (EVERYDAY[t[0]] || EVERYDAY[t[0].replace(/s$/, '')] || null) : null; const prefF = pref && pref.map(id => byId[id]); // a one-word search: the version most people mean first
+  const pref = recipe ? null : t.length === 1 ? (EVERYDAY[t[0]] || EVERYDAY[t[0].replace(/s$/, '')] || null) : EVERYDAY[t.join(' ')] || null; const prefF = pref && pref.map(id => byId[id]); // a one-word search: the version most people mean first
   // a packaged brand asked for by name: whole typed words spell it ("trader joes", "chobani"), or a word of 5+ letters starts it ("kirkland" -> Kirkland Signature).
   // Never a match inside a word: "aloo posto" must not find the brand Post.
   const brandQ = new Set();
@@ -286,7 +304,7 @@ function search(q, limit = 60, src = 'all', recipe = false) {
     for (const w of sq) if (w.length >= 5 && !baseWords().has(w)) for (const b of BRANDQ) if (b.length > w.length && b.startsWith(w)) brandQ.add(b);
   }
   const packTypos = f => src === 'brand' || brandQ.has(f.bq); // typo matching across thousands of packaged products only in the Brands filter or within a named brand
-  const packHas = f => { const nb = brandQ.has(f.bq), q = nb ? f.q : f.qn; return t.every((w, k) => q.includes(w) || (nb && (f.bq.includes(squash(w)) || ((w === 'and' || w === 'n') && /&/.test(f.brand)))) || (w.length > 3 && w.endsWith('s') && q.includes(w.slice(0, -1))) || alts[k].some(a => q.includes(a))); };
+  const packHas = f => { const nb = brandQ.has(f.bq), q = nb ? f.q : f.qn; return t.every((w, k) => q.includes(w) || (nb && (f.bq.includes(squash(w)) || ((w === 'and' || w === 'n') && /&/.test(f.brand)))) || (w.length > 3 && w.endsWith('s') && !w.endsWith('ies') && q.includes(w.slice(0, -1))) || alts[k].some(a => q.includes(a))); };
   const score = (f, fuzzy) => {
     if (f.pack && (fuzzy ? !packTypos(f) : !packHas(f))) return -1; // fast skip: a packaged product must contain every word
     let sc = 0, miss = 0, viaSyn = 0;
@@ -300,7 +318,7 @@ function search(q, limit = 60, src = 'all', recipe = false) {
     for (let k = 0; k < t.length; k++) {
       const w = t[k];
       let m = isBrandWord(w) ? 3 : at(f, w);
-      if (m < 0 && w.length > 3 && w.endsWith('s')) m = at(f, w.slice(0, -1));
+      if (m < 0 && sing(w)) m = at(f, sing(w));
       if (m < 0) { let b = -1; for (const a of alts[k]) { const x = atName(f, a); if (x > b) b = x; } if (b > 0) { m = b - 0.5; viaSyn++; } } // a regional spelling: just below the word itself
       if (m < 0) { const fd = fuzzy ? fuzzyDist(f, w, fzc[k]) : -1; if (fd >= 0) { miss++; sc += 3 - fd; continue; } return -1; }
       sc += m;
@@ -317,7 +335,7 @@ function search(q, limit = 60, src = 'all', recipe = false) {
     if (t.every((w, k) => isBrandWord(w) || ln.includes(w) || alts[k].some(a => ln.includes(a)))) sc += 1; // matched the name itself, not just an alias
     if (t.length === 1) { const pl = ln.match(/\b(plain|cooked|boiled|steamed|regular|homemade|home)\b/g); if (pl && !recipe && t[0] === ln.split(/[ ,(]/)[0] && (ln.split(',').length <= 2 || /\bboiled\b/.test(ln))) sc += 0.5; } // one-word search: everyday versions first (cooked rice, boiled egg)
     if (isPart(f)) sc -= 1; if (!f.usda && !f.pack && !f.sr) sc += 1; if (f.ingr) sc += recipe ? 6 : /\b(dry|raw|uncooked|flour)\b/.test(ql) ? 0 : -2; // logging a meal: cooked dishes before raw ingredients
-    if (f.rest && !recipe) sc -= 1.5; // a restaurant's version only when you ask for that restaurant, or nothing else fits
+    if (f.rest && !recipe && !(normName(f.name) === normName(ql) && chainItemNames().has(normName(ql)))) sc -= 4; // a restaurant's version only when you ask for that restaurant, type its exact item name ("big mac"), or nothing else fits
     if (f.pack && brandQ.has(f.bq)) sc += 6; // a packaged product whose brand was named comes first
     if (prefF) { const i = prefF.indexOf(f); if (i >= 0) sc += 5.5 - i * 0.5; }
     if (S.recent.includes(f.id)) sc += 2;
@@ -348,7 +366,7 @@ function search(q, limit = 60, src = 'all', recipe = false) {
 /* ---------- logging ---------- */
 function logFood(f, qty = 1, meal, oil = 0, date) {
   const d = date || U.date;
-  (S.logs[d] = S.logs[d] || []).push({ id: uid(), t: Date.now(), meal: meal || mealNow(), fid: f.id || null, name: f.pack && f.brand && !f.name.toLowerCase().startsWith(f.brand.toLowerCase()) ? f.brand + ' ' + f.name : f.name, s: f.s || '', src: f.src || '', k: r1(+f.k || 0), p: r1(+f.p || 0), c: r1(+f.c || 0), f: r1(+f.f || 0), qty: +qty || 1, oil: +oil || 0, tags: f.tags || '', ...(f.u !== undefined && f.per ? { u: f.u } : {}) });
+  (S.logs[d] = S.logs[d] || []).push({ id: uid(), t: Date.now(), meal: meal || mealNow(), fid: f.id || null, name: f.pack && f.brand && !f.name.toLowerCase().startsWith(f.brand.toLowerCase()) ? f.brand + ' ' + f.name : f.name, s: f.s || '', src: f.src || '', k: r1(+f.k || 0), p: r1(+f.p || 0), c: r1(+f.c || 0), f: r1(+f.f || 0), qty: +qty || 1, oil: +oil || 0, tags: f.tags || '', ...(f.u !== undefined && f.per ? { u: f.u, g: f.u === 'g' ? 1 : unitOf(f, f.u)[1] } : {}), ...(missingMacros(f).length ? { mm: missingMacros(f) } : {}) });
   if (f.id) S.recent = [f.id, ...S.recent.filter(x => x !== f.id)].slice(0, 40);
   save();
 }
@@ -430,7 +448,7 @@ function todayPage() {
         h += `<ion-list inset="true" class="inset"><ion-list-header class="mh"><div class="mhead"><span>${m}</span><span class="muted">${es.length ? `${fmt(mt.k)} kcal · ${r0(mt.p)}g P` : ''}</span></div></ion-list-header>`;
         es.forEach(e => {
           const x = etot(e);
-          h += `<ion-item-sliding><ion-item button detail="false" data-act="editEntry" data-id="${e.id}"><ion-label><div class="it-t">${esc(e.name)}</div><div class="it-s">${qtyLabel(e)}${e.oil ? ` · oil ${e.oil > 0 ? '+' : ''}${e.oil} tsp` : ''}</div></ion-label><div slot="end" class="it-r">${fmt(x.k)}<div class="p-col">${r0(x.p)}g P</div></div></ion-item>
+          h += `<ion-item-sliding><ion-item button detail="false" data-act="editEntry" data-id="${e.id}"><ion-label><div class="it-t">${esc(e.name)}</div><div class="it-s">${qtyLabel(e)}${e.oil ? ` · oil ${e.oil > 0 ? '+' : ''}${e.oil} tsp` : ''}</div></ion-label><div slot="end" class="it-r">${fmt(x.k)}<div class="p-col">${(e.mm || []).includes('protein') ? '?' : r0(x.p) + 'g'} P</div></div></ion-item>
           <ion-item-options side="end"><ion-item-option color="danger" data-act="delEntry" data-id="${e.id}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`;
         });
         h += `<ion-item button detail="false" data-act="openAdd" data-meal="${m}"><ion-label class="addrow">${ic('add', 'sm')} Add food</ion-label>${es.length ? `<ion-button slot="end" fill="clear" size="small" data-act="saveMeal" data-meal="${m}">${ic('bookmark', 'sm')}&nbsp;Save</ion-button>` : ''}</ion-item></ion-list>`;
@@ -451,8 +469,9 @@ ACT.saveMeal = async el => {
   S.meals.unshift({ id: uid(), name, items: es.map(e => ({ ...e, id: undefined })) }); save(); toast('Saved to My meals');
 };
 // editing starts from the numbers the entry was logged with: a food changed since (a recipe edited, an ingredient documented) never rewrites past days
-function entryFood(base, e) { const g = e.u === 'g' ? 1 : unitOf(base, e.u)[1], m = 100 / g; return { ...base, per: [e.k * m, e.p * m, e.c * m, e.f * m], miss: base.miss || base.per }; }
-ACT.editEntry = el => { const fe = findEntry(el.dataset.id); if (!fe) return; const base = byId[fe.e.fid]; if (base && base.per && fe.e.u !== undefined) { portionSheet(entryFood(base, fe.e), { entry: fe.e, date: fe.d }); return; } portionSheet({ id: fe.e.fid, name: fe.e.name, s: fe.e.s, src: fe.e.src, k: fe.e.k, p: fe.e.p, c: fe.e.c, f: fe.e.f, tags: fe.e.tags || byId[fe.e.fid]?.tags || '' }, { entry: fe.e, date: fe.d }); };
+// per 100 g from the grams the entry was logged with (not today's katori size)
+function entryFood(base, e) { const g = e.u === 'g' ? 1 : e.g || unitOf(base, e.u)[1], m = 100 / g; return { ...base, per: [e.k * m, e.p * m, e.c * m, e.f * m], miss: base.miss || base.per }; }
+ACT.editEntry = el => { const fe = findEntry(el.dataset.id); if (!fe) return; const base = byId[fe.e.fid]; if (base && base.per && fe.e.u !== undefined) { portionSheet(entryFood(base, fe.e), { entry: fe.e, date: fe.d }); return; } const mm = fe.e.mm || []; portionSheet({ id: fe.e.fid, name: fe.e.name, s: fe.e.s, src: fe.e.src, k: fe.e.k, p: fe.e.p, c: fe.e.c, f: fe.e.f, tags: fe.e.tags || byId[fe.e.fid]?.tags || '', ...(mm.length ? { miss: [fe.e.k, mm.includes('protein') ? null : fe.e.p, mm.includes('carbs') ? null : fe.e.c, mm.includes('fat') ? null : fe.e.f] } : {}) }, { entry: fe.e, date: fe.d }); };
 
 /* ---------- portion sheet ---------- */
 // mm: nutrients the source does not publish, shown as "?" rather than 0
@@ -471,7 +490,7 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       const canFav = f.id && byId[f.id], fav = canFav && S.fav.includes(f.id);
       return `<div class="sheet-pad"><div class="sh-row"><div class="sh-title" style="flex:1;min-width:0">${esc(f.name)}</div>${canFav ? `<button class="xbtn favbtn" data-act="pfav" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${fav}">${ic('star', fav ? 'fill' : '')}</button>` : ''}</div><div class="muted sm">${grams ? (f.ml ? 'by volume' : 'by weight') : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not published by the source: ${mm.join(', ')}. Shown as ?, and counted as 0 in day totals.</div>` : ''}
       <div class="totbox">${totInner(x, mm)}</div>
-      ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map(([d, g], i) => `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)}${/\d\s*(g|ml)\b/i.test(d) ? '' : ` <span class="muted">${portionG(d, g)}${uom(f)}</span>`}</button>`).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 ${uom(f)}</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">${f.ml ? 'ml' : 'grams'}</button></div>` : ''}
+      ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map((_, i) => { const [d, g] = unitOf(f, i); return `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)}${/\d\s*(g|ml)\b/i.test(d) ? '' : ` <span class="muted">${g}${uom(f)}</span>`}</button>`; }).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 ${uom(f)}</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">${f.ml ? 'ml' : 'grams'}</button></div>` : ''}
       <div class="lbl">${grams ? 'Grams' : 'Servings'}</div>
       <div class="stepper"><button data-act="pq" data-n="${grams ? -10 : -0.5}">−</button><input id="pqIn" type="number" inputmode="decimal" step="${grams ? 1 : 0.25}" value="${st.qty}" data-inp="pqIn"><button data-act="pq" data-n="${grams ? 10 : 0.5}">+</button></div>
       <div class="chips wrap" style="justify-content:center">${(grams ? [50, 100, 150, 200, 250, 300] : [0.5, 1, 1.5, 2, 3, 4]).map(v => `<button class="chip ${st.qty === v ? 'on' : ''}" data-act="pqs" data-v="${v}">${v}${grams ? uom(f) : ''}</button>`).join('')}</div>
