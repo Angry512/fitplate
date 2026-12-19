@@ -33,7 +33,19 @@ window.RESTAURANTS.forEach(R => {
       let id = R.id + '-' + slug(n); if (byId[id]) id = R.id + '-b-' + slug(sn + ' ' + n); while (byId[id]) id += '-';
       const o = addFood({ id, name: n, k, p: p ?? 0, c: c ?? 0, f: f ?? 0, s: s || '1 portion', tags: 'b', rcat: sn, src: R.name, rest: R.id, ...missOf(k, p, c, f) }); R.foods.push(o); return [o, dbl];
     }) }));
-    R.items.forEach(r => { const id = R.id + '-' + slug(r[0]); if (byId[id]) return; const m = R.foods.find(f => normName(f.name) === normName(r[0])); if (m) byId[id] = m; });
+    // an older item with the same name points at the official one; one the official menu names differently stays reachable by its id
+    // (favorites, saved meals) but is kept out of search and menus, and is labelled as an older value
+    R.items.forEach(r => {
+      const id = R.id + '-' + slug(r[0]); if (byId[id]) return; const m = R.foods.find(f => normName(f.name) === normName(r[0]));
+      byId[id] = m || { id, name: r[0], k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', src: R.name, rest: R.id, est: true, legacy: true, q: '' };
+    });
+    // older ready-made orders (Chipotle bowls) likewise, added up from the older item values
+    (R.presets || []).forEach(([n, parts]) => {
+      const id = R.id + '-p-' + slug(n); if (byId[id]) return;
+      const o = { id, name: n, k: 0, p: 0, c: 0, f: 0, tags: 'm', src: R.name, rest: R.id, est: true, legacy: true, q: '', parts: [] };
+      parts.split('|').forEach(pt => { const [nm, mult] = pt.split('*'), k = +(mult || 1), r = R.items.find(x => x[0] === nm); if (!r) return; o.k += r[1] * k; o.p += r[2] * k; o.c += r[3] * k; o.f += r[4] * k; o.parts.push((k !== 1 ? k + '× ' : '') + nm); });
+      o.s = o.parts.join(', '); byId[id] = o;
+    });
     return;
   }
   R.items.forEach(r => R.foods.push(addFood({ id: R.id + '-' + slug(r[0]), name: r[0], k: r[1], p: r[2], c: r[3], f: r[4], s: r[5], tags: r[6] || '', src: R.name, rest: R.id, est: true })));
@@ -184,6 +196,7 @@ function provenance(f) {
   if (f.rec) return `Your recipe · calculated from ${plural(f.rec.items.length, 'ingredient')}, an estimate`;
   if (f.src === 'My foods' || f.src === 'Quick add') return 'Your own numbers';
   if (f.rest === 'indian') return 'Typical restaurant estimate · varies a lot by kitchen';
+  if (f.legacy) return `${f.src} · an older hand-copied value; this item is not on ${f.src}'s current official list`;
   if (f.rest && OFFICIAL.has(f.rest)) { const o = OFFICIAL.get(f.rest).src; return `${f.src} official US nutrition${o.published ? ` (${o.published})` : ''} · checked ${o.checked} · standard recipe, changes to your order change it`; }
   if (f.rest) return `${f.src} · older hand-copied value with no per-item source · check the chain's own nutrition page`;
   if (f.rest) return `${f.src} published nutrition · portions vary`;

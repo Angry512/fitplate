@@ -63,6 +63,22 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(fp.store.get('fitplate.v1').startsWith('{"v":2,"logs"'), 'corrupt original left in place');
   }
 
+  /* ---------- upgrade from v2.7.0: every food id a phone may hold still resolves ---------- */
+  {
+    const old = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures', 'food-ids-v2.7.0.json'), 'utf8')).ids;
+    const state = { v: 2, profile: prof({}), logs: { '2026-12-10': [{ id: 'e1', fid: 'mcd-big-mac', name: 'Big Mac', k: 590, p: 25, c: 46, f: 34, qty: 1, meal: 'Lunch' }, { id: 'e2', fid: old.find(i => i.startsWith('in-')), name: 'Old dish', k: 200, p: 8, c: 25, f: 7, qty: 1, meal: 'Dinner' }] },
+      custom: [{ id: 'cu-x', name: 'My shake', k: 300, p: 40, c: 20, f: 5, s: '1 glass' }], routines: [{ id: 'r1', name: 'Push', ex: [{ eid: 'bench-press-barbell', sets: 3 }] }],
+      meals: [{ id: 'm1', name: 'Usual lunch', items: [{ fid: 'cfa-grilled-nuggets-12-ct', name: 'Grilled Nuggets (12 ct)', k: 200, p: 38, c: 2, f: 4.5, qty: 1 }] }], fav: old.slice(0, 50), packs: { 'us-brands': 'v1' } };
+    const fp = load({ state });
+    const lost = old.filter(id => !fp.byId[id]);
+    ok(!lost.length, `all ${old.length} non-USDA food ids from v2.7.0 still open a food`, lost.slice(0, 10));
+    const S = fp.S, t = fp.dayTotals('2026-12-10');
+    ok(S.logs['2026-12-10'].length === 2 && Math.round(t.k) === 790, 'logged days keep their snapshot numbers after the upgrade', t.k);
+    ok(S.custom.length === 1 && S.routines.length === 1 && S.meals.length === 1 && S.fav.length === 50 && S.packs['us-brands'] === 'v1', 'custom foods, routines, saved meals, favorites and pack references survive');
+    const legacy = old.map(id => fp.byId[id]).filter(f => f && f.legacy);
+    ok(legacy.every(f => /older hand-copied value/.test(fp.ctx.provenance(f))) && !fp.search('grilled nuggets 12', 20).some(f => f.legacy), 'old restaurant items not on the official menu are labelled and kept out of search', legacy.length);
+  }
+
   /* ---------- merge import and CSV export ---------- */
   {
     const fp = load({ state: { v: 2, profile: prof({}), logs: { '2026-12-01': [{ id: 'a', name: 'Dal', k: 150, p: 9, c: 20, f: 4, qty: 1, meal: 'Lunch' }] }, weights: [{ d: '2026-12-01', lb: 150 }], workouts: [{ id: 'w1', date: '2026-12-01', name: 'Push', start: 1, ex: [] }], custom: [], fav: ['x'] }, files: ALL });
