@@ -183,7 +183,7 @@ function tickWorkout() {
     if (slot) {
       if (a.restEnd) {
         const left = (a.restEnd - Date.now()) / 1000;
-        if (left <= 0) { a.restEnd = null; save(); slot.innerHTML = ''; if (!document.hidden) { if (left > -5) beep(); toast(left > -5 ? 'Rest over. Next set!' : 'Rest is over', 'success'); } }
+        if (left <= 0 && document.hidden) { /* finished while away: told on return */ } else if (left <= 0) { a.restEnd = null; save(); slot.innerHTML = ''; { if (left > -5) beep(); toast(left > -5 ? 'Rest over. Next set!' : 'Rest is over', 'success'); } }
         else {
           const rb = $('.restbar', slot), pct = `${100 - left / Math.max(1, a.restTotal) * 100}%`;
           if (rb) { $('.rt', rb).textContent = clock(left); $('.rp div', rb).style.width = pct; }
