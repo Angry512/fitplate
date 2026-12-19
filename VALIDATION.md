@@ -16,7 +16,7 @@ Key: **Auto** = `tests/run.js` (170 checks) or `tests/sw-sim.js` (17 checks). **
 | E | Chipotle bowl: build, check totals, log, save the order, log it again | Pass after fix | The running total scrolled out of view (now sticky); "Top orders" was empty with no explanation for build-your-own menus |
 | F | Workout: previous numbers, sets, rest timer, replace an exercise, finish, history | Pass after fix | The replace picker opened on all muscles instead of the exercise's group |
 | G | Interrupted workout: reload mid-rest, resume, finish | Pass | Closed sheets and toasts stayed in the page (memory leak over a long session) |
-| H | Offline day | Checked on the live site after deploy (see HANDOFF.md) | |
+| H | Offline day | Live site, 2026-12-19: service worker active and controlling, cache `fitplate-v3.0.0` holds all 17 app files and the start page, `ionic-8.8.21-local` holds all 97 listed library files, no request leaves angry512.github.io. The browser here cannot cut the network, so airplane mode itself is on the iPhone checklist | Pass (cache complete); **Phone** for airplane mode |
 | I | Export, delete an entry, import as "Add", preview, Undo last import | Pass after fix | The merge preview said "no records" when it only added entries to existing days |
 | J | Upgrade from an older version | Auto (older backup shapes, v2.5.3 cache carry-over, gram-entry repair) | |
 
