@@ -41,6 +41,11 @@ function setText(e, s) {
 const fmtDur = ms => { const m = Math.floor(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`; };
 const clock = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function restDefault(eid) { const e = exById[eid]; if (!e || e.type === 'cardio') return 0; if (['Abs', 'Calves', 'Forearms'].includes(e.muscle)) return 60; if (['Barbell', 'Trap Bar'].includes(e.equip) && ['Chest', 'Back', 'Quads', 'Hamstrings', 'Glutes', 'Shoulders'].includes(e.muscle)) return 150; return 90; }
+const KINDN = { w: 'Warm-up set', d: 'Drop set', f: 'Failure set', n: 'Set' }, UNITN = { w: 'Weight', r: 'Reps', t: 'Seconds', d: 'Distance' };
+// how a set is numbered everywhere: warm-ups are W, every other set counts 1, 2, 3 (as in the logger)
+const normalNo = (sets, j) => sets.slice(0, j + 1).filter(q => !['w', 'd', 'f'].includes(q.kind)).length;
+function setTag(sets, j) { const k = sets[j].kind; return k === 'w' ? 'W' : k === 'd' ? 'D' : k === 'f' ? 'F' : String(normalNo(sets, j)); }
+const setName = (sets, j) => KINDN[sets[j].kind] && sets[j].kind !== 'n' ? KINDN[sets[j].kind] : `Set ${normalNo(sets, j)}`;
 const blankSet = () => ({ w: '', r: '', t: '', d: '', done: false, kind: 'n' });
 function newExEntry(eid, n) { const prev = prevSets(eid, S.active && S.active.editing, S.active); const sets = prev.length && (!n || n === prev.length) ? prev.map(p => ({ ...blankSet(), kind: p.kind === 'w' ? 'w' : 'n' })) : Array.from({ length: n || 3 }, blankSet); return { eid, rest: restDefault(eid), note: lastNote(eid), sets }; }
 // machine settings carry over: a new session starts with the latest note you wrote for that exercise ("seat 4", "pin 7")
@@ -133,23 +138,23 @@ function renderWorkout() {
   }
   let newShown = false; // the full first-time tip shows once per workout; later new exercises get a one-liner
   a.ex.forEach((x, i) => {
-    const e = exById[x.eid] || { name: 'Deleted', type: 'wr', equip: '' }, prev = prevSets(x.eid, a.editing, a), pbest = bestBefore(x.eid, a.editing, a);
+    const e = exById[x.eid] || { name: 'Deleted', type: 'wr', equip: '' }, prev = prevSets(x.eid, a.editing, a), pbest = bestBefore(x.eid, a.editing, a), prevR = e.type === 'bw' ? Math.max(0, ...exHistory(x.eid, a.editing || a.id, a).map(h => h.st.maxReps)) : 0; // bodyweight PRs are rep PRs, as on the finish screen
     const isNew = !prev.length && e.type !== 'cardio';
     const cols = e.type === 'cardio' ? ['min', 'mi'] : e.type === 'time' ? ['lb', 'sec'] : e.type === 'bw' ? ['+lb', 'reps'] : ['lb', 'reps'];
     const keys = e.type === 'cardio' ? ['t', 'd'] : e.type === 'time' ? ['w', 't'] : ['w', 'r'];
     let n = 0;
-    h += `<div class="exc"><div class="exc-h"><div data-act="exInfo" data-id="${x.eid}"><div class="en">${esc(e.name)}</div><div class="muted xs">${esc(exSub(e))}${x.rest ? ` · rest ${clock(x.rest)}` : ''}</div></div><button data-act="exMenu" data-i="${i}">${ic('more')}</button></div>
+    h += `<div class="exc"><div class="exc-h"><div data-act="exInfo" data-id="${x.eid}"><div class="en">${esc(e.name)}</div><div class="muted xs">${esc(exSub(e))}${x.rest ? ` · rest ${clock(x.rest)}` : ''}</div></div><button data-act="exMenu" data-i="${i}" aria-label="Options for ${esc(e.name)}">${ic('more')}</button></div>
       ${coachHtml(x.eid, a.editing, a, isNew && newShown)}${(isNew && (newShown = true), '')}${x.note ? `<div class="exc-note">${ic('note', 'sm')} ${esc(x.note)}</div>` : ''}
       <table class="sets"><tr><th>Set</th><th>Previous</th><th>${cols[0]}</th><th>${cols[1]}</th><th>${ic('check', 'sm')}</th></tr>`;
     x.sets.forEach((s, j) => {
       const label = s.kind === 'w' ? 'W' : s.kind === 'd' ? 'D' : s.kind === 'f' ? 'F' : String(++n);
       const p = prevFor(prev, x.sets, j), pt = p ? setText(e, p) : '–', ph = p || (!s.done && x.sets.slice(0, j).reverse().find(q => q.done)) || null; // greyed hint = what ✓ will log
-      const isPR = e.type !== 'cardio' && e.type !== 'time' && isWork(s) && pbest > 0 && e1rm(loadOf(e, s, a.date), +s.r) > pbest + 0.01;
-      h += `<tr class="${s.done ? 'done' : ''}"><td class="sn"><button class="${s.kind}" data-act="setKind" data-i="${i}" data-j="${j}">${label}</button></td>
+      const isPR = e.type === 'bw' ? isWork(s) && prevR > 0 && +s.r > prevR : e.type !== 'cardio' && e.type !== 'time' && isWork(s) && pbest > 0 && e1rm(loadOf(e, s, a.date), +s.r) > pbest + 0.01;
+      h += `<tr class="${s.done ? 'done' : ''}"><td class="sn"><button class="${s.kind}" data-act="setKind" data-i="${i}" data-j="${j}" aria-label="${KINDN[s.kind] || 'Set'} ${s.kind === 'n' || !s.kind ? label : ''}, change set type">${label}</button></td>
         <td class="prev" data-act="usePrev" data-i="${i}" data-j="${j}">${esc(pt)}${isPR ? '<span class="pr-badge">PR</span>' : ''}</td>
-        <td><input type="number" inputmode="decimal" step="any" value="${esc(s[keys[0]])}" placeholder="${ph ? esc(ph[keys[0]] ?? '') : ''}" data-inp="setV" data-i="${i}" data-j="${j}" data-k="${keys[0]}"></td>
-        <td><input type="number" inputmode="${keys[1] === 'd' ? 'decimal' : 'numeric'}" step="any" value="${esc(s[keys[1]])}" placeholder="${ph ? esc(ph[keys[1]] ?? '') : ''}" data-inp="setV" data-i="${i}" data-j="${j}" data-k="${keys[1]}"></td>
-        <td class="ck"><button data-act="setDone" data-i="${i}" data-j="${j}">${ic('check', 'sm')}</button></td></tr>`;
+        <td><input type="number" inputmode="decimal" step="any" value="${esc(s[keys[0]])}" placeholder="${ph ? esc(ph[keys[0]] ?? '') : ''}" aria-label="${UNITN[keys[0]]}, set ${label}" data-inp="setV" data-i="${i}" data-j="${j}" data-k="${keys[0]}"></td>
+        <td><input type="number" inputmode="${keys[1] === 'd' ? 'decimal' : 'numeric'}" step="any" value="${esc(s[keys[1]])}" placeholder="${ph ? esc(ph[keys[1]] ?? '') : ''}" aria-label="${UNITN[keys[1]]}, set ${label}" data-inp="setV" data-i="${i}" data-j="${j}" data-k="${keys[1]}"></td>
+        <td class="ck"><button data-act="setDone" data-i="${i}" data-j="${j}" aria-label="Set ${label} done" aria-pressed="${!!s.done}">${ic('check', 'sm')}</button></td></tr>`;
     });
     h += `</table><button class="addset" data-act="addSet" data-i="${i}">+ Add Set</button></div>`;
   });
@@ -162,7 +167,7 @@ async function openWorkout() {
   if (WM && document.body.contains(WM)) return;
   await openModal({
     title: '', cls: 'wo-modal',
-    start: `<ion-button data-act="woMin">${ic('down', 'lg')}</ion-button>`,
+    start: `<ion-button data-act="woMin" aria-label="Minimize workout">${ic('down', 'lg')}</ion-button>`,
     end: `<ion-button strong="true" color="primary" fill="solid" data-act="woFinish" style="--border-radius:10px">${S.active.editing ? 'Save' : 'Finish'}</ion-button>`,
     footer: '<div id="restSlot"></div>', render: renderWorkout,
     onCreate: m => { WM = m; m._onClose = () => { if (WM === m) WM = null; updateWorkoutBar(); }; }
@@ -187,7 +192,7 @@ function tickWorkout() {
       } else if (slot.innerHTML) slot.innerHTML = '';
     }
   }
-  if (a && a.restEnd && a.restEnd < Date.now() && !WM) { a.restEnd = null; save(); }
+  if (a && a.restEnd && a.restEnd < Date.now() && !WM) { const late = (Date.now() - a.restEnd) / 1000; a.restEnd = null; save(); if (!document.hidden) { if (late < 5) beep(); toast(late < 5 ? 'Rest over. Next set!' : 'Rest is over', 'success'); } }
   updateWorkoutBar();
 }
 setInterval(tickWorkout, 500);
@@ -216,7 +221,7 @@ ACT.woDate = async () => {
   const a = document.createElement('ion-alert');
   Object.assign(a, { header: 'Workout date', inputs: [{ name: 'd', type: 'date', value: S.active.date, max: ymd() }], buttons: [{ text: 'Cancel', role: 'cancel' }, { text: 'Set', role: 'confirm' }] });
   document.body.appendChild(a); await a.present(); const r = await a.onDidDismiss(); a.remove();
-  if (r.role === 'confirm' && r.data.values.d) { S.active.date = r.data.values.d; S.active.past = S.active.date !== ymd(); save(); woRerender(); }
+  if (r.role === 'confirm' && r.data.values.d) { const a = S.active; a.date = r.data.values.d; if (a.past || a.date > ymd()) a.past = a.date !== ymd(); save(); woRerender(); } // a live workout moved to yesterday (after midnight) keeps its clock and rest timer
 };
 INP.setV = el => { const s = S.active.ex[+el.dataset.i].sets[+el.dataset.j]; s[el.dataset.k] = el.value; save(); };
 ACT.setDone = el => {
@@ -239,8 +244,10 @@ ACT.usePrev = el => { const a = S.active, x = a.ex[+el.dataset.i], p = prevFor(p
 ACT.addSet = el => { const x = S.active.ex[+el.dataset.i]; const last = x.sets[x.sets.length - 1]; x.sets.push({ ...blankSet(), w: last && last.done ? last.w : '' }); save(); woRerender(); };
 ACT.setKind = async el => {
   const x = S.active.ex[+el.dataset.i], j = +el.dataset.j;
-  const c = await actionSheet(`Set ${j + 1}`, [{ text: 'Warm-up set', data: 'w' }, { text: 'Normal set', data: 'n' }, { text: 'Drop set', data: 'd' }, { text: 'Failure set', data: 'f' }, { text: 'Delete set', data: 'del', danger: true }]);
-  if (!c) return; if (c === 'del') x.sets.splice(j, 1); else x.sets[j].kind = c; save(); woRerender();
+  const c = await actionSheet(setName(x.sets, j), [{ text: 'Warm-up set', data: 'w' }, { text: 'Normal set', data: 'n' }, { text: 'Drop set', data: 'd' }, { text: 'Failure set', data: 'f' }, { text: 'Delete set', data: 'del', danger: true }]);
+  if (!c) return;
+  if (c === 'del') { const gone = x.sets.splice(j, 1)[0]; save(); woRerender(); if (gone.done || gone.w || gone.r) undoToast('Set deleted', () => { x.sets.splice(j, 0, gone); save(); woRerender(); }); }
+  else { x.sets[j].kind = c; save(); woRerender(); }
 };
 ACT.restAdj = el => { const a = S.active; if (!a.restEnd) return; a.restEnd += +el.dataset.n * 1000; a.restTotal = Math.max(a.restTotal + +el.dataset.n, 1); save(); tickWorkout(); };
 ACT.restSkip = () => { S.active.restEnd = null; save(); tickWorkout(); };
@@ -266,14 +273,14 @@ ACT.woAddEx = () => pickExercises({ multi: true, onPick: ids => { ids.forEach(id
 ACT.exInfo = el => openExerciseModal(el.dataset.id);
 ACT.woCancel = async () => {
   const a = S.active;
-  if (a.ex.some(x => x.sets.some(s => s.done)) && !(await confirmBox(a.editing ? 'Discard changes?' : 'Cancel workout?', a.editing ? 'The saved workout stays as it was.' : 'All sets logged in this workout will be deleted.', a.editing ? 'Discard' : 'Delete workout', true))) return;
+  if (a.ex.some(x => x.sets.some(s => s.done || s.w !== '' || s.r !== '' || s.t !== '' || s.d !== '')) && !(await confirmBox(a.editing ? 'Discard changes?' : 'Cancel workout?', a.editing ? 'The saved workout stays as it was.' : 'All sets logged in this workout will be deleted.', a.editing ? 'Discard' : 'Delete workout', true))) return;
   S.active = null; save(); if (WM) WM.dismiss(); refresh();
 };
 ACT.woFinish = async () => {
   const a = S.active;
   const done = a.ex.reduce((n, x) => n + x.sets.filter(s => s.done).length, 0);
   const open = a.ex.reduce((n, x) => n + x.sets.filter(s => !s.done && (s.w !== '' || s.r !== '' || s.t !== '')).length, 0);
-  if (!done) { if (await confirmBox('No completed sets', 'Tick ✓ on the sets you did. Discard this workout?', 'Discard', true)) { S.active = null; save(); WM && WM.dismiss(); refresh(); } return; }
+  if (!done) { if (await confirmBox('No completed sets', a.editing ? 'Tick ✓ on the sets you did. Discard these changes? The saved workout stays as it was.' : 'Tick ✓ on the sets you did. Discard this workout?', 'Discard', true)) { S.active = null; save(); WM && WM.dismiss(); refresh(); } return; }
   if (open && !(await confirmBox('Unfinished sets', `${plural(open, 'set')} with numbers aren't ticked ✓ and will be dropped.`, 'Finish anyway'))) return;
   const w = { id: a.editing || a.id, name: a.name, date: a.date, start: a.start, end: a.editing ? a.end : a.past ? null : Date.now(), routineId: a.routineId, ex: a.ex.map(x => ({ eid: x.eid, rest: x.rest, note: x.note, sets: x.sets.filter(s => s.done) })).filter(x => x.sets.length) };
   // PRs vs everything before this workout
@@ -364,7 +371,7 @@ async function routineEditor(r) {
   const m = await openModal({
     props: { _rt: st }, title: r ? 'Edit Routine' : 'New Routine', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, end: `<ion-button strong="true" data-act="rtSave">Save</ion-button>`,
     render: () => `<div class="pad" style="margin-top:12px"><input class="field" id="rtN" value="${esc(st.name)}" placeholder="Routine name (e.g. Push Day)" data-inp="rtName"></div>
-      ${st.ex.length ? `<ion-list inset="true" class="inset">${st.ex.map((x, i) => `<ion-item><ion-label><div class="it-t">${esc(exName(x.eid))}</div><div class="it-s">${esc(exById[x.eid] ? exSub(exById[x.eid]) : '')}</div></ion-label><div slot="end" class="stepper" style="margin:0;gap:6px"><button style="width:32px;height:32px;font-size:18px" data-act="rtSets" data-i="${i}" data-n="-1">−</button><b style="min-width:44px;text-align:center">${x.sets} sets</b><button style="width:32px;height:32px;font-size:18px" data-act="rtSets" data-i="${i}" data-n="1">+</button><button style="width:32px;height:32px;font-size:16px;background:transparent;color:#ff453a" data-act="rtRm" data-i="${i}">${ic('close', 'sm')}</button></div></ion-item>`).join('')}</ion-list>` : '<div class="empty">Add the exercises for this routine.</div>'}
+      ${st.ex.length ? `<ion-list inset="true" class="inset">${st.ex.map((x, i) => `<ion-item><ion-label><div class="it-t">${esc(exName(x.eid))}</div><div class="it-s">${esc(exById[x.eid] ? exSub(exById[x.eid]) : '')}</div></ion-label><div slot="end" class="stepper" style="margin:0;gap:6px"><button class="rtb" data-act="rtSets" data-i="${i}" data-n="-1" aria-label="One set fewer">−</button><b style="min-width:44px;text-align:center">${x.sets} sets</b><button class="rtb" data-act="rtSets" data-i="${i}" data-n="1" aria-label="One set more">+</button><button class="rtb rtrm" aria-label="Remove exercise" data-act="rtRm" data-i="${i}">${ic('close', 'sm')}</button></div></ion-item>`).join('')}</ion-list>` : '<div class="empty">Add the exercises for this routine.</div>'}
       <div class="pad"><ion-button expand="block" fill="outline" data-act="rtAdd">${ic('add', 'sm')}&nbsp; Add Exercises</ion-button></div>`
   });
 }
@@ -458,20 +465,20 @@ const delta = (v, base) => base ? (v - base) / base * 100 : 0;
 /* ---------- Lifts tab ---------- */
 function liftsPage() {
   return makePage({
-    title: 'Lifts', end: `<ion-button data-act="openHistory">${ic('history', 'lg')}</ion-button>`,
+    title: 'Lifts', end: `<ion-button data-act="openHistory" aria-label="Workout history">${ic('history', 'lg')}</ion-button>`,
     render: () => {
       const a = S.active, tw = weekStats(0), lw = weekStats(1);
       let h = a ? `<div class="card tap" data-act="woResume" style="background:#0f2416;border:1px solid #1f5130"><div class="b">${ic('lifts', 'sm')} ${esc(a.name)} in progress</div><div class="muted sm">${a.past ? relDay(a.date) : 'Started ' + clock((Date.now() - a.start) / 1000) + ' ago'} · ${workoutSets({ ...a, ex: a.ex })} sets done</div><ion-button expand="block" style="margin-top:10px">Resume Workout</ion-button></div>`
         : `<div class="hero-btn"><ion-button expand="block" class="big" data-act="startEmpty">${ic('play', 'sm')}&nbsp; Start Empty Workout</ion-button><ion-button expand="block" fill="clear" data-act="startPast">Log a past workout</ion-button></div>`;
       h += `<div class="sec-title">Routines <span class="act" data-act="newRoutine">${ic('add', 'sm')} New</span></div>`;
-      h += S.routines.length ? S.routines.map(r => `<div class="card rt-card"><div class="rt-row"><div class="rt-n" style="flex:1">${esc(r.name)}</div><ion-button fill="clear" size="small" data-act="rtMenu" data-id="${r.id}">${ic('more')}</ion-button></div><div class="rt-e">${r.ex.map(x => `${esc(exFull(x.eid))} ×${x.sets}`).join(' · ')}</div><ion-button expand="block" data-act="startRoutine" data-id="${r.id}" ${a ? 'disabled' : ''}>Start</ion-button></div>`).join('')
+      h += S.routines.length ? S.routines.map(r => `<div class="card rt-card"><div class="rt-row"><div class="rt-n" style="flex:1">${esc(r.name)}</div><ion-button fill="clear" data-act="rtMenu" data-id="${r.id}" aria-label="Options for ${esc(r.name)}">${ic('more')}</ion-button></div><div class="rt-e">${r.ex.map(x => `${esc(exFull(x.eid))} ×${x.sets}`).join(' · ')}</div><ion-button expand="block" data-act="startRoutine" data-id="${r.id}" ${a ? 'disabled' : ''}>Start</ion-button></div>`).join('')
         : `<div class="card"><div class="muted sm">Make a routine for each training day. Starting it fills in every exercise and shows your previous weights.</div><ion-button expand="block" fill="outline" style="margin-top:10px" data-act="rtTemplates">${ic('lifts', 'sm')}&nbsp;Add a ready-made split</ion-button></div>`;
       if (S.routines.length) h += `<div class="center"><ion-button fill="clear" size="small" data-act="rtTemplates">Add a ready-made split</ion-button></div>`;
       h += `<div class="sec-title">Gym calendar</div>${calendarHtml()}`;
       h += `<div class="sec-title">Last 7 days</div><div class="card"><div class="grid4"><div class="stat"><div class="v">${tw.n}</div><div class="l">workouts</div></div><div class="stat"><div class="v">${tw.sets}</div><div class="l">sets</div></div><div class="stat"><div class="v">${tw.vol >= 10000 ? r1(tw.vol / 1000) + 'k' : fmt(tw.vol)}</div><div class="l">lb volume</div></div><div class="stat"><div class="v">${fmtDur(tw.time)}</div><div class="l">time</div></div></div>
         <div class="muted xs" style="margin-top:8px">Last 7 days vs the 7 before: ${tw.n - lw.n >= 0 ? '+' : ''}${tw.n - lw.n} workouts, ${tw.sets - lw.sets >= 0 ? '+' : ''}${tw.sets - lw.sets} sets</div>${weeksStrip()}</div>`;
       const ms = muscleSets(7), maxS = Math.max(20, ...Object.values(ms));
-      h += `<div class="sec-title">Sets per muscle (7 days)</div><div class="card"><div class="musc">${window.MUSCLES.filter(m => m !== 'Cardio').map(m => `<span>${m}</span><div class="tr"><div class="band" style="left:${10 / maxS * 100}%;width:${10 / maxS * 100}%"></div><div class="fl" style="width:${(ms[m] || 0) / maxS * 100}%"></div></div><span class="n">${ms[m] || 0}</span>`).join('')}</div><div class="muted xs" style="margin-top:8px">The shaded band is 10-20 hard sets a week, a good range for keeping muscle on a cut.</div></div>`;
+      h += `<div class="sec-title">Sets per muscle (7 days)</div><div class="card"><div class="musc">${window.MUSCLES.filter(m => m !== 'Cardio').map(m => `<span>${m}</span><div class="tr"><div class="band" style="left:${10 / maxS * 100}%;width:${10 / maxS * 100}%"></div><div class="fl" style="width:${(ms[m] || 0) / maxS * 100}%"></div></div><span class="n">${ms[m] || 0}</span>`).join('')}</div><div class="muted xs" style="margin-top:8px">The shaded band is 10-20 hard sets a week, a common range for building or keeping muscle.</div></div>`;
       const kl = keyLiftIds(), cutStart = S.profile ? S.profile.startDate || '0000' : '0000';
       h += `<div class="sec-title">Key lifts <span class="act" data-act="editKeyLifts">Edit</span></div>`;
       h += kl.length ? `<div class="kl">${kl.map(id => {
@@ -491,7 +498,7 @@ ACT.openHistory = el => push(el.closest('ion-nav') ? el : $('#nav-lifts'), makeP
   title: 'History', back: true,
   render: () => {
     const ws = sortedWorkouts().reverse();
-    if (!ws.length) return `<div class="empty">${ic('history')}<br>No workouts yet.</div>`;
+    if (!ws.length) return `<div class="empty">${ic('history')}<br>No workouts yet. Start one from the Lifts tab, or log one you already did.<br><ion-button fill="clear" data-act="startPast">Log a past workout</ion-button></div>`;
     let h = '', month = '';
     ws.forEach(w => {
       const mo = parseD(w.date).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
@@ -504,13 +511,13 @@ ACT.openHistory = el => push(el.closest('ion-nav') ? el : $('#nav-lifts'), makeP
 ACT.openWorkout = el => {
   const id = el.dataset.id;
   push(el, makePage({
-    title: 'Workout', back: true, large: false, end: `<ion-button data-act="woMenu" data-id="${id}">${ic('more', 'lg')}</ion-button>`,
+    title: 'Workout', back: true, large: false, end: `<ion-button data-act="woMenu" data-id="${id}" aria-label="Workout options">${ic('more', 'lg')}</ion-button>`,
     render: pg => {
       const w = S.workouts.find(x => x.id === id); if (!w) return '<div class="empty">Workout deleted.</div>';
       pg._title(w.name);
       return `<div class="pad" style="margin-top:12px"><div class="wo-name">${esc(w.name)}</div><div class="muted">${fmtDate(w.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</div></div>
         <div class="card"><div class="grid4"><div class="stat"><div class="v">${w.end ? fmtDur(w.end - w.start) : '–'}</div><div class="l">time</div></div><div class="stat"><div class="v">${fmt(workoutVolume(w))}</div><div class="l">lb volume</div></div><div class="stat"><div class="v">${workoutSets(w)}</div><div class="l">sets</div></div><div class="stat"><div class="v">${w.ex.length}</div><div class="l">exercises</div></div></div></div>
-        ${w.ex.map(x => { const e = exById[x.eid], st = sessStats(x.eid, x.sets, w.date); return `<div class="card tap" data-act="openEx" data-id="${x.eid}"><div class="b" style="color:var(--ion-color-primary)">${esc(exFull(x.eid))}</div>${x.note ? `<div class="muted xs">${esc(x.note)}</div>` : ''}<div class="setlist" style="margin-top:6px">${x.sets.map((s, j) => `<div class="${s.kind === 'w' ? 'w' : ''}">${s.kind === 'w' ? 'W' : j + 1}. ${esc(setText(e, s))}</div>`).join('')}</div>${st.best && e && e.type === 'wr' ? `<div class="muted xs" style="margin-top:4px">Best est. 1RM ${r0(st.best)} lb · volume ${fmt(st.vol)} lb</div>` : ''}</div>`; }).join('')}`;
+        ${w.ex.map(x => { const e = exById[x.eid], st = sessStats(x.eid, x.sets, w.date); return `<div class="card tap" data-act="openEx" data-id="${x.eid}"><div class="b" style="color:var(--ion-color-primary)">${esc(exFull(x.eid))}</div>${x.note ? `<div class="muted xs">${esc(x.note)}</div>` : ''}<div class="setlist" style="margin-top:6px">${x.sets.map((s, j) => `<div class="${s.kind === 'w' ? 'w' : ''}">${setTag(x.sets, j)}. ${esc(setText(e, s))}</div>`).join('')}</div>${st.best && e && e.type === 'wr' ? `<div class="muted xs" style="margin-top:4px">Best est. 1RM ${r0(st.best)} lb · volume ${fmt(st.vol)} lb</div>` : ''}</div>`; }).join('')}`;
     }
   }));
 };
@@ -582,7 +589,7 @@ function exDetailHtml(id) {
       h += `<div class="card sm">${ic('target', 'sm')} ${strengthNote(d)}</div>`;
     }
   } else if (st.seg === 'history') {
-    h += [...hist].reverse().map(x => `<div class="card"><div style="display:flex;justify-content:space-between"><div class="b">${fmtDate(x.date)}</div><div class="muted sm">${esc(x.wname)}</div></div><div class="setlist" style="margin-top:4px">${x.sets.map((s, j) => `<div class="${s.kind === 'w' ? 'w' : ''}">${s.kind === 'w' ? 'W' : j + 1}. ${esc(setText(e, s))}${e.type === 'wr' && isWork(s) ? ` <span class="muted xs">· e1RM ${r0(e1rm(+s.w, +s.r))}</span>` : ''}</div>`).join('')}</div>${e.type === 'wr' ? `<div class="muted xs" style="margin-top:4px">Volume ${fmt(x.st.vol)} lb</div>` : ''}</div>`).join('');
+    h += [...hist].reverse().map(x => `<div class="card"><div style="display:flex;justify-content:space-between"><div class="b">${fmtDate(x.date)}</div><div class="muted sm">${esc(x.wname)}</div></div><div class="setlist" style="margin-top:4px">${x.sets.map((s, j) => `<div class="${s.kind === 'w' ? 'w' : ''}">${setTag(x.sets, j)}. ${esc(setText(e, s))}${e.type === 'wr' && isWork(s) ? ` <span class="muted xs">· e1RM ${r0(e1rm(+s.w, +s.r))}</span>` : ''}</div>`).join('')}</div>${e.type === 'wr' ? `<div class="muted xs" style="margin-top:4px">Volume ${fmt(x.st.vol)} lb</div>` : ''}</div>`).join('');
   } else {
     const at = (k, fn) => { let b = null; hist.forEach(x => { const v = fn(x); if (v > 0 && (!b || v > b.v)) b = { v, d: x.date }; }); return b; };
     const recs = e.type === 'wr' ? [['Best est. 1RM', at('b', x => x.st.best), ' lb', r0], ['Heaviest weight', at('w', x => x.st.maxW), ' lb', r1], ['Best session volume', at('v', x => x.st.vol), ' lb', fmt], ['Most reps in a set', at('r', x => x.st.maxReps), '', r0]]

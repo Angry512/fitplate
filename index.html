@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
 <title>FitPlate</title>
-<script>window.Ionic = { config: { mode: 'ios', swipeBackEnabled: true, animated: true } };</script>
+<script>window.Ionic = { config: { mode: 'ios', swipeBackEnabled: true, animated: !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) } };</script>
 <link rel="stylesheet" href="vendor/ionic-8.8.21/css/ionic.bundle.css">
 <link rel="stylesheet" href="vendor/ionic-8.8.21/css/palettes/dark.always.css">
 <link rel="stylesheet" href="styles.css">

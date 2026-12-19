@@ -409,12 +409,12 @@ function ring(eaten, target, neutral) {
 const mbar = (l, v, t, col) => `<div class="mb"><div class="mb-top"><span>${l}</span><span>${r0(v)} / ${r0(t)}g</span></div><div class="mb-track"><div class="mb-fill" style="width:${Math.min(100, v / Math.max(1, t) * 100)}%;background:${col}"></div></div></div>`;
 function todayPage() {
   return makePage({
-    title: 'Today', end: `<ion-button data-act="openAdd">${ic('add', 'lg')}</ion-button>`,
+    title: 'Today', end: `<ion-button data-act="openAdd" aria-label="Add food">${ic('add', 'lg')}</ion-button>`,
     render: el => {
       el._title(relDay(U.date));
       const T = targets(); if (!T) return '';
       const t = dayTotals(U.date), list = S.logs[U.date] || [], left = T.kcal - t.k, isToday = U.date === ymd();
-      let h = `<div class="datenav"><ion-button fill="clear" data-act="day" data-n="-1">${ic('left')}</ion-button><ion-button fill="clear" color="medium" data-act="dayToday" class="dl">${fmtDate(U.date, { weekday: 'long', month: 'long', day: 'numeric' })}</ion-button><ion-button fill="clear" data-act="day" data-n="1" ${isToday ? 'disabled' : ''}>${ic('right')}</ion-button></div>
+      let h = `<div class="datenav"><ion-button fill="clear" data-act="day" data-n="-1" aria-label="Previous day">${ic('left')}</ion-button><ion-button fill="clear" color="medium" data-act="dayToday" class="dl">${fmtDate(U.date, { weekday: 'long', month: 'long', day: 'numeric' })}</ion-button><ion-button fill="clear" data-act="day" data-n="1" aria-label="Next day" ${isToday ? 'disabled' : ''}>${ic('right')}</ion-button></div>
       <div class="card sum"><div class="ring-wrap">${ring(t.k, T.kcal, T.minor)}<div class="ring-txt">${T.minor ? `<div class="big">${fmt(t.k)}</div><div class="muted sm">kcal eaten</div>` : `<div class="big">${fmt(Math.abs(left))}</div><div class="muted sm">${left >= 0 ? 'kcal left' : 'kcal over'}</div>`}</div></div>
       <div class="macros"><div class="muted sm">${T.minor ? `typical for you ~${fmt(T.kcal)} kcal` : `${fmt(t.k)} eaten · goal ${fmt(T.kcal)}`}</div>${mbar('Protein', t.p, T.protein, 'var(--fp-p)')}${mbar('Carbs', t.c, T.carbs, 'var(--fp-c)')}${mbar('Fat', t.f, T.fat, 'var(--fp-f)')}</div></div>`;
       if (isToday && !S.weights.some(x => x.d === U.date)) { const lw = sortedWeights().pop(); h += `<div class="card wcard tap" data-act="logWeight"><span class="wci">${ic('scale')}</span><div style="flex:1;min-width:0"><div class="b">Log today's weight</div><div class="muted xs">${lw ? `Last: ${r1(lw.lb)} lb, ${relDay(lw.d).replace(/^(Today|Yesterday)$/, m => m.toLowerCase())}` : (isMinor() ? 'Optional. Weigh-ins only show your trend' : 'Weigh in each morning so FitPlate can learn your real burn')}</div></div>${ic('right', 'sm muted')}</div>`; }
@@ -770,7 +770,7 @@ function combosCalc(R, budget, pT, n) {
 }
 const comboLabel = arr => { const m = new Map(); arr.forEach(f => m.set(f, (m.get(f) || 0) + 1)); return [...m].map(([f, c]) => (c > 1 ? c + '× ' : '') + f.name).join(' + '); };
 const comboRow = (cb, R) => `<div class="combo"><div style="flex:1;min-width:0">${R ? `<div class="cr">${esc(R.name)}</div>` : ''}<div class="ct">${esc(comboLabel(cb.arr))}</div><div class="cm">${macroLine(cb)}</div></div><ion-button size="small" data-act="logCombo" data-ids="${cb.arr.map(f => f.id).join(',')}">Log</ion-button></div>`;
-function eatBudget() { const rm = remainingToday(), h = new Date().getHours(), left = h < 11 ? 3 : h < 16 ? 2 : 1; /* split what's left over the main meals still ahead */ const def = clamp(Math.round((rm.k > 250 ? rm.k / left : 600) / 50) * 50, 300, 1500); return { rm, budget: U.budget || def, pT: Math.max(30, Math.min(rm.p, (U.budget || def) / rm.T.kcal * rm.T.protein * 1.2)) }; }
+function eatBudget() { const rm = remainingToday(), h = new Date().getHours(), left = h < 11 ? 3 : h < 16 ? 2 : 1; /* split what's left over the main meals still ahead */ const def = rm.T.minor ? clamp(Math.round(rm.T.kcal / 3 / 50) * 50, 400, 1200) : clamp(Math.round((rm.k > 250 ? rm.k / left : 600) / 50) * 50, 300, 1500); return { rm, budget: U.budget || def, pT: Math.max(30, Math.min(rm.p, (U.budget || def) / rm.T.kcal * rm.T.protein * 1.2)) }; }
 function budgetCard() {
   const { rm, budget } = eatBudget();
   return `<div class="card"><div class="muted sm">${rm.T.minor ? `Eaten today: <b style="color:#fff">${fmt(rm.T.kcal - rm.k)} kcal</b> · <b class="p-col">${r0(rm.T.protein - rm.p)}g protein</b>` : `Left today: <b style="color:#fff">${fmt(Math.max(0, rm.k))} kcal</b> · <b class="p-col">${r0(Math.max(0, rm.p))}g protein</b>`}</div>
@@ -899,7 +899,7 @@ function weeklyHtml(T) {
 }
 function progressPage() {
   return makePage({
-    title: 'Progress', end: `<ion-button data-act="logWeight">${ic('add', 'lg')}</ion-button>`,
+    title: 'Progress', end: `<ion-button data-act="logWeight" aria-label="Log weight">${ic('add', 'lg')}</ion-button>`,
     render: () => {
       const T = targets(); if (!T) return '';
       const p = S.profile, w = sortedWeights(), cw = curWeight(), tr = trendSeries();
@@ -944,7 +944,7 @@ function progressPage() {
       ${weeklyHtml(T)}
       <div class="sec-title">Weigh-ins</div>
       ${w.length ? `<ion-list inset="true" class="inset">${w.slice(-(U.wAll ? w.length : 10) - 1).reverse().slice(0, U.wAll ? w.length : 10).map((x, i) => { const prev = w[w.length - 2 - i]; const d = prev ? x.lb - prev.lb : 0; return `<ion-item-sliding><ion-item><ion-label><div class="it-t">${r1(x.lb)} lb</div><div class="it-s">${fmtDate(x.d)}</div></ion-label><div slot="end" class="sm ${T.minor ? 'muted' : d > 0 ? 'down' : d < 0 ? 'up' : 'muted'}">${prev ? (d > 0 ? '+' : '') + r1(d) : ''}</div></ion-item><ion-item-options side="end"><ion-item-option color="danger" data-act="delW" data-d="${x.d}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`; }).join('')}</ion-list>${w.length > 10 ? `<div class="center"><ion-button fill="clear" size="small" data-act="wAll">${U.wAll ? 'Show fewer' : `Show all ${w.length}`}</ion-button></div>` : ''}` : ''}
-      <div class="muted xs center pad">Weigh in every morning after the bathroom, before eating. The trend line evens out water swings.</div>`;
+      <div class="muted xs center pad">${T.minor ? 'Weighing in is optional. If you do, the same time of day (morning, before eating) keeps it consistent.' : 'Weigh in every morning after the bathroom, before eating. The trend line evens out water swings.'}</div>`;
     }
   });
 }

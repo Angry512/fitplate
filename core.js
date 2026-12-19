@@ -209,7 +209,6 @@ document.addEventListener('ionInput', ev => { const el = ev.target.closest('[dat
 document.addEventListener('input', ev => { const el = ev.target.closest('[data-inp]'); if (el && el.tagName !== 'ION-SEARCHBAR' && el.tagName !== 'ION-RANGE' && INP[el.dataset.inp]) INP[el.dataset.inp](el, ev); });
 document.addEventListener('change', ev => { const el = ev.target.closest('[data-chg]'); if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && CHG[el.dataset.chg]) CHG[el.dataset.chg](el, ev); });
 document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
-document.addEventListener('gesturestart', e => e.preventDefault());
 
 /* ---------- body + nutrition targets ---------- */
 function sortedWeights() { return [...S.weights].sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); }
