@@ -260,7 +260,7 @@ ACT.exMenu = async el => {
   else if (c === 'rest') { const r = await actionSheet('Rest timer', [0, 30, 45, 60, 90, 120, 150, 180, 240, 300].map(v => ({ text: v ? clock(v) : 'Off', data: String(v) }))); if (r != null) { x.rest = +r; save(); woRerender(); } }
   else if (c === 'note') { const v = await promptBox('Note', { value: x.note, placeholder: 'e.g. seat 4, slow eccentric (carries over to next time)' }); if (v != null) { x.note = v; save(); woRerender(); } }
   // a substitute gets its own entry and its own history: sets already done stay with the exercise they were done on
-  else if (c === 'rep') pickExercises({ multi: false, onPick: ids => {
+  else if (c === 'rep') pickExercises({ multi: false, muscle: (exById[x.eid] && exById[x.eid].muscle) || 'All', onPick: ids => {
     const done = x.sets.filter(q => q.done), left = Math.max(1, x.sets.length - done.length), nx = newExEntry(ids[0], left);
     if (done.length) { x.sets = done; a.ex.splice(i + 1, 0, nx); toast(`Your ${done.length} done set${done.length > 1 ? 's stay' : ' stays'} on ${exFull(x.eid)}`); }
     else a.ex[i] = nx;
@@ -311,8 +311,8 @@ async function workoutSummary(w, prs, edited) {
 }
 
 /* ---------- exercise picker ---------- */
-async function pickExercises({ multi = true, onPick }) {
-  const st = { q: '', muscle: 'All', equip: 'All', sel: [] };
+async function pickExercises({ multi = true, onPick, muscle = 'All' }) {
+  const st = { q: '', muscle, equip: 'All', sel: [] }; // a replacement opens on the same muscle group
   const recentIds = [...new Set(sortedWorkouts().reverse().flatMap(w => w.ex.map(x => x.eid)))].filter(id => exById[id]).slice(0, 10);
   const m = await openModal({
     title: multi ? 'Add Exercises' : 'Replace With', start: `<ion-button data-act="closeTop">Cancel</ion-button>`, props: { _pick: { st, multi, onPick } },

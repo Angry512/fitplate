@@ -107,6 +107,7 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(st.custom.length === 1 && st.fav.join() === 'x,y', 'merge adds custom foods and favorites');
     ok(m.added.entries === 2 && m.added.days === 1 && m.added.workouts === 1 && m.added.weights === 1, 'merge counts what it adds', m.added);
     ok(fp.S.logs['2026-12-01'].length === 1, 'merge does not touch the live state until confirmed');
+    ok(c.countsLine(m.added).includes('2 entries') && c.countsLine({ days: 0, entries: 1 }) === '1 food entry', 'the merge preview counts entries added to days already on the phone', c.countsLine(m.added));
     const mv = c.mergeState(fp.S, { logs: { '2026-12-02': [{ id: 'a', name: 'Dal', k: 150, p: 9, c: 20, f: 4, qty: 1, meal: 'Dinner' }] } });
     ok(!mv.state.logs['2026-12-02'] && mv.added.entries === 0, 'merge: an entry moved to another day on this phone is not added back on its old day', mv.state.logs);
     // records of the wrong shape never reach the pages (they would stop the app from opening)
