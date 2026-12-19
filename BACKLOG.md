@@ -39,6 +39,7 @@ P0 = reliability, safety, accuracy or everyday usability. P1 = high-value work o
 | P2 | Merge import, CSV export with formula escaping | Tests |
 | P2 | Pack download progress, Cancel, Try again | Browser (streamed bytes match the sha256; Cancel aborts) |
 | P3 | `app.js` deleted | No references left |
+| P0 | Validation round: 88 brief scenarios, 10 journeys, 3 independent reviews; gram precision, sheet footer, DOM leak, damaged records, two tabs, midnight, swipe-only actions fixed | `VALIDATION.md`; `tests/run.js` 170, `tests/sw-sim.js` 17; browser at 300 px to 1280 px |
 
 ## Next
 | P | Item | Why | Acceptance |
@@ -47,6 +48,8 @@ P0 = reliability, safety, accuracy or everyday usability. P1 = high-value work o
 | P1 | Remaining 41 estimated Indian dishes, and more regional dishes toward 1,000 | Coverage | Same documented-recipe method |
 | P1 | Indian Open Food Facts pack (ODbL, separate attribution) | Indian packaged foods | See DATA_SOURCES.md notes: 12,150 complete Indian products reported by the OFF API |
 | P2 | Pizza Hut, CAVA, Dunkin' official data | Sources were not reachable from this network | Confirm the official link, then add a `tools/restaurants/<id>.json` |
+| P2 | Time zone travel and a large real Health export | Not tested (VALIDATION.md 53, 60) | Logs land on the local day; a large export imports without freezing |
+| P3 | Light appearance | The app is dark only | Only if the user asks |
 | P2 | Dynamic Type (iOS larger text) | Pinch zoom works; text size setting does not yet scale the UI | Tested with larger text |
 | P2 | IndexedDB migration for logs, only when localStorage size is measured as a problem | Brief §41: migrate only with a measured need | Current backup size measured first |
 

@@ -14,7 +14,7 @@ node tests/run.js && node tests/sw-sim.js
 After editing: run the tests, bump `VERSION` in `sw.js` and `APP_VERSION` in `main.js`, then commit and push. Regenerate data files with their builders, never by hand: `python -I tools/build_recipes.py <sr_legacy.zip>`, `python -I tools/build_ingredients.py <sr_legacy.zip>`, `python -I tools/build_restaurants.py`. Read BACKLOG.md for what's next and DATA_SOURCES.md before adding any food data. Any AI assistant (or Antigravity, Cursor, VS Code) can continue from this file + README.md.
 
 ## What the user asked for (v2 feedback on v1)
-1. **Must feel like a real app, not a website**: no zoom, proper buttons, native gestures. → Rebuilt on the Ionic 8 framework (iOS mode): real tab bar, push navigation with swipe-back, bottom sheets with drag handles, swipe-to-delete, native alerts and action sheets. Pinch and double-tap zoom are blocked. Shows an install-to-home-screen guide.
+1. **Must feel like a real app, not a website**: no zoom, proper buttons, native gestures. → Rebuilt on the Ionic 8 framework (iOS mode): real tab bar, push navigation with swipe-back, bottom sheets with drag handles, swipe-to-delete, native alerts and action sheets. Pinch and double-tap zoom were blocked (v3.0.0 allows pinch zoom again for accessibility). Shows an install-to-home-screen guide.
 2. **No API keys, ever.** The user has none and won't get one. → Photo AI was removed. Researched alternatives:
    - **Antigravity**: a free IDE, but there's no free API an app can call.
    - **Puter.js**: keyless but needs a Puter sign-in, with hidden limits.
@@ -94,6 +94,7 @@ Why a major version: the food database was rebuilt (most older Indian dishes rep
 - **Strength**: replacing an exercise after some sets keeps those sets on the original exercise and adds the substitute below; routines can be duplicated and reordered; an 8-week sets-per-week strip. Already present: add, remove, reorder, warm-up/drop/failure sets, timestamp rest timer, machine notes carried over, resume after closing, PRs, volume, sets per muscle, no streaks.
 - **Reliability and privacy**: merge import (`mergeState`: adds missing days, entries, workouts, weigh-ins, foods, routines and favorites; this phone's copy wins on a clash; recovery copy and Undo as for replace), CSV export (food log, weigh-ins, done sets) with formula-injection escaping, food pack download progress, Cancel and Try again, Ionic 8.8.21 served from `vendor/` (MIT license included, npm integrity checked) and fully precached so every screen works offline, the app makes no third-party requests, pinch zoom allowed, `app.js` removed, em dashes removed from app copy.
 - **Tests**: `tests/run.js` 159 passed (13 new restaurant checks, merge and CSV checks, merged import through the real import path); `tests/sw-sim.js` 17 passed (vendored library precache, reuse across updates, offline lazy parts, old CDN cache removed). Browser (375×812 and 768×1024): Eat Out search, Chipotle builder totals against Chipotle's numbers, portion sheet from a build, pack download streaming with checksum and Cancel, Lifts page, no console errors. The built-in browser cannot register service workers; that is checked on the live site.
+- **Validation round (2026-12-19)**: every one of the 88 brief scenarios and ten realistic journeys, three independent reviews, and a size check from 300 px to desktop. Full matrix in `VALIDATION.md`. Fixed as a result: gram-logged entries losing carbs and fat to rounding (since v2; older entries repaired at load), the portion sheet's Add button pushed off screen, closed sheets and toasts left in the page, the builder total scrolling away, damaged records breaking pages, two open tabs overwriting each other, the date not moving on at midnight, the merge preview, the replace picker's muscle group, swipe-only actions on own foods, and the review findings in commits `5ae3b57` to `4e632ef`. Tests: `tests/run.js` 170 passed, `tests/sw-sim.js` 17 passed.
 
 ## v2.7.0 (2026-12-18): 64 regional dishes, everyday-first search, optional US brands pack
 - **Regional dishes**: `tools/recipes/regional.json` now has 64 recipes and 16 raw ingredients. Added Kerala, Maharashtrian, Gujarati, Odia, Assamese, Goan, Bihari and Naga dishes (batch 2), then Andhra/Telangana, Tamil, Karnataka, Punjabi, Rajasthani and Kashmiri dishes (batch 3). Same build and checks as v2.6.1. `tests/run.js` checks that 88 typed spellings find their dish in the top 3. Dishes the app already had (pesarattu, bisi bele bath, rogan josh…) were skipped.
@@ -107,11 +108,12 @@ Why a major version: the food database was rebuilt (most older Indian dishes rep
 
 ### iPhone checklist (needs the user's phone; not testable here)
 1. Open the live app after the deploy. Within a minute (or on the next open) it should switch to 3.0.0 (Profile footer) without losing data.
-6. v3.0.0: Eat Out › Chipotle builder, log a bowl; Profile › Export as spreadsheet opens in Numbers; Import backup › Add to what is on this phone; pinch zoom works; airplane mode after one online launch opens every screen.
-2. Start a workout, close the app, deploy or wait for an update, then reopen: the workout is still there, and there's no reload until you finish it.
-3. Airplane mode: open from the home screen, search foods, log a meal, start a workout, and open Eat Out, Progress and Profile.
-4. Export a backup to Files, then import it: the preview shows the right counts, and Undo last import puts the data back.
-5. Rest timer: lock the phone during rest, then unlock. The timer is correct (it is timestamp-based). iOS does not play sound in the background.
+2. Eat Out › Chipotle builder, log a bowl; Profile › Export as spreadsheet opens in Numbers; Import backup › Add to what is on this phone; pinch zoom works; airplane mode after one online launch opens every screen.
+3. Start a workout, close the app, deploy or wait for an update, then reopen: the workout is still there, and there's no reload until you finish it.
+4. Airplane mode: open from the home screen, search foods, log a meal, start a workout, and open Eat Out, Progress and Profile.
+5. Export a backup to Files, then import it: the preview shows the right counts, and Undo last import puts the data back.
+6. Rest timer: lock the phone during rest, then unlock. The timer is correct (it is timestamp-based). iOS does not play sound in the background.
+7. VoiceOver on Today, the portion sheet and the workout logger; the keyboard on the portion sheet (Add stays visible); the home indicator and notch areas (safe areas).
 
 ## Status
 Tested in a 375×812 phone viewport, with no console errors:
@@ -124,11 +126,12 @@ Tested in a 375×812 phone viewport, with no console errors:
 - Not tested on a real iPhone yet: the rest-end sound with the silent switch on, the location permission flow, Health export import on the phone's file picker, the haptic tick, and the Planet Fitness Shortcut.
 
 ## Next steps
-1. User tries v2.4 on the phone (check-in Shortcut + import, haptics, Mark past days) and reports anything that feels off. Fix it.
+1. User runs the iPhone checklist above on v3.0.0 and reports anything that feels off. Fix it.
 2. Possible additions, **only if the user asks**: bodyweight-relative strength standards, a superset UI, more Indian dishes or chains. A native wrapper (Capacitor + sideload) would allow real background geofencing and a direct HealthKit read.
-3. Retry an Antigravity or Codex review (Codex usage resets 2026-12-19).
-4. See BACKLOG.md "Next" for the open items after v3.0.0.
+3. See BACKLOG.md "Next" for the open items after v3.0.0.
 
 ## Notes
-- No personal data in the repo. Everything lives in the phone's localStorage (key `fitplate.v1`, schema v2; v1 data migrates automatically).
+- No personal data in the repo. Everything lives in the phone's localStorage (key `fitplate.v1`, schema v2). Older saved data is filled in with defaults and cleaned at load (`cleanRecords`); damaged records are left out, unreadable data is copied to `fitplate.v1.unreadable-<time>` first.
+- **Service worker rule:** Ionic is cached under `ionic-8.8.21-local` from `vendor/ionic-8.8.21/` (`LIBDIR` in sw.js). When Ionic is upgraded, change the folder, `LIBDIR` and the cache name together, and update `files.json`; otherwise phones keep the old library. Bump `VERSION` in sw.js and `APP_VERSION` together on every release.
+- **Two tabs:** when another open tab saves, this one reloads from storage instead of overwriting it later.
 - Workout model: `{id,date,start,end,name,ex:[{eid,rest,note,sets:[{w,r,t,d,done,kind}]}]}`. `kind` is n/w/d/f. Exercise ids are `slug(name-equipment)` from `exercises.js`. **Don't rename exercises** or old history loses its link.

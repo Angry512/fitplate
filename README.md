@@ -63,9 +63,11 @@ Data lives only on the phone. Profile → **Export backup** saves a JSON file wi
 | `data.js` | the original Indian dishes (most now replaced by documented recipes under the same ids), raw ingredient names and household units, the typical Indian restaurant list, and the older chain lists kept only so old ids resolve |
 | `exercises.js` | exercise list (name, muscle, equipment, tracking type) |
 | `sw.js` | offline cache. Each version downloads all app files into its own cache and waits; the app switches at a safe moment (never during a workout). The whole Ionic library is precached once from `vendor/ionic-8.8.21/files.json`, so every screen works offline. **Bump `VERSION` after every change** |
-| `tests/` | `node tests/run.js` (159 checks: targets, age protections, backups, merge import, CSV escaping, search benchmark, data provenance, recipes, restaurants, builder, packs) and `node tests/sw-sim.js` (17 checks: service worker simulation). No dependencies |
+| `tests/` | `node tests/run.js` (170 checks: targets, age protections, backups, merge import, CSV escaping, search benchmark, data provenance, recipes, restaurants, builder, packs) and `node tests/sw-sim.js` (17 checks: service worker simulation). No dependencies |
 | `DATA_SOURCES.md` | every food data source, its license and what is allowed |
 | `BACKLOG.md` | prioritized work list |
+| `VALIDATION.md` | how each brief test scenario was checked for the current release, and what still needs a real iPhone |
+| `HANDOFF.md` | state, decisions and the iPhone checklist for whoever works on it next |
 
 ## Work on it from any laptop
 ```
