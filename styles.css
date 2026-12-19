@@ -337,3 +337,8 @@ ion-footer.mfoot .pfoot { margin: 0; padding: 10px 16px calc(10px + env(safe-are
 .bsum.stick .grid2 { margin-top: 6px !important; }
 .bsum.stick .grid2 ion-button { height: 44px; margin: 0; }
 .bsum.stick [data-act="bClear"] { height: 30px; margin: 2px 0 0; }
+/* desktop and tablet landscape: keep pages to a readable column instead of stretching across the screen */
+@media (min-width: 900px) {
+  .fp-page ion-content { --padding-start: max(0px, calc((100% - 720px) / 2)); --padding-end: max(0px, calc((100% - 720px) / 2)); }
+  .fp-page ion-header ion-toolbar { --padding-start: max(8px, calc((100% - 720px) / 2)); --padding-end: max(8px, calc((100% - 720px) / 2)); }
+}
