@@ -327,3 +327,7 @@ ion-item.bon { --background: #16301d; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   body.flash::after { display: none; }
 }
+/* portion sheet: Add / Save stay on screen at every sheet height */
+ion-footer.mfoot .pfoot { margin: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+/* grams on a selected unit chip: dark on green, like the chip text */
+.chip.on .muted { color: #00210a; opacity: .8; }

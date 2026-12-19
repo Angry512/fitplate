@@ -104,14 +104,14 @@ function haptic() {
 function toast(message, color) {
   const t = document.createElement('ion-toast');
   Object.assign(t, { message, duration: 1700, position: 'top', color: color || 'dark', cssClass: 'fp-toast' });
-  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => t.remove());
+  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => setTimeout(() => t.remove(), 0));
 }
 let UNDO_T = null;
 function undoToast(message, undo) {
   if (UNDO_T) UNDO_T.dismiss(); // only the latest action can be undone, so restores never run out of order
   const t = document.createElement('ion-toast'); let used = false; UNDO_T = t;
   Object.assign(t, { message, duration: 4500, position: 'bottom', positionAnchor: 'tabbar', color: 'dark', cssClass: 'fp-toast', buttons: [{ text: 'Undo', role: 'undo', handler: () => { if (used) return; used = true; undo(); save(); refresh(); } }] });
-  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => { t.remove(); if (UNDO_T === t) UNDO_T = null; });
+  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => { setTimeout(() => t.remove(), 0); if (UNDO_T === t) UNDO_T = null; });
 }
 async function confirmBox(header, message, ok = 'OK', destructive = false) {
   const a = document.createElement('ion-alert');
@@ -136,7 +136,7 @@ async function actionSheet(header, buttons) {
 /* Modal: sheet (draggable, breakpoints) or full card. Content gets rendered by render(modal). */
 async function openModal({ render, sheet = false, bp = [0, 0.6, 1], init = 0.6, title = '', start = '', end = '', cls = '', search = '', footer = '', noHeader = false, canDismiss, props, onCreate }) {
   const m = document.createElement('ion-modal');
-  if (sheet) { m.breakpoints = bp; m.initialBreakpoint = init; m.handle = true; m.handleBehavior = 'cycle'; }
+  if (sheet) { m.breakpoints = bp; m.initialBreakpoint = init; m.handle = true; m.handleBehavior = 'cycle'; if (footer) m.expandToScroll = false; } // a sheet's footer buttons stay on screen at every height
   else { const pe = $('ion-tabs'); if (pe) m.presentingElement = pe; }
   if (canDismiss) m.canDismiss = canDismiss;
   m.className = 'fp-modal ' + cls;
@@ -148,7 +148,7 @@ async function openModal({ render, sheet = false, bp = [0, 0.6, 1], init = 0.6, 
   if (onCreate) onCreate(m);
   m._render();
   document.body.appendChild(m);
-  m.addEventListener('didDismiss', () => { m.remove(); m._onClose && m._onClose(); });
+  m.addEventListener('didDismiss', () => { setTimeout(() => m.remove(), 0); m._onClose && m._onClose(); }); // after Ionic has put the closed modal back where it came from, or every closed sheet stays in the page
   await m.present();
   return m;
 }

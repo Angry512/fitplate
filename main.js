@@ -409,7 +409,7 @@ function offerUpdate() {
   UPD_SHOWN = true;
   const t = document.createElement('ion-toast');
   Object.assign(t, { message: 'A FitPlate update is ready', duration: 0, position: 'top', color: 'dark', cssClass: 'fp-toast', buttons: [{ text: 'Update', handler: () => applyUpdate(true) }, { text: 'Later', role: 'cancel' }] });
-  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => t.remove());
+  document.body.appendChild(t); t.present(); t.addEventListener('didDismiss', () => setTimeout(() => t.remove(), 0));
 }
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || localStorage.getItem('fp.devsw'))) {
   // first install: the new worker takes control of an already-current page, no reload needed; later updates reload once

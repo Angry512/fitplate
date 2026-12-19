@@ -367,9 +367,11 @@ function search(q, limit = 60, src = 'all', recipe = false) {
 }
 
 /* ---------- logging ---------- */
+// an entry stores one unit's numbers; per gram they are small (0.93 kcal), so they keep 4 decimals, or 300 g would lose its fat and carbs to rounding
+const rU = (v, u) => u === 'g' ? Math.round((+v || 0) * 1e4) / 1e4 : r1(+v || 0);
 function logFood(f, qty = 1, meal, oil = 0, date) {
   const d = date || U.date;
-  (S.logs[d] = S.logs[d] || []).push({ id: uid(), t: Date.now(), meal: meal || mealNow(), fid: f.id || null, name: f.pack && f.brand && !f.name.toLowerCase().startsWith(f.brand.toLowerCase()) ? f.brand + ' ' + f.name : f.name, s: f.s || '', src: f.src || '', k: r1(+f.k || 0), p: r1(+f.p || 0), c: r1(+f.c || 0), f: r1(+f.f || 0), qty: +qty || 1, oil: +oil || 0, tags: f.tags || '', ...(f.u !== undefined && f.per ? { u: f.u, g: f.u === 'g' ? 1 : unitOf(f, f.u)[1] } : {}), ...(missingMacros(f).length ? { mm: missingMacros(f) } : {}) });
+  (S.logs[d] = S.logs[d] || []).push({ id: uid(), t: Date.now(), meal: meal || mealNow(), fid: f.id || null, name: f.pack && f.brand && !f.name.toLowerCase().startsWith(f.brand.toLowerCase()) ? f.brand + ' ' + f.name : f.name, s: f.s || '', src: f.src || '', k: rU(f.k, f.u), p: rU(f.p, f.u), c: rU(f.c, f.u), f: rU(f.f, f.u), qty: +qty || 1, oil: +oil || 0, tags: f.tags || '', ...(f.u !== undefined && f.per ? { u: f.u, g: f.u === 'g' ? 1 : unitOf(f, f.u)[1] } : {}), ...(missingMacros(f).length ? { mm: missingMacros(f) } : {}) });
   if (f.id) S.recent = [f.id, ...S.recent.filter(x => x !== f.id)].slice(0, 40);
   save();
 }
@@ -485,9 +487,11 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
   const st = { date: date || U.date, qty: entry ? entry.qty : 1, oil: entry ? entry.oil || 0 : 0, meal: entry ? entry.meal : meal || mealNow(), u: f.per ? (entry && entry.u !== undefined ? entry.u : f.du) : undefined };
   const m = await openModal({
     sheet: true, bp: [0, 0.82, 1], init: 0.82, noHeader: true, props: { _st: st, _f: f, _entry: entry, _date: date, _done: onDone },
-    render: () => {
+    footer: `<div class="btn-row pfoot">${entry ? `<ion-button class="big" color="danger" fill="outline" data-act="pdel">Delete</ion-button><ion-button class="big" data-act="psave">Save</ion-button>` : `<ion-button class="big" expand="block" data-act="padd">Add</ion-button>`}</div>`,
+    render: m => {
       const fu = withUnit(f, st.u), grams = st.u === 'g';
       const x = etot({ k: fu.k, p: fu.p, c: fu.c, f: fu.f, qty: st.qty, oil: st.oil });
+      const pb = m && m.querySelector('[data-act=padd]'); if (pb) pb.textContent = `Add · ${fmt(x.k)} kcal`;
       const hasOil = (f.tags || '').includes('oil');
       const pv = provenance(f), mm = missingMacros(f);
       const canFav = f.id && byId[f.id], fav = canFav && S.fav.includes(f.id);
@@ -500,7 +504,7 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       ${hasOil ? `<div class="lbl">Oil / ghee per serving</div><ion-segment value="${st.oil}" data-chg="poil">${OIL_OPTS.map(([v, l]) => `<ion-segment-button value="${v}"><ion-label>${l}</ion-label></ion-segment-button>`).join('')}</ion-segment>` : ''}
       <div class="lbl">Meal</div><ion-segment value="${st.meal}" data-chg="pmeal">${MEALS.map(x => `<ion-segment-button value="${x}"><ion-label>${x}</ion-label></ion-segment-button>`).join('')}</ion-segment>
       <div class="lbl">Date</div><input type="date" class="datein" data-chg="pdate" max="${ymd()}" value="${st.date}" aria-label="Date">${entry && st.date !== date ? `<div class="muted xs">Moves this entry to ${esc(relDay(st.date))}.</div>` : ''}
-      <div class="btn-row">${entry ? `<ion-button class="big" color="danger" fill="outline" data-act="pdel">Delete</ion-button><ion-button class="big" data-act="psave">Save</ion-button>` : `<ion-button class="big" expand="block" data-act="padd">Add · ${fmt(x.k)} kcal</ion-button>`}</div></div>`;
+      </div>`;
     }
   });
   return m;
@@ -510,7 +514,7 @@ ACT.pq = el => { const m = PM(el); pSync(m); const g = m._st.u === 'g', v = m._s
 ACT.punit = el => {
   const m = PM(el), st = m._st, v = el.dataset.v === 'g' ? 'g' : +el.dataset.v;
   pSync(m); const grams = unitOf(m._f, st.u)[1] * st.qty;
-  st.qty = v === 'g' ? Math.max(1, Math.round(grams)) : Math.max(0.25, Math.round(grams / unitOf(m._f, v)[1] * 4) / 4);
+  const ug = v === 'g' ? 1 : unitOf(m._f, v)[1]; st.qty = v === 'g' ? Math.max(1, Math.round(grams)) : ug > 0 && grams > 0 ? Math.max(0.25, Math.round(grams / ug * 4) / 4) : 1; // a 0 g unit ("1 tablet") starts at 1
   st.u = v; m._render();
 };
 ACT.pqs = el => { const m = PM(el); m._st.qty = +el.dataset.v; m._render(); };
@@ -527,7 +531,7 @@ ACT.pfav = el => { const m = PM(el), id = m._f.id; pSync(m); S.fav = S.fav.inclu
 ACT.padd = el => { const m = PM(el); pSync(m); haptic(); const st = m._st, fu = withUnit(m._f, st.u); logFood(fu, st.qty, st.meal, st.oil, st.date); toast(`Added ${m._f.name} · ${fmt(etot({ ...fu, qty: st.qty, oil: st.oil }).k)} kcal${st.date !== ymd() ? ` to ${relDay(st.date)}` : ''}`, 'success'); m.dismiss(); refresh(); m._done && m._done(); };
 ACT.psave = el => {
   const m = PM(el); pSync(m); const st = m._st, e = m._entry; Object.assign(e, { qty: st.qty, oil: st.oil, meal: st.meal });
-  if (m._f.per) { const fu = withUnit(m._f, st.u); Object.assign(e, { k: r1(fu.k), p: r1(fu.p), c: r1(fu.c), f: r1(fu.f), s: fu.s, u: st.u }); }
+  if (m._f.per) { const fu = withUnit(m._f, st.u); Object.assign(e, { k: rU(fu.k, st.u), p: rU(fu.p, st.u), c: rU(fu.c, st.u), f: rU(fu.f, st.u), s: fu.s, u: st.u, g: st.u === 'g' ? 1 : unitOf(m._f, st.u)[1] }); }
   const fe = findEntry(e.id); if (fe && fe.d !== st.date) { S.logs[fe.d].splice(fe.i, 1); if (!S.logs[fe.d].length) delete S.logs[fe.d]; (S.logs[st.date] = S.logs[st.date] || []).push(e); toast(`Moved to ${relDay(st.date)}`); }
   save(); m.dismiss(); refresh();
 };
@@ -985,3 +989,14 @@ ACT.logWeight = async () => {
 };
 ACT.wstep = el => { const i = $('#wIn', PM(el)); i.value = r1((+i.value || 0) + +el.dataset.n); };
 ACT.saveW = el => { const m = PM(el), lb = +$('#wIn', m).value, d = $('#wDate', m).value || ymd(); if (!(lb > 50 && lb < 700)) { toast('Enter your weight in lb', 'warning'); return; } S.weights = S.weights.filter(x => x.d !== d).concat({ d, lb }); save(); m.dismiss(); refresh(); toast('Weigh-in saved', 'success'); };
+/* entries logged by grams before v3.0.0 kept 1 decimal per gram (0.9 kcal for 0.93), so 300 g lost its carbs and fat.
+   Where the stored number is exactly that rounding of the food's current values, put back the full value; anything else is left as logged. */
+(function repairGramEntries() {
+  let n = 0;
+  for (const es of Object.values(S.logs)) for (const e of es) {
+    const f = e.u === 'g' && byId[e.fid]; if (!f || !f.per) continue;
+    const per = f.per.map(v => v / 100), keys = ['k', 'p', 'c', 'f'];
+    if (keys.every((k, i) => Math.abs(e[k] - r1(per[i])) < 1e-9) && keys.some((k, i) => Math.abs(e[k] - per[i]) > 1e-6)) { keys.forEach((k, i) => { e[k] = rU(per[i], 'g'); }); e.g = 1; n++; }
+  }
+  if (n) save();
+})();

@@ -79,6 +79,21 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(legacy.every(f => /older hand-copied value/.test(fp.ctx.provenance(f))) && !fp.search('grilled nuggets 12', 20).some(f => f.legacy), 'old restaurant items not on the official menu are labelled and kept out of search', legacy.length);
   }
 
+  /* ---------- logging by grams keeps every macro ---------- */
+  {
+    const fp = load({ state: { v: 2, profile: prof({}), logs: {} } });
+    const f = fp.byId['sr-173424']; // hard-boiled egg: about 1.55 kcal, 0.13 g protein, 0.011 g carbs, 0.11 g fat per gram
+    fp.logFood(fp.withUnit(f, 'g'), 300, 'Lunch', 0, '2026-12-01');
+    const t = fp.dayTotals('2026-12-01'), want = f.per.map(v => v * 3);
+    ok(Math.abs(t.k - want[0]) < 0.5 && Math.abs(t.c - want[2]) < 0.1 && Math.abs(t.f - want[3]) < 0.1, '300 g logged by weight counts its calories, carbs and fat in full', [t, want]);
+    const per = f.per.map(v => v / 100), r1 = v => Math.round(v * 10) / 10;
+    const old = { id: 'o', fid: 'sr-173424', name: f.name, k: r1(per[0]), p: r1(per[1]), c: r1(per[2]), f: r1(per[3]), qty: 300, u: 'g', meal: 'Lunch' };
+    const snap = { id: 's', fid: 'sr-173424', name: f.name, k: 2, p: 0.2, c: 0, f: 0.2, qty: 100, u: 'g', meal: 'Lunch' };
+    const fo = load({ state: { v: 2, profile: prof({}), logs: { '2026-12-02': [old, snap] } } });
+    const [eo, es] = fo.S.logs['2026-12-02'];
+    ok(Math.abs(eo.k - per[0]) < 1e-3 && Math.abs(eo.f - per[3]) < 1e-3 && es.k === 2 && es.f === 0.2, 'gram entries rounded by older versions get their full numbers back; other logged numbers stay as logged', [eo, es]);
+  }
+
   /* ---------- merge import and CSV export ---------- */
   {
     const fp = load({ state: { v: 2, profile: prof({}), logs: { '2026-12-01': [{ id: 'a', name: 'Dal', k: 150, p: 9, c: 20, f: 4, qty: 1, meal: 'Lunch' }] }, weights: [{ d: '2026-12-01', lb: 150 }], workouts: [{ id: 'w1', date: '2026-12-01', name: 'Push', start: 1, ex: [] }], custom: [], fav: ['x'] }, files: ALL });
