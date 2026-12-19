@@ -496,7 +496,7 @@ async function portionSheet(f, { entry, meal, date, onDone } = {}) {
       const pv = provenance(f), mm = missingMacros(f);
       const canFav = f.id && byId[f.id], fav = canFav && S.fav.includes(f.id);
       return `<div class="sheet-pad"><div class="sh-row"><div class="sh-title" style="flex:1;min-width:0">${esc(f.name)}</div>${canFav ? `<button class="xbtn favbtn" data-act="pfav" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${fav}">${ic('star', fav ? 'fill' : '')}</button>` : ''}</div><div class="muted sm">${grams ? (f.ml ? 'by volume' : 'by weight') : esc(fu.s)} · ${esc(f.src)}</div>${pv ? `<div class="muted xs prov">${esc(pv)}</div>` : ''}${f.doc ? docDetails(f.doc) : ''}${mm.length ? `<div class="xs" style="color:#ffd60a">Not published by the source: ${mm.join(', ')}. Shown as ?, and counted as 0 in day totals.</div>` : ''}
-      <div class="totbox">${totInner(x, mm)}</div>
+      <div class="totbox">${totInner(x, mm)}</div>${!entry && f.id && S.custom.some(c => c.id === f.id) ? `<div class="chips mineops">${['Edit', 'Copy', 'Delete'].map(o => `<button class="chip" data-act="mineOp" data-op="${o}" data-id="${esc(f.id)}">${o}</button>`).join('')}</div>` : ''}
       ${f.per ? `<div class="lbl">Unit</div><div class="chips wrap">${f.portions.map((_, i) => { const [d, g] = unitOf(f, i); return `<button class="chip ${st.u === i ? 'on' : ''}" data-act="punit" data-v="${i}">${esc(d)}${/\d\s*(g|ml)\b/i.test(d) ? '' : ` <span class="muted">${g}${uom(f)}</span>`}</button>`; }).join('')}<button class="chip ${st.u === -1 ? 'on' : ''}" data-act="punit" data-v="-1">100 ${uom(f)}</button><button class="chip ${grams ? 'on' : ''}" data-act="punit" data-v="g">${f.ml ? 'ml' : 'grams'}</button></div>` : ''}
       <div class="lbl">${grams ? 'Grams' : 'Servings'}</div>
       <div class="stepper"><button data-act="pq" data-n="${grams ? -10 : -0.5}">−</button><input id="pqIn" type="number" inputmode="decimal" step="${grams ? 1 : 0.25}" value="${st.qty}" data-inp="pqIn"><button data-act="pq" data-n="${grams ? 10 : 0.5}">+</button></div>
@@ -569,7 +569,7 @@ ACT.openAdd = async el => {
       } else {
         const mine = FOODS.filter(f => f.src === 'My foods');
         h += `<ion-button class="rc-new" expand="block" fill="outline" data-act="newRecipe">${ic('plusbox', 'sm')}&nbsp;Build a recipe (home-cooked dish)</ion-button>`;
-        h += mine.length ? `<ion-list inset="true" class="inset">${mine.map(f => `<ion-item-sliding>${foodItem(f, 'pickFood', f.rec ? `recipe · ${f.rec.n} servings` : 'My foods')}<ion-item-options side="end"><ion-item-option color="medium" data-act="dupMine" data-id="${esc(f.id)}">Copy</ion-item-option><ion-item-option data-act="editMine" data-id="${esc(f.id)}">Edit</ion-item-option><ion-item-option color="danger" data-act="delMine" data-id="${esc(f.id)}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`).join('')}</ion-list><div class="muted xs center">Swipe left on a food to copy, edit or delete it.</div>` : `<div class="empty">Foods you create are saved here.<br>A <b>recipe</b> adds up the ingredients of a dish you cook (dal, sabzi, curry) and splits it into servings.</div>`;
+        h += mine.length ? `<ion-list inset="true" class="inset">${mine.map(f => `<ion-item-sliding>${foodItem(f, 'pickFood', f.rec ? `recipe · ${f.rec.n} servings` : 'My foods')}<ion-item-options side="end"><ion-item-option color="medium" data-act="dupMine" data-id="${esc(f.id)}">Copy</ion-item-option><ion-item-option data-act="editMine" data-id="${esc(f.id)}">Edit</ion-item-option><ion-item-option color="danger" data-act="delMine" data-id="${esc(f.id)}">${ic('trash')}</ion-item-option></ion-item-options></ion-item-sliding>`).join('')}</ion-list><div class="muted xs center">Tap a food for Edit, Copy and Delete, or swipe left on it.</div>` : `<div class="empty">Foods you create are saved here.<br>A <b>recipe</b> adds up the ingredients of a dish you cook (dal, sabzi, curry) and splits it into servings.</div>`;
       }
       return h;
     }
@@ -681,6 +681,8 @@ ACT.delMine = async el => {
 };
 ACT.dupMine = el => { const c = S.custom.find(x => x.id === el.dataset.id); if (!c) return; closeSliding(el); const n = { ...JSON.parse(JSON.stringify(c)), id: 'cu-' + uid(), name: c.name + ' (copy)' }; S.custom.push(n); addFood(mineFood(n)); save(); toast(`Made ${n.name}. Swipe it to edit.`); refresh(); };
 const closeSliding = el => { const s = el.closest('ion-item-sliding'); if (s) s.close(); };
+// the same Edit / Copy / Delete as the swipe on My foods, from the food's own sheet (no swipe needed)
+ACT.mineOp = async el => { const id = el.dataset.id, op = el.dataset.op, m = PM(el); if (m) await m.dismiss(); const tgt = { dataset: { id }, closest: () => null }; if (op === 'Edit') ACT.editMine(tgt); else if (op === 'Copy') ACT.dupMine(tgt); else ACT.delMine(tgt); };
 
 /* ---------- recipe builder: add ingredients, split into servings, save as one of My foods ---------- */
 const rcLine = it => { const q = +it.qty || 0; return { k: it.k * q, p: it.p * q, c: it.c * q, f: it.f * q }; };
