@@ -1,4 +1,4 @@
-# FitPlate: handoff (last updated 2026-12-18; v2.6.1 live on main, v2.7.0 on dev/v2.6-foundation waiting for the user's OK to deploy; the real-iPhone checklist below is still to run)
+# FitPlate: handoff (last updated 2026-12-19; v3.0.0 on main and live; the real-iPhone checklist below is still to run)
 
 **Live app:** https://angry512.github.io/fitplate/
 **Repo:** https://github.com/Angry512/fitplate (public; GitHub Pages serves `main` /root)
@@ -11,7 +11,7 @@ cd fitplate
 python tools/devserver.py     # http://localhost:8765 with no-store caching
 node tests/run.js && node tests/sw-sim.js
 ```
-After editing: run the tests, bump `VERSION` in `sw.js` and `APP_VERSION` in `main.js`, then commit and push. Read BACKLOG.md for what's next and DATA_SOURCES.md before adding any food data. Any AI assistant (or Antigravity, Cursor, VS Code) can continue from this file + README.md.
+After editing: run the tests, bump `VERSION` in `sw.js` and `APP_VERSION` in `main.js`, then commit and push. Regenerate data files with their builders, never by hand: `python -I tools/build_recipes.py <sr_legacy.zip>`, `python -I tools/build_ingredients.py <sr_legacy.zip>`, `python -I tools/build_restaurants.py`. Read BACKLOG.md for what's next and DATA_SOURCES.md before adding any food data. Any AI assistant (or Antigravity, Cursor, VS Code) can continue from this file + README.md.
 
 ## What the user asked for (v2 feedback on v1)
 1. **Must feel like a real app, not a website**: no zoom, proper buttons, native gestures. → Rebuilt on the Ionic 8 framework (iOS mode): real tab bar, push navigation with swipe-back, bottom sheets with drag handles, swipe-to-delete, native alerts and action sheets. Pinch and double-tap zoom are blocked. Shows an install-to-home-screen guide.
@@ -84,6 +84,17 @@ The user's master brief (in this session) sets the priorities: food coverage and
 - In the app: ids `ir-…` (dishes) and `iu-…` (ingredients), source "Recipe estimate · N USDA ingredients", a "How this is calculated" panel on the portion sheet, and a Bengali chip under Add › Indian. Dishes are per 100 g with katori/piece portions, so grams work too. They have no oil adjuster, because the recipe already counts the oil.
 - The recipe amounts are typical versions written for FitPlate, not a family's real recipe. Stand-in ingredients are named in the data and on screen (shad for hilsa, sea bass for bhetki, carp for rohu).
 
+## v3.0.0 (2026-12-18/19): documented food data, official restaurants, builder, reliability
+Why a major version: the food database was rebuilt (most older Indian dishes replaced by documented recipes under the same ids), every restaurant list was replaced by official data, Ionic moved from a CDN to this site (new cache layout), and backups gained a merge mode.
+- **Indian dishes**: 406 documented recipes (342 new). `tools/recipes/batch_bengali_breads.json`, `batch_dal_sabzi_meat.json` and `batch_snacks_sweets.json` add Bengali dishes, breads, dals, sabzis, meat and fish, snacks and sweets. `replacements.json` replaces 281 older `data.js` dishes with their rebuild (the old id now points at the recipe, old names become aliases) and 41 with a single USDA food (`sr:<fdc>`, e.g. banana, boiled egg, ghee). 41 older dishes remain as labelled estimates (store breads, branded snacks, restaurant-style dishes, paneer, whey). Build checks: exact FDC description match for every ingredient, cooked yield 50-110% of raw weight, 4/4/9 within 15%, unique names, each old dish replaced once, pointers valid.
+- **Ingredients**: 2,600 USDA SR Legacy foods (`foods-ingredients.js`), with 99 Indian and everyday aliases (`tools/ingredients/aliases.json`). The 70 older ingredients now carry SR values and FDC ids. Search lists everyday versions first (`EVERYDAY`), and the recipe builder ranks raw ingredients first.
+- **Household measures**: Profile › Household measures sets the user's katori in grams (50-600, standard 150); every katori portion scales; logged entries keep their numbers.
+- **Logging**: favorites (star on the portion sheet, Favorites tab), Frequent tab, saved meals opened as a sheet (tick items, change amounts, pick meal and date, log, save a copy, rename, delete), moving an entry to another date from its sheet, recipe yield (cooked weight → per-100 g values, log a fraction of the pot).
+- **Restaurants**: 20 chains, 2,761 items, 273 builder components from each chain's own US nutrition information (sources in DATA_SOURCES.md). `restaurants.js` is generated; one JSON per chain in `tools/restaurants/`. The app shows the source link, printed date and check date on each restaurant page and the portion sheet, and warns when a check is over a year old. Values a chain does not publish stay missing and show as "?". Eat Out has restaurant search, favorites (`S.favRest`), recents (from the last 30 days of logs), saved orders (`S.meals` items with a `rest` field), and a general builder (`R.bsteps`: choose one / choose any with an optional limit, doubles) used by 7 chains. Order suggestions skip shareable sizes, kids' meals, items with a missing macro, and two versions of the same entree, and are cached.
+- **Strength**: replacing an exercise after some sets keeps those sets on the original exercise and adds the substitute below; routines can be duplicated and reordered; an 8-week sets-per-week strip. Already present: add, remove, reorder, warm-up/drop/failure sets, timestamp rest timer, machine notes carried over, resume after closing, PRs, volume, sets per muscle, no streaks.
+- **Reliability and privacy**: merge import (`mergeState`: adds missing days, entries, workouts, weigh-ins, foods, routines and favorites; this phone's copy wins on a clash; recovery copy and Undo as for replace), CSV export (food log, weigh-ins, done sets) with formula-injection escaping, food pack download progress, Cancel and Try again, Ionic 8.8.21 served from `vendor/` (MIT license included, npm integrity checked) and fully precached so every screen works offline, the app makes no third-party requests, pinch zoom allowed, `app.js` removed, em dashes removed from app copy.
+- **Tests**: `tests/run.js` 159 passed (13 new restaurant checks, merge and CSV checks, merged import through the real import path); `tests/sw-sim.js` 17 passed (vendored library precache, reuse across updates, offline lazy parts, old CDN cache removed). Browser (375×812 and 768×1024): Eat Out search, Chipotle builder totals against Chipotle's numbers, portion sheet from a build, pack download streaming with checksum and Cancel, Lifts page, no console errors. The built-in browser cannot register service workers; that is checked on the live site.
+
 ## v2.7.0 (2026-12-18): 64 regional dishes, everyday-first search, optional US brands pack
 - **Regional dishes**: `tools/recipes/regional.json` now has 64 recipes and 16 raw ingredients. Added Kerala, Maharashtrian, Gujarati, Odia, Assamese, Goan, Bihari and Naga dishes (batch 2), then Andhra/Telangana, Tamil, Karnataka, Punjabi, Rajasthani and Kashmiri dishes (batch 3). Same build and checks as v2.6.1. `tests/run.js` checks that 88 typed spellings find their dish in the top 3. Dishes the app already had (pesarattu, bisi bele bath, rogan josh…) were skipped.
 - **Everyday version first**: an `EVERYDAY` map in food.js boosts the common version for one-word searches (chicken → chicken breast, coffee → brewed, peas → green peas, tuna → canned, tea → black tea and chai). Longer searches are unaffected.
@@ -94,8 +105,9 @@ The user's master brief (in this session) sets the priorities: food coverage and
 - **Independent review** (subagent) found 13 issues in the first pack version. Fixed: slow typo search, a store product named "Eggs" outranking eggs, doubled serving labels and wrong units for drinks, rebuilt packs never offered as updates (the version is now a content hash), update check against the synced setting instead of the loaded data, newest-record choice made after filtering, dead ends in the pack screen (Remove always offered), orphaned pack after a restore, re-download during boot, a misleading backup warning, memory per product, prototype keys crashing search ("constructor"), and null kcal slipping through. Also: IndexedDB timeout and blocked handling, the checksum computed on raw bytes, the checksum in the file name so the manifest can't point at another file's bytes, and stricter brand matching (exact match for short or ambiguous names such as SIMPLY and MISSION; brand owner only when the brand name is empty).
 - Tests: `tests/run.js` 136 passed (a made-up pack covers loading, units, ranking, missing macros, removal and backup warnings; the real pack is checked against its manifest, plus brand ranking and speed). `tests/sw-sim.js` 16 passed. Browser: add pack → search → drink portion sheet → reload (loaded from IndexedDB) → remove; restore without `packs` → adopted.
 
-### iPhone checklist for v2.6 (needs the user's phone; not testable here)
-1. Open the live app after the deploy. Within a minute (or on the next open) it should switch to 2.6.0 (Profile footer) without losing data.
+### iPhone checklist (needs the user's phone; not testable here)
+1. Open the live app after the deploy. Within a minute (or on the next open) it should switch to 3.0.0 (Profile footer) without losing data.
+6. v3.0.0: Eat Out › Chipotle builder, log a bowl; Profile › Export as spreadsheet opens in Numbers; Import backup › Add to what is on this phone; pinch zoom works; airplane mode after one online launch opens every screen.
 2. Start a workout, close the app, deploy or wait for an update, then reopen: the workout is still there, and there's no reload until you finish it.
 3. Airplane mode: open from the home screen, search foods, log a meal, start a workout, and open Eat Out, Progress and Profile.
 4. Export a backup to Files, then import it: the preview shows the right counts, and Undo last import puts the data back.
@@ -115,7 +127,7 @@ Tested in a 375×812 phone viewport, with no console errors:
 1. User tries v2.4 on the phone (check-in Shortcut + import, haptics, Mark past days) and reports anything that feels off. Fix it.
 2. Possible additions, **only if the user asks**: bodyweight-relative strength standards, a superset UI, more Indian dishes or chains. A native wrapper (Capacitor + sideload) would allow real background geofencing and a direct HealthKit read.
 3. Retry an Antigravity or Codex review (Codex usage resets 2026-12-19).
-4. `app.js` is an unused v1 leftover. Delete it (`git rm app.js`).
+4. See BACKLOG.md "Next" for the open items after v3.0.0.
 
 ## Notes
 - No personal data in the repo. Everything lives in the phone's localStorage (key `fitplate.v1`, schema v2; v1 data migrates automatically).

@@ -1,4 +1,4 @@
-# FitPlate backlog (prioritized 2026-12-18, after v2.7.0)
+# FitPlate backlog (prioritized 2026-12-19, after v3.0.0)
 
 P0 = reliability, safety, accuracy or everyday usability. P1 = high-value work on core flows. P2 = useful. P3 = optional.
 "Done" items say what was verified and how.
@@ -25,25 +25,33 @@ P0 = reliability, safety, accuracy or everyday usability. P1 = high-value work o
 | P2 | Search popularity prior for one-word searches (chicken → breast, tea → black tea/chai, peas → green peas, coffee → brewed, tuna → canned) | `tests/run.js` checks the first result for 6 words, that every boosted id exists, and that longer searches are unaffected |
 | P2 | Optional US branded pack (USDA Branded, filtered: 32,160 products, 433 brands), downloaded on demand into IndexedDB, versioned by content hash, sha256-checked, removable, offline after download | `tests/run.js` (made-up pack: units, ranking, missing macros, removal; real pack: checksum, brand searches, everyday words not taken over, typo speed). Browser: add, search, drink sheet, reload, remove, restore-adoption. Independent review: 13 issues found and fixed |
 
+## Done in v3.0.0
+| | Item | Verified by |
+|---|---|---|
+| P1 | 342 more documented recipes (406 in all); 281 older dishes rebuilt and 41 pointed at USDA foods, ids kept | Build checks (FDC match, yield, 4/4/9, unique, replaced once); tests for ids, provenance and snapshots |
+| P1 | 2,600 USDA SR Legacy ingredients with FDC ids and Indian aliases | `tools/reports/ingredients-build.json`; search tests |
+| P1 | Household measures (my katori) | Backup validation range test; browser |
+| P1 | Recipe yield, saved meal sheet, favorites, frequent foods, move entry to another date | Tests and browser |
+| P1 | Exercise substitution without merging histories; routine duplicate and reorder | Browser and code review |
+| P1 | Official restaurant data for 20 chains with source and check date; general builder; restaurant search, favorites, recents, saved orders | 13 restaurant tests (sources, missing values, old ids, builder totals, choose-one, doubles, suggestions, speed); browser |
+| P2 | Vendored Ionic, every screen offline | sw-sim 17 checks |
+| P2 | Pinch zoom allowed | index.html viewport |
+| P2 | Merge import, CSV export with formula escaping | Tests |
+| P2 | Pack download progress, Cancel, Try again | Browser (streamed bytes match the sha256; Cancel aborts) |
+| P3 | `app.js` deleted | No references left |
+
 ## Next
 | P | Item | Why | Acceptance |
 |---|---|---|---|
-| P0 | **Real-iPhone check of v2.6** (see the checklist in HANDOFF.md) | The service worker and update flow can't be tested in the built-in browser | Update arrives without a reload during a workout. Offline launch works |
-| P1 | **Rebuild the 350 undocumented `data.js` dishes as documented recipes** (64 regional dishes are done), starting with the most logged; then the remaining regional gaps (North-East, more sweets and snacks) | Coverage of §12 | Same method as `tools/recipes/regional.json`: every ingredient has an SR Legacy id, cooked weight checked, stand-ins named |
-| P1 | **Raw ingredients from USDA Foundation/SR Legacy** (CC0), with Indian aliases (atta, toor, masoor, rui, ilish) | The 70 current ingredients have no recorded sources | 300+ ingredients with FDC ids. Recipe builder ranks them first |
-| P1 | **Household measures**: user-calibrated katori/bowl/spoon (grams per measure, per food type) | Katori volume ≠ grams across foods | Calibrate once. Every food with a katori portion uses it |
-| P1 | **Recipe 2.0**: cooked yield weight, log by grams / fraction of pot | Family pot cooking | Changing a recipe never alters old logs (snapshot test) |
-| P1 | **Saved meals**: edit components before logging, log to a past date, Undo | Everyday speed | Repeat meal in ≤ 2 taps, with Undo |
-| P1 | **Exercise substitution** (same muscle and movement pattern, different equipment) without merging histories | Occupied machines at PF | Swap keeps the routine. Histories stay separate |
-| P1 | **Restaurant provenance**: source URL and check date per chain. Re-verify items | Menus change | Each chain lists its source page and date |
-| P2 | Open Food Facts pack (ODbL, separate attribution, US + India, completeness filter), using the same pack loader | Indian packaged foods and products USDA lacks | Attribution shown in the app. ODbL applies to that pack only. Search stays fast with both packs |
-| P2 | Vendor Ionic locally (all lazily loaded chunks precached) | Rare screens offline after an update | Every screen opens in airplane mode |
-| P2 | Accessibility: allow zoom/Dynamic Type without breaking layout, VoiceOver labels, 44 pt targets | Brief §26 | Tested with iOS larger text |
-| P2 | Merge-import option for backups, CSV export | Portability | |
+| P0 | Real-iPhone check of v3.0.0 (HANDOFF checklist) | Service worker and update flow can't be tested in the built-in browser | Update arrives safely; offline launch works |
+| P1 | Remaining 41 estimated Indian dishes, and more regional dishes toward 1,000 | Coverage | Same documented-recipe method |
+| P1 | Indian Open Food Facts pack (ODbL, separate attribution) | Indian packaged foods | See DATA_SOURCES.md notes: 12,150 complete Indian products reported by the OFF API |
+| P2 | Pizza Hut, CAVA, Dunkin' official data | Sources were not reachable from this network | Confirm the official link, then add a `tools/restaurants/<id>.json` |
+| P2 | Dynamic Type (iOS larger text) | Pinch zoom works; text size setting does not yet scale the UI | Tested with larger text |
 | P2 | IndexedDB migration for logs, only when localStorage size is measured as a problem | Brief §41: migrate only with a measured need | Current backup size measured first |
-| P3 | Reusable restaurant builder engine (generalize Chipotle) | Needs official per-component data first | |
-| P3 | Delete `app.js` (unused v1) | Tidiness | |
 
-## Measured baseline (2026-12-18, Node on the laptop; not iPhone numbers)
-- Search: median 3 ms, p95 about 25 ms over 55 queries, across 5,874 foods.
-- `foods-usda.js` 773 KB on disk (was 731 KB: +42 KB for the FDC id column and source note).
+## Measured baseline (2026-12-19, v3.0.0, Node on the laptop; not iPhone numbers)
+- Search over 11,368 foods: 55/55 benchmark queries useful in the top 3, median 12.3 ms, p95 36.7 ms.
+- With the US brands pack (43,528 foods): median 19.5 ms, slowest 82.6 ms. Typo searches 28-50 ms (under the 150 ms target).
+- Order suggestions for all 20 chains: under 1.5 s in total uncached (test limit), cached afterwards.
+- Data files: foods-usda.js 755 KB, foods-recipes.js 232 KB, foods-ingredients.js 292 KB, restaurants.js 237 KB, data.js 44 KB. Vendored Ionic 1.4 MB (precached once, kept across updates).
