@@ -32,9 +32,39 @@ catch {
 delete S._meta;
 delete S.settings; S.v = 2;
 ['logs', 'measures'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
-['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'missing', 'fav', 'favRest'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
-function save() { if (SAVE_BLOCKED) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Storage is full. Export a backup in Profile.', 'danger'); } }
+['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'missing', 'fav', 'favRest', 'visits', 'health'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
+/* records the pages read: anything that is not the right shape is left out, so one damaged record (a hand-edited backup, an old bug) can never stop the app from opening */
+function cleanRecords(d) {
+  let n = 0; const obj = x => x && typeof x === 'object' && !Array.isArray(x), isD = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
+  const keep = (a, ok) => { if (!Array.isArray(a)) return a; const out = a.filter(x => { try { return ok(x); } catch { return false; } }); n += a.length - out.length; return out; };
+  const exOk = x => obj(x) && typeof x.eid === 'string';
+  const cleanEx = ex => keep(ex, exOk).map(x => Array.isArray(x.sets) ? { ...x, sets: keep(x.sets, obj) } : x);
+  d.workouts = keep(d.workouts, w => obj(w) && typeof w.id === 'string' && isD(w.date) && Array.isArray(w.ex));
+  if (Array.isArray(d.workouts)) d.workouts = d.workouts.map(w => ({ ...w, ex: cleanEx(w.ex).filter(x => Array.isArray(x.sets)) }));
+  d.routines = keep(d.routines, r => obj(r) && typeof r.id === 'string' && Array.isArray(r.ex));
+  if (Array.isArray(d.routines)) d.routines = d.routines.map(r => ({ ...r, ex: cleanEx(r.ex) }));
+  d.meals = keep(d.meals, m => obj(m) && Array.isArray(m.items) && m.items.every(obj));
+  d.customEx = keep(d.customEx, x => obj(x) && typeof x.id === 'string' && typeof x.name === 'string');
+  d.visits = keep(d.visits, v => obj(v) && isD(v.d));
+  d.health = keep(d.health, h => obj(h) && isD(h.d));
+  ['recent', 'keyLifts', 'fav', 'favRest'].forEach(k => { d[k] = keep(d[k], x => typeof x === 'string'); });
+  if (d.active != null && !(obj(d.active) && Array.isArray(d.active.ex))) { d.active = null; n++; }
+  if (d.active) d.active = { ...d.active, ex: cleanEx(d.active.ex).filter(x => Array.isArray(x.sets)) };
+  if (d.logs && typeof d.logs === 'object') for (const k of Object.keys(d.logs)) { if (!Array.isArray(d.logs[k])) { delete d.logs[k]; n++; continue; } d.logs[k] = keep(d.logs[k], e => obj(e) && typeof e.name === 'string'); }
+  return n;
+}
+cleanRecords(S);
+let FULL_AT = 0;
+function save() {
+  if (SAVE_BLOCKED) return; const body = JSON.stringify(S);
+  try { localStorage.setItem(KEY, body); return; } catch { }
+  // full: the import recovery copy is a whole second copy of the data; give its room back and try again
+  try { if (localStorage.getItem(KEY + '.preimport')) { localStorage.removeItem(KEY + '.preimport'); localStorage.removeItem(KEY + '.preimport.at'); localStorage.setItem(KEY, body); toast('Storage was full, so the copy kept from before your last import was removed.', 'warning'); return; } } catch { }
+  if (Date.now() - FULL_AT > 20000) { FULL_AT = Date.now(); toast('Storage is full: this change was not saved. Export a backup in Profile.', 'danger'); } // once, not on every keystroke
+}
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+// FitPlate open in two tabs (or the Home Screen app and a browser tab): when the other one saves, take its data instead of writing an older copy over it
+window.addEventListener('storage', e => { if (e.key === KEY && e.newValue && e.newValue !== JSON.stringify(S)) { SAVE_BLOCKED = true; location.reload(); } });
 const U = { date: ymd() }; // ui state (not persisted)
 
 /* ---------- icons (inline SVG, offline) ---------- */

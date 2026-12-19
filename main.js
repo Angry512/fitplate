@@ -119,7 +119,9 @@ function validateBackup(j) {
   const arr = ['weights', 'meals', 'custom', 'recent', 'workouts', 'routines', 'customEx', 'keyLifts', 'visits', 'health', 'missing', 'fav', 'favRest'];
   arr.forEach(k => { if (d[k] != null && !Array.isArray(d[k])) E.push(`"${k}" is damaged.`); });
   if (Array.isArray(d.weights)) { const n = d.weights.length; d.weights = d.weights.filter(w => w && isDay(w.d) && num(w.lb, 1500)); dropped += n - d.weights.length; }
-  if (Array.isArray(d.workouts) && d.workouts.some(w => !w || typeof w.id !== 'string' || !isDay(w.date) || !Array.isArray(w.ex) || w.ex.some(x => !x || typeof x.eid !== 'string' || !Array.isArray(x.sets)))) E.push('A workout is damaged.');
+  if (d.active != null && typeof d.active !== 'object') d.active = null;
+  const bad = cleanRecords(d); dropped += bad; // workouts, routines, meals, gym days and the rest: only records of the right shape come in
+  if (bad && !d.profile && !Object.values(d.logs || {}).some(es => es.length) && !(d.workouts || []).length && !(d.weights || []).length) E.push('Everything in it is damaged.');
   if (d.measures != null) { const ok = typeof d.measures === 'object' && !Array.isArray(d.measures), k = ok && +d.measures.katori; d.measures = ok && k >= 50 && k <= 600 ? { katori: k } : {}; if (!ok) W.push('Household measures were damaged and will be reset.'); }
   ['fav', 'favRest'].forEach(k => { if (Array.isArray(d[k])) d[k] = d[k].filter(x => typeof x === 'string').slice(0, 300); });
   if (Array.isArray(d.custom)) { const n = d.custom.length; d.custom = d.custom.filter(c => c && typeof c.id === 'string' && typeof c.name === 'string' && numLike(c.k)); dropped += n - d.custom.length; }
@@ -137,7 +139,8 @@ ACT.exportData = async () => {
   const file = new File([out], name, { type: 'application/json' });
   const done = () => { S.lastBackup = ymd(); clearRecovery(); save(); refresh(); }; // a fresh backup replaces the on-phone recovery copy
   if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'FitPlate backup' }); done(); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); done();
+  const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  S.lastBackup = ymd(); save(); refresh(); // a download cannot report whether it was saved, so the import recovery copy (if any) is kept until it expires
 };
 const countsLine = c => [c.days && `${plural(c.days, 'day')} of food (${plural(c.entries, 'entry').replace('entrys', 'entries')}${c.from ? `, ${fmtDate(c.from, { month: 'short', day: 'numeric', year: 'numeric' })} to ${fmtDate(c.to, { month: 'short', day: 'numeric', year: 'numeric' })}` : ''})`, c.workouts && plural(c.workouts, 'workout'), c.weights && plural(c.weights, 'weigh-in'), c.custom && plural(c.custom, 'custom food'), c.meals && plural(c.meals, 'saved meal'), c.routines && plural(c.routines, 'routine'), c.visits && plural(c.visits, 'gym visit')].filter(Boolean).join(', ') || 'no records';
 // write the whole state and reload; nothing in memory may save over it afterwards (e.g. a rest timer tick)
@@ -167,7 +170,7 @@ async function importBackupText(text) {
     if (v.data.active && typeof v.data.active === 'object' && Array.isArray(v.data.active.ex)) next.active = v.data.active;
   }
   try { replaceAllAndReload(JSON.stringify(next)); }
-  catch (e) { if (now) try { localStorage.setItem(KEY, now); } catch { } toast(/quota/i.test(e && e.name + e.message) ? 'Not enough storage on this phone for that backup. Nothing was changed.' : 'Import failed: ' + (e && e.message || e), 'danger'); return false; }
+  catch (e) { clearRecovery(); if (now) try { localStorage.setItem(KEY, now); } catch { } toast(/quota/i.test(e && e.name + e.message) ? 'Not enough storage on this phone for that backup. Nothing was changed.' : 'Import failed: ' + (e && e.message || e), 'danger'); return false; }
   return true;
 }
 /* merge: everything on this phone stays as it is; the backup only adds what is not here yet.
@@ -176,9 +179,11 @@ function mergeState(cur, inc) {
   const out = JSON.parse(JSON.stringify(cur)), added = { days: 0, entries: 0, workouts: 0, weights: 0, custom: 0 };
   delete out._meta;
   const sig = e => [e.fid || '', e.name, e.qty, e.meal, e.k].join('|');
+  const ids = new Set(Object.values(out.logs).flat().map(e => e && e.id).filter(Boolean)); // across every day: an entry moved to another day keeps its id
   for (const d of Object.keys(inc.logs || {})) {
-    const have = out.logs[d] || [], ids = new Set(have.map(e => e.id).filter(Boolean)), sigs = new Set(have.map(sig));
+    const have = out.logs[d] || [], sigs = new Set(have.map(sig));
     const add = (inc.logs[d] || []).filter(e => !(e.id && ids.has(e.id)) && !sigs.has(sig(e)));
+    add.forEach(e => e.id && ids.add(e.id));
     if (add.length) { if (!have.length) added.days++; out.logs[d] = [...have, ...add]; added.entries += add.length; }
   }
   const byKey = (k, key, cnt) => { const have = new Set((out[k] || []).map(key)); const add = (inc[k] || []).filter(x => x && !have.has(key(x))); if (add.length) { out[k] = [...(out[k] || []), ...add]; if (cnt) added[cnt] += add.length; } };
@@ -191,7 +196,8 @@ function mergeState(cur, inc) {
   return { state: out, added };
 }
 /* CSV: every text cell that a spreadsheet could read as a formula (= + - @, tab, return) is prefixed with ' so it stays text */
-function csvCell(v) { if (v == null) return ''; let t = String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+// a number typed into a set field ("-40" on an assisted machine) is written as a number, not as text
+function csvCell(v) { if (v == null) return ''; let t = String(v); if (typeof v === 'string' && /^[+-]?\d+(\.\d+)?$/.test(t.trim())) t = String(+t); else if (typeof v === 'string' && /^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
 function csvText(rows) { return rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
 function csvRows(kind) {
   if (kind === 'food') return [['date', 'meal', 'food', 'amount', 'servings', 'kcal', 'protein_g', 'carbs_g', 'fat_g', 'source'],
@@ -220,7 +226,7 @@ pruneRecovery();
 ACT.undoImport = async () => {
   const x = preImport(); if (!x) return;
   let c = ''; try { c = countsLine(dataCounts(JSON.parse(x.data))); } catch { }
-  if (!(await confirmBox('Restore data from before the import?', `This puts back the data that was on this phone on ${new Date(x.at).toLocaleString()} (${c}). The imported data is replaced.`, 'Restore', true))) return;
+  if (!(await confirmBox('Restore data from before the import?', `This puts back the data that was on this phone on ${new Date(x.at).toLocaleString()} (${c}). The imported data is replaced, and so is anything you logged or changed since the import.`, 'Restore', true))) return;
   try { const d = x.data; clearRecovery(); replaceAllAndReload(d); } catch (e) { toast('Restore failed: ' + (e && e.message || e), 'danger'); }
 };
 /* copies of saved data that could not be read at startup: never deleted automatically (they may be the only copy) */
@@ -282,7 +288,7 @@ ACT.showPacks = () => { fetchManifest(); PACKS_READY.then(refresh); return openM
 async function packFetch(m) {
   const ctl = PACKUI.ctl = typeof AbortController === 'function' ? new AbortController() : null;
   const r = await fetch('packs/' + encodeURIComponent(m.file), { cache: 'no-store', signal: ctl ? ctl.signal : undefined }); if (!r.ok) throw new Error(`The download failed (${r.status}). Nothing was changed.`);
-  PACKUI.total = +r.headers.get('content-length') || m.bytes || 0;
+  PACKUI.total = m.bytes || +r.headers.get('content-length') || 0; // the manifest size: Content-Length is the compressed size when the server gzips
   if (!r.body || !r.body.getReader) return r.arrayBuffer();
   const rd = r.body.getReader(), parts = []; let last = 0;
   for (;;) {
@@ -297,7 +303,7 @@ async function packFetch(m) {
 ACT.packCancel = () => { if (PACKUI.ctl) PACKUI.ctl.abort(); };
 ACT.packAdd = async el => {
   const id = el.dataset.id, m = PACKUI.man && PACKUI.man.packs.find(p => p.id === id); if (!m || PACKUI.busy) return;
-  PACKUI.busy = id; PACKUI.got = 0; PACKUI.total = m.bytes || 0; refresh(); let retry = false;
+  PACKUI.busy = id; PACKUI.got = 0; PACKUI.total = m.bytes || 0; refresh(); let retry = false, stored = false;
   try {
     await PACKS_READY; // the copy on this phone may still be loading
     if (PACKS[id] && PACKS[id].sha === m.sha256) { toast('This pack is already on this phone'); return; }
@@ -307,13 +313,13 @@ ACT.packAdd = async el => {
     const text = new TextDecoder().decode(buf), pk = JSON.parse(text); if (pk.id !== id || !Array.isArray(pk.rows)) throw new Error('The pack file has unexpected contents. Nothing was changed.');
     await packPut(id, { version: pk.version, sha256: m.sha256, data: text }); // stored first; the foods switch over only after it is safely saved
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
-    if (PACKS[id]) dropPack(id);
+    stored = true; if (PACKS[id]) dropPack(id);
     const n = addPack(pk, m.sha256); (S.packs = S.packs || {})[id] = pk.version; save();
     toast(`Added ${fmt(n)} packaged foods`, 'success');
   } catch (e) {
     if (e && e.name === 'AbortError') toast('Download cancelled. Nothing was changed.');
     else {
-      const msg = e && e.name === 'TypeError' ? (navigator.onLine === false ? 'You are offline.' : 'The connection dropped.') + ' Nothing was changed.' : (e && e.message) || 'Storage failed. Nothing was changed.';
+      const msg = stored ? 'The pack was saved but could not be loaded' + (e && e.message ? ` (${e.message})` : '') + '. Try again, or reopen the app.' : e && e.name === 'TypeError' ? (navigator.onLine === false ? 'You are offline.' : 'The connection dropped.') + ' Nothing was changed.' : (e && e.message) || 'Storage failed. Nothing was changed.';
       PACKUI.busy = ''; refresh(); retry = await confirmBox('Could not add the pack', msg, 'Try again');
     }
   } finally { PACKUI.busy = ''; PACKUI.ctl = null; PACKUI.got = PACKUI.total = 0; refresh(); }
@@ -326,7 +332,7 @@ ACT.packRemove = async el => {
   try { await packDel(id); } catch (e) { noticeBox('Could not remove the pack', ((e && e.message) || 'Storage failed.') + ' Nothing was changed. Try again.'); return; }
   dropPack(id); if (S.packs) delete S.packs[id]; save(); refresh();
 };
-ACT.eraseAll = async () => { if (await confirmBox('Erase everything?', 'All food logs, weigh-ins and workouts on this phone will be deleted, including recovery copies. Export a backup first if unsure.', 'Erase', true)) { SAVE_BLOCKED = true; Object.keys(localStorage).filter(k => k === KEY || k.startsWith(KEY + '.')).forEach(k => localStorage.removeItem(k)); try { indexedDB.deleteDatabase('fitplate-packs'); } catch { } location.reload(); } };
+ACT.eraseAll = async () => { if (await confirmBox('Erase everything?', 'All food logs, weigh-ins and workouts on this phone will be deleted, including recovery copies. Export a backup first if unsure.', 'Erase', true)) { SAVE_BLOCKED = true; Object.keys(localStorage).filter(k => k === KEY || k.startsWith(KEY + '.')).forEach(k => localStorage.removeItem(k)); try { await new Promise(res => { const q = indexedDB.deleteDatabase('fitplate-packs'); q.onsuccess = q.onerror = q.onblocked = res; setTimeout(res, 3000); }); } catch { } location.reload(); } };
 
 /* ---------- install guide ---------- */
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -363,8 +369,9 @@ async function onboarding() {
   const roots = { today: todayPage, eat: eatPage, lifts: liftsPage, progress: progressPage, me: mePage };
   // build the Today tab first so it can show at once; the other tabs fill in alongside
   const settle = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
-  const first = $('#nav-today').setRoot(todayPage(), null, { animated: false });
-  const rest = Object.entries(roots).filter(([k]) => k !== 'today').map(([k, fn]) => $('#nav-' + k).setRoot(fn(), null, { animated: false }));
+  const safePage = (k, fn) => { try { return fn(); } catch (e) { console.error(e); const d = document.createElement('div'); d.className = 'ion-padding'; d.textContent = 'This page could not be shown. Your data is kept; export a backup from Profile.'; return d; } };
+  const first = $('#nav-today').setRoot(safePage('today', todayPage), null, { animated: false });
+  const rest = Object.entries(roots).filter(([k]) => k !== 'today').map(([k, fn]) => $('#nav-' + k).setRoot(safePage(k, fn), null, { animated: false }));
   const tabs = $('#tabs');
   tabs.addEventListener('ionTabsDidChange', () => refresh());
   await settle(first, 1500); performance.mark('fp-today');
@@ -380,7 +387,9 @@ async function onboarding() {
   if (S.active && S.profile) openWorkout();
   if (S.profile) { handleLaunchParams(); checkGym(); }
   let lastDay = ymd();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (ymd() !== lastDay) { if (U.date === lastDay) U.date = ymd(); lastDay = ymd(); } refresh(); tickWorkout(); checkGym(); } });
+  const dayRoll = () => { if (ymd() === lastDay) return false; if (U.date === lastDay) U.date = ymd(); lastDay = ymd(); return true; };
+  setInterval(() => { if (!document.hidden && dayRoll()) refresh(); }, 60000); // open past midnight: new entries go to the new day
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { dayRoll(); refresh(); tickWorkout(); checkGym(); } });
   // warm up lazily loaded Ionic components so they are cached for offline use
   setTimeout(() => ['ion-alert', 'ion-action-sheet', 'ion-toast', 'ion-select', 'ion-select-option', 'ion-range', 'ion-segment', 'ion-segment-button', 'ion-checkbox', 'ion-toggle', 'ion-searchbar', 'ion-item-sliding', 'ion-item-options', 'ion-item-option', 'ion-note', 'ion-footer', 'ion-back-button', 'ion-input', 'ion-select-popover', 'ion-picker-legacy'].forEach(t => { const e = document.createElement(t); e.style.display = 'none'; document.body.appendChild(e); setTimeout(() => e.remove(), 3000); }), 2500);
 })();

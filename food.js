@@ -103,7 +103,7 @@ const EVERYDAY = Object.assign(Object.create(null), {
   bread: ['us-bread-white', 'us-bread-whole-wheat'], salmon: ['us-fish-salmon-baked-or-broiled'], tuna: ['us-fish-tuna-canned'],
   'chicken breast': ['us-chicken-breast-baked-broiled-or-roasted-skin-not-eaten-from-raw', 'ig-chicken-breast-raw-boneless'], fries: ['us-potato-french-fries', 'us-potato-french-fries-fast-food'], 'french fries': ['us-potato-french-fries', 'us-potato-french-fries-fast-food'],
   juice: ['us-orange-juice-100'], 'orange juice': ['us-orange-juice-100'], cappuccino: ['us-coffee-cappuccino'], latte: ['us-coffee-latte'],
-  'boiled egg': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], 'boiled eggs': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], 'hard boiled egg': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], 'hard boiled eggs': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], corn: ['us-corn-canned-cooked-no-added-fat'], lettuce: ['us-lettuce-raw'], salad: ['us-lettuce-salad-with-assorted-vegetables-excluding-tomatoes-and-carrots-no-dressing']
+  'boiled egg': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], 'boiled eggs': ['us-egg-whole-boiled-or-poached', 'in-boiled-egg'], 'hard boiled egg': ['sr-173424'], 'hard boiled eggs': ['sr-173424'], corn: ['us-corn-canned-cooked-no-added-fat'], lettuce: ['us-lettuce-raw'], salad: ['us-lettuce-salad-with-assorted-vegetables-excluding-tomatoes-and-carrots-no-dressing']
 });
 /* ---------- optional food packs: downloaded only when the user adds them (Profile › Food packs), kept in IndexedDB ---------- */
 const PACKS = {}, BRANDQ = new Set(), BRANDFOODS = new Map(); // loaded pack id -> {version, sha, count}; squashed brand names (to notice a brand in a search) -> their products
@@ -172,7 +172,9 @@ function loadPacks() {
 /* raw and cooked ingredients from USDA SR Legacy (foods-ingredients.js). Older FitPlate ingredients keep their ids and names;
    where SR Legacy has the same food its values replace the old estimate (past diary entries keep the values they were logged with). */
 const SRI = window.SR_INGREDIENTS || { rows: [], groups: [], old: {} }, SRROW = new Map(SRI.rows.map(r => [r[0], r]));
-const srPortions = s => s ? s.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }) : [];
+const srPortions = s => s ? s.split('|').map(x => { const [d, g] = x.split('~'); return [d, +g]; }).filter(([, g]) => g > 0) : []; // a 0 g measure would divide by zero
+// the measure a person would pick first: a whole item or a cup before a spoonful ("1 large" egg, not "1 tbsp")
+const srDefault = ps => { const rank = d => /\b(large|medium|whole|each|piece|fruit|egg|slice|patty|breast|thigh|fillet|link|bar|serving)\b/i.test(d) ? 0 : /\bcup\b/i.test(d) ? 1 : /\b(oz|tbsp|tsp|tablespoon|teaspoon)\b/i.test(d) ? 3 : 2; let bi = 0; ps.forEach(([d], i) => { if (rank(d) < rank(ps[bi][0])) bi = i; }); return bi; };
 const srCovered = new Set(FOODS.filter(f => f.ingr && f.fdc).map(f => f.fdc));
 (window.INGREDIENTS || []).forEach(([name, k, p, c, f, ps, al]) => {
   const m = SRI.old[name], r = m && SRROW.get(m[0]);
@@ -184,7 +186,8 @@ const srCovered = new Set(FOODS.filter(f => f.ingr && f.fdc).map(f => f.fdc));
 SRI.rows.forEach(r => {
   if (srCovered.has(r[0])) return;
   const o = { id: 'sr-' + r[0], name: r[1], fdc: r[0], per: r.slice(2, 6), portions: srPortions(r[7]), du: 0, src: 'Ingredients · ' + SRI.groups[r[6]].replace(/ Products| and Vegetable| and Fruit Juices| and Legume| and Egg| and Shellfish| and Seed| and Pasta/g, ''), ingr: true, sr: true, al: (r[8] || '') + (/\braw\b/i.test(r[1]) ? ' raw ingredient' : ''), tags: '' };
-  addFood(Object.assign(o, withUnit(o, o.portions.length ? 0 : -1)));
+  o.du = o.portions.length ? srDefault(o.portions) : 0;
+  addFood(Object.assign(o, withUnit(o, o.portions.length ? o.du : -1)));
 });
 for (const [old, tgt] of Object.entries(DOC.point || {})) {
   const x = OLDROW.get(old); if (!x) continue;
@@ -861,7 +864,7 @@ INP.restQ = el => {
   if (list) $$('ion-item', list).forEach(it => { it.style.display = !q || it.dataset.name.includes(q) || it.dataset.name.replace(/[^a-z0-9]/g, '').includes(q.replace(/[^a-z0-9]/g, '')) ? '' : 'none'; });
 };
 /* the general meal builder: each step is "choose one" or "choose any" (with an optional limit); a component the chain sells as a double can be doubled */
-function bTot(R) { const b = U.bld[R.id] || {}; const t = { k: 0, p: 0, c: 0, f: 0, miss: false, parts: [] }; R.bsteps.forEach(st => st.items.forEach(([f]) => { const n = b[f.id] || 0; if (!n) return; t.k += f.k * n; t.p += f.p * n; t.c += f.c * n; t.f += f.f * n; if (f.miss) t.miss = true; t.parts.push((n > 1 ? n + '× ' : '') + f.name); })); return t; }
+function bTot(R) { const b = U.bld[R.id] || {}; const t = { k: 0, p: 0, c: 0, f: 0, miss: false, mp: false, mc: false, mf: false, parts: [] }; R.bsteps.forEach(st => st.items.forEach(([f]) => { const n = b[f.id] || 0; if (!n) return; t.k += f.k * n; t.p += f.p * n; t.c += f.c * n; t.f += f.f * n; if (f.miss) { t.miss = true; if (f.miss[1] == null) t.mp = true; if (f.miss[2] == null) t.mc = true; if (f.miss[3] == null) t.mf = true; } t.parts.push((n > 1 ? n + '× ' : '') + f.name); })); return t; }
 function builderHtml(R) {
   const b = U.bld[R.id] || (U.bld[R.id] = {}), t = bTot(R);
   return `<div class="sec-title">${esc(R.off.builder.name)}</div>${R.bsteps.map((st, si) => {
@@ -881,7 +884,7 @@ ACT.bpick = el => {
   const v = clamp(n + d, 0, max); if (v) b[id] = v; else delete b[id]; haptic(); refresh();
 };
 ACT.bClear = el => { U.bld[el.dataset.r] = {}; refresh(); };
-const bFood = R => { const t = bTot(R); return { name: `${R.name}: ${t.parts.slice(0, 3).join(', ')}${t.parts.length > 3 ? '…' : ''}`, s: t.parts.join(', '), src: R.name, tags: '', k: t.k, p: t.p, c: t.c, f: t.f, ...(t.miss ? { miss: [t.k, null, null, null] } : {}) }; };
+const bFood = R => { const t = bTot(R); return { name: `${R.name}: ${t.parts.slice(0, 3).join(', ')}${t.parts.length > 3 ? '…' : ''}`, s: t.parts.join(', '), src: R.name, tags: '', k: t.k, p: t.p, c: t.c, f: t.f, ...(t.miss ? { miss: [t.k, t.mp ? null : t.p, t.mc ? null : t.c, t.mf ? null : t.f] } : {}) }; };
 ACT.bLog = el => { const R = window.RESTAURANTS.find(r => r.id === el.dataset.r); portionSheet(bFood(R), { date: ymd(), onDone: () => { U.bld[R.id] = {}; refresh(); } }); };
 ACT.bSave = async el => {
   const R = window.RESTAURANTS.find(r => r.id === el.dataset.r), f = bFood(R), name = await promptBox('Save this order', { value: f.name.slice(0, 60), message: 'It shows on this restaurant and in Add Food › My meals.' });

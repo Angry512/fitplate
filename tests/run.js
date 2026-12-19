@@ -92,9 +92,19 @@ const prof = o => ({ sex: 'm', age: 30, ft: 5, inch: 10, lb: 180, startLb: 180, 
     ok(st.custom.length === 1 && st.fav.join() === 'x,y', 'merge adds custom foods and favorites');
     ok(m.added.entries === 2 && m.added.days === 1 && m.added.workouts === 1 && m.added.weights === 1, 'merge counts what it adds', m.added);
     ok(fp.S.logs['2026-12-01'].length === 1, 'merge does not touch the live state until confirmed');
+    const mv = c.mergeState(fp.S, { logs: { '2026-12-02': [{ id: 'a', name: 'Dal', k: 150, p: 9, c: 20, f: 4, qty: 1, meal: 'Dinner' }] } });
+    ok(!mv.state.logs['2026-12-02'] && mv.added.entries === 0, 'merge: an entry moved to another day on this phone is not added back on its old day', mv.state.logs);
+    // records of the wrong shape never reach the pages (they would stop the app from opening)
+    const dmg = { logs: { '2026-12-01': [{ name: 'ok', k: 50 }] }, routines: [{}, null, { id: 'r', name: 'R', ex: [null, { eid: 'x', sets: 3 }] }], visits: [null, { d: '2026-12-01' }], health: [null, 5], customEx: [{}],
+      workouts: [{ id: 'w', date: '2026-12-01', ex: [{ eid: 'x', sets: [null, { w: '45', r: '5', done: true }] }, null] }], active: { ex: [null, { eid: 'x', sets: [null] }] } };
+    const vd = c.validateBackup(JSON.parse(JSON.stringify(dmg)));
+    ok(!vd.errors.length && vd.data.routines.length === 1 && vd.data.routines[0].ex.length === 1 && vd.data.visits.length === 1 && !vd.data.health.length && vd.data.workouts[0].ex.length === 1 && vd.data.workouts[0].ex[0].sets.length === 1 && vd.data.active.ex[0].sets.length === 0 && vd.warnings.some(w => /left out/.test(w)), 'damaged workouts, routines, gym days and Health records are left out on import', vd.data);
+    const fl = load({ state: { v: 2, profile: prof({}), ...JSON.parse(JSON.stringify(dmg)) } });
+    ok(fl.S.routines.length === 1 && fl.S.visits.length === 1 && !fl.S.health.length && fl.S.workouts[0].ex[0].sets.length === 1 && fl.S.active.ex.length === 1, 'damaged records already on the phone are left out when the app opens');
+    ok(c.validateBackup({ workouts: [null, { id: 'w' }] }).errors.length > 0, 'a backup with nothing usable left is refused');
     // CSV
     const csv = c.csvText([['a', '=HYPERLINK("http://x")', '+1', '-2', '@SUM(A1)', 'x,y', 'q"t', 3, -4]]);
-    ok(csv === `a,"'=HYPERLINK(""http://x"")",'+1,'-2,'@SUM(A1),"x,y","q""t",3,-4\r\n`, 'CSV text cells cannot run as formulas; numbers stay numbers', csv);
+    ok(csv === `a,"'=HYPERLINK(""http://x"")",1,-2,'@SUM(A1),"x,y","q""t",3,-4\r\n`, 'CSV text cells cannot run as formulas; numbers stay numbers', csv);
     fp.S.logs['2026-12-01'].push({ id: 'e', name: '=cmd|calc', k: 10, p: 0, c: 0, f: 0, qty: 1, meal: 'Snacks' });
     const rows = c.csvRows('food');
     ok(rows[0][0] === 'date' && rows.length === 3 && c.csvText(rows).includes("'=cmd|calc"), 'food log CSV has a header and escapes food names', rows.length);

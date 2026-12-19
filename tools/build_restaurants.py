@@ -72,6 +72,9 @@ def main(out_js, out_rep):
                 comps = []
                 for c in map(lt1, s['items']):
                     if c.get('kcal') is None or not all(num(c.get(k)) for k in ('kcal', 'p', 'c', 'f')): errors.append(f'{cid}: builder "{c["name"]}" bad values'); continue
+                    if None not in (c.get('p'), c.get('c'), c.get('f')) and c['kcal'] >= 50:  # same 4/4/9 check as menu items
+                        atw = c['p'] * 4 + c['c'] * 4 + c['f'] * 9
+                        if abs(atw - c['kcal']) / c['kcal'] > 0.25: warns.append(f'{cid}: builder "{c["name"]}" {c["kcal"]} kcal vs 4/4/9 {atw:.0f}')
                     comps.append([c['name'], c.get('serving') or '', c['kcal'], c.get('p'), c.get('c'), c.get('f'), 1 if c.get('double') else 0])
                 steps.append([s['name'], s['pick'], s.get('max') or 0, comps])
         chains.append({'id': cid, 'name': d['name'], 'market': 'US', 'src': {'url': src['url'], 'title': src.get('title') or '', 'published': src.get('published') or '', 'checked': src['checked']},
