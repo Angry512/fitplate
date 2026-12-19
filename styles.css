@@ -331,3 +331,9 @@ ion-item.bon { --background: #16301d; }
 ion-footer.mfoot .pfoot { margin: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
 /* grams on a selected unit chip: dark on green, like the chip text */
 .chip.on .muted { color: #00210a; opacity: .8; }
+/* restaurant builder: once something is picked, the running total and Log stay in view while you pick the rest */
+.bsum.stick { position: sticky; bottom: 8px; z-index: 3; box-shadow: 0 -6px 24px rgba(0, 0, 0, .55); border: 1px solid #3a3a3c; }
+.bsum.stick { padding: 10px 12px; }
+.bsum.stick .grid2 { margin-top: 6px !important; }
+.bsum.stick .grid2 ion-button { height: 44px; margin: 0; }
+.bsum.stick [data-act="bClear"] { height: 30px; margin: 2px 0 0; }
